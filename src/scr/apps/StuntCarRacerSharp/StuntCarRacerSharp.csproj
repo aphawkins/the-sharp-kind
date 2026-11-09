@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <PublishAot>true</PublishAot>
     <ApplicationIcon>stunt-car-racer.ico</ApplicationIcon>
     <PackageIcon>stunt-car-racer.ico</PackageIcon>
   </PropertyGroup>

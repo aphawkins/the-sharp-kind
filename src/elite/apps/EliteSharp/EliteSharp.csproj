@@ -3,6 +3,7 @@
   <PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
     <OutputType>WinExe</OutputType>
+    <PublishAot>true</PublishAot>
     <ApplicationIcon>elite.ico</ApplicationIcon>
 		<PackageIcon>elite.ico</PackageIcon>
   </PropertyGroup>
