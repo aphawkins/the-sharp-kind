@@ -42,13 +42,22 @@ by feel.
 
 ## Bubble Bobble
 
+- **[aphawkins/bublbobl](https://github.com/aphawkins/bublbobl)** - a
+  disassembly of the arcade game's four processors (main, sub and sound Z80,
+  and the MC6801U4), which rebuilds to the MAME `bublbobl` set (Japan, Ver 0.1)
+  byte for byte. **Golden** since 2026-10-14 (see [decisions.md](decisions.md)):
+  `src/` wins over its own `notes/`, and over anything else. It holds no ROM
+  bytes, so a build needs the ROM images.
 - **[zaidka/rebb64](https://github.com/zaidka/rebb64)** - a byte-exact
-  disassembly of the C64 game that rebuilds to the original binary. **Golden**.
-  Its comments and labels are often wrong, so a routine is named from what it
-  does. The port's tests run the built image on the `SharpKind.Emulation` CPU as
-  an oracle, and compare the port's memory with the game's.
-- **The HVSC `bubble-bobble.sid`** - the game's own sound driver, played on the
-  same emulation.
+  disassembly of the C64 game that rebuilds to the original binary. The
+  reference for the 8-bit rendition's art and sound only. It was golden until
+  2026-10-14, and the routines not yet replaced are still translated from it
+  ([bb-port-plan.md](bb-port-plan.md), section 6). Its comments and labels are
+  often wrong, so a routine is named from what it does. The tests of those
+  routines run the built image on the `SharpKind.Emulation` CPU as an oracle,
+  and compare the port's memory with the game's.
+- **The HVSC `bubble-bobble.sid`** - the C64 game's own sound driver, played on
+  the same emulation.
 
 ## Stunt Car Racer
 

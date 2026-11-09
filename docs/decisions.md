@@ -8,6 +8,35 @@ split on 2026-07-31 into defects and features, and merged back on
 reshapes or unblocks backlog items, those items are updated in the backlog
 to reference the decision here rather than restating it.
 
+## Resolved (2026-10-14) - Bubble Bobble follows the arcade game
+
+Three decisions, made together. The plan is in
+[bb-port-plan.md](bb-port-plan.md).
+
+- **The game logic follows the arcade code.** Where the arcade and the C64
+  differ, the arcade wins. This **supersedes** the rule "Faithful to the C64,
+  not the arcade" in [bb-port-plan.md](bb-port-plan.md), which governed the
+  port until now.
+- **Two renditions play the same game.** The 8-bit rendition is the C64 look
+  and sound, from the assets the port already has. The 16-bit rendition is the
+  arcade look and sound.
+- **The golden source is the
+  [aphawkins/bublbobl](https://github.com/aphawkins/bublbobl) repo's `src/`**:
+  a disassembly of all four processors, proved byte-exact against the MAME
+  `bublbobl` set (Japan, Ver 0.1). `rebb64` stays the reference for the 8-bit
+  rendition's art and sound only. It has no say in behaviour.
+
+**Why this fits the earlier decisions.** The 2026-09-18 decision (a rendition
+is an aesthetic tier, not a machine) says the golden source governs behaviour
+and the rendition governs presentation. The golden source changes. The line
+between the two does not. The C64 conversion is now one presentation of the
+arcade game.
+
+**What it costs.** The translated C64 routines and their captures are replaced
+one subsystem at a time, and the game stays playable at each step. A capture
+from the C64 game proves nothing about the arcade game, so each one goes when
+its class goes.
+
 ## Resolved (2026-10-10) - the audio stack is our own, one format per tier
 
 `SharpKind.Audio` no longer uses a third-party package. The emulator (6502,
@@ -144,7 +173,8 @@ came from:
 - SID synthesis on Elite's 8-bit tier is legitimate, even though Elite's
   golden source is the BBC Micro disc version.
 - SN76489 synthesis on Bubble Bobble's 8-bit tier is legitimate, even though
-  its golden source is the C64 conversion.
+  its golden source is the C64 conversion. (The golden source became the
+  arcade game on 2026-10-14. The point about the chip stands.)
 - One chip may serve both games' 8-bit tiers. That is an argument for doing
   one well rather than two adequately.
 

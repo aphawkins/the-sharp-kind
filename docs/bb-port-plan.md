@@ -3,7 +3,7 @@
 How Bubble Bobble becomes the third game in The Sharp Kind, beside Elite and
 Stunt Car Racer. This is the developer's plan and progress record: tick a box
 when the item is done and its verify step passes. Players want
-[bb-readme.md](bb-readme.md), which does not exist yet.
+[bb-readme.md](bb-readme.md).
 
 This file keeps only what the next piece of work needs. Each class's header
 comment is the full record of how its routine works and what it gets wrong.
@@ -11,22 +11,37 @@ Earlier, longer versions of this plan are in git history.
 
 ## 1. Scope and rules
 
-**Goal.** A faithful C# translation of the Commodore 64 conversion of Bubble
-Bobble, from [zaidka/rebb64](https://github.com/zaidka/rebb64), a byte-exact,
-documented disassembly. It is checked out at `C:\code\github\zaidka\rebb64`,
-written below as `rebb64/`.
+**Goal.** A faithful C# translation of Taito's 1986 arcade Bubble Bobble, in
+two renditions that play the same game. The 8-bit rendition is the C64 look
+and sound. The 16-bit rendition is the arcade look and sound.
 
-**Faithful to the C64, not the arcade.** Where they differ, the C64 wins.
-`rebb64/src/` is the golden source. `rebb64/docs/TECHNICAL.md` is a summary and
-loses when the two disagree.
+**Faithful to the arcade** (2026-10-14, see [decisions.md](decisions.md)).
+Where the arcade and the C64 differ, the arcade wins. This supersedes the rule
+"Faithful to the C64, not the arcade", under which sections 4 and 5 were done.
 
-**In scope:** 100 levels, two players, bubbles, enemies, items, EXTEND, super
-mode, bonus rounds, scoring, sound. **Out of scope:** VIC-II, SID and CIA
-emulation, cycle accuracy, the tape loader, arcade accuracy.
+**The golden source** is the `src/` directory of
+[aphawkins/bublbobl](https://github.com/aphawkins/bublbobl): a disassembly of
+all four processors, byte-exact against the MAME `bublbobl` set (Japan, Ver
+0.1). It is checked out at `C:\code\github\aphawkins\bublbobl`, written below
+as `bublbobl/`. Its `notes/` are a summary and lose when the two disagree.
+
+**The C64 reference** is [zaidka/rebb64](https://github.com/zaidka/rebb64),
+checked out at `C:\code\github\zaidka\rebb64` and written below as `rebb64/`.
+It is the reference for the 8-bit rendition's art and sound only. Until
+section 6 replaces a C64 routine, that routine and its captures stay as they
+are.
+
+**In scope:** 100 rounds, two players, bubbles, enemies, items, EXTEND, the
+secret rooms, the boss and the endings, scoring, sound, both renditions.
+**Out of scope:** hardware emulation in the game (video, YM2203, YM3526,
+cycle accuracy), the watchdog, the ROM and RAM self-tests, the tamper trap,
+coin lockout, the handshake between the processors, and the other ROM
+versions (Ver 0.0 and the US sets).
 
 **Licence.** `rebb64` has no licence file and holds Taito and Firebird
 material. Andy decided the port ships the derived assets in this repo. Revisit
-before any wider release.
+before any wider release. Whether the repo also ships assets taken from the
+arcade ROMs is open (section 7).
 
 **Standing rules**
 
@@ -34,78 +49,134 @@ before any wider release.
   Racer.
 - SharpKind changes under you. Pull and rebuild first. After changing
   anything under `src/useful/`, run Elite's and SCR's full suites too.
-- One `.s` routine becomes one C# method, with its address in a comment.
+- One assembler routine becomes one C# method. Its comment gives the CPU and
+  the address: `main:$1A2B`, `bank2:$9C40`, `sub:$0F10` or `mcu:$F8F1`.
 - Bytes wrap on purpose; never widen to `int` to avoid a wrap. Test each axis
   of a distance separately (see [decisions.md](decisions.md)).
-- Keep the 6502's parallel arrays (`EntityTable`, `ObjectTable`,
-  `PlayerTable`) until the game is verified. This is a deliberate exception to
-  "derive don't store".
+- Keep the Z80's parallel tables until the game is verified. This is a
+  deliberate exception to "derive don't store". The 6502's parallel arrays
+  (`EntityTable`, `ObjectTable`, `PlayerTable`) stay until their routines are
+  replaced.
 - Never tune a constant to make a result look right. Never invent behaviour.
   If a routine is unclear, stop and ask.
-- **The reference's comments and labels are often wrong.** Name things from
-  what the code does. Known cases: `$5D`/`$5E` are item timers, not a bubble
-  timer. `$A824` is the blow reload, not invincibility. `$54` holds EXTEND
-  letters, not powerups. `$0D02` is a player touching a bubble. `$EE62`'s
-  "player below" means above. `baron_von_blubba` (`$10D3`) is not the Baron;
-  he is types `$2E`/`$30` at `$1473`.
+- **Name things from what the code does**, not from a label or a note. This
+  holds for `bublbobl/` as it does for `rebb64/`, whose comments and labels
+  are often wrong. Known cases there: `$5D`/`$5E` are item timers, not a
+  bubble timer. `$A824` is the blow reload, not invincibility. `$54` holds
+  EXTEND letters, not powerups. `$0D02` is a player touching a bubble.
+  `$EE62`'s "player below" means above. `baron_von_blubba` (`$10D3`) is not
+  the Baron; he is types `$2E`/`$30` at `$1473`.
+- Things that stay out (see "Out of scope") get a short note in the
+  translation, not code.
 - Say what an item covers before starting it. Do not commit; Andy commits. UK
   spelling. `dotnet test` is blocked in the sandbox, so run the test
   executables in `bin/` directly.
 
 ## 2. Tools and proof
 
-- **Build the reference:** `cc65` at `%USERPROFILE%/cc65/bin` (not on
-  `PATH`). `make verify` in `rebb64/build/` proves the image byte-exact.
-  `make release TSCRUNCH=C:/code/github/tonysavon/TSCrunch/bin/windows_amd64/tscrunch.exe`
-  builds the runnable `rebb64.prg`.
-- **VICE:** use the `vice-drive` skill (`.claude/skills/vice-drive/`). It has
-  the launch line, `monitor.py` (`selftest`, `start`, checkpoints, memory,
-  registers) and every protocol trap found so far. Use the binary monitor.
-- **The oracle** (2026-09-29): `SharpKind.Emulation` runs the real game. `Rebb64Machine` (in the BB tests'
-  `Oracle/`) loads `rebb64-raw.prg` (path in `$REBB64_PRG`, else `C:/code/github/zaidka/rebb64/build/`) on a 6502 with just
-  enough C64 around it (raster interrupt, CIA timers, keyboard and joystick, SID) to play from the title to any level
-  (`StartOnePlayer`, `EnterLevel`). `Bracket(entry, exit)` runs to a routine's entry with interrupts on, lets a test
-  intervene, takes all of RAM, runs to the exit with interrupts off, and takes it again, with the CIA timer bytes the
-  `$E9EA` rolls mixed in (`Capture.Timer`, to replay through `ScriptedRandomSource`). A test loads the bytes before into
-  the port (`RamImage`), runs the port, and compares. Tests that need the image skip when it is absent, so CI without
-  rebb64 still runs the captures. It is faster and steadier than VICE; use VICE for the picture, and for a
-  disagreement with the oracle.
-- **Golden captures** are how behaviour is proved. Bracket a routine with two
-  exec checkpoints, record the bytes it can touch before and after, and replay
-  every line through the port byte for byte. The captures live in
+- **Build the arcade reference:** `python tools\build.py` in `bublbobl/`
+  assembles every source and compares the result with the MAME checksums. It
+  needs the ROM images, which are never committed, and GNU Binutils in WSL
+  (`bublbobl/EXTRACTION_PLAN.md`, section 5). The built set is in
+  `bublbobl/build/roms/bublbobl/`.
+- **MAME:** `mame.exe` is not on `PATH`. `bublbobl/config.local.toml` holds
+  its directory (`MAME_DIR`). `bublbobl/tools/trace.py` plays scripted
+  scenarios with cheats (a round, a special item, the boss) and takes RAM
+  snapshots.
+- **The arcade oracle.** Two stages:
+  - **A. MAME and Lua** (first). A Lua script, run with `-autoboot_script`,
+    sets breakpoints at a routine's entry and exit and saves the RAM before
+    and after into a capture file. It is exact and needs no new emulator. It
+    is slow, it runs outside the test process, and each intervention is Lua.
+    The script does not exist yet (section 6, step 2).
+  - **B. An in-process machine** (before step 4 of section 6). `CpuZ80` in
+    `SharpKind.Emulation`, with the MCU as a 6801 or as a high-level model,
+    and a `BublboblMachine` that runs the rebuilt ROMs. It has the shape of
+    `Rebb64Machine`: `Bracket(entry, exit)`, fast and steady. It needs a Z80
+    core with tests (ZEXALL), and three processors kept in step.
+- **Golden captures** are how behaviour is proved. Bracket a routine, record
+  the bytes it can touch before and after, and replay every line through the
+  port byte for byte. The captures live in
   `src/bb/test/BubbleBobbleSharpLib.Tests/*/Captures/`.
-  - Any write into the machine (clearing enemies, setting `SUBFLG`, moving a
-    player) is an intervention. Say so in the test header.
-  - `$E9EA` mixes in a CIA timer byte, which the port takes from
-    `IRandomSource`. Recover it in the test rather than matching it: record
-    `$26`/`$27` at the routine's entry and its `rts` (`$E9FC`), or search the
-    timer bytes that give the rolls the routine kept.
-  - The IRQ's once-a-second tick (`$06C6`) can land inside a bracket.
+  - Any write into the machine is an intervention. Say so in the test header.
+  - Tests that need the ROMs skip when the ROMs are absent, so CI still runs
+    the captures.
+  - A C64 capture proves nothing about the arcade game. Delete it with the
+    class it proves.
+- **The order in the frame.** The main CPU, the sub CPU and the MCU all start
+  work at vblank, and they overlap. `bublbobl/notes/frame_order.md` records
+  the order measured in MAME. The closest order for one loop is the MCU, then
+  the sub CPU, then the main CPU. It cannot reproduce the overlap (section 7).
 - **Golden frames** (`SharpKind.GoldenFrames`) catch the port changing
-  itself. They do not prove it matches the C64; VICE captures do.
+  itself, one set for each rendition. They do not prove it matches the arcade.
+- **The C64 tools**, for the routines not yet replaced and for the 8-bit
+  rendition's art:
+  - `cc65` at `%USERPROFILE%/cc65/bin` (not on `PATH`). `make verify` in
+    `rebb64/build/` proves the image byte-exact.
+    `make release TSCRUNCH=C:/code/github/tonysavon/TSCrunch/bin/windows_amd64/tscrunch.exe`
+    builds the runnable `rebb64.prg`.
+  - VICE, through the `vice-drive` skill (`.claude/skills/vice-drive/`).
+  - `Rebb64Machine` (in the BB tests' `Oracle/`, 2026-09-29) runs
+    `rebb64-raw.prg` (path in `$REBB64_PRG`, else
+    `C:/code/github/zaidka/rebb64/build/`) on the 6502 of
+    `SharpKind.Emulation`. `Bracket(entry, exit)` takes all of RAM at a
+    routine's entry and exit, with the CIA timer bytes that `$E9EA` mixes in
+    (`Capture.Timer`, replayed through `ScriptedRandomSource`). The IRQ's
+    once-a-second tick (`$06C6`) can land inside a bracket.
 
 ## 3. Shape
 
 ```
-src/bb/libs/BubbleBobbleSharp.Abstractions/          contracts and view models
-src/bb/libs/BubbleBobbleSharpLib/                    the game: the translation
-src/bb/libs/BubbleBobbleSharp.Renditions.EightBit/   the drawing and the assets
-src/bb/apps/BubbleBobbleSharp/                       entry point
+src/bb/libs/BubbleBobbleSharp.Abstractions/            contracts and view models (arcade terms)
+src/bb/libs/BubbleBobbleSharpLib/                      the game: the translation
+src/bb/libs/BubbleBobbleSharp.Renditions.EightBit/     C64 look and sound (exists)
+src/bb/libs/BubbleBobbleSharp.Renditions.SixteenBit/   arcade look and sound (new)
+src/bb/apps/BubbleBobbleSharp/                         entry point
 src/bb/test/BubbleBobbleSharpLib.Tests/
 ```
 
 - As in Elite, the game builds a **model** and the rendition **draws** it
-  (`IView<TModel>`, `IViewSurface`). The rendition declares the screen size
-  (320x200) and is the `8-bit` tier.
+  (`IView<TModel>`, `IViewSurface`). No rendition holds game state.
+- **The models carry arcade values:** positions on the arcade playfield (256
+  pixels wide), arcade round numbers and layout data, arcade entity, item and
+  animation identifiers, and arcade sound command IDs. Each rendition maps
+  them to its own art and sound.
+- **Four processors become one loop.** The main Z80 is the core of
+  `BubbleBobbleSharpLib`. The sub Z80 (round walls and hit tests) is
+  translated into the same loop, at the place in the frame where its results
+  are read. Each MCU job that affects the game is a small service, run in the
+  MCU's job order (`bublbobl/notes/mcu_shared_ram.md`). The sound Z80 is not
+  translated: the game sends sound command IDs.
+- **Randomness** goes behind `IRandomSource`. The EXTEND letter is not random:
+  the MCU counts `FC7C` modulo 6 at each vblank (`mcu:$F8F1`), so it is a
+  frame counter.
+- **The 8-bit rendition** declares 320x200. A table maps each arcade entity,
+  item and animation to a C64 sheet frame, and each arcade sound command to a
+  SID song or effect. A command with no mapping is a gap that the startup
+  check reports, as `ViewRegistry` does for views. The arcade rows map to the
+  C64 layout in the rendition; the game does not change.
+- **The 16-bit rendition** declares 256x224. The arcade palette is RGBx_444,
+  which is the 16-bit tier's colour budget (`AssetColourBudget.ChannelBits` =
+  4). It draws frames from sheets made from the extracted graphics. It does
+  not copy the arcade's video RAM and object hardware.
+- **Arcade sound** for the 16-bit rendition is a generic FM synthesiser in
+  `SharpKind.Audio`, which plays the patches and sequences decoded in
+  `bublbobl/` (2026-10-17, `bublbobl/PLAN.md` section 3.5). It is not in
+  [decisions.md](decisions.md) yet, where the audio decision of 2026-10-10
+  gives the 16-bit tier MIDI and `.wav` only.
 - Each `.cs` file starts with the three-line header in any existing file.
-- Assets come from `tools/bb/export-csharp-assets.py`, which imports rebb64's
-  own converters. Re-running it over an unchanged checkout must reproduce every
-  asset byte for byte.
+- The C64 assets come from `tools/bb/export-csharp-assets.py`, which imports
+  rebb64's own converters. The arcade assets come from
+  `tools/bb/export-arcade-assets.py` (new), which reads a ROM directory.
+  Re-running either over unchanged input must reproduce every asset byte for
+  byte. The arcade level, enemy and item data belong to the game, not to a
+  rendition, and both renditions use them.
 
-## 4. Done
+## 4. Done: the C64 translation
 
-Each line names the classes. [bb-conversion-notes.md](bb-conversion-notes.md)
-has the detail.
+Done under the old rule, from `rebb64/`. Section 6 replaces these classes with
+arcade translations, one subsystem at a time. Each line names the classes.
+[bb-conversion-notes.md](bb-conversion-notes.md) has the detail.
 
 **Scaffolding, assets and the static screen**
 
@@ -169,12 +240,10 @@ has the detail.
       `ItemEffects` (`$2D65`): the candies, rings, crystal and effect 0.
       `Rings`: ten points per walk step, drift step from a jump, or bubble.
 
-## 5. To do, in implementation order
+## 5. The C64 translation's steps
 
-Each open step is also a line in [backlog-roadmap.md](backlog-roadmap.md);
-when a step lands, tick it here and delete its line and work-item file there.
-
-Each item ends with how it is proved.
+The record of the C64 translation, made under the old rule. It is kept until
+section 6 replaces each class. Each item ends with how it is proved.
 
 - [x] **1. Run the game loop.** `GameLoop` calls every translated routine in
       the reference's order; `BubbleBobbleMain` holds it, and the HUD shows
@@ -186,7 +255,7 @@ Each item ends with how it is proved.
       - **The game ticks 25 times a second.** The IRQ runs `$1CBD` on
         alternate frames, so `TickRate` is 25; at 50 the app ran the players
         at double speed. The main loop's pass is three frames, not two: see
-        section 6.
+        section 7.
       - `BubbleCollision`'s `$AB81` read runs on into `$AB89` for enemy
         states 8 and 9, which play reaches; those image bytes are now in its
         table. Nothing reaches beyond `$AB92`: the class is a state of 1 to
@@ -801,9 +870,72 @@ Each item ends with how it is proved.
       Verified (2026-10-14): the solution builds with zero warnings and every
       game's tests pass.
 
-## 6. Open questions
+## 6. The arcade conversion, in implementation order
 
-None open. Settled, with where it is proved:
+The game stays playable at each step. Each item ends with how it is proved.
+These steps are not in [backlog-roadmap.md](backlog-roadmap.md) yet.
+
+- [ ] **1. Documents.** The decisions in [decisions.md](decisions.md), this
+      plan, [bb-readme.md](bb-readme.md) and
+      [reference-sources.md](reference-sources.md).
+
+      Verify: the documents agree with each other and with
+      `bublbobl/PLAN.md`.
+- [ ] **2. Oracle bootstrap** (section 2, stage A). Write the MAME Lua capture
+      script. Capture one routine of the main CPU, and replay the capture in a
+      test.
+
+      Verify: the replay matches byte for byte, and it fails when one byte of
+      the capture is changed.
+- [ ] **3. Arcade data.** `tools/bb/export-arcade-assets.py` exports the
+      arcade `levels.json` and the enemy tables. A diff report against the C64
+      `levels.json` is the first list of behaviour changes. The game then uses
+      the arcade data.
+
+      Verify: the export is equal to `bublbobl/`'s decoded JSON, and a second
+      run makes the same bytes.
+- [ ] **4. Subsystems**, one at a time: players, bubbles, enemies, items and
+      scoring, specials, then the screens and the front end. Move the oracle
+      to stage B first. When an arcade routine replaces a C64 class, delete
+      that class and its C64 captures.
+
+      Verify: every translated routine has arcade captures that replay byte
+      for byte.
+- [ ] **5. The 16-bit rendition.** The static playfield, then sprites, the
+      HUD, text and screens, then sound.
+
+      Verify: golden frames, and the sheets compared with MAME frames.
+- [ ] **6. The 8-bit rendition.** Change the views to the arcade models.
+      Complete the sprite and sound mapping tables.
+
+      Verify: the startup check reports no gap, and golden frames.
+- [ ] **7. Done.** The game plays from the title to the true ending in both
+      renditions.
+
+      Verify: every translated routine has captures, and both renditions have
+      golden frames.
+
+## 7. Open questions
+
+Open, for the arcade conversion (`bublbobl/PLAN.md`, section 4):
+
+- **Arcade assets and the licence.** Does the repo ship assets taken from the
+  arcade ROMs, as it ships the ones from `rebb64`? The alternative is to
+  extract them on first run from a ROM zip that the player supplies.
+- **The overlap between the processors.** With many bubbles, the sub CPU's hit
+  tests see some positions from this frame and some from the last. A loop
+  that runs one processor at a time reads a different byte in up to 3.2% of
+  those reads (`bublbobl/notes/frame_order.md`). How often that changes the
+  game is not measured. Is that close enough, or must the loop model the
+  overlap?
+- **Arcade things with no C64 art.** The policy for the 8-bit rendition: new
+  art in the C64 style, the nearest frame, or nothing drawn.
+- **The game tick.** The arcade runs at about 59.19 Hz. Is the tick 59.19 Hz,
+  or 60 Hz with the difference noted?
+- **The oracle's MCU** (section 2, stage B): a 6801 core, or a high-level
+  model.
+
+Settled for the C64 translation, with where it is proved:
 
 - **The main loop runs a pass every three IRQ frames in VICE** (level 1, 260
   passes, always 3), not two: the wait at `$0A5A` counts two frames from
