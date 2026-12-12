@@ -84,11 +84,16 @@ arcade ROMs is open (section 7).
   scenarios with cheats (a round, a special item, the boss) and takes RAM
   snapshots.
 - **The arcade oracle.** Two stages:
-  - **A. MAME and Lua** (first). A Lua script, run with `-autoboot_script`,
-    sets breakpoints at a routine's entry and exit and saves the RAM before
-    and after into a capture file. It is exact and needs no new emulator. It
-    is slow, it runs outside the test process, and each intervention is Lua.
-    The script does not exist yet (section 6, step 2).
+  - **A. MAME and Lua** (first). `bublbobl/tools/capture.py` replays a run
+    recorded by `trace.py` in MAME, with no debugger. `capture.lua` taps the
+    main CPU's reads and writes, and brackets a routine from its first opcode
+    to its return. Each line of the capture gives the registers at entry and
+    exit, and every RAM byte the routine read or wrote, before and after. It
+    drops a bracket that the IRQ handler (`$044D`) ran inside.
+    `--poke N:ADDR=VALUE` is an intervention at the N-th entry. It is exact
+    and needs no new emulator. It is slow (about 30 s a run), it runs outside
+    the test process, and it can bracket only code in the fixed ROM. The
+    tests read the lines with `Oracle/ArcadeCapture`.
   - **B. An in-process machine** (before step 4 of section 6). `CpuZ80` in
     `SharpKind.Emulation`, with the MCU as a 6801 or as a high-level model,
     and a `BublboblMachine` that runs the rebuilt ROMs. It has the shape of
@@ -161,9 +166,8 @@ src/bb/test/BubbleBobbleSharpLib.Tests/
   not copy the arcade's video RAM and object hardware.
 - **Arcade sound** for the 16-bit rendition is a generic FM synthesiser in
   `SharpKind.Audio`, which plays the patches and sequences decoded in
-  `bublbobl/` (2026-10-17, `bublbobl/PLAN.md` section 3.5). It is not in
-  [decisions.md](decisions.md) yet, where the audio decision of 2026-10-10
-  gives the 16-bit tier MIDI and `.wav` only.
+  `bublbobl/` (2026-10-17 in [decisions.md](decisions.md), `bublbobl/PLAN.md`
+  section 3.5).
 - Each `.cs` file starts with the three-line header in any existing file.
 - The C64 assets come from `tools/bb/export-csharp-assets.py`, which imports
   rebb64's own converters. The arcade assets come from
@@ -875,18 +879,25 @@ section 6 replaces each class. Each item ends with how it is proved.
 The game stays playable at each step. Each item ends with how it is proved.
 These steps are not in [backlog-roadmap.md](backlog-roadmap.md) yet.
 
-- [ ] **1. Documents.** The decisions in [decisions.md](decisions.md), this
+- [x] **1. Documents.** The decisions in [decisions.md](decisions.md), this
       plan, [bb-readme.md](bb-readme.md) and
       [reference-sources.md](reference-sources.md).
 
       Verify: the documents agree with each other and with
       `bublbobl/PLAN.md`.
-- [ ] **2. Oracle bootstrap** (section 2, stage A). Write the MAME Lua capture
+- [x] **2. Oracle bootstrap** (section 2, stage A). Write the MAME Lua capture
       script. Capture one routine of the main CPU, and replay the capture in a
       test.
 
       Verify: the replay matches byte for byte, and it fails when one byte of
       the capture is changed.
+
+      Done 2026-11-09: `Items/ScoreAdd` (`main:$30A5`, SCORE_ADD) replays 132
+      brackets from `game1p`, `game2p` and two interventions (the cap at
+      999999, and a carry into the high byte) in `ScoreAddGoldenTests`. A
+      changed byte fails, by hand and in `AChangedByteInTheCaptureFails`.
+      `ScoreAdd` is not called by the game yet: the C64 `Scores` still keeps
+      the score until step 4 replaces it.
 - [ ] **3. Arcade data.** `tools/bb/export-arcade-assets.py` exports the
       arcade `levels.json` and the enemy tables. A diff report against the C64
       `levels.json` is the first list of behaviour changes. The game then uses

@@ -8,6 +8,25 @@ split on 2026-07-31 into defects and features, and merged back on
 reshapes or unblocks backlog items, those items are updated in the backlog
 to reference the decision here rather than restating it.
 
+## Resolved (2026-10-17) - Bubble Bobble's arcade sound is a generic FM synthesiser
+
+The 16-bit rendition's arcade sound starts with a **generic FM synthesiser**
+in `SharpKind.Audio`. It plays the patches and sequences decoded in
+[aphawkins/bublbobl](https://github.com/aphawkins/bublbobl) (`PLAN.md`,
+section 3.5, option D). It has operators, algorithms and envelopes only. It
+does not copy the internals of the YM2203 or the YM3526, and it is written
+clean room from public FM documentation.
+
+- This **amends** the 16-bit row of the 2026-10-10 decision below: the
+  16-bit tier gets FM synthesis beside MIDI and `.wav`.
+- MAME recordings of each sound command (option A) are the reference. They
+  are also a quick way to have sound before the synthesiser is ready.
+- Chip-accurate emulation (option C) stays an option for later, if the
+  synthesiser cannot get close enough.
+
+**What it costs.** The notes and patch parameters are exact. The timbre is
+close to the arcade, not the same.
+
 ## Resolved (2026-10-14) - Bubble Bobble follows the arcade game
 
 Three decisions, made together. The plan is in
