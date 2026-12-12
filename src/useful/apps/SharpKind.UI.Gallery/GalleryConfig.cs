@@ -27,5 +27,6 @@ internal sealed class GalleryConfig : ConfigSettings
     /// constructor rather than repaired, so a windowScale the file does name
     /// still wins.
     /// </summary>
-    public GalleryConfig() => Engine.WindowScale = DefaultWindowScale;
+    public GalleryConfig()
+        => Engine.WindowScale = DefaultWindowScale;
 }

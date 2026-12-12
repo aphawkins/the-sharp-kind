@@ -22,8 +22,8 @@ public sealed class FoodDropTests
     private const byte StandX = 0x8C;
     private const byte StandY = 0xB5;
 
-    private static readonly SolidMap s_floor = Map(18);
-    private static readonly SolidMap s_thickFloor = Map(18, 19);
+    private static readonly SolidMap Floor = Map(18);
+    private static readonly SolidMap ThickFloor = Map(18, 19);
 
     // $1A7F to $1AB2.
     [Fact]
@@ -209,7 +209,7 @@ public sealed class FoodDropTests
 
         while (entities.Slot(Slot).State == FoodDrop.FallingState)
         {
-            frame.Step(0, s_floor);
+            frame.Step(0, Floor);
             frames++;
         }
 
@@ -225,7 +225,7 @@ public sealed class FoodDropTests
         (EntityTable entities, EnemyFrame frame) = Frame();
         Falling(entities, 0xBB);
 
-        frame.Step(0, s_thickFloor);
+        frame.Step(0, ThickFloor);
 
         Assert.Equal(FoodDrop.FallingState, entities.Slot(Slot).State);
         Assert.Equal(0xBD, entities.Slot(Slot).Y);
@@ -238,7 +238,7 @@ public sealed class FoodDropTests
         (EntityTable entities, EnemyFrame frame) = Frame();
         Falling(entities, 0xF3);
 
-        frame.Step(0, s_floor);
+        frame.Step(0, Floor);
 
         Assert.Equal(0x15, entities.Slot(Slot).Y);
     }
@@ -273,12 +273,12 @@ public sealed class FoodDropTests
             entities.Slot(slot).AttackTimer = 0x01;
         }
 
-        frame.Step(0, s_floor);
+        frame.Step(0, Floor);
 
         Assert.Equal(FoodDrop.FoodState, entities.Slot(7).State);
         Assert.Equal(FoodDrop.LandedState, entities.Slot(6).State);
 
-        frame.Step(0, s_floor);
+        frame.Step(0, Floor);
 
         Assert.Equal(FoodDrop.FoodState, entities.Slot(6).State);
     }
@@ -398,11 +398,12 @@ public sealed class FoodDropTests
         entities.Slot(player).Y = y;
     }
 
-    private static SolidMap Map(params int[] rows) => SolidMap.Build(
-        new Level
-        {
-            Number = 1,
-            Bitmap = [.. Enumerable.Range(0, 23).Select(row => rows.Contains(row) ? new string('#', 32) : new string('.', 32))],
-        },
-        []);
+    private static SolidMap Map(params int[] rows)
+        => SolidMap.Build(
+            new Level
+            {
+                Number = 1,
+                Bitmap = [.. Enumerable.Range(0, 23).Select(row => rows.Contains(row) ? new string('#', 32) : new string('.', 32))],
+            },
+            []);
 }

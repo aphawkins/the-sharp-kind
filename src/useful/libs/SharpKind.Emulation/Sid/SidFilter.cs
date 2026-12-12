@@ -26,7 +26,8 @@ internal sealed class SidFilter
     private int _resonance;
 
     /// <summary>Gets a value indicating whether the filter holds nothing, so silence in gives exactly silence out.</summary>
-    internal bool IsAtRest => _low == 0 && _band == 0;
+    internal bool IsAtRest
+        => _low == 0 && _band == 0;
 
     /// <summary>Sets the 11-bit cutoff.</summary>
     /// <param name="value">The cutoff register value.</param>

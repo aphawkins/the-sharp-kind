@@ -23,7 +23,7 @@ public sealed class RoomView8BitTests
     [Fact]
     public void DrawsNothingForARoomThatIsNotThere()
     {
-        RecordingGraphics graphics = Draw(new([], Art, ColourRam, Colours, 3, [], false));
+        RecordingGraphics graphics = Draw(new([], Art, ColourRam, Colours, 3, [], Box: false));
 
         Assert.Empty(graphics.ImageParts);
         Assert.Empty(graphics.LeftTexts);
@@ -32,7 +32,7 @@ public sealed class RoomView8BitTests
     [Fact]
     public void DrawsEachItemAtItsCellFromItsArt()
     {
-        RecordingGraphics graphics = Draw(new([(28, 1), (26, 1), (4, 9)], Art, ColourRam, Colours, 3, [], false));
+        RecordingGraphics graphics = Draw(new([(28, 1), (26, 1), (4, 9)], Art, ColourRam, Colours, 3, [], Box: false));
         BbViewLayout layout = new(320, 200);
 
         Assert.Equal(3, graphics.ImageParts.Count);
@@ -48,7 +48,7 @@ public sealed class RoomView8BitTests
     [Fact]
     public void PaintsTheItemsInTheRoomsColour()
     {
-        RecordingGraphics graphics = Draw(new([(4, 1)], Art, ColourRam, Colours, 3, [], false));
+        RecordingGraphics graphics = Draw(new([(4, 1)], Art, ColourRam, Colours, 3, [], Box: false));
 
         FastBitmap painted = graphics.Image("ItemChars.Room.Recoloured");
 
@@ -60,10 +60,10 @@ public sealed class RoomView8BitTests
     [Fact]
     public void DrawsTheTextAtItsCellsInItsColours()
     {
-        RecordingGraphics graphics = Draw(new([], Art, ColourRam, Colours, 3, [new(15, 0, 9, "27"), new(0, 24, 13, "03")], false));
+        RecordingGraphics graphics = Draw(new([], Art, ColourRam, Colours, 3, [new(15, 0, 9, "27"), new(0, 24, 13, "03")], Box: false));
         BbViewLayout layout = new(320, 200);
 
-        Assert.Equal(["27", "03"], graphics.LeftTexts.Select(text => text.Text));
+        Assert.Equal(["27", "03"], graphics.LeftTexts.Select(text => text.Text), StringComparer.Ordinal);
         Assert.Equal([layout.Screen.Cell(15, 0), layout.Screen.Cell(0, 24)], graphics.LeftTexts.Select(text => text.Position));
         Assert.Equal([TestSurface.Colour(9), TestSurface.Colour(13)], graphics.LeftTexts.Select(text => text.Colour));
     }
@@ -72,7 +72,7 @@ public sealed class RoomView8BitTests
     [Fact]
     public void DrawsTheResultsWindowAsTheTileRoundABlackInside()
     {
-        RecordingGraphics graphics = Draw(new([], Art, ColourRam, Colours, 3, [], true));
+        RecordingGraphics graphics = Draw(new([], Art, ColourRam, Colours, 3, [], Box: true));
 
         Assert.Equal((RoomModel.BoxWidth * 2) + ((RoomModel.BoxHeight - 2) * 2), graphics.ImageParts.Count);
         Assert.All(graphics.ImageParts, part => Assert.Equal("LevelTiles.Room.Recoloured", part.ImageType));

@@ -18,15 +18,15 @@ namespace BubbleBobbleSharpLib.Tests.Screens;
 // $4556-$4590: the title screen, and the way the game goes to it and from it.
 public sealed class TitleScreenTests
 {
-    private static readonly string s_assets = Path.Combine(
+    private static readonly string Assets = Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
         "Assets",
         "Levels");
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(s_assets, "levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(s_assets, "zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(Assets, "levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(Assets, "zones.json"));
 
     [Fact]
     public void OpensOnTheTitleAndFireGoesOnToTheChoiceOfPlayers()
@@ -172,10 +172,10 @@ public sealed class TitleScreenTests
 
         game.Draw();
 
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "! PRESS FIRE FOR BUBBLE BOBBLE !");
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "WRITTEN BY  STEPHEN RUDDY.");
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "! PRESS FIRE FOR BUBBLE BOBBLE !", StringComparison.Ordinal));
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "WRITTEN BY  STEPHEN RUDDY.", StringComparison.Ordinal));
     }
 
     private static BubbleBobbleMain Game(FakeAbstraction abstraction)
-        => new(abstraction, new FakeAssetLocator(), new EightBitRendition(), s_levels, s_zones, new AudioOptions { MusicOn = true });
+        => new(abstraction, new FakeAssetLocator(), new EightBitRendition(), Levels, Zones, new AudioOptions { MusicOn = true });
 }

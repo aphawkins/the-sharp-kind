@@ -270,7 +270,7 @@ public partial class EnigmaSymmetricTests
             .Append("IMILARCIPHERMACHINES")
             .ToString();
 
-        using SymmetricAlgorithm target = new EnigmaSymmetric()
+        using SymmetricAlgorithm target = new EnigmaSymmetric
         {
             Key = Encoding.Unicode.GetBytes(keyString),
             IV = Encoding.Unicode.GetBytes(initVector),

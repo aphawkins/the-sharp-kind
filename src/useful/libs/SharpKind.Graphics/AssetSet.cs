@@ -24,16 +24,17 @@ public sealed class AssetSet
         Budget = budget;
     }
 
-    public Dictionary<string, FastBitmap> Images { get; }
+    public IDictionary<string, FastBitmap> Images { get; }
 
-    public Dictionary<string, BitmapFont> BitmapFonts { get; }
+    public IDictionary<string, BitmapFont> BitmapFonts { get; }
 
     // .fon strikes the rendition declares, if any. Unlike sheets, a strike is 1 bit per pixel and takes the drawn colour, so it contributes nothing to the budget below.
-    public Dictionary<string, FonFont> FonFonts { get; }
+    public IDictionary<string, FonFont> FonFonts { get; }
 
     public AssetColourBudget Budget { get; }
 
-    public static AssetSet Load(IAssetLocator assetLocator) => Load(assetLocator, null);
+    public static AssetSet Load(IAssetLocator assetLocator)
+        => Load(assetLocator, logger: null);
 
     public static AssetSet Load(IAssetLocator assetLocator, ILogger? logger)
     {
@@ -43,22 +44,25 @@ public sealed class AssetSet
 
         Dictionary<string, FastBitmap> images = assetLocator.ImagePaths.ToDictionary(
             x => x.Key,
-            x => ImageReader.Read(x.Value));
+            x => ImageReader.Read(x.Value),
+            StringComparer.Ordinal);
 
         Dictionary<string, FastBitmap> fontBitmaps = assetLocator.FontBitmaps.ToDictionary(
             x => x.Key,
-            x => ImageReader.Read(x.Value.Path));
+            x => ImageReader.Read(x.Value.Path),
+            StringComparer.Ordinal);
 
         Dictionary<string, FonFont> fonFonts = assetLocator.FontFons.ToDictionary(
             x => x.Key,
-            x => FonFontReader.Read(x.Value.Path, x.Value.PixelHeight));
+            x => FonFontReader.Read(x.Value.Path, x.Value.PixelHeight),
+            StringComparer.Ordinal);
 
         AssetColourBudget budget = Measure(assetLocator, images, fontBitmaps, PaletteColours(assetLocator));
         Validate(budget, logger);
 
         return new(
             images,
-            fontBitmaps.ToDictionary(x => x.Key, x => new BitmapFont(x.Value, assetLocator.FontBitmaps[x.Key])),
+            fontBitmaps.ToDictionary(x => x.Key, x => new BitmapFont(x.Value, assetLocator.FontBitmaps[x.Key]), StringComparer.Ordinal),
             fonFonts,
             budget);
     }
@@ -69,11 +73,11 @@ public sealed class AssetSet
         string[] missing =
         [
             .. assetLocator.ImagePaths
-                .Concat(assetLocator.FontBitmaps.ToDictionary(x => x.Key, x => x.Value.Path))
-                .Concat(assetLocator.FontFons.ToDictionary(x => x.Key, x => x.Value.Path))
+                .Concat(assetLocator.FontBitmaps.ToDictionary(x => x.Key, x => x.Value.Path, StringComparer.Ordinal))
+                .Concat(assetLocator.FontFons.ToDictionary(x => x.Key, x => x.Value.Path, StringComparer.Ordinal))
                 .Where(x => !File.Exists(x.Value))
                 .Select(x => $"{x.Key} ({Path.GetFileName(x.Value)})")
-                .Order(),
+                .Order(StringComparer.Ordinal),
         ];
 
         if (missing.Length > 0)
@@ -85,11 +89,12 @@ public sealed class AssetSet
 
     // The named palette counts against the budget like any other asset - colours drawn with have to be showable whether they arrive as pixels or a name.
     private static HashSet<uint> PaletteColours(IAssetLocator assetLocator)
-        => string.IsNullOrEmpty(assetLocator.PalettePath) ? []
-            : !File.Exists(assetLocator.PalettePath)
-            ? throw new SharpKindException(
-                $"The {assetLocator.Rendition} asset set is missing its palette: {assetLocator.PalettePath}")
-            : [.. PaletteReader.Read(assetLocator.PalettePath).Values.Select(x => x.Argb)];
+        => string.IsNullOrEmpty(assetLocator.PalettePath)
+                ? []
+                : !File.Exists(assetLocator.PalettePath)
+                    ? throw new SharpKindException(
+                        $"The {assetLocator.Rendition} asset set is missing its palette: {assetLocator.PalettePath}")
+                    : [.. PaletteReader.Read(assetLocator.PalettePath).Values.Select(x => x.Argb)];
 
     private static AssetColourBudget Measure(
         IAssetLocator assetLocator,
@@ -98,9 +103,9 @@ public sealed class AssetSet
         HashSet<uint> paletteColours)
     {
         HashSet<uint> distinct = [.. paletteColours];
-        Dictionary<string, int> perAsset = new() { ["Palette"] = paletteColours.Count };
-        Dictionary<string, uint[]> outsidePalette = [];
-        Dictionary<string, uint[]> offGrid = [];
+        Dictionary<string, int> perAsset = new(StringComparer.Ordinal) { ["Palette"] = paletteColours.Count };
+        Dictionary<string, uint[]> outsidePalette = [with(StringComparer.Ordinal)];
+        Dictionary<string, uint[]> offGrid = [with(StringComparer.Ordinal)];
         int channelBits = assetLocator.Colours.ChannelBits;
         int partialAlpha = 0;
 
@@ -197,7 +202,9 @@ public sealed class AssetSet
 
         if (!budget.IsWithinBudget)
         {
-            string counted = $"{budget.ColourCount} distinct opaque colours against a cap of {budget.Cap}";
+            string counted = string.Create(
+                CultureInfo.InvariantCulture,
+                $"{budget.ColourCount} distinct opaque colours against a cap of {budget.Cap}");
             throw new SharpKindException($"Asset colour cap exceeded for {budget.Rendition}: {counted}.");
         }
 
@@ -212,14 +219,16 @@ public sealed class AssetSet
         if (!budget.IsOnColourGrid)
         {
             int bits = budget.Limits.ChannelBits;
-            string drives = $"{budget.Rendition} drives {bits} bits per channel";
-            string rule = $"{drives}, so every colour has to sit on one of its {1 << bits} levels per channel";
+            string drives = string.Create(CultureInfo.InvariantCulture, $"{budget.Rendition} drives {bits} bits per channel");
+            string rule = string.Create(
+                CultureInfo.InvariantCulture,
+                $"{drives}, so every colour has to sit on one of its {1 << bits} levels per channel");
 
             throw new SharpKindException(
                 $"{rule}, but {budget.OffGrid.Count} asset(s) use colours between them: {Offenders(budget.OffGrid)}.");
         }
 
-        string partial = $"{budget.PartialAlphaCount} asset pixels have partial alpha";
+        string partial = string.Create(CultureInfo.InvariantCulture, $"{budget.PartialAlphaCount} asset pixels have partial alpha");
         throw new SharpKindException($"{partial}; the renderer needs alpha to be either 0 or 255.");
     }
 

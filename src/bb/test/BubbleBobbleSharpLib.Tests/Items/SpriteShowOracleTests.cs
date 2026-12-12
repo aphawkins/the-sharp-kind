@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Bubbles;
 using BubbleBobbleSharpLib.Enemies;
 using BubbleBobbleSharpLib.Items;
@@ -41,8 +42,8 @@ public sealed class SpriteShowOracleTests
     private const int SlotStart = 0x1CDB;
     private const int SlotEnd = 0x1D24;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Asset("zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Asset("zones.json"));
 
     [Theory]
     [InlineData(11, 20)]
@@ -89,7 +90,7 @@ public sealed class SpriteShowOracleTests
         string expected = RamImage.Entities(capture.After);
         string actual = RamImage.Entities(entities);
 
-        Assert.True(expected == actual, RamImage.EntityDifference(expected, actual));
+        Assert.True(string.Equals(expected, actual, StringComparison.Ordinal), RamImage.EntityDifference(expected, actual));
         Assert.Equal(RamImage.Objects(capture.After), RamImage.Objects(objects));
         Assert.Equal(machine.PeekVic(SpriteEnable), entities.SpriteEnable);
         Assert.Equal(capture.After.AsSpan(Pictures, show.Pictures.Length).ToArray(), show.Pictures.ToArray());
@@ -110,11 +111,11 @@ public sealed class SpriteShowOracleTests
     {
         Assert.SkipUnless(Rebb64Machine.Available, "rebb64-raw.prg is not available.");
 
-        SolidMap map = SolidMap.Build(s_levels.Level(1), s_zones.Zones(1));
+        SolidMap map = SolidMap.Build(Levels.Level(1), Zones.Zones(1));
         Rebb64Machine machine = new();
         machine.StartOnePlayer();
         machine.RunFrames(frames);
-        Start(machine, type);
+        _ = Start(machine, type);
 
         int turns = 0;
         int swells = 0;
@@ -137,15 +138,21 @@ public sealed class SpriteShowOracleTests
                 m => expand = m.PeekVic(Expand),
                 m => m.Cpu.X == slot && InShow(m, slot));
 
-            Compare(capture, slot, expand, machine.PeekVic(Expand), map, $"turn {turn}, slot {slot}");
+            Compare(
+                capture,
+                slot,
+                expand,
+                machine.PeekVic(Expand),
+                map,
+                string.Create(CultureInfo.InvariantCulture, $"turn {turn}, slot {slot}"));
 
             turns++;
             swells += expand != machine.PeekVic(Expand) ? 1 : 0;
             handedBack = !InShow(machine, slot);
         }
 
-        Assert.True(handedBack, $"not handed back after {turns} turns");
-        Assert.True(type == 11 || swells > 0, $"{swells} swells");
+        Assert.True(handedBack, string.Create(CultureInfo.InvariantCulture, $"not handed back after {turns} turns"));
+        Assert.True(type == 11 || swells > 0, string.Create(CultureInfo.InvariantCulture, $"{swells} swells"));
     }
 
     private static bool InShow(Rebb64Machine machine, int slot)
@@ -170,7 +177,7 @@ public sealed class SpriteShowOracleTests
         string expected = RamImage.Entities(capture.After);
         string actual = RamImage.Entities(entities);
 
-        Assert.True(expected == actual, $"{context}: {RamImage.EntityDifference(expected, actual)}");
+        Assert.True(string.Equals(expected, actual, StringComparison.Ordinal), $"{context}: {RamImage.EntityDifference(expected, actual)}");
         Assert.True(expanded == entities.SpriteExpand, $"{context}: $D017 {expanded:X2}, not {entities.SpriteExpand:X2}");
         Assert.True(
             capture.After.AsSpan(Pictures, show.Pictures.Length).SequenceEqual(show.Pictures),
@@ -197,11 +204,12 @@ public sealed class SpriteShowOracleTests
         return new(clear, flow, timer, entities, objects, food, items, new(entities, food), new(entities, random), show);
     }
 
-    private static BbRandom Rng(Capture capture) => new(new ScriptedRandomSource(capture.Timer.Select(b => (int)b)))
-    {
-        Low = capture.Before[Random],
-        High = capture.Before[Random + 1],
-    };
+    private static BbRandom Rng(Capture capture)
+        => new(new ScriptedRandomSource(capture.Timer.Select(b => (int)b)))
+        {
+            Low = capture.Before[Random],
+            High = capture.Before[Random + 1],
+        };
 
     // `$E494` is made an `rts` for the length of the effect, as an intervention.
     private static Capture Start(Rebb64Machine machine, int type)
@@ -217,11 +225,12 @@ public sealed class SpriteShowOracleTests
         return capture;
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

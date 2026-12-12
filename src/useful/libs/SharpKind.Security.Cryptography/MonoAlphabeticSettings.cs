@@ -1,5 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace SharpKind.Security.Cryptography;
 
 /// <summary>
@@ -18,7 +20,8 @@ public sealed record MonoAlphabeticSettings : IMonoAlphabeticSettings
     /// <exception cref="InvalidOperationException">The substitutions are already set.</exception>
     public string CharacterSet
     {
-        get => field ??= "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        get
+            => field ??= "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
         init
         {
@@ -35,7 +38,8 @@ public sealed record MonoAlphabeticSettings : IMonoAlphabeticSettings
     /// <inheritdoc />
     public string Substitutions
     {
-        get => _substitutions;
+        get
+            => _substitutions;
 
         init
         {
@@ -119,13 +123,14 @@ public sealed record MonoAlphabeticSettings : IMonoAlphabeticSettings
     }
 
     /// <inheritdoc />
-    public bool Equals(MonoAlphabeticSettings? other)
+    public bool Equals([NotNullWhen(true)] MonoAlphabeticSettings? other)
         => other is not null
             && string.Equals(CharacterSet, other.CharacterSet, StringComparison.Ordinal)
             && string.Equals(Substitutions, other.Substitutions, StringComparison.Ordinal);
 
     /// <inheritdoc />
-    public override int GetHashCode() => HashCode.Combine(CharacterSet, Substitutions);
+    public override int GetHashCode()
+        => HashCode.Combine(CharacterSet, Substitutions);
 
     private static string ParseCharacterSet(string characterSet)
     {
@@ -142,7 +147,7 @@ public sealed record MonoAlphabeticSettings : IMonoAlphabeticSettings
             }
         }
 
-        return characterSet.Length != characterSet.Distinct().Count()
+        return characterSet.Length != characterSet.ToHashSet().Count
             ? throw new ArgumentException("Characters must not be duplicated.", nameof(characterSet))
             : characterSet;
     }
@@ -163,10 +168,10 @@ public sealed record MonoAlphabeticSettings : IMonoAlphabeticSettings
             }
         }
 
-        return substitutions.Length != substitutions.Distinct().Count()
+        return substitutions.Length != substitutions.ToHashSet().Count
             ? throw new ArgumentException("Substitutions must not be duplicated.", nameof(substitutions))
             : !substitutions.All(characterSet.Contains)
-            ? throw new ArgumentException("Substitutions must be in the character set.", nameof(substitutions))
-            : substitutions;
+                ? throw new ArgumentException("Substitutions must be in the character set.", nameof(substitutions))
+                : substitutions;
     }
 }

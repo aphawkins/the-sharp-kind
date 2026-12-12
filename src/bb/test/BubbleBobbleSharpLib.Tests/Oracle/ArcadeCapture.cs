@@ -13,6 +13,13 @@ internal sealed record ArcadeCapture(int Frame, ushort[] In, ushort[] Out, (int 
 {
     internal const int DE = 2;
 
+    internal static List<ArcadeCapture> Read(params string[] path)
+        => [
+            .. File.ReadAllLines(Path.Combine([AppContext.BaseDirectory, .. path]))
+                .Where(static line => !line.StartsWith('#', StringComparison.Ordinal))
+                .Select(Parse),
+        ];
+
     // All 64K, with the captured bytes at their entry values and the rest zero.
     internal byte[] Before()
     {
@@ -39,26 +46,26 @@ internal sealed record ArcadeCapture(int Frame, ushort[] In, ushort[] Out, (int 
         return memory;
     }
 
-    internal static List<ArcadeCapture> Read(params string[] path)
-        => [.. File.ReadAllLines(Path.Combine([AppContext.BaseDirectory, .. path]))
-            .Where(static line => !line.StartsWith('#', StringComparison.Ordinal))
-            .Select(Parse)];
-
     private static ArcadeCapture Parse(string line)
     {
-        Dictionary<string, string> fields = line.Split(' ').Select(static f => f.Split('=', 2)).ToDictionary(f => f[0], f => f[1]);
+        Dictionary<string, string> fields = line.Split(' ').Select(static f => f.Split('=', 2))
+            .ToDictionary(f => f[0], f => f[1], StringComparer.Ordinal);
 
         return new(
             int.Parse(fields["frame"], CultureInfo.InvariantCulture),
             Registers(fields["in"]),
             Registers(fields["out"]),
-            [.. fields["ram"].Split(',').Select(static b => (
-                Hex(b[..4]),
-                (byte)Hex(b.Substring(5, 2)),
-                (byte)Hex(b.Substring(8, 2))))]);
+            [
+                .. fields["ram"].Split(',').Select(static b => (
+                    Hex(b[..4]),
+                    (byte)Hex(b.Substring(5, 2)),
+                    (byte)Hex(b.Substring(8, 2)))),
+            ]);
     }
 
-    private static ushort[] Registers(string text) => [.. text.Split(',').Select(static r => (ushort)Hex(r))];
+    private static ushort[] Registers(string text)
+        => [.. text.Split(',').Select(static r => (ushort)Hex(r))];
 
-    private static int Hex(string text) => int.Parse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+    private static int Hex(string text)
+        => int.Parse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
 }

@@ -19,30 +19,40 @@ namespace EliteSharp.Renditions.EightBit;
 /// </summary>
 public sealed class EightBitRendition : IRendition
 {
-    public Rendition Rendition => Rendition.EightBit;
+    public Rendition Rendition
+        => Rendition.EightBit;
 
-    public int ScreenWidth => 320;
+    public int ScreenWidth
+        => 320;
 
-    public int ScreenHeight => 256;
+    public int ScreenHeight
+        => 256;
 
     // The bottom 56 rows of the HUD art, which leaves the viewport a whole
     // 40 by 25 of this tier's 8x8 character cells.
-    public int ConsoleHeight => 56;
+    public int ConsoleHeight
+        => 56;
 
-    public int DesignScale => 1;
+    public int DesignScale
+        => 1;
 
     // Quadrupled (1280x1024) is the largest window a common display still shows whole.
-    public IReadOnlyList<int> WindowScales => [1, 2, 4];
+    public IReadOnlyList<int> WindowScales
+        => [1, 2, 4];
 
-    public int DefaultWindowScale => 4;
+    public int DefaultWindowScale
+        => 4;
 
     // Shading snaps to the nearest of sixteen colours; the six greys give a real ramp, reds and blues far fewer steps.
-    public bool ShadesShips => true;
+    public bool ShadesShips
+        => true;
 
     // Octagons, as the 8-bit machines drew them.
-    public int RingSides => 8;
+    public int RingSides
+        => 8;
 
-    public IBaseView CreateBaseView(IViewSurface surface) => new BaseView8Bit(surface);
+    public IBaseView CreateBaseView(IViewSurface surface)
+        => new BaseView8Bit(surface);
 
     public IMissionBriefingView CreateMissionBriefingView(IViewSurface surface)
     {
@@ -139,10 +149,11 @@ public sealed class EightBitRendition : IRendition
 
     // Shared by the scanner and the beam a ship fires, so the two agree.
     // Police are cyan not purple here - this palette's one purple is already the missile.
-    private static ShipColours Ships(IViewSurface surface) => new(
-        Default: surface.Palette["White"],
-        Station: surface.Palette["Green"],
-        Missile: surface.Palette["Purple"],
-        Police: surface.Palette["Cyan"],
-        Hostile: surface.Palette["Yellow"]);
+    private static ShipColours Ships(IViewSurface surface)
+        => new(
+            Default: surface.Palette["White"],
+            Station: surface.Palette["Green"],
+            Missile: surface.Palette["Purple"],
+            Police: surface.Palette["Cyan"],
+            Hostile: surface.Palette["Yellow"]);
 }

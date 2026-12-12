@@ -13,7 +13,7 @@ internal sealed class BufferedClassicalSymmetricTransform : ICryptoTransform
 {
     private const int BlockSize = 2;  // 2 for Unicode, 1 for UTF8
     private readonly CipherTransformMode _transformMode;
-    private readonly Encoding _encoding = new UnicodeEncoding(false, false);
+    private readonly Encoding _encoding = new UnicodeEncoding(bigEndian: false, byteOrderMark: false);
     private readonly StringBuilder _buffer = new();
 
     // Keeps the first half of a surrogate pair that is split across blocks.
@@ -26,13 +26,17 @@ internal sealed class BufferedClassicalSymmetricTransform : ICryptoTransform
         Cipher = cipher;
     }
 
-    public bool CanReuseTransform => true;
+    public bool CanReuseTransform
+        => true;
 
-    public bool CanTransformMultipleBlocks => false;
+    public bool CanTransformMultipleBlocks
+        => false;
 
-    public int InputBlockSize => BlockSize;
+    public int InputBlockSize
+        => BlockSize;
 
-    public int OutputBlockSize => BlockSize;
+    public int OutputBlockSize
+        => BlockSize;
 
     public ICipher Cipher { get; }
 

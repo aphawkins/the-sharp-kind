@@ -15,7 +15,12 @@ public class OffScreenTriangleBenchmarks : IDisposable
     private bool _isDisposed;
 
     public OffScreenTriangleBenchmarks()
-        => _graphics = new(ScreenWidthPixels, ScreenHeightPixels, (_) => { }, [], FontRasteriserSet.Only(new BitmapFontRasteriser([])));
+        => _graphics = new(
+            ScreenWidthPixels,
+            ScreenHeightPixels,
+            (_) => { },
+            new Dictionary<string, FastBitmap>(StringComparer.Ordinal),
+            FontRasteriserSet.Only(new BitmapFontRasteriser(new Dictionary<string, BitmapFont>(StringComparer.Ordinal))));
 
     // A face covering the whole viewport: the worst legitimate case.
     [Benchmark(Baseline = true)]

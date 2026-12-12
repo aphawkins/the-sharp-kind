@@ -14,7 +14,9 @@ namespace SharpKind.Graphics;
 /// <param name="ScreenHeight">The native render height in pixels.</param>
 public record ScreenLayout(float ScreenWidth, float ScreenHeight)
 {
-    public Vector2 ScreenSize => new(ScreenWidth, ScreenHeight);
+    public Vector2 ScreenSize
+        => new(ScreenWidth, ScreenHeight);
 
-    public Vector2 ScreenCentre => new(ScreenWidth / 2, ScreenHeight / 2);
+    public Vector2 ScreenCentre
+        => new(ScreenWidth / 2, ScreenHeight / 2);
 }

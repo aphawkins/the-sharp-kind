@@ -26,7 +26,8 @@ public sealed class EnigmaReflector : IEnigmaReflector
     /// <inheritdoc />
     public EnigmaReflectorNumber ReflectorNumber
     {
-        get => _reflectorNumber;
+        get
+            => _reflectorNumber;
 
         set
         {
@@ -36,7 +37,8 @@ public sealed class EnigmaReflector : IEnigmaReflector
     }
 
     /// <inheritdoc />
-    public char Reflect(char letter) => _wiring.Reflect(letter);
+    public char Reflect(char letter)
+        => _wiring.Reflect(letter);
 
     private static ReflectorSettings GetWiring(EnigmaReflectorNumber reflectorNumber)
     {

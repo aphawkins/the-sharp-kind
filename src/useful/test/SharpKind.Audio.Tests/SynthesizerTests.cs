@@ -41,12 +41,12 @@ public sealed class SynthesizerTests
         synthesizer.ProcessMessage(0, 0xB0, 64, 127);
         synthesizer.NoteOn(0, 60, 100);
         synthesizer.NoteOff(0, 60);
-        Render(synthesizer, 1000);
+        _ = Render(synthesizer, 1000);
 
         Assert.Equal(1, synthesizer.ActiveVoiceCount);
 
         synthesizer.ProcessMessage(0, 0xB0, 64, 0);
-        Render(synthesizer, 1000);
+        _ = Render(synthesizer, 1000);
 
         Assert.Equal(0, synthesizer.ActiveVoiceCount);
     }
@@ -58,7 +58,7 @@ public sealed class SynthesizerTests
 
         synthesizer.NoteOn(0, 60, 100);
         synthesizer.NoteOn(0, 60, 0);
-        Render(synthesizer, 1000);
+        _ = Render(synthesizer, 1000);
 
         Assert.Equal(0, synthesizer.ActiveVoiceCount);
     }

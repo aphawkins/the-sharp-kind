@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -52,7 +52,7 @@ public class SaveFileErrorTests
     public void AFieldOutOfRangeIsNamed(string field, int value, string expected)
     {
         SaveFile saveFile = CreateSaveFile();
-        saveFile.SaveCommander("Edited");
+        _ = saveFile.SaveCommander("Edited");
         Edit(saveFile, "Edited", save => save[field] = value);
 
         Assert.False(saveFile.LoadCommander("Edited"));
@@ -63,7 +63,7 @@ public class SaveFileErrorTests
     public void AnUnknownLaserIsNamedAsALaser()
     {
         SaveFile saveFile = CreateSaveFile();
-        saveFile.SaveCommander("Laser");
+        _ = saveFile.SaveCommander("Laser");
         Edit(saveFile, "Laser", save => save["lasers"]!["rear"] = "Disintegrator");
 
         Assert.False(saveFile.LoadCommander("Laser"));
@@ -74,14 +74,14 @@ public class SaveFileErrorTests
     public void AGoodTheSetDoesNotHaveIsNamedAsCargo()
     {
         SaveFile saveFile = CreateSaveFile();
-        saveFile.SaveCommander("Typo");
+        _ = saveFile.SaveCommander("Typo");
         Edit(
             saveFile,
             "Typo",
             save =>
             {
                 JsonObject cargo = save["cargo"]!.AsObject();
-                cargo.Remove("Furs");
+                _ = cargo.Remove("Furs");
                 cargo["Pelts"] = 0;
             });
 
@@ -93,7 +93,7 @@ public class SaveFileErrorTests
     public void StationStockIsNamedSeparatelyFromCargo()
     {
         SaveFile saveFile = CreateSaveFile();
-        saveFile.SaveCommander("Shelf");
+        _ = saveFile.SaveCommander("Shelf");
         Edit(saveFile, "Shelf", save => save["stationStock"]!["Food"] = 64);
 
         Assert.False(saveFile.LoadCommander("Shelf"));
@@ -104,7 +104,7 @@ public class SaveFileErrorTests
     public void AMissionNothingProvidesIsNamedAsAMission()
     {
         SaveFile saveFile = CreateSaveFile();
-        saveFile.SaveCommander("Unknown");
+        _ = saveFile.SaveCommander("Unknown");
         Edit(saveFile, "Unknown", save => save["missions"]!["Smuggling"] = new JsonObject { ["stage"] = "Briefed" });
 
         Assert.False(saveFile.LoadCommander("Unknown"));
@@ -117,7 +117,7 @@ public class SaveFileErrorTests
     public void MoreCargoThanTheHoldTakesIsNamedAsCargo()
     {
         SaveFile saveFile = CreateSaveFile();
-        saveFile.SaveCommander("Overloaded");
+        _ = saveFile.SaveCommander("Overloaded");
         Edit(saveFile, "Overloaded", save => save["cargo"]!["Food"] = 21);
 
         Assert.False(saveFile.LoadCommander("Overloaded"));
@@ -128,7 +128,7 @@ public class SaveFileErrorTests
     public void ALoadThatWorksLeavesNoError()
     {
         SaveFile saveFile = CreateSaveFile();
-        saveFile.SaveCommander("Fine");
+        _ = saveFile.SaveCommander("Fine");
 
         Assert.True(saveFile.LoadCommander("Fine"));
         Assert.Equal(string.Empty, saveFile.LastLoadError);
@@ -152,7 +152,7 @@ public class SaveFileErrorTests
 
         // Saved under the name the keys actually produced, not a second copy spelled out here, since that could pick a case the keyboard can't make.
         string typed = Type(controller, keyboard, "BROKEN");
-        saveFile.SaveCommander(typed);
+        _ = saveFile.SaveCommander(typed);
         Edit(saveFile, typed, save => save["fuel"] = 99);
 
         keyboard.KeyDown(ConsoleKey.Enter, default);
@@ -190,7 +190,7 @@ public class SaveFileErrorTests
         // Only SaveFile's constructor reads the variable, so the scope need
         // not outlive it - and restoring leaves the process as it was found.
         using EnvironmentVariableScope commander =
-            EnvironmentVariableScope.Set(SaveFile.DebugCommanderEnvVar, null);
+            EnvironmentVariableScope.Set(SaveFile.DebugCommanderEnvVar, value: null);
 
         ScreenManager<Screen, IScreenController> views = new(new FakeKeyboard());
         GameState gameState = new(views, TestMissions.Registry());

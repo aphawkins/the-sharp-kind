@@ -15,7 +15,7 @@ public class FontRasteriserSetTests
         StubRasteriser sheets = new(10);
         StubRasteriser strikes = new(20);
         using FontRasteriserSet set = new(
-            new() { { FontKind.Bitmap, sheets }, { FontKind.Fon, strikes } },
+            new Dictionary<FontKind, IFontRasteriser> { { FontKind.Bitmap, sheets }, { FontKind.Fon, strikes } },
             FontKind.Fon);
 
         // Act & Assert
@@ -28,7 +28,9 @@ public class FontRasteriserSetTests
     public void FallsBackToTheSheetsForAKindTheRenditionLacks()
     {
         // Arrange
-        using FontRasteriserSet set = new(new() { { FontKind.Bitmap, new StubRasteriser(10) } }, FontKind.TrueType);
+        using FontRasteriserSet set = new(
+            new Dictionary<FontKind, IFontRasteriser> { { FontKind.Bitmap, new StubRasteriser(10) } },
+            FontKind.TrueType);
 
         // Act & Assert
         Assert.Equal(FontKind.Bitmap, set.Kind);
@@ -43,7 +45,11 @@ public class FontRasteriserSetTests
     {
         // Arrange
         using FontRasteriserSet set = new(
-            new() { { FontKind.Bitmap, new StubRasteriser(10) }, { FontKind.Fon, new StubRasteriser(20) } },
+            new Dictionary<FontKind, IFontRasteriser>
+            {
+                { FontKind.Bitmap, new StubRasteriser(10) },
+                { FontKind.Fon, new StubRasteriser(20) },
+            },
             FontKind.Bitmap);
 
         // Act & Assert
@@ -60,7 +66,9 @@ public class FontRasteriserSetTests
     {
         // Act
         SharpKindException exception = Assert.Throws<SharpKindException>(
-            () => new FontRasteriserSet(new() { { FontKind.Fon, new StubRasteriser(10) } }, FontKind.Fon));
+            () => new FontRasteriserSet(
+                new Dictionary<FontKind, IFontRasteriser> { { FontKind.Fon, new StubRasteriser(10) } },
+                FontKind.Fon));
 
         // Assert
         Assert.Contains("falls back", exception.Message, StringComparison.Ordinal);
@@ -73,7 +81,7 @@ public class FontRasteriserSetTests
         StubRasteriser sheets = new(10);
         StubRasteriser strikes = new(20);
         using FontRasteriserSet set = new(
-            new() { { FontKind.Bitmap, sheets }, { FontKind.Fon, strikes } },
+            new Dictionary<FontKind, IFontRasteriser> { { FontKind.Bitmap, sheets }, { FontKind.Fon, strikes } },
             FontKind.Bitmap);
 
         // Act - disposed again below by the using, since the renderer holding
@@ -91,10 +99,13 @@ public class FontRasteriserSetTests
     {
         public int Disposals { get; private set; }
 
-        public FastBitmap Rasterise(string text, string fontType, FastColor color) => new(size, size);
+        public FastBitmap Rasterise(string text, string fontType, FastColor color)
+            => new(size, size);
 
-        public Vector2 Measure(string text, string fontType) => new(size, size);
+        public Vector2 Measure(string text, string fontType)
+            => new(size, size);
 
-        public void Dispose() => Disposals++;
+        public void Dispose()
+            => Disposals++;
     }
 }

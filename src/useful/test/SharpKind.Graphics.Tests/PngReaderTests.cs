@@ -143,7 +143,7 @@ public class PngReaderTests
             PngBuilder.Build(1, 1, 8, 2, [0, 0x10, 0x20, 0x30], interlace: 1));
 
         // Act / Assert
-        Assert.Throws<SharpKindException>(() => PngReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => PngReader.Read(file.Path));
     }
 
     [Fact]
@@ -153,7 +153,7 @@ public class PngReaderTests
         using TempImageFile file = TempImageFile.From(PngBuilder.Build(1, 1, 8, 3, [0, 0x00]));
 
         // Act / Assert
-        Assert.Throws<SharpKindException>(() => PngReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => PngReader.Read(file.Path));
     }
 
     [Fact]
@@ -163,7 +163,7 @@ public class PngReaderTests
         using TempImageFile file = TempImageFile.From(PngBuilder.Build(1, 1, 8, 5, [0, 0x00]));
 
         // Act / Assert
-        Assert.Throws<SharpKindException>(() => PngReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => PngReader.Read(file.Path));
     }
 
     [Fact]
@@ -174,6 +174,6 @@ public class PngReaderTests
             PngBuilder.Build(4, 4, 8, 2, [0, 0x10, 0x20, 0x30, 0x10, 0x20, 0x30, 0x10, 0x20, 0x30, 0x10, 0x20, 0x30]));
 
         // Act / Assert
-        Assert.Throws<SharpKindException>(() => PngReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => PngReader.Read(file.Path));
     }
 }

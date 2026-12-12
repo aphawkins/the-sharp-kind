@@ -73,12 +73,10 @@ public sealed class TableRow : UIControl
             case TextAlignment.Right:
                 Graphics.DrawTextRight(new(x, Position.Y), text, Style.FontType, color);
                 break;
-
             case TextAlignment.Centre:
                 float half = Graphics.MeasureText(text, Style.FontType).X / 2;
                 Graphics.DrawTextLeft(new(x - half, Position.Y), text, Style.FontType, color);
                 break;
-
             default:
                 Graphics.DrawTextLeft(new(x, Position.Y), text, Style.FontType, color);
                 break;

@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharp.Abstractions.Views;
 using SharpKind.Graphics;
 
@@ -73,7 +74,7 @@ internal sealed class ObjectView8Bit : IView<ObjectsModel>
 
         if (!_sheets.TryGetValue(colour, out MulticolourSheet? sheet))
         {
-            sheet = new(_surface, SheetName, SheetName + "." + colour);
+            sheet = new(_surface, SheetName, SheetName + "." + colour.ToString(CultureInfo.InvariantCulture));
             _sheets[colour] = sheet;
         }
 

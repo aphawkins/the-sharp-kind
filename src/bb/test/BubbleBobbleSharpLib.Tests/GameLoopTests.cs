@@ -25,7 +25,7 @@ public sealed class GameLoopTests
     private const byte PushUp = Idle & unchecked((byte)~0x01);
     private const byte PushFire = Idle & unchecked((byte)~0x10);
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore LevelSet = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -33,7 +33,7 @@ public sealed class GameLoopTests
         "Levels",
         "levels.json"));
 
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -89,7 +89,7 @@ public sealed class GameLoopTests
 
         Assert.Equal(1, loop.Entities.Slot(0).State);
         Assert.Equal(0, loop.Entities.Slot(1).State);
-        Assert.Equal(s_levels.Level(1).Enemies.Count, loop.Entities.EnemyCount);
+        Assert.Equal(LevelSet.Level(1).Enemies.Count, loop.Entities.EnemyCount);
         Assert.All(loop.Items.Type.ToArray(), t => Assert.True(t >= 0x80));
         Assert.All(loop.Objects.Type.ToArray(), t => Assert.Equal(ObjectTable.FreeType, t));
     }
@@ -148,7 +148,7 @@ public sealed class GameLoopTests
         const int LandingPasses = 95;
 
         GameLoop loop = Start(1, seed: 1);
-        int last = 1 + s_levels.Level(1).Enemies.Count;
+        int last = 1 + LevelSet.Level(1).Enemies.Count;
 
         for (int pass = 0; pass < LandingPasses; pass++)
         {
@@ -309,7 +309,7 @@ public sealed class GameLoopTests
         string path = Path.Combine(AppContext.BaseDirectory, "Levels", "Captures", "nextlevel-level-1.txt");
         Dictionary<string, byte[]> dumps = File.ReadAllLines(path)
             .Select(line => line.Split(' '))
-            .ToDictionary(parts => parts[0], parts => Convert.FromHexString(parts[1]));
+            .ToDictionary(parts => parts[0], parts => Convert.FromHexString(parts[1]), StringComparer.Ordinal);
         byte[] complete = dumps["complete"];
         byte[] init = dumps["level-init"];
         byte[] first = dumps["first-pass"];
@@ -324,7 +324,7 @@ public sealed class GameLoopTests
         Assert.Equal(init[Round], loop.PlayerTable.Round[0]);
         Assert.Equal(init[Round + 1], loop.PlayerTable.Round[1]);
 
-        loop.Start(s_levels.Level(number), s_zones.Zones(number), number, next: true);
+        loop.Start(LevelSet.Level(number), Zones.Zones(number), number, next: true);
 
         Assert.Equal(first[States], loop.Entities.Slot(0).State);
         Assert.Equal(first[States + 1], loop.Entities.Slot(1).State);
@@ -412,7 +412,7 @@ public sealed class GameLoopTests
     private static GameLoop Start(int number, int seed)
     {
         GameLoop loop = new(new(new RandomSource(new Random(seed))), 1);
-        loop.Start(s_levels.Level(number), s_zones.Zones(number), number);
+        loop.Start(LevelSet.Level(number), Zones.Zones(number), number);
         return loop;
     }
 }

@@ -6,7 +6,7 @@ namespace SharpKind.Abstraction.Config;
 
 /// <summary>
 /// The engine's logging settings, stored under the config file's
-/// <c>engine.logging</c> element.
+/// <c language="csharp">engine.logging</c> element.
 /// </summary>
 public sealed class LoggingConfigSettings
 {

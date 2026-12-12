@@ -19,6 +19,6 @@ internal static class VigenereSettingsGenerator
             keyword[i] = (char)('A' + RandomNumberGenerator.GetInt32(0, Alphabet.Length));
         }
 
-        return new VigenereSettings() { Keyword = new string(keyword) };
+        return new VigenereSettings { Keyword = new string(keyword) };
     }
 }

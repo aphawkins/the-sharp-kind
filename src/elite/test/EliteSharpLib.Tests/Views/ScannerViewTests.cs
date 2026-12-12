@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using EliteSharp.Abstractions.Views;
 using EliteSharp.Renditions.SixteenBit;
 using EliteSharpLib.Fakes;
@@ -39,7 +40,9 @@ public sealed class ScannerViewTests
 
         Assert.True(
             stickTop <= blipBottom + 1 && stickBottom >= blipTop - 1,
-            $"Stick rows {stickTop}-{stickBottom} do not meet blip rows {blipTop}-{blipBottom}.");
+            string.Create(
+                CultureInfo.InvariantCulture,
+                $"Stick rows {stickTop}-{stickBottom} do not meet blip rows {blipTop}-{blipBottom}."));
     }
 
     // Shares a slot shape with the roll/pitch indicators: same height, same offset. A shorter bar leaves a gap the art doesn't have.
@@ -56,10 +59,12 @@ public sealed class ScannerViewTests
         view.Draw(Scanner(new(0, 0, 0, ShipClass.Default)) with { Speed = 1 });
 
         // Assert
-        List<int> speedRows = [.. graphics.Lines
-            .Where(l => (int)l.Start.Y == (int)l.End.Y)
-            .Select(l => (int)l.Start.Y)
-            .Distinct()];
+        List<int> speedRows = [
+            .. graphics.Lines
+                .Where(l => (int)l.Start.Y == (int)l.End.Y)
+                .Select(l => (int)l.Start.Y)
+                .Distinct(),
+        ];
 
         (int rollTop, int rollBottom) = graphics.Lines
             .Where(l => (int)l.Start.X == (int)l.End.X)
@@ -78,22 +83,23 @@ public sealed class ScannerViewTests
         return (top, top + (int)MathF.Floor(height) - 1);
     }
 
-    private static ScannerModel Scanner(in ScannerBlip blip) => new(
-        IsDocked: false,
-        ShieldFront: 0,
-        ShieldRear: 0,
-        Fuel: 0,
-        CabinTemperature: 0,
-        LaserTemperature: 0,
-        Altitude: 0,
-        EnergyBanks: [],
-        Speed: 0,
-        IsSpeedWarning: false,
-        Roll: 0,
-        Pitch: 0,
-        Missiles: [],
-        IsStationPresent: false,
-        IsEcmActive: false,
-        Compass: null,
-        Blips: [blip]);
+    private static ScannerModel Scanner(in ScannerBlip blip)
+        => new(
+            IsDocked: false,
+            ShieldFront: 0,
+            ShieldRear: 0,
+            Fuel: 0,
+            CabinTemperature: 0,
+            LaserTemperature: 0,
+            Altitude: 0,
+            EnergyBanks: [],
+            Speed: 0,
+            IsSpeedWarning: false,
+            Roll: 0,
+            Pitch: 0,
+            Missiles: [],
+            IsStationPresent: false,
+            IsEcmActive: false,
+            Compass: null,
+            Blips: [blip]);
 }

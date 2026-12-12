@@ -34,7 +34,8 @@ internal sealed class LevelFlow
     internal byte BackgroundTwo { get; private set; }
 
     // The level's colour byte as it stands: entry 01 the high nibble, entry 10 the low.
-    internal int Colours => (BackgroundOne << NibbleBits) | BackgroundTwo;
+    internal int Colours
+        => (BackgroundOne << NibbleBits) | BackgroundTwo;
 
     // $0633 clears the freeze, and $3971-$3975 copy the level's colours in.
     internal void Begin(int colours)

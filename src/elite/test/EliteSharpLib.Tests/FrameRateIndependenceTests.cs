@@ -93,13 +93,13 @@ public class FrameRateIndependenceTests(FrameRateRuns runs) : IClassFixture<Fram
     private static string ShipTypes(FrameRateRun run)
         => string.Join(
             ", ",
-            run.Harness.Resolve<Universe>().GetAllObjects().Select(o => o.Id).Order());
+            run.Harness.Resolve<Universe>().GetAllObjects().Select(o => o.Id).Order(StringComparer.Ordinal));
 
     private static float DistanceToPlanet(FrameRateRun run)
     {
         foreach (IObject obj in run.Harness.Resolve<Universe>().GetAllObjects())
         {
-            if (obj.Id == ObjectIds.Planet)
+            if (string.Equals(obj.Id, ObjectIds.Planet, StringComparison.Ordinal))
             {
                 return obj.Location.Length();
             }

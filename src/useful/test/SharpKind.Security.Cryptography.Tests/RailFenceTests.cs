@@ -13,7 +13,7 @@ public class RailFenceTests
     [InlineData("ABC", "ABC", 25)] // More rails than letters reads straight down
     public void EncryptDecrypt(string plaintext, string ciphertext, int rails)
     {
-        RailFence cipher = new(new RailFenceSettings() { Rails = rails });
+        RailFence cipher = new(new RailFenceSettings { Rails = rails });
         Assert.Equal(ciphertext, cipher.Encrypt(plaintext));
         Assert.Equal(plaintext, cipher.Decrypt(ciphertext));
     }
@@ -22,7 +22,7 @@ public class RailFenceTests
     [InlineData(1)]
     [InlineData(26)]
     public void RailsOutOfRange(int rails)
-        => Assert.Throws<ArgumentOutOfRangeException>("Rails", () => new RailFenceSettings() { Rails = rails });
+        => Assert.Throws<ArgumentOutOfRangeException>("Rails", () => new RailFenceSettings { Rails = rails });
 
     [Fact]
     public void GenerateSettings()
@@ -37,7 +37,7 @@ public class RailFenceTests
             rails[i] = cipher.Settings.Rails;
         }
 
-        Assert.True(rails.Distinct().Count() > 1);
+        Assert.True(rails.Distinct().Skip(1).Any());
         Assert.All(rails, rail => Assert.InRange(rail, 2, RailFenceSettings.MaxRails));
     }
 

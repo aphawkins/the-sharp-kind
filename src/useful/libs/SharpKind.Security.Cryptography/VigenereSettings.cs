@@ -1,5 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
+
 namespace SharpKind.Security.Cryptography;
 
 /// <summary>
@@ -10,7 +12,8 @@ public sealed record VigenereSettings : IVigenereSettings
     /// <summary>
     /// Gets the longest keyword allowed.
     /// </summary>
-    public static int MaxKeywordLength => 25;
+    public static int MaxKeywordLength
+        => 25;
 
     /// <summary>
     /// Gets or sets the keyword of the cipher.
@@ -19,7 +22,8 @@ public sealed record VigenereSettings : IVigenereSettings
     /// <exception cref="ArgumentOutOfRangeException">Length must be between 0 and 25 letters.</exception>
     public string Keyword
     {
-        get => field ?? string.Empty;
+        get
+            => field ?? string.Empty;
 
         set
         {
@@ -29,7 +33,7 @@ public sealed record VigenereSettings : IVigenereSettings
             {
                 throw new ArgumentOutOfRangeException(
                     nameof(Keyword),
-                    $"Length must be between 0 and {MaxKeywordLength} letters.");
+                    string.Create(CultureInfo.InvariantCulture, $"Length must be between 0 and {MaxKeywordLength} letters."));
             }
 
             foreach (char letter in value)

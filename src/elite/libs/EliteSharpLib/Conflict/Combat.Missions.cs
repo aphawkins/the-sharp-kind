@@ -6,12 +6,12 @@ using EliteSharpLib.Ships;
 
 namespace EliteSharpLib.Conflict;
 
-/// <summary>
+/// <content>
 /// What combat does on the missions' behalf. Kept out of the main file because
 /// that one is already at the size the analyzers allow, and because this is a
 /// coherent slice: a mission says what it wants to happen in open space, and
 /// these are the only places the game acts on it.
-/// </summary>
+/// </content>
 internal sealed partial class Combat
 {
     /// <summary>

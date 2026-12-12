@@ -27,5 +27,6 @@ public sealed class ScrPalette
         _palette = palette;
     }
 
-    public FastColor Colour(int colourIndex) => _palette[colourIndex.ToString(CultureInfo.InvariantCulture)];
+    public FastColor Colour(int colourIndex)
+        => _palette[colourIndex.ToString(CultureInfo.InvariantCulture)];
 }

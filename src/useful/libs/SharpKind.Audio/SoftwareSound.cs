@@ -46,7 +46,7 @@ public sealed class SoftwareSound : ISound, IDisposable
         // SFX (and the pitch-shiftable loop, reusing this cache) are decoded fully up front, matching SDLSound's predecode: true.
         _sfxSamples = assetLocator.SfxPaths
             .Where(x => !SidSound.IsSidEffect(x.Value))
-            .ToDictionary(x => x.Key, x => DecodeFully(x.Value));
+            .ToDictionary(x => x.Key, x => DecodeFully(x.Value), StringComparer.Ordinal);
 
         _oneShotVoices = new OneShotVoice[OneShotVoiceCount];
         for (int i = 0; i < OneShotVoiceCount; i++)
@@ -132,7 +132,7 @@ public sealed class SoftwareSound : ISound, IDisposable
     {
         lock (_gate)
         {
-            if (_loopName != sfxType)
+            if (!string.Equals(_loopName, sfxType, StringComparison.Ordinal))
             {
                 _loopSamples = _sfxSamples[sfxType];
                 _loopPosition = 0;
@@ -173,13 +173,17 @@ public sealed class SoftwareSound : ISound, IDisposable
         }
     }
 
-    private static float ToTrackGain(float volume) => Math.Clamp(volume, 0f, 1f);
+    private static float ToTrackGain(float volume)
+        => Math.Clamp(volume, 0f, 1f);
 
-    private static float ToLeftGain(float pan) => Math.Clamp((1f - pan) / 2f, 0f, 1f);
+    private static float ToLeftGain(float pan)
+        => Math.Clamp((1f - pan) / 2f, 0f, 1f);
 
-    private static float ToRightGain(float pan) => Math.Clamp((1f + pan) / 2f, 0f, 1f);
+    private static float ToRightGain(float pan)
+        => Math.Clamp((1f + pan) / 2f, 0f, 1f);
 
-    private static float Lerp(float a, float b, float t) => a + ((b - a) * t);
+    private static float Lerp(float a, float b, float t)
+        => a + ((b - a) * t);
 
     private static void RenderVoice(OneShotVoice voice, in Span<float> buffer)
     {

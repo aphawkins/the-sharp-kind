@@ -41,12 +41,13 @@ internal readonly ref struct DitherCells
         {
             for (int x = 0; x < Side; x++)
             {
-                storage[(y << 2) | x] = quantiser == null ? colour : quantiser.Quantise(colour, x, y);
+                storage[(y << 2) | x] = quantiser is null ? colour : quantiser.Quantise(colour, x, y);
             }
         }
 
         _cells = storage;
     }
 
-    internal FastColor this[int x, int y] => _cells[((y & Mask) << 2) | (x & Mask)];
+    internal FastColor this[int x, int y]
+        => _cells[((y & Mask) << 2) | (x & Mask)];
 }

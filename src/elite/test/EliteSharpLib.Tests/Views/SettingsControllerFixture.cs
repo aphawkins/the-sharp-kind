@@ -45,7 +45,7 @@ internal static class SettingsControllerFixture
         Trade trade = TestGoods.Trade(gameState, ship);
         FakeShipFactory shipFactory = new(draw);
         Universe universe = new(shipFactory, rng);
-        audio = new(new FakeSound(), new Dictionary<string, SfxSample>(), new());
+        audio = new(new FakeSound(), new Dictionary<string, SfxSample>(StringComparer.Ordinal), new());
         Pilot pilot = new(draw, audio, universe, ship, gameState);
         MissionRunner missions = TestMissions.Runner(gameState, ship, trade);
 

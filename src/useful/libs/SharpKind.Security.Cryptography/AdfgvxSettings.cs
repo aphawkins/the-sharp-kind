@@ -52,9 +52,13 @@ public sealed record AdfgvxSettings : IAdfgvxSettings
     public string Keyword { get; }
 
     private static string Validate(string text, string paramName, bool allowWhiteSpace)
-        => text.Length == 0
-            || text.Distinct().Count() != text.Length
-            || (!allowWhiteSpace && text.Any(char.IsWhiteSpace))
+    {
+        bool isInvalid = text.Length == 0
+            || text.ToHashSet().Count != text.Length
+            || (!allowWhiteSpace && text.Any(char.IsWhiteSpace));
+
+        return isInvalid
             ? throw new ArgumentException("Characters must be distinct, and labels cannot be white space.", paramName)
             : text;
+    }
 }

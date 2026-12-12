@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using SharpKind.Assets;
 
 namespace SharpKind.Graphics;
@@ -19,7 +20,9 @@ public sealed class BitmapFont
         if (image.Width < required)
         {
             throw new SharpKindException(
-                $"Font sheet is {image.Width}px wide, too narrow for {asset.Columns} columns of {asset.CellWidth}px.");
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"Font sheet is {image.Width}px wide, too narrow for {asset.Columns} columns of {asset.CellWidth}px."));
         }
 
         Image = image;
@@ -43,17 +46,20 @@ public sealed class BitmapFont
     public int WidthScale { get; }
 
     // The width a grid glyph is drawn at.
-    public int DrawnCellWidth => CellWidth * WidthScale;
+    public int DrawnCellWidth
+        => CellWidth * WidthScale;
 
     public int Rows { get; }
 
     public bool IsProportional { get; }
 
     // Cyan on a proportional sheet, white on a grid sheet - the pixels that take the requested text colour.
-    public FastColor Ink => IsProportional ? BaseColors.Cyan : BaseColors.White;
+    public FastColor Ink
+        => IsProportional ? BaseColors.Cyan : BaseColors.White;
 
     // Grid sheets are opaque, so their background colour is the transparency key; proportional sheets already carry an alpha channel.
-    public FastColor Background => IsProportional ? BaseColors.TransparentBlack : BaseColors.Black;
+    public FastColor Background
+        => IsProportional ? BaseColors.TransparentBlack : BaseColors.Black;
 
     // A sheet only carries cells its image has room for; anything outside that range has no glyph and would read outside the image.
     public bool Has(char letter)

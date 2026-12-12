@@ -25,7 +25,7 @@ public sealed class PlanetTests
         planet.Draw();
 
         // Assert
-        Assert.NotNull(renderer.LastDrawn);
+        _ = Assert.NotNull(renderer.LastDrawn);
     }
 
     [Fact]
@@ -93,7 +93,7 @@ public sealed class PlanetTests
         IObject clone = planet.Clone();
 
         // Assert
-        Assert.IsType<Planet>(clone);
+        _ = Assert.IsType<Planet>(clone);
         Assert.Equal(planet.Location, clone.Location);
     }
 
@@ -109,13 +109,14 @@ public sealed class PlanetTests
         planet.Clone().Draw();
 
         // Assert
-        Assert.NotNull(renderer.LastDrawn);
+        _ = Assert.NotNull(renderer.LastDrawn);
     }
 
     private sealed class RecordingRenderer : IPlanetRenderer
     {
         internal PlanetView? LastDrawn { get; private set; }
 
-        public void Draw(PlanetView planet) => LastDrawn = planet;
+        public void Draw(PlanetView planet)
+            => LastDrawn = planet;
     }
 }

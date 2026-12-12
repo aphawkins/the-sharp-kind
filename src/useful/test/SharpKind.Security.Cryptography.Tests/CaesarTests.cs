@@ -6,7 +6,8 @@ namespace SharpKind.Security.Cryptography.Tests;
 
 public class CaesarTests
 {
-    public static TheoryData<string, string, int> Data => new()
+    public static TheoryData<string, string, int> Data
+        => new()
     {
         { "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", 0 },
         { "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "DEFGHIJKLMNOPQRSTUVWXYZABC", 3 },
@@ -17,7 +18,7 @@ public class CaesarTests
     [Fact]
     public void CtorSettings()
     {
-        Caesar cipher = new(new CaesarSettings() { RightShift = 7 });
+        Caesar cipher = new(new CaesarSettings { RightShift = 7 });
         Assert.Equal(7, cipher.Settings.RightShift);
     }
 
@@ -54,7 +55,7 @@ public class CaesarTests
             shifts[i] = cipher.Settings.RightShift;
         }
 
-        Assert.True(shifts.Distinct().Count() > 1);
+        Assert.True(shifts.Distinct().Skip(1).Any());
     }
 
     [Fact]

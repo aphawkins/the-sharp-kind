@@ -14,11 +14,11 @@ internal sealed class PressSetting : ISetting
 {
     private int _presses;
 
-    public string Name => _presses == 0
-        ? "PRESS ENTER"
-        : string.Create(CultureInfo.InvariantCulture, $"PRESSED {_presses}");
+    public string Name
+        => _presses == 0 ? "PRESS ENTER" : string.Create(CultureInfo.InvariantCulture, $"PRESSED {_presses}");
 
-    public IReadOnlyList<string> Values => ["Press"];
+    public IReadOnlyList<string> Values
+        => ["Press"];
 
     /// <summary>
     /// Gets or sets the chosen value, of which there is only ever the one.

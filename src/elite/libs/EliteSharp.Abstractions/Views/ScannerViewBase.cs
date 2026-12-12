@@ -138,12 +138,13 @@ public abstract class ScannerViewBase : IView<ScannerModel>
     /// authored at a lower resolution (the 8-bit tier's 160-wide pixels, twice
     /// as wide as tall) fills it.
     /// </summary>
-    public void DrawHud() => Surface.Graphics.DrawImagePart(
-        nameof(ImageType.Hud),
-        new(0, 0),
-        new(Surface.Layout.ScreenWidth, Surface.Layout.ScreenHeight),
-        new(0, 0),
-        Surface.Graphics.ImageSize(nameof(ImageType.Hud)));
+    public void DrawHud()
+        => Surface.Graphics.DrawImagePart(
+            nameof(ImageType.Hud),
+            new(0, 0),
+            new(Surface.Layout.ScreenWidth, Surface.Layout.ScreenHeight),
+            new(0, 0),
+            Surface.Graphics.ImageSize(nameof(ImageType.Hud)));
 
     public void Draw(ScannerModel model)
     {
@@ -189,12 +190,13 @@ public abstract class ScannerViewBase : IView<ScannerModel>
     protected Vector2 ScannerRelative(Vector2 position)
         => new(Surface.Layout.ViewportLeft + position.X, Surface.Layout.ViewportHeight + position.Y);
 
-    private static string MissileImage(MissileIndicator missile) => missile switch
-    {
-        MissileIndicator.Armed => nameof(ImageType.MissileYellow),
-        MissileIndicator.Locked => nameof(ImageType.MissileRed),
-        _ => nameof(ImageType.MissileGreen),
-    };
+    private static string MissileImage(MissileIndicator missile)
+        => missile switch
+        {
+            MissileIndicator.Armed => nameof(ImageType.MissileYellow),
+            MissileIndicator.Locked => nameof(ImageType.MissileRed),
+            _ => nameof(ImageType.MissileGreen),
+        };
 
     /// <summary>
     /// Draws one dial, or nothing when it reads empty - the controller has
@@ -296,7 +298,7 @@ public abstract class ScannerViewBase : IView<ScannerModel>
     /// </summary>
     private void UpdateCompass(ScannerModel model)
     {
-        if (model.Compass == null)
+        if (model.Compass is null)
         {
             return;
         }
@@ -325,8 +327,8 @@ public abstract class ScannerViewBase : IView<ScannerModel>
         foreach (ScannerBlip blip in model.Blips)
         {
             if ((blip.BlipY < -extentY)
-                || (blip.BlipY > extentY) ||
-                (blip.X < -extentX)
+                || (blip.BlipY > extentY)
+                || (blip.X < -extentX)
                 || (blip.X > extentX))
             {
                 continue;

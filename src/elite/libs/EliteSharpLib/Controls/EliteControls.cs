@@ -28,8 +28,8 @@ internal static class EliteControls
     /// report, so a push past the threshold has to answer the direction
     /// action instead.
     /// </remarks>
-    internal static IReadOnlyDictionary<EliteAction, (EliteAxis Axis, int Sign)> Directions { get; }
-        = new Dictionary<EliteAction, (EliteAxis Axis, int Sign)>
+    internal static IReadOnlyDictionary<EliteAction, (EliteAxis Axis, int Sign)> Directions { get; } =
+        new Dictionary<EliteAction, (EliteAxis Axis, int Sign)>
         {
             [EliteAction.RollLeft] = (EliteAxis.Roll, -1),
             [EliteAction.RollRight] = (EliteAxis.Roll, 1),

@@ -19,7 +19,7 @@ public class HyperspaceFromChartTests
         using HeadlessGameHarness harness = StartOnChart(ChartScreen(galacticChart), docked: false);
         int tick = harness.Tick;
 
-        harness.Run(2, [new(tick, ConsoleKey.H, KeyScriptAction.Tap)]);
+        _ = harness.Run(2, [new(tick, ConsoleKey.H, KeyScriptAction.Tap)]);
 
         Space space = harness.Resolve<Space>();
         Assert.True(space.IsHyperspaceReady);
@@ -34,7 +34,7 @@ public class HyperspaceFromChartTests
         using HeadlessGameHarness harness = StartOnChart(ChartScreen(galacticChart), docked: true);
         int tick = harness.Tick;
 
-        harness.Run(2, [new(tick, ConsoleKey.H, KeyScriptAction.Tap)]);
+        _ = harness.Run(2, [new(tick, ConsoleKey.H, KeyScriptAction.Tap)]);
 
         Assert.False(harness.Resolve<Space>().IsHyperspaceReady);
     }
@@ -46,7 +46,7 @@ public class HyperspaceFromChartTests
     private static HeadlessGameHarness StartOnChart(Screen chart, bool docked)
     {
         HeadlessGameHarness harness = new(randomSeed: 1);
-        harness.Run(3, [new(1, ConsoleKey.N, KeyScriptAction.Tap), new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap)]);
+        _ = harness.Run(3, [new(1, ConsoleKey.N, KeyScriptAction.Tap), new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap)]);
         GameState state = harness.Game.State;
 
         Assert.True(harness.Resolve<PlanetController>().FindPlanetByName("DISO"));
@@ -57,7 +57,7 @@ public class HyperspaceFromChartTests
         }
 
         state.SetView(chart);
-        harness.Run(1, []);
+        _ = harness.Run(1, []);
 
         return harness;
     }

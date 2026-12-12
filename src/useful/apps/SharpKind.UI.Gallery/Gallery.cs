@@ -49,11 +49,11 @@ internal sealed class Gallery
     // short glyph.
     private const string MeasuringText = "Ag";
 
-    private static readonly FastColor s_white = new(0xFFFFFFFF);
-    private static readonly FastColor s_grey = new(0xFF909090);
-    private static readonly FastColor s_red = new(0xFFAA0000);
-    private static readonly FastColor s_yellow = new(0xFFFFFF00);
-    private static readonly FastColor s_outline = new(0xFF303030);
+    private static readonly FastColor White = new(0xFFFFFFFF);
+    private static readonly FastColor Grey = new(0xFF909090);
+    private static readonly FastColor Red = new(0xFFAA0000);
+    private static readonly FastColor Yellow = new(0xFFFFFF00);
+    private static readonly FastColor OutlineColour = new(0xFF303030);
 
     private readonly IGraphics _graphics;
     private readonly ControlStyle _style;
@@ -88,10 +88,10 @@ internal sealed class Gallery
         // selected ones carry a block, the disabled ones grey text.
         _style = new(
             Font,
-            ControlColors.TextOnly(s_white),
-            new(s_red, s_white),
-            ControlColors.TextOnly(s_grey),
-            new(s_red, s_grey));
+            ControlColors.TextOnly(White),
+            new(Red, White),
+            ControlColors.TextOnly(Grey),
+            new(Red, Grey));
 
         _alignment = new(graphics, _style) { ChildAlignment = TextAlignment.Left };
         _states = new(graphics, _style) { ChildAlignment = TextAlignment.Left };
@@ -143,11 +143,9 @@ internal sealed class Gallery
             case ComboBox combo:
                 combo.HandleInput(keyboard);
                 break;
-
             case Button button:
                 button.HandleInput(keyboard);
                 break;
-
             case TextBox textBox:
                 textBox.HandleInput(keyboard);
                 break;
@@ -182,32 +180,32 @@ internal sealed class Gallery
     {
         float y = 0;
 
-        y = DrawHeading(y, "CONTROL GALLERY", s_yellow);
+        y = DrawHeading(y, "CONTROL GALLERY", Yellow);
 
-        y = DrawHeading(y, "LABEL ALIGNMENT", s_yellow);
+        y = DrawHeading(y, "LABEL ALIGNMENT", Yellow);
         y = DrawSection(y, _alignment, BoxLeft, BoxWidth);
 
-        y = DrawHeading(y, "LABEL STATES", s_yellow);
+        y = DrawHeading(y, "LABEL STATES", Yellow);
         y = DrawSection(y, _states, BoxLeft, BoxWidth);
 
-        y = DrawHeading(y, "COMBOBOX", s_yellow);
+        y = DrawHeading(y, "COMBOBOX", Yellow);
         y = DrawSection(y, _combos, ComboLeft, ComboWidth);
 
-        y = DrawHeading(y, "BUTTON", s_yellow);
+        y = DrawHeading(y, "BUTTON", Yellow);
         y = DrawSection(y, _buttons, BoxLeft, BoxWidth);
 
-        y = DrawHeading(y, "TEXTBOX", s_yellow);
+        y = DrawHeading(y, "TEXTBOX", Yellow);
         y = DrawSection(y, _textBoxes, BoxLeft, BoxWidth);
 
-        y = DrawHeading(y, "CONTAINER - CHILDREN CENTRED", s_yellow);
+        y = DrawHeading(y, "CONTAINER - CHILDREN CENTRED", Yellow);
         y = DrawSection(y, _centred, BoxLeft, BoxWidth);
 
-        y = DrawHeading(y, "LABEL - BOUND TO A CLOCK", s_yellow);
+        y = DrawHeading(y, "LABEL - BOUND TO A CLOCK", Yellow);
         y = DrawSection(y, _clock, BoxLeft, BoxWidth);
 
-        y = DrawHeading(y, "Up/Down, S/X or Tab select a row", s_white);
-        y = DrawHeading(y, "Left/Right or , / . cycle it", s_white);
-        DrawHeading(y, "Esc to quit", s_white);
+        y = DrawHeading(y, "Up/Down, S/X or Tab select a row", White);
+        y = DrawHeading(y, "Left/Right or , / . cycle it", White);
+        _ = DrawHeading(y, "Esc to quit", White);
     }
 
     // Section headings are chrome, not controls: each wants its own colour, so they draw straight onto the surface.
@@ -246,7 +244,7 @@ internal sealed class Gallery
     {
         foreach (TControl child in container.Children)
         {
-            _graphics.DrawRectangle(child.Position, child.Width, child.Height, s_outline);
+            _graphics.DrawRectangle(child.Position, child.Width, child.Height, OutlineColour);
         }
     }
 
@@ -305,21 +303,23 @@ internal sealed class Gallery
 
     // Bound to a setting that counts how often it has been applied, so that a
     // press shows: the button itself does nothing but apply the binding.
-    private void BuildButtons() => _buttons.Add(new Button(_graphics, _style, new PressSetting())
-    {
-        Width = BoxWidth,
-        Height = _pitch,
-        SnapToCell = _snap,
-    });
+    private void BuildButtons()
+        => _buttons.Add(new Button(_graphics, _style, new PressSetting())
+        {
+            Width = BoxWidth,
+            Height = _pitch,
+            SnapToCell = _snap,
+        });
 
-    private void BuildTextBoxes() => _textBoxes.Add(new TextBox(_graphics, _style, new TextSetting("JAMESON"))
-    {
-        Alignment = TextAlignment.Centre,
-        Width = BoxWidth,
-        Height = _pitch,
-        MaxLength = 12,
-        SnapToCell = _snap,
-    });
+    private void BuildTextBoxes()
+        => _textBoxes.Add(new TextBox(_graphics, _style, new TextSetting("JAMESON"))
+        {
+            Alignment = TextAlignment.Centre,
+            Width = BoxWidth,
+            Height = _pitch,
+            MaxLength = 12,
+            SnapToCell = _snap,
+        });
 
     private void BuildCentred()
     {
@@ -336,11 +336,12 @@ internal sealed class Gallery
 
     // Sized to the widest the time ever gets rather than to whatever it reads
     // now, so a centred clock does not shuffle sideways as the digits change.
-    private void BuildClock() => _clock.Add(new Label(_graphics, _style, new ClockSetting())
-    {
-        Alignment = TextAlignment.Centre,
-        Width = BoxWidth,
-        Height = _pitch,
-        SnapToCell = _snap,
-    });
+    private void BuildClock()
+        => _clock.Add(new Label(_graphics, _style, new ClockSetting())
+        {
+            Alignment = TextAlignment.Centre,
+            Width = BoxWidth,
+            Height = _pitch,
+            SnapToCell = _snap,
+        });
 }

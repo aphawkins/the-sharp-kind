@@ -10,7 +10,7 @@ public class MeshTransformTests
 {
     private const float Tolerance = 0.0001f;
 
-    private static readonly Vector4[] s_unitCorner =
+    private static readonly Vector4[] UnitCorner =
     [
         new(1, 0, 0, 0),
         new(0, 1, 0, 0),
@@ -22,7 +22,7 @@ public class MeshTransformTests
     {
         Span<Vector3> placed = stackalloc Vector3[3];
 
-        MeshTransform.TransformPoints(BuildModel(s_unitCorner, [[0, 1, 2]]), Matrix4x4.Identity, Vector3.Zero, placed);
+        MeshTransform.TransformPoints(BuildModel(UnitCorner, [[0, 1, 2]]), Matrix4x4.Identity, Vector3.Zero, placed);
 
         AssertAlmostEqual(new(1, 0, 0), placed[0]);
         AssertAlmostEqual(new(0, 1, 0), placed[1]);
@@ -38,7 +38,7 @@ public class MeshTransformTests
         Span<Vector3> placed = stackalloc Vector3[3];
 
         MeshTransform.TransformPoints(
-            BuildModel(s_unitCorner, [[0, 1, 2]]),
+            BuildModel(UnitCorner, [[0, 1, 2]]),
             withTranslationRow,
             new(5, 6, 7),
             placed);
@@ -56,7 +56,7 @@ public class MeshTransformTests
         Matrix4x4 frame = Matrix4x4.CreateRotationY(MathF.PI / 2);
         Span<Vector3> placed = stackalloc Vector3[3];
 
-        MeshTransform.TransformPoints(BuildModel(s_unitCorner, [[0, 1, 2]]), frame, Vector3.Zero, placed);
+        MeshTransform.TransformPoints(BuildModel(UnitCorner, [[0, 1, 2]]), frame, Vector3.Zero, placed);
 
         AssertAlmostEqual(new(0, 0, -1), placed[0]);
         AssertAlmostEqual(new(0, 1, 0), placed[1]);
@@ -66,17 +66,17 @@ public class MeshTransformTests
     [Fact]
     public void TransformingIntoTooSmallASpanThrows()
     {
-        ThreeDModel model = BuildModel(s_unitCorner, [[0, 1, 2]]);
+        ThreeDModel model = BuildModel(UnitCorner, [[0, 1, 2]]);
         Vector3[] tooSmall = new Vector3[2];
 
-        Assert.Throws<ArgumentException>(
+        _ = Assert.Throws<ArgumentException>(
             () => MeshTransform.TransformPoints(model, Matrix4x4.Identity, Vector3.Zero, tooSmall));
     }
 
     [Fact]
     public void AFacesPointsComeBackInTheOrderTheFaceListsThem()
     {
-        ThreeDModel model = BuildModel(s_unitCorner, [[2, 0, 1]]);
+        ThreeDModel model = BuildModel(UnitCorner, [[2, 0, 1]]);
         Vector3[] placed = [new(1, 0, 0), new(0, 1, 0), new(0, 0, 1)];
         Span<Vector3> face = stackalloc Vector3[3];
 
@@ -93,18 +93,18 @@ public class MeshTransformTests
     [Fact]
     public void GatheringIntoTooSmallASpanThrows()
     {
-        ThreeDModel model = BuildModel(s_unitCorner, [[0, 1, 2]]);
+        ThreeDModel model = BuildModel(UnitCorner, [[0, 1, 2]]);
         Vector3[] placed = [new(1, 0, 0), new(0, 1, 0), new(0, 0, 1)];
         Vector3[] tooSmall = new Vector3[2];
 
-        Assert.Throws<ArgumentException>(() => MeshTransform.FacePoints(model, 0, placed, tooSmall));
+        _ = Assert.Throws<ArgumentException>(() => MeshTransform.FacePoints(model, 0, placed, tooSmall));
     }
 
     [Fact]
     public void TheLargestFaceSetsTheBufferSize()
     {
         ThreeDModel model = BuildModel(
-            [.. s_unitCorner, new(1, 1, 1, 0)],
+            [.. UnitCorner, new(1, 1, 1, 0)],
             [[0, 1], [0, 1, 2, 3], [0, 1, 2]]);
 
         Assert.Equal(4, MeshTransform.MaxFacePoints(model));
@@ -112,7 +112,7 @@ public class MeshTransformTests
 
     [Fact]
     public void AModelWithNoFacesNeedsNoBuffer()
-        => Assert.Equal(0, MeshTransform.MaxFacePoints(BuildModel(s_unitCorner, [])));
+        => Assert.Equal(0, MeshTransform.MaxFacePoints(BuildModel(UnitCorner, [])));
 
     private static void AssertAlmostEqual(Vector3 expected, Vector3 actual)
     {

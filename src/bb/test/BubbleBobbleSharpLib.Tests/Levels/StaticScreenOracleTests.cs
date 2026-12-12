@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharp.Abstractions.Views;
 using BubbleBobbleSharpLib.Levels;
 using BubbleBobbleSharpLib.Tests.Oracle;
@@ -34,9 +35,10 @@ public sealed class StaticScreenOracleTests
     private const int Multicolour1 = 0x22;
     private const int Multicolour2 = 0x23;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly LevelStore LevelSet = LevelStore.Read(Asset("levels.json"));
 
-    public static TheoryData<int> Levels() => [1, 30, 100];
+    public static TheoryData<int> Levels()
+        => [1, 30, 100];
 
     [Theory]
     [MemberData(nameof(Levels))]
@@ -52,7 +54,7 @@ public sealed class StaticScreenOracleTests
             machine.EnterLevel(number);
         }
 
-        PlayfieldModel field = Playfield.Build(s_levels.Level(number));
+        PlayfieldModel field = Playfield.Build(LevelSet.Level(number));
         int screen = BankBase + (((machine.PeekVic(MemoryPointer) >> 4) & 0x0F) * ScreenUnit);
         int compared = 0;
 
@@ -67,7 +69,9 @@ public sealed class StaticScreenOracleTests
                 {
                     bool wall = column is < WallColumns or >= LastWall || shown >= IntroText;
 
-                    Assert.True(wall, $"level {number}, row {row}, column {column}: ${shown:X2}");
+                    Assert.True(
+                        wall,
+                        string.Create(CultureInfo.InvariantCulture, $"level {number}, row {row}, column {column}: ${shown:X2}"));
                     continue;
                 }
 
@@ -75,7 +79,9 @@ public sealed class StaticScreenOracleTests
 
                 Assert.True(
                     field.Character(column, row) == expected,
-                    $"level {number}, row {row}, column {column}: the game shows ${shown:X2}, the port ${field.Character(column, row):X2}");
+                    string.Create(
+                        CultureInfo.InvariantCulture,
+                        $"level {number}, row {row}, column {column}: the game shows ${shown:X2}, the port ${field.Character(column, row):X2}"));
                 compared++;
             }
         }
@@ -85,11 +91,12 @@ public sealed class StaticScreenOracleTests
         Assert.Equal(field.Colours & 0x0F, machine.PeekVic(Multicolour2) & 0x0F);
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

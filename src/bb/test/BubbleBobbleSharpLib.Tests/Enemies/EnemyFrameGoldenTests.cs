@@ -41,9 +41,9 @@ public sealed class EnemyFrameGoldenTests
     // $CA, $DC, $EE, $AA0C, $AA1E, $A9C4, $A9D6, $A9FA and $0193, for each of the eighteen slots.
     private const int ObjectBytes = 9;
 
-    private static readonly int[] s_levels = [1, 7, 12, 22, 36, 42, 50, 60];
+    private static readonly int[] Levels = [1, 7, 12, 22, 36, 42, 50, 60];
 
-    private static readonly LevelStore s_store = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Store = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -51,7 +51,7 @@ public sealed class EnemyFrameGoldenTests
         "Levels",
         "levels.json"));
 
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -105,7 +105,7 @@ public sealed class EnemyFrameGoldenTests
     {
         TheoryData<int, int> lines = [];
 
-        foreach (int level in s_levels)
+        foreach (int level in Levels)
         {
             for (int i = 0; i < Capture(level).Count; i++)
             {
@@ -173,16 +173,16 @@ public sealed class EnemyFrameGoldenTests
     [Fact]
     public void CoversTheDropTheHoldTheAngerAndTheShots()
     {
-        List<Frame> all = [.. s_levels.SelectMany(Capture)];
+        List<Frame> all = [.. Levels.SelectMany(Capture)];
 
         Assert.Contains(all, f => f.Before[(int)Fields.Mode] < 0x80);
         Assert.Contains(all, f => f.Before[(int)Fields.HoldTimer] != 0);
         Assert.Contains(all, f => f.Before[(int)Fields.FlashTimer] != 0 && (f.Before[(int)Fields.Counter] & 0x02) == 0);
-        Assert.Contains(all, f => f.ObjectsAfter != null);
+        Assert.Contains(all, f => f.ObjectsAfter is not null);
     }
 
     private static SolidMap Map(int level, EntityTable entities)
-        => SolidMap.Build(s_store.Level(level), s_zones.Zones(level), entities);
+        => SolidMap.Build(Store.Level(level), Zones.Zones(level), entities);
 
     // The last line before this one for each other slot.
     private static IEnumerable<Frame> Others(List<Frame> capture, int line)
@@ -200,7 +200,11 @@ public sealed class EnemyFrameGoldenTests
 
     private static List<Frame> Capture(int level)
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "Enemies", "Captures", $"slots-{level}.txt");
+        string path = Path.Combine(
+            AppContext.BaseDirectory,
+            "Enemies",
+            "Captures",
+            string.Create(CultureInfo.InvariantCulture, $"slots-{level}.txt"));
 
         return [.. File.ReadAllLines(path).Select(Frame.Parse)];
     }
@@ -244,7 +248,8 @@ public sealed class EnemyFrameGoldenTests
     }
 
     // In the order Fields lists them.
-    private static byte[] SaveEntities(EntityTable entities, BbRandom random, int slot, byte[] before) => [
+    private static byte[] SaveEntities(EntityTable entities, BbRandom random, int slot, byte[] before)
+        => [
         before[(int)Fields.Counter],
         random.Low,
         random.High,
@@ -280,7 +285,7 @@ public sealed class EnemyFrameGoldenTests
         entities.Slot(slot).LeftFlag,
         entities.Slot(slot).RightFlag,
         entities.Slot(slot).AttackTimer,
-    ];
+        ];
 
     // Only the type bytes when the frame left ObjectTable alone, which is all $EE27 reads of it.
     private static void LoadObjects(ObjectTable objects, Frame frame)
@@ -339,7 +344,7 @@ public sealed class EnemyFrameGoldenTests
     // $86B0 holds the slot, or the slot plus $28. Nothing else is a value it can hold.
     private static bool ClimbNext(int slot, byte raw)
     {
-        Assert.True(raw == slot || raw == slot + 0x28, $"$86B0 is {raw:X2} for slot {slot}");
+        Assert.True(raw == slot || raw == slot + 0x28, string.Create(CultureInfo.InvariantCulture, $"$86B0 is {raw:X2} for slot {slot}"));
         return raw != slot;
     }
 
@@ -409,15 +414,20 @@ public sealed class EnemyFrameGoldenTests
             Assert.Fail($"no timer bytes take {low:X2}{high:X2} to {lowAfter:X2}{highAfter:X2}");
         }
 
-        public int NextInt() => throw new NotSupportedException();
+        public int NextInt()
+            => throw new NotSupportedException();
 
-        public int Random(int toExclusive) => _bytes.Dequeue();
+        public int Random(int toExclusive)
+            => _bytes.Dequeue();
 
-        public int Random(int fromInclusive, int toExclusive) => throw new NotSupportedException();
+        public int Random(int fromInclusive, int toExclusive)
+            => throw new NotSupportedException();
 
-        public bool TrueOrFalse() => throw new NotSupportedException();
+        public bool TrueOrFalse()
+            => throw new NotSupportedException();
 
-        public int GaussianRandom(int min, int max) => throw new NotSupportedException();
+        public int GaussianRandom(int min, int max)
+            => throw new NotSupportedException();
 
         // $E9EA without the timer: the fold, and $27 after the shift.
         private static (int Mixed, byte High) Fold(byte low, byte high)

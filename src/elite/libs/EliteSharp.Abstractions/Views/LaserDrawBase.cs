@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -93,12 +93,13 @@ public abstract class LaserDrawBase
     /// <returns>The beam colour, in this tier's palette.</returns>
     protected abstract FastColor BeamColor(LaserType laserType);
 
-    private static string CrosshairImage(LaserType laserType) => laserType switch
-    {
-        LaserType.Pulse => nameof(ImageType.LaserPulse),
-        LaserType.Beam => nameof(ImageType.LaserBeam),
-        LaserType.Military => nameof(ImageType.LaserMilitary),
-        LaserType.Mining => nameof(ImageType.LaserMining),
-        _ => throw new ArgumentOutOfRangeException(nameof(laserType)),
-    };
+    private static string CrosshairImage(LaserType laserType)
+        => laserType switch
+        {
+            LaserType.Pulse => nameof(ImageType.LaserPulse),
+            LaserType.Beam => nameof(ImageType.LaserBeam),
+            LaserType.Military => nameof(ImageType.LaserMilitary),
+            LaserType.Mining => nameof(ImageType.LaserMining),
+            _ => throw new ArgumentOutOfRangeException(nameof(laserType)),
+        };
 }

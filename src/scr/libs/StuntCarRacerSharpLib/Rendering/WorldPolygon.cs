@@ -14,5 +14,6 @@ public sealed class WorldPolygon(Coord3D[] points, FastColor colour)
 
     public FastColor Colour { get; } = colour;
 
-    internal ReadOnlySpan<Coord3D> Points => _points;
+    internal ReadOnlySpan<Coord3D> Points
+        => _points;
 }

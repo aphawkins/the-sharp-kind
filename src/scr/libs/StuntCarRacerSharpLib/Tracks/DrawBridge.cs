@@ -13,14 +13,14 @@ public sealed class DrawBridge
     private const int NumYValues = 15;
 
     // Opponent speed values for driving up the bridge (one per height).
-    private static readonly byte[] s_climbSpeeds =
+    private static readonly byte[] ClimbSpeeds =
     [
         0xd2, 0xbb, 0xb7, 0xb3, 0xb1, 0xad, 0xab, 0xa7,
         0xa6, 0xa4, 0xa2, 0xa1, 0x9f, 0x9f, 0x9f, 0x9e,
     ];
 
     // Opponent speed values for approaching the bridge.
-    private static readonly byte[] s_approachSpeeds =
+    private static readonly byte[] ApproachSpeeds =
     [
         0xf7, 0xf7, 0xf6, 0xf6, 0xf5, 0xf5, 0xf6, 0xf7,
         0xf8, 0xf9, 0xfb, 0xfd, 0xff, 0x02, 0x05, 0xfd,
@@ -72,30 +72,7 @@ public sealed class DrawBridge
             _frameCount++;
             _onBridgeOffset = 0;
 
-            // height between 0 and 15 (triangle wave)
-            int height = (_frameCount & 0x1f) - 0x10;
-            if (height < 0)
-            {
-                height = Math.Abs(height) - 1;
-            }
-
-            // opponent's required speeds for driving up the bridge
-            opponent.SetSpeedValue(51, s_climbSpeeds[height]);
-            opponent.SetSpeedValue(52, s_climbSpeeds[height]);
-
-            // populate the y value list for the current height
-            int increment = (height + 4) << 5;
-            int y = increment;
-            for (int i = 0; i < NumYValues; i++)
-            {
-                _yList[i] = y;
-                y += increment;
-            }
-
-            UpdateYCoords(51, 1, 8, 0, 1);
-            UpdateYCoords(52, 0, 7, 7, 1);
-            UpdateYCoords(54, 1, 8, NumYValues - 1, -1);
-            UpdateYCoords(55, 0, 7, NumYValues - 1 - 7, -1);
+            RaiseBridge(opponent);
 
             if (opponentPiece != 47)
             {
@@ -105,14 +82,48 @@ public sealed class DrawBridge
             approachFrame = _frameCount;
         }
 
+        SetApproachSpeeds(approachFrame, opponent);
+    }
+
+    private static void SetApproachSpeeds(int approachFrame, OpponentPhysics opponent)
+    {
         // approach speeds: values with the top bit set cause double acceleration for a quicker speed change
         int index = (approachFrame & 0x1f) >> 1;
         int speed = 0xc6;
         for (int i = 0; i < 3; i++)
         {
-            speed += s_approachSpeeds[index];
+            speed += ApproachSpeeds[index];
             opponent.SetSpeedValue(48 + i, (byte)speed);
         }
+    }
+
+    // Moves the bridge to this frame's height and gives the opponent the matching climbing speed.
+    private void RaiseBridge(OpponentPhysics opponent)
+    {
+        // height between 0 and 15 (triangle wave)
+        int height = (_frameCount & 0x1f) - 0x10;
+        if (height < 0)
+        {
+            height = Math.Abs(height) - 1;
+        }
+
+        // opponent's required speeds for driving up the bridge
+        opponent.SetSpeedValue(51, ClimbSpeeds[height]);
+        opponent.SetSpeedValue(52, ClimbSpeeds[height]);
+
+        // populate the y value list for the current height
+        int increment = (height + 4) << 5;
+        int y = increment;
+        for (int i = 0; i < NumYValues; i++)
+        {
+            _yList[i] = y;
+            y += increment;
+        }
+
+        UpdateYCoords(51, 1, 8, 0, 1);
+        UpdateYCoords(52, 0, 7, 7, 1);
+        UpdateYCoords(54, 1, 8, NumYValues - 1, -1);
+        UpdateYCoords(55, 0, 7, NumYValues - 1 - 7, -1);
     }
 
     private void UpdateYCoords(int piece, int firstCoord, int lastCoord, int firstYIndex, int direction)

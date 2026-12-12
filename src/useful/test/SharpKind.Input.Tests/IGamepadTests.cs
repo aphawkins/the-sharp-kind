@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using SharpKind.Fakes.Input;
 
@@ -423,12 +423,14 @@ public class IGamepadTests
 
         public int PollCount { get; private set; }
 
-        public void Poll() => PollCount++;
+        public void Poll()
+            => PollCount++;
 
         public void Register(IKeyboardSink keyboard)
         {
         }
 
-        public void Register(IGamepadSink gamepad) => Gamepad = gamepad;
+        public void Register(IGamepadSink gamepad)
+            => Gamepad = gamepad;
     }
 }

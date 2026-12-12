@@ -17,12 +17,12 @@ public sealed class SidSound : IMusicSource
     private readonly Lock _gate = new();
     private readonly SidMachine _machine = new();
     private readonly SidEffectEngine _engine;
-    private readonly Dictionary<string, IReadOnlyList<SidEffectStep>> _effects = [];
-    private readonly Dictionary<string, (PsidFile Tune, int? Song)> _music = [];
+    private readonly Dictionary<string, IReadOnlyList<SidEffectStep>> _effects = [with(StringComparer.Ordinal)];
+    private readonly Dictionary<string, (PsidFile Tune, int? Song)> _music = [with(StringComparer.Ordinal)];
     private SidSongPlayer? _player;
 
     /// <summary>Initializes a new instance of the <see cref="SidSound"/> class.</summary>
-    /// <param name="assetLocator">The manifest: its <c>.sid</c> music and its <c>.sidfx</c> effects are played here.</param>
+    /// <param name="assetLocator">The manifest: its <c language="text">.sid</c> music and its <c language="text">.sidfx</c> effects are played here.</param>
     /// <exception cref="SharpKindException">An effect names a sound its file does not have, or a file cannot be read.</exception>
     public SidSound(IAssetLocator assetLocator)
     {
@@ -31,7 +31,7 @@ public sealed class SidSound : IMusicSource
         _engine = new(_machine.Chip.Write);
         _machine.IdleFrame = _engine.Tick;
 
-        Dictionary<string, SidEffectFile> effectFiles = [];
+        Dictionary<string, SidEffectFile> effectFiles = [with(StringComparer.Ordinal)];
         foreach ((string key, string path) in assetLocator.SfxPaths.Where(x => IsSidEffect(x.Value)))
         {
             if (!effectFiles.TryGetValue(path, out SidEffectFile? file))
@@ -45,7 +45,7 @@ public sealed class SidSound : IMusicSource
                 : throw new SharpKindException($"'{path}' has no sound '{key}'.");
         }
 
-        Dictionary<string, PsidFile> tunes = [];
+        Dictionary<string, PsidFile> tunes = [with(StringComparer.Ordinal)];
         foreach ((string key, string path) in assetLocator.MusicPaths.Where(x => MusicPath.IsSid(x.Value)))
         {
             (string file, int? song) = MusicPath.Parse(path);
@@ -60,22 +60,26 @@ public sealed class SidSound : IMusicSource
     }
 
     /// <summary>Gets a value indicating whether the manifest has anything for this class to play.</summary>
-    public bool HasAny => _effects.Count > 0 || _music.Count > 0;
+    public bool HasAny
+        => _effects.Count > 0 || _music.Count > 0;
 
     /// <summary>Whether a sound-effect file is a SID effect file.</summary>
     /// <param name="path">The file.</param>
-    /// <returns>Whether it is a <c>.sidfx</c>.</returns>
-    public static bool IsSidEffect(string path) => MusicSources.HasExtension(path, EffectExtension);
+    /// <returns>Whether it is a <c language="text">.sidfx</c>.</returns>
+    public static bool IsSidEffect(string path)
+        => MusicSources.HasExtension(path, EffectExtension);
 
     /// <summary>Whether a sound effect is played here.</summary>
     /// <param name="key">The manifest key.</param>
     /// <returns>Whether it is.</returns>
-    public bool HandlesEffect(string key) => _effects.ContainsKey(key);
+    public bool HandlesEffect(string key)
+        => _effects.ContainsKey(key);
 
     /// <summary>Whether a music track is played here.</summary>
     /// <param name="key">The manifest key.</param>
     /// <returns>Whether it is.</returns>
-    public bool HandlesMusic(string key) => _music.ContainsKey(key);
+    public bool HandlesMusic(string key)
+        => _music.ContainsKey(key);
 
     /// <summary>Starts a sound effect. It is not heard while a song plays.</summary>
     /// <param name="key">The manifest key.</param>
@@ -101,7 +105,7 @@ public sealed class SidSound : IMusicSource
         }
     }
 
-    /// <summary>Stops the song, if one plays, as the C64's <c>stopat</c> does: effects end and the chip is silenced.</summary>
+    /// <summary>Stops the song, if one plays, as the C64's <c language="csharp">stopat</c> does: effects end and the chip is silenced.</summary>
     public void StopMusic()
     {
         lock (_gate)

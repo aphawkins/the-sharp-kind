@@ -1,5 +1,6 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Diagnostics.CodeAnalysis;
 using SharpKind.Input;
 
 namespace SharpKind.Fakes.Input;
@@ -12,17 +13,26 @@ public sealed class FakeGamepad : IGamepad, IGamepadSink
     private readonly List<int> _arrivals = [];
 
     // Any id would do; named so the shorthand and explicit calls can be mixed.
-    public static int DefaultDeviceId => 0;
+    public static int DefaultDeviceId
+        => 0;
 
-    public bool IsConnected => _arrivals.Count > 0;
+    public bool IsConnected
+        => _arrivals.Count > 0;
 
     public string? PreferredDevice { get; set; }
 
-    public string DeviceName => Active?.Name ?? string.Empty;
+    public string DeviceName
+        => Active?.Name ?? string.Empty;
 
-    public IGamepad Secondary => new SecondaryView(this);
+    public IGamepad Secondary
+        => new SecondaryView(this);
 
-    public IReadOnlyList<string> AttachedDevices => [.. _arrivals.Select(id => _devices[id].Name)];
+    [SuppressMessage(
+        "Major Code Smell",
+        "S2365",
+        Justification = "A fake: a fresh copy on each read is fine.")]
+    public IReadOnlyList<string> AttachedDevices
+        => [.. _arrivals.Select(id => _devices[id].Name)];
 
     private Device? Active
     {
@@ -83,10 +93,12 @@ public sealed class FakeGamepad : IGamepad, IGamepadSink
     public float Axis(GamepadAxis axis)
         => Active is { } active && active.Axes.TryGetValue(axis, out float value) ? value : 0f;
 
-    public bool IsAnalog(GamepadAxis axis) => Active?.Analog.Contains(axis) == true;
+    public bool IsAnalog(GamepadAxis axis)
+        => Active?.Analog.Contains(axis) == true;
 
-    /// <summary>Names the one implicit device, as <c>Connected</c> does.</summary>
-    public void Connected(string name) => Connected(DefaultDeviceId, name);
+    /// <summary>Names the one implicit device, as <c language="csharp">Connected</c> does.</summary>
+    public void Connected(string name)
+        => Connected(DefaultDeviceId, name);
 
     public void Connected(int deviceId, string name)
     {
@@ -100,7 +112,8 @@ public sealed class FakeGamepad : IGamepad, IGamepadSink
     }
 
     /// <inheritdoc cref="Connected(string)"/>
-    public void Disconnected() => Disconnected(DefaultDeviceId);
+    public void Disconnected()
+        => Disconnected(DefaultDeviceId);
 
     public void Disconnected(int deviceId)
     {
@@ -111,7 +124,8 @@ public sealed class FakeGamepad : IGamepad, IGamepadSink
     }
 
     /// <inheritdoc cref="Connected(string)"/>
-    public void ButtonDown(GamepadButton button) => ButtonDown(DefaultDeviceId, button);
+    public void ButtonDown(GamepadButton button)
+        => ButtonDown(DefaultDeviceId, button);
 
     public void ButtonDown(int deviceId, GamepadButton button)
     {
@@ -126,7 +140,8 @@ public sealed class FakeGamepad : IGamepad, IGamepadSink
     }
 
     /// <inheritdoc cref="Connected(string)"/>
-    public void ButtonUp(GamepadButton button) => ButtonUp(DefaultDeviceId, button);
+    public void ButtonUp(GamepadButton button)
+        => ButtonUp(DefaultDeviceId, button);
 
     public void ButtonUp(int deviceId, GamepadButton button)
     {
@@ -136,7 +151,8 @@ public sealed class FakeGamepad : IGamepad, IGamepadSink
     }
 
     /// <inheritdoc cref="Connected(string)"/>
-    public void AxisMoved(GamepadAxis axis, float value) => AxisMoved(DefaultDeviceId, axis, value);
+    public void AxisMoved(GamepadAxis axis, float value)
+        => AxisMoved(DefaultDeviceId, axis, value);
 
     public void AxisMoved(int deviceId, GamepadAxis axis, float value)
     {
@@ -170,11 +186,14 @@ public sealed class FakeGamepad : IGamepad, IGamepadSink
 
     private sealed class SecondaryView(FakeGamepad owner) : IGamepad
     {
-        public bool IsConnected => owner.Second is not null;
+        public bool IsConnected
+            => owner.Second is not null;
 
-        public string DeviceName => owner.Second?.Name ?? string.Empty;
+        public string DeviceName
+            => owner.Second?.Name ?? string.Empty;
 
-        public IReadOnlyList<string> AttachedDevices => owner.AttachedDevices;
+        public IReadOnlyList<string> AttachedDevices
+            => owner.AttachedDevices;
 
         public string? PreferredDevice
         {
@@ -182,9 +201,11 @@ public sealed class FakeGamepad : IGamepad, IGamepadSink
             set => owner.PreferredDevice = value;
         }
 
-        public IGamepad Secondary => this;
+        public IGamepad Secondary
+            => this;
 
-        public void ClearPressed() => owner.Second?.ClearInput();
+        public void ClearPressed()
+            => owner.Second?.ClearInput();
 
         public bool IsPressed(GamepadButton button)
             => button != GamepadButton.None && owner.Second?.Pressed.Remove(button) == true;
@@ -195,7 +216,8 @@ public sealed class FakeGamepad : IGamepad, IGamepadSink
         public float Axis(GamepadAxis axis)
             => owner.Second is { } second && second.Axes.TryGetValue(axis, out float value) ? value : 0f;
 
-        public bool IsAnalog(GamepadAxis axis) => owner.Second?.Analog.Contains(axis) == true;
+        public bool IsAnalog(GamepadAxis axis)
+            => owner.Second?.Analog.Contains(axis) == true;
 
         public void Poll()
         {

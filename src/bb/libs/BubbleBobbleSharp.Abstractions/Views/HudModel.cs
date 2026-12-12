@@ -2,6 +2,8 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
+
 namespace BubbleBobbleSharp.Abstractions.Views;
 
 /// <summary>The scores, the high score, the lives and the credits beside the level.</summary>
@@ -36,16 +38,20 @@ public sealed class HudModel
     }
 
     /// <summary>Gets how many bytes of packed BCD one score is.</summary>
-    public static int ScoreBytes => 3;
+    public static int ScoreBytes
+        => 3;
 
     /// <summary>Gets how many digits those bytes are drawn as.</summary>
-    public static int ScoreDigits => ScoreBytes * 2;
+    public static int ScoreDigits
+        => ScoreBytes * 2;
 
     /// <summary>Gets how many characters a score is drawn as: its digits, and the zero that every score ends in.</summary>
-    public static int ScoreCharacters => ScoreDigits + 1;
+    public static int ScoreCharacters
+        => ScoreDigits + 1;
 
     /// <summary>Gets how many cells a player's lives are drawn in.</summary>
-    public static int LifeCells => 7;
+    public static int LifeCells
+        => 7;
 
     /// <summary>Gets player one's score, seven characters, leading zeros blanked, and the zero every score ends in.</summary>
     public string PlayerOneScore { get; }
@@ -68,19 +74,21 @@ public sealed class HudModel
     /// <summary>Whether a player's lives are drawn at all.</summary>
     /// <param name="lives">The player's lives.</param>
     /// <returns>Whether the row is drawn; if not, the player is out and the row says GAME OVER.</returns>
-    public static bool IsPlaying(int lives) => lives >= 0;
+    public static bool IsPlaying(int lives)
+        => lives >= 0;
 
     /// <summary>How many life markers a count is drawn as.</summary>
     /// <param name="lives">The player's lives.</param>
     /// <returns>The markers to draw, none of them if the player is out.</returns>
-    public static int LifeMarkers(int lives) => IsPlaying(lives) ? Math.Min(lives, LifeCells) : 0;
+    public static int LifeMarkers(int lives)
+        => IsPlaying(lives) ? Math.Min(lives, LifeCells) : 0;
 
     private static string Digits(ReadOnlySpan<byte> score, string name)
     {
         if (score.Length != ScoreBytes)
         {
             throw new ArgumentException(
-                $"A score is {ScoreBytes} bytes of BCD, not {score.Length}.",
+                string.Create(CultureInfo.InvariantCulture, $"A score is {ScoreBytes} bytes of BCD, not {score.Length}."),
                 name);
         }
 

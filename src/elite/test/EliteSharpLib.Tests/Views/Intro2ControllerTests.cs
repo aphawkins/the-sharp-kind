@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -39,7 +39,7 @@ public class Intro2ControllerTests
 
         controller.Reset();
 
-        Assert.NotEqual(string.Empty, controller.BuildModel().ShipName);
+        Assert.NotEqual(string.Empty, controller.BuildModel().ShipName, StringComparer.Ordinal);
     }
 
     [Fact]
@@ -52,7 +52,7 @@ public class Intro2ControllerTests
         keyboard.KeyDown(ConsoleKey.RightArrow, default);
         controller.HandleInput();
 
-        Assert.NotEqual(string.Empty, controller.BuildModel().ShipName);
+        Assert.NotEqual(string.Empty, controller.BuildModel().ShipName, StringComparer.Ordinal);
     }
 
     [Fact]
@@ -81,7 +81,8 @@ public class Intro2ControllerTests
         Assert.Equal(Screen.CommanderStatus, views.CurrentId);
     }
 
-    private static Intro2Controller CreateController() => CreateController(out _, out _, out _);
+    private static Intro2Controller CreateController()
+        => CreateController(out _, out _, out _);
 
     private static Intro2Controller CreateController(out FakeKeyboard keyboard)
         => CreateController(out keyboard, out _, out _);
@@ -100,7 +101,7 @@ public class Intro2ControllerTests
         RNG rng = new(new FakeRandomSource());
         FakeShipFactory shipFactory = new(draw);
         Universe universe = new(shipFactory, rng);
-        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(), new());
+        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(StringComparer.Ordinal), new());
         Combat combat = CreateCombat(gameState, audio, ship, universe, draw, shipFactory, rng);
         Stars stars = new(gameState, draw, ship, new SixteenBitRendition().CreateStarfieldRenderer(draw));
 

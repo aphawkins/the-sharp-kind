@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Runtime.InteropServices;
 using SharpKind.Input;
 
 namespace BubbleBobbleSharpLib.Players;
@@ -31,11 +32,11 @@ internal sealed class Input
         _gamepad = gamepad;
     }
 
-    private static Keys Player1 { get; }
-        = new(ConsoleKey.UpArrow, ConsoleKey.DownArrow, ConsoleKey.LeftArrow, ConsoleKey.RightArrow, ConsoleKey.Spacebar);
+    private static Keys Player1 { get; } =
+        new(ConsoleKey.UpArrow, ConsoleKey.DownArrow, ConsoleKey.LeftArrow, ConsoleKey.RightArrow, ConsoleKey.Spacebar);
 
-    private static Keys Player2 { get; }
-        = new(ConsoleKey.W, ConsoleKey.S, ConsoleKey.A, ConsoleKey.D, ConsoleKey.Q);
+    private static Keys Player2 { get; } =
+        new(ConsoleKey.W, ConsoleKey.S, ConsoleKey.A, ConsoleKey.D, ConsoleKey.Q);
 
     internal ReadOnlySpan<byte> Read()
     {
@@ -46,7 +47,8 @@ internal sealed class Input
         return _ports;
     }
 
-    private static byte Clear(byte port, byte bit, bool pushed) => pushed ? (byte)(port & ~bit) : port;
+    private static byte Clear(byte port, byte bit, bool pushed)
+        => pushed ? (byte)(port & ~bit) : port;
 
     private static byte Pad(IGamepad gamepad)
     {
@@ -78,6 +80,7 @@ internal sealed class Input
         return Clear(port, Fire, _keyboard.IsHeld(keys.FireKey));
     }
 
+    [StructLayout(LayoutKind.Sequential)]
     private readonly record struct Keys(
         ConsoleKey UpKey,
         ConsoleKey DownKey,

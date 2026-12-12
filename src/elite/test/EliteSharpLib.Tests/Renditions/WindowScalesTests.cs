@@ -15,8 +15,8 @@ public class WindowScalesTests
     [Fact]
     public void AnUnchosenScaleTakesTheRenditionsDefault()
     {
-        Assert.Equal(4, WindowScales.Resolve(new EightBitRendition(), null));
-        Assert.Equal(2, WindowScales.Resolve(new SixteenBitRendition(), null));
+        Assert.Equal(4, WindowScales.Resolve(new EightBitRendition(), configured: null));
+        Assert.Equal(2, WindowScales.Resolve(new SixteenBitRendition(), configured: null));
     }
 
     [Theory]

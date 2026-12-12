@@ -38,7 +38,7 @@ internal sealed class GameState
     internal const float LaserTempOverheated = 242 * LaserTempStep;
 
     // None of these can be the options' return screen: they are all inside it.
-    private static readonly Screen[] s_optionsFamily =
+    private static readonly Screen[] OptionsFamily =
     [
         Screen.Options,
         Screen.Credits,
@@ -65,9 +65,11 @@ internal sealed class GameState
 
     internal PlanetData CurrentPlanetData { get; set; } = new();
 
-    internal Screen CurrentScreen => _views.CurrentId;
+    internal Screen CurrentScreen
+        => _views.CurrentId;
 
-    internal IScreenController CurrentView => _views.Current;
+    internal IScreenController CurrentView
+        => _views.Current;
 
     internal bool DetonateBomb { get; set; }
 
@@ -108,7 +110,8 @@ internal sealed class GameState
     /// cref="Space"/>, deciding whether to age an explosion, have to agree
     /// about this or a wreck would burn on a screen that never showed it.
     /// </remarks>
-    internal bool ShowsUniverse => CurrentScreen is
+    internal bool ShowsUniverse
+        => CurrentScreen is
         Screen.FrontView or Screen.RearView or Screen.LeftView or Screen.RightView or
         Screen.IntroOne or Screen.IntroTwo or
         Screen.GameOver or Screen.EscapeCapsule or Screen.MissionBriefing;
@@ -144,7 +147,8 @@ internal sealed class GameState
     /// </summary>
     internal Screen OptionsReturn { get; private set; } = Screen.FrontView;
 
-    internal void DoExitGame() => ExitGame = true;
+    internal void DoExitGame()
+        => ExitGame = true;
 
     /// <summary>
     /// Opens the options menu, remembering the screen it was opened from so
@@ -165,7 +169,7 @@ internal sealed class GameState
             return;
         }
 
-        if (!s_optionsFamily.Contains(CurrentScreen))
+        if (!OptionsFamily.Contains(CurrentScreen))
         {
             OptionsReturn = CurrentScreen;
         }
@@ -204,5 +208,6 @@ internal sealed class GameState
         MCount = 0;
     }
 
-    internal void SetView(Screen screen) => _views.Set(screen);
+    internal void SetView(Screen screen)
+        => _views.Set(screen);
 }

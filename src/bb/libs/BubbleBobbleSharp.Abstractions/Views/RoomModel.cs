@@ -22,14 +22,18 @@ public sealed record RoomModel(
     bool Box)
 {
     /// <summary>Gets the columns of the results' window, from its frame's left.</summary>
-    public static int BoxColumn => 6;
+    public static int BoxColumn
+        => 6;
 
     /// <summary>Gets the rows of the results' window, from its frame's top.</summary>
-    public static int BoxRow => 5;
+    public static int BoxRow
+        => 5;
 
     /// <summary>Gets the width of the results' window, in columns, with its frame.</summary>
-    public static int BoxWidth => 20;
+    public static int BoxWidth
+        => 20;
 
     /// <summary>Gets the height of the results' window, in rows, with its frame.</summary>
-    public static int BoxHeight => 10;
+    public static int BoxHeight
+        => 10;
 }

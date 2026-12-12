@@ -113,7 +113,7 @@ public class OptionsControllerTests
     [Fact]
     public void OpeningTheOptionsAgainClosesThem()
     {
-        CreateController(out GameState gameState, out _);
+        _ = CreateController(out GameState gameState, out _);
         gameState.SetView(Screen.IntroTwo);
         gameState.EnterOptions();
 

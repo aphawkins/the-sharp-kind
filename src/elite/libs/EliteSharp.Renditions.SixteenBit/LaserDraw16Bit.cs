@@ -22,10 +22,11 @@ internal sealed class LaserDraw16Bit : LaserDrawBase
         _colorBrightPurple = surface.Palette["BrightPurple"];
     }
 
-    protected override FastColor BeamColor(LaserType laserType) => laserType switch
-    {
-        LaserType.Beam => _colorPaleYellow,
-        LaserType.Mining => _colorBrightPurple,
-        _ => _colorRedOrange,
-    };
+    protected override FastColor BeamColor(LaserType laserType)
+        => laserType switch
+        {
+            LaserType.Beam => _colorPaleYellow,
+            LaserType.Mining => _colorBrightPurple,
+            _ => _colorRedOrange,
+        };
 }

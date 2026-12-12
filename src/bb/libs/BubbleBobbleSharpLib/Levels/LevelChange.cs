@@ -21,20 +21,25 @@ internal sealed class LevelChange(LevelStore levels)
 
     internal LevelScroll? Scroll { get; private set; }
 
-    internal bool Active => _flash > 0 || Scroll is not null || Glide is not null;
+    internal bool Active
+        => _flash > 0 || Scroll is not null || Glide is not null;
 
     // The new level has started, and its items, bubbles and effects are not drawn until the glide is over.
-    internal bool Gliding => Glide is not null;
+    internal bool Gliding
+        => Glide is not null;
 
     // Nothing but the levels and the players' bubbles is drawn.
-    internal bool InTransit => Scrolling || Gliding;
+    internal bool InTransit
+        => Scrolling || Gliding;
 
-    internal bool Scrolling => Scroll is not null;
+    internal bool Scrolling
+        => Scroll is not null;
 
     internal BubbleGlide? Glide { get; private set; }
 
     // How many rows the old level has gone up the screen.
-    internal int Rows => Scroll?.Rows ?? 0;
+    internal int Rows
+        => Scroll?.Rows ?? 0;
 
     // Each flash turns the screen red and the next turns it back, so the first, third and fifth show.
     internal bool FlashShows
@@ -55,7 +60,8 @@ internal sealed class LevelChange(LevelStore levels)
         => Scroll is LevelScroll scroll ? [scroll.OutgoingSidebar, scroll.IncomingSidebar] : [current];
 
     // The players in their bubbles while the screen scrolls, or none.
-    internal SpriteModel? Sprites(EntityTable entities) => Scroll?.Sprites(entities) ?? Glide?.Sprites(entities);
+    internal SpriteModel? Sprites(EntityTable entities)
+        => Scroll?.Sprites(entities) ?? Glide?.Sprites(entities);
 
     // $0A6A: a cleared level scrolls on to the next.
     internal void ScrollTo(PlayfieldModel field, SidebarModel sidebar, int current, int to)

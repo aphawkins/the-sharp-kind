@@ -27,7 +27,8 @@ public sealed class WorldEffectsOracleTests
     private const int Clock = 0x2B;
     private const int Blow = 0xA77B;
 
-    public static TheoryData<int, ushort> Effects() => new()
+    public static TheoryData<int, ushort> Effects()
+        => new()
     {
         { 1, 0x348A },
         { 2, 0x3495 },
@@ -120,5 +121,6 @@ public sealed class WorldEffectsOracleTests
     private static LevelItems Items(EntityTable entities)
         => new(entities, new Scores(), new ItemEffects(new PlayerTable(), entities), new(new ScriptedRandomSource([])));
 
-    private static void SetColours(LevelFlow flow, byte first, byte second) => flow.Begin((first << 4) | second);
+    private static void SetColours(LevelFlow flow, byte first, byte second)
+        => flow.Begin((first << 4) | second);
 }

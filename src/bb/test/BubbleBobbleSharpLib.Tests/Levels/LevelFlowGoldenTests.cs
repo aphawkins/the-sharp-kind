@@ -38,7 +38,7 @@ public sealed class LevelFlowGoldenTests
     private const int Slots = 6;
     private const int Length = Enemies + (4 * Slots);
 
-    private static readonly SolidMap s_map = SolidMap.Build(
+    private static readonly SolidMap Map = SolidMap.Build(
         new Level { Number = 1, Bitmap = [.. Enumerable.Repeat(new string('.', 32), 23)] },
         []);
 
@@ -75,10 +75,10 @@ public sealed class LevelFlowGoldenTests
 
         for (int frame = 0; frame < frames; frame++)
         {
-            timer.Advance();
+            _ = timer.Advance();
         }
 
-        flow.Update();
+        _ = flow.Update();
 
         Assert.Equal(to[Freeze], flow.Freeze);
         Assert.Equal(to[BackgroundOne], flow.BackgroundOne);
@@ -117,7 +117,7 @@ public sealed class LevelFlowGoldenTests
         LevelFlow flow = new(new()) { Freeze = from[Freeze] };
         EnemyFrame frame = TestEnemies.Frame(entities, objects, random, new(), flow);
 
-        frame.Step(0, s_map);
+        frame.Step(0, Map);
 
         for (int slot = 0; slot < Slots; slot++)
         {
@@ -150,11 +150,13 @@ public sealed class LevelFlowGoldenTests
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Levels", "Captures", "freeze-level-1.txt");
 
-        return [.. File.ReadAllLines(path)
-            .Select(line =>
-            {
-                string[] parts = line.Split(' ');
-                return (Convert.FromHexString(parts[1]), Convert.FromHexString(parts[2]));
-            })];
+        return [
+            .. File.ReadAllLines(path)
+                .Select(line =>
+                {
+                    string[] parts = line.Split(' ');
+                    return (Convert.FromHexString(parts[1]), Convert.FromHexString(parts[2]));
+                }),
+        ];
     }
 }

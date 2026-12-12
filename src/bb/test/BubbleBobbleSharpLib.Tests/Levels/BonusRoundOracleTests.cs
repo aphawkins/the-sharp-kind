@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Bubbles;
 using BubbleBobbleSharpLib.Items;
 using BubbleBobbleSharpLib.Levels;
@@ -34,8 +35,8 @@ public sealed class BonusRoundOracleTests
     private const int SlotStart = 0x1CDB;
     private const int SlotEnd = 0x1D24;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Asset("zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Asset("zones.json"));
 
     [Theory]
     [InlineData(20)]
@@ -61,7 +62,7 @@ public sealed class BonusRoundOracleTests
         string expected = RamImage.Entities(capture.After);
         string actual = RamImage.Entities(entities);
 
-        Assert.True(expected == actual, RamImage.EntityDifference(expected, actual));
+        Assert.True(string.Equals(expected, actual, StringComparison.Ordinal), RamImage.EntityDifference(expected, actual));
         Assert.Equal(capture.After[Respawn], round.Respawn);
         Assert.Equal(capture.After[Release], round.Release);
         Assert.Equal(capture.After[Saved], saved[0]);
@@ -73,11 +74,11 @@ public sealed class BonusRoundOracleTests
     {
         Assert.SkipUnless(Rebb64Machine.Available, "rebb64-raw.prg is not available.");
 
-        SolidMap map = SolidMap.Build(s_levels.Level(1), s_zones.Zones(1));
+        SolidMap map = SolidMap.Build(Levels.Level(1), Zones.Zones(1));
         Rebb64Machine machine = new();
         machine.StartOnePlayer();
         machine.RunFrames(150);
-        Start(machine);
+        _ = Start(machine);
 
         Tally tally = new();
         byte[] sticks = [0xFF, 0xF7, 0xFF, 0xFB, 0xFE, 0xFF, 0xEF, 0xFF];
@@ -101,12 +102,19 @@ public sealed class BonusRoundOracleTests
                 m => Touch(m, slot, turn),
                 m => m.Cpu.X == slot && InRound(m, slot));
 
-            Compare(capture, slot, map, tally, $"turn {turn}, slot {slot}, joystick {machine.Joystick:X2}");
+            Compare(
+                capture,
+                slot,
+                map,
+                tally,
+                string.Create(CultureInfo.InvariantCulture, $"turn {turn}, slot {slot}, joystick {machine.Joystick:X2}"));
         }
 
         Assert.True(
             tally.Tumbles > 0 && tally.Waits > 0 && tally.Touches > 0 && tally.Players > 0,
-            $"{tally.Tumbles} tumbles, {tally.Waits} waits, {tally.Touches} touches, {tally.Players} player turns");
+            string.Create(
+                CultureInfo.InvariantCulture,
+                $"{tally.Tumbles} tumbles, {tally.Waits} waits, {tally.Touches} touches, {tally.Players} player turns"));
     }
 
     // A slot's turn in the round: an enemy tumbling or waiting, or a player in state $18.
@@ -148,7 +156,7 @@ public sealed class BonusRoundOracleTests
         string expected = RamImage.Entities(capture.After);
         string actual = RamImage.Entities(entities);
 
-        Assert.True(expected == actual, $"{context}: {RamImage.EntityDifference(expected, actual)}");
+        Assert.True(string.Equals(expected, actual, StringComparison.Ordinal), $"{context}: {RamImage.EntityDifference(expected, actual)}");
     }
 
     // The effect ends in `jsr $05AD`, which starts the song and waits on the IRQ that a call with interrupts off never gets:
@@ -193,13 +201,14 @@ public sealed class BonusRoundOracleTests
             water);
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 
     private sealed class Tally
     {

@@ -12,18 +12,20 @@ public sealed class EnigmaRotors : IEnigmaRotors
     /// <summary>
     /// Initializes a new instance of the <see cref="EnigmaRotors"/> class.
     /// </summary>
-    public EnigmaRotors() => _rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>
+    public EnigmaRotors()
+        => _rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>
         {
-            { EnigmaRotorPosition.Fastest, new EnigmaRotor() { RotorNumber = EnigmaRotorNumber.I } },
-            { EnigmaRotorPosition.Second, new EnigmaRotor() { RotorNumber = EnigmaRotorNumber.II } },
-            { EnigmaRotorPosition.Third, new EnigmaRotor() { RotorNumber = EnigmaRotorNumber.III } },
+            { EnigmaRotorPosition.Fastest, new EnigmaRotor { RotorNumber = EnigmaRotorNumber.I } },
+            { EnigmaRotorPosition.Second, new EnigmaRotor { RotorNumber = EnigmaRotorNumber.II } },
+            { EnigmaRotorPosition.Third, new EnigmaRotor { RotorNumber = EnigmaRotorNumber.III } },
         };
 
     /// <summary>
     /// Initializes a new instance of the <see cref="EnigmaRotors"/> class.
     /// </summary>
     /// <param name="rotors">The rotors.</param>
-    public EnigmaRotors(IReadOnlyDictionary<EnigmaRotorPosition, IEnigmaRotor> rotors) => Rotors = rotors;
+    public EnigmaRotors(IReadOnlyDictionary<EnigmaRotorPosition, IEnigmaRotor> rotors)
+        => Rotors = rotors;
 
     /// <summary>
     /// Gets the rotor positions.
@@ -55,7 +57,8 @@ public sealed class EnigmaRotors : IEnigmaRotors
     /// <inheritdoc />
     public IReadOnlyDictionary<EnigmaRotorPosition, IEnigmaRotor> Rotors
     {
-        get => _rotors;
+        get
+            => _rotors;
 
         init
         {
@@ -73,7 +76,8 @@ public sealed class EnigmaRotors : IEnigmaRotors
     }
 
     /// <inheritdoc />
-    public IEnigmaRotor this[EnigmaRotorPosition position] => _rotors[position];
+    public IEnigmaRotor this[EnigmaRotorPosition position]
+        => _rotors[position];
 
     /// <inheritdoc />
     /// <remarks>
@@ -103,6 +107,6 @@ public sealed class EnigmaRotors : IEnigmaRotors
         => _rotors[position].Notches.Contains(_rotors[position].CurrentSetting, StringComparison.Ordinal);
 
     private void Advance(EnigmaRotorPosition position)
-        => _rotors[position].CurrentSetting
-            = (char)(((_rotors[position].CurrentSetting + 1 - 'A') % 26) + 'A');
+        => _rotors[position].CurrentSetting =
+            (char)(((_rotors[position].CurrentSetting + 1 - 'A') % 26) + 'A');
 }

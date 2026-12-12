@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using SharpKind.Audio.Sid;
 
 namespace SharpKind.Audio.Tests;
@@ -45,10 +46,12 @@ public sealed class SidEffectFileTests
     [InlineData(1, -129, "FrequencyChange")]
     public void AValueOutOfRangeThrowsSharpKindException(int priority, int frequencyChange, string expected)
     {
-        string json = /*lang=json,strict*/ $$"""
+        string json = /*lang=json,strict*/ string.Create(
+            CultureInfo.InvariantCulture,
+            $$"""
             { "Effects": { "x": { "Priority": {{priority}}, "Frames": 5, "Frequency": 240, "Control": 17, "AttackDecay": 0,
               "SustainRelease": 240, "FrequencyChange": {{frequencyChange}}, "VolumeMask": 255 } }, "Sounds": {} }
-            """;
+            """);
 
         SharpKindException exception = Assert.Throws<SharpKindException>(() => SidEffectFile.Parse(json, "bad"));
 

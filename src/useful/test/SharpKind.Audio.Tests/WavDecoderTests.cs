@@ -9,7 +9,8 @@ public sealed class WavDecoderTests : IDisposable
 {
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "WavDecoderTests_" + Guid.NewGuid().ToString("N"));
 
-    public WavDecoderTests() => Directory.CreateDirectory(_directory);
+    public WavDecoderTests()
+        => Directory.CreateDirectory(_directory);
 
     [Fact]
     public void MonoPcm16DecodesToStereoWithLeftEqualToRight()

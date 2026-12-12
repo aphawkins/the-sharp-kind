@@ -16,7 +16,8 @@ namespace EliteSharp.Missions.TestPlugin;
 public sealed class ErrandMission : IMission
 {
     /// <inheritdoc/>
-    public string Name => "Errand";
+    public string Name
+        => "Errand";
 
     /// <inheritdoc/>
     public MissionStages Stages { get; } = new(["NotStarted", "Briefed", "Done"]);

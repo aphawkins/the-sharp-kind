@@ -26,7 +26,7 @@ public class SinghCipherChallengeTests
 
         const string plaintext = SinghPlaintexts.Stage1;
 
-        IMonoAlphabeticSettings settings = new MonoAlphabeticSettings() { Substitutions = SinghKeys.Stage1Substitutions };
+        IMonoAlphabeticSettings settings = new MonoAlphabeticSettings { Substitutions = SinghKeys.Stage1Substitutions };
         MonoAlphabetic cipher = new(settings);
         System.Diagnostics.Debug.WriteLine(cipher.Decrypt(ciphertext));
         Assert.Equal(plaintext, cipher.Decrypt(ciphertext));
@@ -40,7 +40,7 @@ public class SinghCipherChallengeTests
         const string plaintext = SinghPlaintexts.Stage2;
 
         Caesar cipher = new(
-            new CaesarSettings()
+            new CaesarSettings
             {
                 RightShift = SinghKeys.Stage2Shift,
             });
@@ -68,7 +68,7 @@ public class SinghCipherChallengeTests
         const string plaintext = SinghPlaintexts.Stage4;
 
         Vigenere cipher = new(
-            new VigenereSettings()
+            new VigenereSettings
             {
                 Keyword = SinghKeys.Stage4Keyword,
             });
@@ -94,7 +94,7 @@ public class SinghCipherChallengeTests
         // Singh's message runs on without spaces, with Q padding the end.
         const string plaintext = SinghPlaintexts.Stage6;
 
-        Playfair cipher = new(new PlayfairSettings() { Keyword = SinghKeys.Stage6Keyword });
+        Playfair cipher = new(new PlayfairSettings { Keyword = SinghKeys.Stage6Keyword });
         Assert.Equal(plaintext, cipher.Decrypt(ciphertext));
         Assert.Equal(ciphertext, cipher.Encrypt(plaintext));
     }

@@ -128,14 +128,16 @@ public sealed class LevelHurryGoldenTests
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Levels", "Captures", "hurry-level-1.txt");
 
-        return [.. File.ReadAllLines(path)
-            .Select(line =>
-            {
-                string[] parts = line.Split(' ');
-                return (
-                    Convert.FromHexString(parts[1]),
-                    Convert.FromHexString(parts[2]),
-                    parts.Length > 3 ? Convert.FromHexString(parts[3]) : []);
-            })];
+        return [
+            .. File.ReadAllLines(path)
+                .Select(line =>
+                {
+                    string[] parts = line.Split(' ');
+                    return (
+                        Convert.FromHexString(parts[1]),
+                        Convert.FromHexString(parts[2]),
+                        parts.Length > 3 ? Convert.FromHexString(parts[3]) : []);
+                }),
+        ];
     }
 }

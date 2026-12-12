@@ -38,7 +38,7 @@ internal static class RenditionLoader
     /// public class implementing <see cref="IRendition"/> with a constructor
     /// taking no arguments, and says nothing about MEF.
     /// </summary>
-    private static readonly ConventionBuilder s_conventions = BuildConventions();
+    private static readonly ConventionBuilder Conventions = BuildConventions();
 
     /// <summary>
     /// Loads the rendition for one name.
@@ -82,7 +82,7 @@ internal static class RenditionLoader
         if (assemblies.Count > 0)
         {
             using CompositionHost host = new ContainerConfiguration()
-                .WithAssemblies(assemblies, s_conventions)
+                .WithAssemblies(assemblies, Conventions)
                 .CreateContainer();
 
             renditions = [.. host.GetExports<IRendition>()];
@@ -104,7 +104,7 @@ internal static class RenditionLoader
     private static ConventionBuilder BuildConventions()
     {
         ConventionBuilder conventions = new();
-        conventions.ForTypesDerivedFrom<IRendition>().Export<IRendition>();
+        _ = conventions.ForTypesDerivedFrom<IRendition>().Export<IRendition>();
 
         return conventions;
     }

@@ -20,12 +20,14 @@ public sealed class TextSetting(string text = "") : ISetting
     /// Gets the text, which for a setting that is only text is also what it
     /// is called: there is no caption separate from the value.
     /// </summary>
-    public string Name => Value;
+    public string Name
+        => Value;
 
     /// <summary>
     /// Gets the values this setting can take, of which there are none.
     /// </summary>
-    public IReadOnlyList<string> Values => [];
+    public IReadOnlyList<string> Values
+        => [];
 
     /// <summary>
     /// Gets or sets which value is current, of which there are none.

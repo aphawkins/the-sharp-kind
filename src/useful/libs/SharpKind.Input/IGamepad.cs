@@ -12,7 +12,7 @@ public interface IGamepad
 {
     /// <summary>
     /// Gets a value indicating whether any device is currently attached.
-    /// Nothing is pressed and every axis reads 0 while this is <c>false</c>,
+    /// Nothing is pressed and every axis reads 0 while this is <see langword="false"/>,
     /// so callers only need this to decide whether to show gamepad hints.
     /// </summary>
     public bool IsConnected { get; }
@@ -89,7 +89,7 @@ public interface IGamepad
     /// Per axis rather than per device, because one stick is routinely both:
     /// a SideWinder's twist is analog while its hat - which this port feeds
     /// into the same axes as the stick - reports nothing but -1, 0 and +1.
-    /// It answers <c>false</c> until the axis has actually moved, so a
+    /// It answers <see langword="false"/> until the axis has actually moved, so a
     /// caller gets the digital answer for an axis nothing has touched yet,
     /// and it never reverts: an intermediate reading is proof that stands,
     /// where a run of extremes is only the stick being at an end.

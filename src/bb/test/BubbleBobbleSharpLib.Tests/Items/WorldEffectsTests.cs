@@ -143,7 +143,7 @@ public sealed class WorldEffectsTests
             }
         }
 
-        hold.Finish(0);
+        _ = hold.Finish(0);
 
         Assert.Equal(50, frames);
         Assert.Equal(ScreenWipe.Rows, rig.World.Wipe.Wiped);

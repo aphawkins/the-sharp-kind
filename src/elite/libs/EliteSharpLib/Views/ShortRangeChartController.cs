@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharp.Abstractions.Views;
 using EliteSharpLib.Controls;
@@ -69,18 +70,21 @@ internal sealed class ShortRangeChartController : IScreenController
     }
 
     // Exposed for tests: the cross-hair's screen position.
-    internal Vector2 Cross => _cross;
+    internal Vector2 Cross
+        => _cross;
 
     // The bounds the cross-hair may be moved within, derived from the tier's
     // scale so one controller serves both: the 16-bit chart's clamps are the
     // 8-bit ones doubled.
-    private (float MinX, float MaxX, float MinY, float MaxY) CrossBounds => (
-        1,
-        _draw.Layout.ViewportRight - 1,
-        (18 * _draw.Layout.DesignScale) + 1,
-        _draw.Layout.ViewportHeight - ((16 * _draw.Layout.DesignScale) + 1));
+    private (float MinX, float MaxX, float MinY, float MaxY) CrossBounds
+        => (
+            1,
+            _draw.Layout.ViewportRight - 1,
+            (18 * _draw.Layout.DesignScale) + 1,
+            _draw.Layout.ViewportHeight - ((16 * _draw.Layout.DesignScale) + 1));
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
@@ -264,15 +268,15 @@ internal sealed class ShortRangeChartController : IScreenController
         return (
             _gameState.PlanetName,
             _gameState.DistanceToPlanet > 0
-                ? $"Distance: {_gameState.DistanceToPlanet:N1} Light Years"
+                ? string.Create(CultureInfo.InvariantCulture, $"Distance: {_gameState.DistanceToPlanet:N1} Light Years")
                 : string.Empty);
     }
 
     // Typing a planet name into the find prompt.
     private void HandleFindInput()
     {
-        if (_keyboard.IsPressed(ConsoleKey.Backspace) &&
-            !string.IsNullOrEmpty(_findName))
+        if (_keyboard.IsPressed(ConsoleKey.Backspace)
+            && !string.IsNullOrEmpty(_findName))
         {
             _findName = _findName[..^1];
         }
@@ -314,9 +318,10 @@ internal sealed class ShortRangeChartController : IScreenController
         CrossFromHyperspacePlanet();
     }
 
-    private void CrossFromHyperspacePlanet() => _cross = new(
-        ((_gameState.HyperspacePlanet.D - _gameState.DockedPlanet.D) * 4 * _draw.Layout.DesignScale) + _draw.Layout.ViewportCentre.X,
-        ((_gameState.HyperspacePlanet.B - _gameState.DockedPlanet.B) * 2 * _draw.Layout.DesignScale) + _draw.Layout.ViewportCentre.Y);
+    private void CrossFromHyperspacePlanet()
+        => _cross = new(
+            ((_gameState.HyperspacePlanet.D - _gameState.DockedPlanet.D) * 4 * _draw.Layout.DesignScale) + _draw.Layout.ViewportCentre.X,
+            ((_gameState.HyperspacePlanet.B - _gameState.DockedPlanet.B) * 2 * _draw.Layout.DesignScale) + _draw.Layout.ViewportCentre.Y);
 
     /// <summary>
     /// Move the planet chart cross hairs one tick's worth in the given direction.

@@ -14,7 +14,7 @@ namespace EliteSharpLib.Tests.Renditions;
 
 public class BaseView8BitTests
 {
-    private static readonly Palette s_palette = new(new Dictionary<string, FastColor>(StringComparer.Ordinal)
+    private static readonly Palette Palette = new(new Dictionary<string, FastColor>(StringComparer.Ordinal)
     {
         ["White"] = new(0xFFFFFFFFu),
         ["Yellow"] = new(0xFFFFFF00u),
@@ -26,9 +26,9 @@ public class BaseView8BitTests
     {
         RecordingGraphics graphics = new(320, 256);
         Mock<IViewSurface> surface = new();
-        surface.SetupGet(x => x.Graphics).Returns(graphics);
-        surface.SetupGet(x => x.Layout).Returns(new ViewLayout(320, 256, 0, 1));
-        surface.SetupGet(x => x.Palette).Returns(s_palette);
+        _ = surface.SetupGet(x => x.Graphics).Returns(graphics);
+        _ = surface.SetupGet(x => x.Layout).Returns(new ViewLayout(320, 256, 0, 1));
+        _ = surface.SetupGet(x => x.Palette).Returns(Palette);
         BaseView8Bit baseView = new(surface.Object);
 
         baseView.DrawHyperspaceCountdown(15);

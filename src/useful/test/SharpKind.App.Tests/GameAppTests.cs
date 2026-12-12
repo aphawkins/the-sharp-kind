@@ -10,10 +10,10 @@ namespace SharpKind.App.Tests;
 /// <summary>
 /// How a game exits when it cannot start. The case that matters is the
 /// composition: it used to sit outside the try/catch, so a missing rendition or
-/// asset unwound through <c>Main</c> as a raw stack trace and, from a shortcut,
+/// asset unwound through <c language="csharp">Main</c> as a raw stack trace and, from a shortcut,
 /// as a window that never appeared.
 /// <para>
-/// <c>Run</c> writes a real log file under the user data directory, because
+/// <c language="csharp">Run</c> writes a real log file under the user data directory, because
 /// that path is resolved rather than injected. The tests use a log name of
 /// their own and delete it afterwards.
 /// </para>
@@ -91,7 +91,7 @@ public sealed class GameAppTests : IDisposable
         => (_, _, _) =>
         {
             ServiceCollection services = new();
-            services.AddSingleton(game);
+            _ = services.AddSingleton(game);
             return services;
         };
 
@@ -113,6 +113,7 @@ public sealed class GameAppTests : IDisposable
 
     private sealed class ThrowingGame : IGameApp
     {
-        public void Run() => throw new InvalidOperationException("the wheels came off");
+        public void Run()
+            => throw new InvalidOperationException("the wheels came off");
     }
 }

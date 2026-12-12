@@ -1,7 +1,8 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Text.Json;
 using EliteSharp.Abstractions.Trading;
 
@@ -9,7 +10,7 @@ namespace EliteSharp.Goods.Classic;
 
 /// <summary>
 /// The seventeen goods the original traded in, read from the
-/// <c>goods.json</c> that ships beside this assembly. Everything the game used
+/// <c language="text">goods.json</c> that ships beside this assembly. Everything the game used
 /// to hold about them in four different places - the market table, the starting
 /// station's shelf, which of them the police care about, and which a canister
 /// can contain - is that one file now.
@@ -33,8 +34,10 @@ public sealed class ClassicGoodsSet : IGoodsSet
     /// </summary>
     internal const string FileName = "goods.json";
 
-    private static readonly JsonSerializerOptions s_options = new()
+    private static readonly JsonSerializerOptions Options = new()
     {
+        RespectNullableAnnotations = false,
+        RespectRequiredConstructorParameters = false,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         PropertyNameCaseInsensitive = true,
         AllowTrailingCommas = true,
@@ -72,7 +75,8 @@ public sealed class ClassicGoodsSet : IGoodsSet
     }
 
     /// <inheritdoc/>
-    public string Name => _file.Name;
+    public string Name
+        => _file.Name;
 
     /// <inheritdoc/>
     public IReadOnlyList<Good> Goods { get; }
@@ -92,7 +96,7 @@ public sealed class ClassicGoodsSet : IGoodsSet
         try
         {
             using FileStream stream = File.OpenRead(path);
-            file = JsonSerializer.Deserialize<GoodsFile>(stream, s_options);
+            file = JsonSerializer.Deserialize<GoodsFile>(stream, Options);
         }
         catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
         {
@@ -122,7 +126,10 @@ public sealed class ClassicGoodsSet : IGoodsSet
     {
         if (string.IsNullOrWhiteSpace(entry.Id))
         {
-            throw new InvalidOperationException($"The goods file '{path}' has a good with no id at position {index}.");
+            throw new InvalidOperationException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"The goods file '{path}' has a good with no id at position {index}."));
         }
 
         if (string.IsNullOrWhiteSpace(entry.Name))
@@ -136,19 +143,20 @@ public sealed class ClassicGoodsSet : IGoodsSet
         }
     }
 
-    private static Good ToGood(GoodsEntry entry) => new(
-        entry.Id,
-        entry.Name,
-        entry.BasePrice,
-        entry.EconomyAdjust,
-        entry.BaseQuantity,
-        entry.Mask,
-        entry.Units,
-        entry.FillsHold,
-        entry.OpeningStationStock,
-        entry.IsSoldByStations,
-        entry.ContrabandWeight,
-        entry.IsDroppedByShips);
+    private static Good ToGood(GoodsEntry entry)
+        => new(
+            entry.Id,
+            entry.Name,
+            entry.BasePrice,
+            entry.EconomyAdjust,
+            entry.BaseQuantity,
+            entry.Mask,
+            entry.Units,
+            entry.FillsHold,
+            entry.OpeningStationStock,
+            entry.IsSoldByStations,
+            entry.ContrabandWeight,
+            entry.IsDroppedByShips);
 
     /// <summary>
     /// The file's shape. Separate from <see cref="Good"/> so the published

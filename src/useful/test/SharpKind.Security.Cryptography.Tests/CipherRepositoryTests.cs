@@ -12,7 +12,7 @@ public class CipherRepositoryTests
     public CipherRepositoryTests()
     {
         _moqCipher = new Mock<ICipher>();
-        _moqCipher.Setup(x => x.CipherName).Returns("MoqCipherName");
+        _ = _moqCipher.Setup(x => x.CipherName).Returns("MoqCipherName");
     }
 
     [Fact]
@@ -55,7 +55,7 @@ public class CipherRepositoryTests
     {
         CipherRepository repository = new();
         repository.Create(_moqCipher.Object);
-        repository.SetCurrentItem(x => x.CipherName == "MoqCipherName");
+        repository.SetCurrentItem(x => string.Equals(x.CipherName, "MoqCipherName", StringComparison.Ordinal));
         Assert.Equal(repository.CurrentItem, _moqCipher.Object);
     }
 
@@ -64,10 +64,10 @@ public class CipherRepositoryTests
     {
         CipherRepository repository = new();
         repository.Create(_moqCipher.Object);
-        repository.SetCurrentItem(x => x.CipherName == "MoqCipherName");
+        repository.SetCurrentItem(x => string.Equals(x.CipherName, "MoqCipherName", StringComparison.Ordinal));
 
         // No match leaves the current item alone rather than throwing.
-        repository.SetCurrentItem(x => x.CipherName == "NoSuchCipher");
+        repository.SetCurrentItem(x => string.Equals(x.CipherName, "NoSuchCipher", StringComparison.Ordinal));
         Assert.Equal(repository.CurrentItem, _moqCipher.Object);
     }
 
@@ -75,7 +75,7 @@ public class CipherRepositoryTests
     public void RepositorySetCurrentItemEmpty()
     {
         CipherRepository repository = new();
-        repository.SetCurrentItem(x => x.CipherName == "NoSuchCipher");
+        repository.SetCurrentItem(x => string.Equals(x.CipherName, "NoSuchCipher", StringComparison.Ordinal));
         Assert.Null(repository.CurrentItem);
     }
 }

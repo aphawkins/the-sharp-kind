@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharp.Renditions.SixteenBit;
 using EliteSharpLib.Conflict;
@@ -97,7 +98,7 @@ public class SpaceTests
         // A fake states its own traits: a ship built from the table gets
         // them from its row, and mass-locking is one of them.
         IShip trader = new FakeShip(draw) { Id = "CobraMk3", Traits = ShipTraits.MassLocks };
-        universe.AddNewShip(trader, new(5000, 0, 5000, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(trader, new(5000, 0, 5000, 0), Matrix4x4.Identity, 0, 0);
 
         space.JumpWarp();
 
@@ -248,7 +249,7 @@ public class SpaceTests
         Space space = CreateSpace(
             out GameState gameState, out Universe universe, out _, out _, out _, out FakeEliteDraw draw, out _, out _);
         IShip station = new FakeShip(draw) { Id = "Coriolis", Flags = ShipProperties.Station };
-        universe.AddNewShip(station, Vector4.Zero, Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(station, Vector4.Zero, Matrix4x4.Identity, 0, 0);
 
         space.EngageDockingComputer();
 
@@ -295,12 +296,14 @@ public class SpaceTests
         Space space = CreateSpace(
             out _, out Universe universe, out PlayerShip ship, out _, out _, out FakeEliteDraw draw, out _, out _);
         IShip planet = new FakeShip(draw) { Id = ObjectIds.Planet };
-        universe.AddNewShip(planet, new(0, 0, 30000, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(planet, new(0, 0, 30000, 0), Matrix4x4.Identity, 0, 0);
 
         space.UpdateAltitude();
 
         float expected = MathF.Sqrt((30000f / 256 * (30000f / 256)) - 9472) * PlayerShip.AltitudeStep;
-        Assert.True(MathF.Abs(expected - ship.Altitude) < 0.0001f, $"Expected altitude near {expected}, got {ship.Altitude}.");
+        Assert.True(
+            MathF.Abs(expected - ship.Altitude) < 0.0001f,
+            string.Create(CultureInfo.InvariantCulture, $"Expected altitude near {expected}, got {ship.Altitude}."));
     }
 
     [Fact]
@@ -312,7 +315,7 @@ public class SpaceTests
             out GameState gameState, out Universe universe, out _, out _, out _, out FakeEliteDraw draw, out _, out _);
         gameState.DetonateBomb = true;
         FakeShip constrictor = new(draw) { Id = ObjectIds.Constrictor };
-        universe.AddNewShip(constrictor, new(0, 0, 500, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(constrictor, new(0, 0, 500, 0), Matrix4x4.Identity, 0, 0);
 
         space.MoveUniverse(1);
 
@@ -328,9 +331,9 @@ public class SpaceTests
         ship.Roll = 30;
         ship.Pitch = 20;
         FakeShip sun = new(draw) { Id = ObjectIds.Sun, Rotmat = Matrix4x4.Identity };
-        universe.AddNewShip(sun, new(0, 0, 500, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(sun, new(0, 0, 500, 0), Matrix4x4.Identity, 0, 0);
         FakeShip planet = new(draw) { Id = ObjectIds.Planet, Rotmat = Matrix4x4.Identity };
-        universe.AddNewShip(planet, new(1000, 0, 500, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(planet, new(1000, 0, 500, 0), Matrix4x4.Identity, 0, 0);
 
         space.MoveUniverse(1);
 
@@ -344,7 +347,7 @@ public class SpaceTests
         Space space = CreateSpace(
             out GameState gameState, out Universe universe, out PlayerShip ship, out _, out _, out FakeEliteDraw draw, out _, out _);
         IShip planet = new FakeShip(draw) { Id = ObjectIds.Planet };
-        universe.AddNewShip(planet, new(0, 0, 100, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(planet, new(0, 0, 100, 0), Matrix4x4.Identity, 0, 0);
 
         space.UpdateAltitude();
 
@@ -369,7 +372,7 @@ public class SpaceTests
         Space space = CreateSpace(
             out _, out Universe universe, out PlayerShip ship, out _, out _, out FakeEliteDraw draw, out _, out _);
         IShip station = new FakeShip(draw) { Id = "Coriolis", Flags = ShipProperties.Station };
-        universe.AddNewShip(station, Vector4.Zero, Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(station, Vector4.Zero, Matrix4x4.Identity, 0, 0);
 
         space.UpdateCabinTemp();
 
@@ -383,7 +386,7 @@ public class SpaceTests
         Space space = CreateSpace(
             out _, out Universe universe, out PlayerShip ship, out _, out _, out FakeEliteDraw draw, out _, out _);
         IShip sun = new FakeShip(draw) { Id = ObjectIds.Sun };
-        universe.AddNewShip(sun, new(0, 0, 64000, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(sun, new(0, 0, 64000, 0), Matrix4x4.Identity, 0, 0);
 
         space.UpdateCabinTemp();
 
@@ -398,7 +401,7 @@ public class SpaceTests
         Space space = CreateSpace(
             out GameState gameState, out Universe universe, out PlayerShip ship, out _, out _, out FakeEliteDraw draw, out _, out _);
         IShip sun = new FakeShip(draw) { Id = ObjectIds.Sun };
-        universe.AddNewShip(sun, new(0, 0, 28672, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(sun, new(0, 0, 28672, 0), Matrix4x4.Identity, 0, 0);
         ship.HasFuelScoop = true;
         ship.Speed = 10;
         ship.Fuel = 0;
@@ -416,7 +419,7 @@ public class SpaceTests
         Space space = CreateSpace(
             out _, out Universe universe, out PlayerShip ship, out _, out _, out FakeEliteDraw draw, out _, out _);
         IShip sun = new FakeShip(draw) { Id = ObjectIds.Sun };
-        universe.AddNewShip(sun, new(0, 0, 28672, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(sun, new(0, 0, 28672, 0), Matrix4x4.Identity, 0, 0);
         ship.HasFuelScoop = false;
         ship.Fuel = 0;
 
@@ -432,7 +435,7 @@ public class SpaceTests
         Space space = CreateSpace(
             out GameState gameState, out Universe universe, out PlayerShip ship, out _, out _, out FakeEliteDraw draw, out _, out _);
         IShip sun = new FakeShip(draw) { Id = ObjectIds.Sun };
-        universe.AddNewShip(sun, new(0, 0, 256, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(sun, new(0, 0, 256, 0), Matrix4x4.Identity, 0, 0);
 
         space.UpdateCabinTemp();
 
@@ -446,7 +449,7 @@ public class SpaceTests
         Space space = CreateSpace(
             out GameState gameState, out Universe universe, out _, out _, out _, out FakeEliteDraw draw, out _, out _);
         FakeShip oldPlanet = new(draw) { Id = ObjectIds.Planet };
-        universe.AddNewShip(oldPlanet, new(0, 0, 65536, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(oldPlanet, new(0, 0, 65536, 0), Matrix4x4.Identity, 0, 0);
         gameState.Config.Engine.Graphics.FillMode = FillMode.Wireframe;
 
         space.RefreshPlanetStyle();
@@ -459,7 +462,7 @@ public class SpaceTests
         Assert.Equal(oldPlanet.Rotmat, universe.Planet.Rotmat);
 
         // The replacement is a swap, not an addition.
-        Assert.Single(universe.GetAllObjects());
+        _ = Assert.Single(universe.GetAllObjects());
     }
 
     [Fact]
@@ -479,16 +482,16 @@ public class SpaceTests
         Space space = CreateSpace(
             out GameState gameState, out Universe universe, out _, out _, out _, out FakeEliteDraw draw, out _, out _);
         FakeShip oldSun = new(draw) { Id = ObjectIds.Sun };
-        universe.AddNewShip(oldSun, new(0, 0, 64000, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(oldSun, new(0, 0, 64000, 0), Matrix4x4.Identity, 0, 0);
         gameState.Config.Game.SunStyle = SunType.Solid;
 
         space.RefreshSunStyle();
 
         // One Sun class now: which style it is lives in its renderer, and what
         // each style draws is covered by the renderer tests.
-        Assert.IsType<Sun>(universe.StationOrSun);
+        _ = Assert.IsType<Sun>(universe.StationOrSun);
         Assert.Equal(oldSun.Location, universe.StationOrSun.Location);
-        Assert.Single(universe.GetAllObjects());
+        _ = Assert.Single(universe.GetAllObjects());
     }
 
     [Fact]
@@ -497,13 +500,13 @@ public class SpaceTests
         Space space = CreateSpace(
             out GameState gameState, out Universe universe, out _, out _, out _, out FakeEliteDraw draw, out _, out _);
         FakeShip oldSun = new(draw) { Id = ObjectIds.Sun };
-        universe.AddNewShip(oldSun, new(0, 0, 64000, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(oldSun, new(0, 0, 64000, 0), Matrix4x4.Identity, 0, 0);
         gameState.Config.Engine.Graphics.FillMode = FillMode.Wireframe;
         gameState.Config.Game.SunStyle = SunType.Gradient;
 
         space.RefreshSunStyle();
 
-        Assert.IsType<Sun>(universe.StationOrSun);
+        _ = Assert.IsType<Sun>(universe.StationOrSun);
     }
 
     [Fact]
@@ -512,7 +515,7 @@ public class SpaceTests
         Space space = CreateSpace(
             out GameState gameState, out Universe universe, out _, out _, out _, out FakeEliteDraw draw, out _, out _);
         FakeShip oldPlanet = new(draw) { Id = ObjectIds.Planet };
-        universe.AddNewShip(oldPlanet, new(0, 0, 65536, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(oldPlanet, new(0, 0, 65536, 0), Matrix4x4.Identity, 0, 0);
         gameState.Config.Engine.Graphics.FillMode = FillMode.Wireframe;
         gameState.Config.Game.PlanetStyle = PlanetType.Fractal;
 
@@ -530,7 +533,7 @@ public class SpaceTests
         Space space = CreateSpace(
             out _, out Universe universe, out _, out _, out _, out FakeEliteDraw draw, out _, out _);
         IShip station = new FakeShip(draw) { Id = "Coriolis", Flags = ShipProperties.Station };
-        universe.AddNewShip(station, Vector4.Zero, Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(station, Vector4.Zero, Matrix4x4.Identity, 0, 0);
 
         space.RefreshSunStyle();
 
@@ -590,10 +593,10 @@ public class SpaceTests
     private static void AddFarPlanetAndStation(Universe universe, FakeEliteDraw draw)
     {
         IShip planet = new FakeShip(draw) { Id = ObjectIds.Planet };
-        universe.AddNewShip(planet, new(100000, 0, 0, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(planet, new(100000, 0, 0, 0), Matrix4x4.Identity, 0, 0);
 
         IShip station = new FakeShip(draw) { Id = ObjectIds.Sun };
-        universe.AddNewShip(station, new(0, 150000, 0, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(station, new(0, 150000, 0, 0), Matrix4x4.Identity, 0, 0);
     }
 
     private static Space CreateSpace(
@@ -618,7 +621,7 @@ public class SpaceTests
         rng = new(randomSource);
         FakeShipFactory shipFactory = new(draw);
         universe = new(shipFactory, rng);
-        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(), new());
+        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(StringComparer.Ordinal), new());
         Pilot pilot = new(draw, audio, universe, ship, gameState);
         MissionRunner missions = TestMissions.Runner(gameState, ship, trade);
 

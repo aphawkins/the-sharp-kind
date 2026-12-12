@@ -11,13 +11,17 @@ public sealed class RandomSource(Random random) : IRandomSource
 {
     private readonly Random _random = random;
 
-    public int NextInt() => _random.Next();
+    public int NextInt()
+        => _random.Next();
 
-    public int Random(int toExclusive) => Random(0, toExclusive);
+    public int Random(int toExclusive)
+        => Random(0, toExclusive);
 
-    public int Random(int fromInclusive, int toExclusive) => _random.Next(fromInclusive, toExclusive);
+    public int Random(int fromInclusive, int toExclusive)
+        => _random.Next(fromInclusive, toExclusive);
 
-    public bool TrueOrFalse() => Random(0, 2) != 0;
+    public bool TrueOrFalse()
+        => Random(0, 2) != 0;
 
     public int GaussianRandom(int min, int max)
     {

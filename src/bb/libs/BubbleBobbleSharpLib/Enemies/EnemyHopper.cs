@@ -51,13 +51,13 @@ internal sealed class EnemyHopper
 
     private const byte FacingBit = 0x04;
 
-    private static readonly byte[] s_jump =
+    private static readonly byte[] Jump =
     [
         0x00, 0x01, 0x01, 0x01, 0x02, 0x02, 0x02, 0x03,
         0x03, 0x03, 0x03, 0x04, 0x04, 0x04, 0x04, 0x04,
     ];
 
-    private static readonly byte[] s_leap =
+    private static readonly byte[] Leap =
     [
         0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
         0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
@@ -165,7 +165,7 @@ internal sealed class EnemyHopper
             return;
         }
 
-        _entities.Slot(slot).Y = unchecked((byte)(_entities.Slot(slot).Y - s_jump[rise]));
+        _entities.Slot(slot).Y = unchecked((byte)(_entities.Slot(slot).Y - Jump[rise]));
         EntityAnimation.Toggle(_entities, slot);
     }
 
@@ -186,7 +186,7 @@ internal sealed class EnemyHopper
 
         _entities.Slot(slot).FallCounter++;
 
-        byte y = unchecked((byte)(_entities.Slot(slot).Y + (Leaping(slot) ? s_leap[fall] : s_jump[fall])));
+        byte y = unchecked((byte)(_entities.Slot(slot).Y + (Leaping(slot) ? Leap[fall] : Jump[fall])));
         _entities.Slot(slot).Y = y;
 
         if (y < LandCheckFloor
@@ -268,5 +268,6 @@ internal sealed class EnemyHopper
         }
     }
 
-    private bool Leaping(int slot) => (_entities.Slot(slot).LeftFlag | _entities.Slot(slot).RightFlag) != 0;
+    private bool Leaping(int slot)
+        => (_entities.Slot(slot).LeftFlag | _entities.Slot(slot).RightFlag) != 0;
 }

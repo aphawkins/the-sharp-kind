@@ -40,7 +40,8 @@ internal sealed class MissionRunner
     /// <summary>
     /// Gets every mission, in the order they are asked.
     /// </summary>
-    internal IEnumerable<IMission> All => _registry.All;
+    internal IEnumerable<IMission> All
+        => _registry.All;
 
     /// <summary>
     /// Asks a mission whether it wants to move, without applying anything.

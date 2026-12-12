@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using SharpKind.Emulation.Cpu;
 
 namespace SharpKind.Emulation.Sid;
@@ -36,7 +37,8 @@ public sealed class SidMachine
     public Cpu6502 Cpu { get; }
 
     /// <summary>Gets a value indicating whether a tune is being played.</summary>
-    public bool IsPlaying => _tune is not null;
+    public bool IsPlaying
+        => _tune is not null;
 
     /// <summary>Gets or sets a routine run at the start of each frame when no tune is playing.</summary>
     public Action? IdleFrame { get; set; }
@@ -51,7 +53,7 @@ public sealed class SidMachine
 
         if (song < 1 || song > tune.Songs)
         {
-            throw new SharpKindException($"Song {song} is not in a tune of {tune.Songs}.");
+            throw new SharpKindException(string.Create(CultureInfo.InvariantCulture, $"Song {song} is not in a tune of {tune.Songs}."));
         }
 
         for (int register = 0; register < VolumeRegister; register++)
@@ -64,7 +66,7 @@ public sealed class SidMachine
 
         Bus.Clear();
         Bus.Load(tune.LoadAddress, tune.Data.Span);
-        Cpu.Call(tune.InitAddress, (byte)(song - 1), InitCycles);
+        _ = Cpu.Call(tune.InitAddress, (byte)(song - 1), InitCycles);
         _tune = tune;
     }
 
@@ -87,7 +89,8 @@ public sealed class SidMachine
     /// <param name="x">The X register on entry.</param>
     /// <param name="y">The Y register on entry.</param>
     /// <returns>The cycles taken.</returns>
-    public int Call(int address, byte a, byte x, byte y) => Cpu.Call(address, a, PlayCycles, x, y);
+    public int Call(int address, byte a, byte x, byte y)
+        => Cpu.Call(address, a, PlayCycles, x, y);
 
     /// <summary>Renders stereo frames at <see cref="SidChip.SampleRate"/>, running the frame timer as it goes.</summary>
     /// <param name="stereo">Interleaved left and right samples to fill.</param>
@@ -116,7 +119,7 @@ public sealed class SidMachine
     {
         if (_tune is not null)
         {
-            Cpu.Call(_tune.PlayAddress, 0, PlayCycles);
+            _ = Cpu.Call(_tune.PlayAddress, 0, PlayCycles);
         }
         else
         {

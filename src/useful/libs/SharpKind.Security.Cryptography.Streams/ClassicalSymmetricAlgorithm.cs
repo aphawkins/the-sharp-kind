@@ -45,7 +45,8 @@ public abstract class ClassicalSymmetricAlgorithm : SymmetricAlgorithm
     /// <summary>
     /// Gets a value indicating whether the cipher needs the whole message at once, as Playfair does.
     /// </summary>
-    private protected virtual bool NeedsWholeMessage => false;
+    private protected virtual bool NeedsWholeMessage
+        => false;
 
     /// <inheritdoc />
     public override ICryptoTransform CreateDecryptor(byte[] rgbKey, byte[]? rgbIV)
@@ -56,10 +57,12 @@ public abstract class ClassicalSymmetricAlgorithm : SymmetricAlgorithm
         => CreateTransform(rgbKey, CipherTransformMode.Encrypt);
 
     /// <inheritdoc />
-    public override void GenerateIV() => IVValue = [];
+    public override void GenerateIV()
+        => IVValue = [];
 
     /// <inheritdoc />
-    public override string ToString() => Cipher.CipherName;
+    public override string ToString()
+        => Cipher.CipherName;
 
     private ICryptoTransform CreateTransform(byte[] rgbKey, CipherTransformMode transformMode)
     {

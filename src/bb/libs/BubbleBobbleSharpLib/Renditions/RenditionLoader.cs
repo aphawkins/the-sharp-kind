@@ -18,7 +18,7 @@ internal static class RenditionLoader
     internal const string FolderName = "Renditions";
 
     /// <summary>The MEF conventions a plugin is found by.</summary>
-    private static readonly ConventionBuilder s_conventions = BuildConventions();
+    private static readonly ConventionBuilder Conventions = BuildConventions();
 
     /// <summary>Loads the rendition for one name.</summary>
     /// <param name="baseDirectory">The folder the plugin folder sits in.</param>
@@ -51,7 +51,7 @@ internal static class RenditionLoader
         if (assemblies.Count > 0)
         {
             using CompositionHost host = new ContainerConfiguration()
-                .WithAssemblies(assemblies, s_conventions)
+                .WithAssemblies(assemblies, Conventions)
                 .CreateContainer();
 
             renditions = [.. host.GetExports<IBbRendition>()];
@@ -71,7 +71,7 @@ internal static class RenditionLoader
     private static ConventionBuilder BuildConventions()
     {
         ConventionBuilder conventions = new();
-        conventions.ForTypesDerivedFrom<IBbRendition>().Export<IBbRendition>();
+        _ = conventions.ForTypesDerivedFrom<IBbRendition>().Export<IBbRendition>();
 
         return conventions;
     }

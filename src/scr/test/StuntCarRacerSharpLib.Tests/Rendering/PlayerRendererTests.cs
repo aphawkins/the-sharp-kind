@@ -2,6 +2,7 @@
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
+using System.Globalization;
 using SharpKind.Assets;
 using StuntCarRacerSharpLib.Cars;
 using StuntCarRacerSharpLib.Rendering;
@@ -68,7 +69,7 @@ public class PlayerRendererTests
             int road = Math.Min(Math.Min(car.FrontLeftRoadY, car.FrontRightRoadY), car.RearRoadY);
 
             // a unit of slack for the integer rounding in the lift
-            Assert.True(lowest >= road - 1, $"frame {frame}: car at {lowest}, road at {road}");
+            Assert.True(lowest >= road - 1, string.Create(CultureInfo.InvariantCulture, $"frame {frame}: car at {lowest}, road at {road}"));
         }
     }
 

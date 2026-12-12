@@ -6,7 +6,8 @@ namespace SharpKind.Security.Cryptography.Tests;
 
 public class ReflectorTests
 {
-    public static TheoryData<string, string, string, string> Data => new()
+    public static TheoryData<string, string, string, string> Data
+        => new()
     {
         { "ABC", "ABC", "ABC", "ABC" }, // Default settings
         { "ABC", "BAC", "ABC", "BAC" }, // Simple substitution
@@ -23,7 +24,7 @@ public class ReflectorTests
         ArgumentNullException.ThrowIfNull(characterSet);
         ArgumentNullException.ThrowIfNull(substitutions);
 
-        IReflectorSettings settings = new ReflectorSettings()
+        IReflectorSettings settings = new ReflectorSettings
         {
             CharacterSet = characterSet.ToCharArray(),
             Substitutions = substitutions.ToCharArray(),
@@ -40,7 +41,7 @@ public class ReflectorTests
         ArgumentNullException.ThrowIfNull(characterSet);
         ArgumentNullException.ThrowIfNull(substitutions);
 
-        IReflectorSettings settings = new ReflectorSettings()
+        IReflectorSettings settings = new ReflectorSettings
         {
             CharacterSet = characterSet.ToCharArray(),
             Substitutions = substitutions.ToCharArray(),

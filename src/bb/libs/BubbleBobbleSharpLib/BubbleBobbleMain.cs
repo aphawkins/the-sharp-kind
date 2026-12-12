@@ -1,4 +1,4 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
@@ -32,9 +32,9 @@ public sealed class BubbleBobbleMain : IGame, IGameApp
 
     private const int PlayingPlayers = 1;
 
-    private static readonly byte[] s_hiddenItems = [0xFF, 0xFF];
+    private static readonly byte[] HiddenItems = [0xFF, 0xFF];
 
-    private static readonly ConsoleKey[] s_superKeys =
+    private static readonly ConsoleKey[] SuperKeySequence =
         [ConsoleKey.S, ConsoleKey.U, ConsoleKey.P, ConsoleKey.O, ConsoleKey.R, ConsoleKey.Tab];
 
     private readonly IAbstraction _abstraction;
@@ -155,13 +155,16 @@ public sealed class BubbleBobbleMain : IGame, IGameApp
 
     internal GameLoop Loop { get; private set; }
 
-    internal BbScreen Screen => _screens.CurrentId;
+    internal BbScreen Screen
+        => _screens.CurrentId;
 
-    internal ReadOnlySpan<byte> HighScore => _highScore;
+    internal ReadOnlySpan<byte> HighScore
+        => _highScore;
 
     internal byte TopRound { get; private set; } = 0x13;
 
-    public void Run() => GameHost.Run(_abstraction, this, TickRate, TickRate);
+    public void Run()
+        => GameHost.Run(_abstraction, this, TickRate, TickRate);
 
     public void Update()
     {
@@ -185,7 +188,8 @@ public sealed class BubbleBobbleMain : IGame, IGameApp
     }
 
     // $45A1: fire on the title goes on to the choice of players.
-    internal void Select() => Select(superMode: false);
+    internal void Select()
+        => Select(superMode: false);
 
     // $45E3-$462A: the cheat makes every level's enemies harder, and the data stays so.
     internal void Select(bool superMode)
@@ -209,7 +213,8 @@ public sealed class BubbleBobbleMain : IGame, IGameApp
     }
 
     // Goes to the game with the level it has, which is how a test sets one up.
-    internal void Play() => _screens.Set(BbScreen.Play);
+    internal void Play()
+        => _screens.Set(BbScreen.Play);
 
     [MemberNotNull(nameof(_playfield), nameof(_sidebar))]
     internal void ShowLevel(int number, bool next = false)
@@ -375,7 +380,8 @@ public sealed class BubbleBobbleMain : IGame, IGameApp
     }
 
     // $45A7-$45E1: S, U, P, O and R and the Commodore key, which is Tab here, all down at once.
-    private bool SuperKeys() => s_superKeys.All(Keyboard.IsPressed);
+    private bool SuperKeys()
+        => SuperKeySequence.All(Keyboard.IsPressed);
 
     // Fire on either joystick: a port reads with the bit clear.
     private byte TitleFire()
@@ -439,7 +445,8 @@ public sealed class BubbleBobbleMain : IGame, IGameApp
     }
 
     // $3AB8: the HURRY UP! text goes up the level, in characters of its own.
-    private void ShowHurry() => _playfield = Loop.Hurried(_playfield);
+    private void ShowHurry()
+        => _playfield = Loop.Hurried(_playfield);
 
     // While the wipe goes up the screen the game draws nothing, and the items and the effects stay as they were drawn until
     // a row of blocks covers them.
@@ -463,53 +470,58 @@ public sealed class BubbleBobbleMain : IGame, IGameApp
         return _shownEffects;
     }
 
-    private SpriteModel Sprites() => Loop.Entities.Sprites(
-        Loop.FoodArt(),
-        Loop.Clear.SuperBonus is { Showing: true } ? Loop.Clear.BonusStage : -1,
-        Loop.Boss is { Active: true, Shown: true } boss ? new(boss.X, boss.Y, boss.Frame, boss.Colour) : null,
-        Loop.Show.On ? Loop.Show.Pictures.ToArray() : []);
+    private SpriteModel Sprites()
+        => Loop.Entities.Sprites(
+            Loop.FoodArt(),
+            Loop.Clear.SuperBonus is { Showing: true } ? Loop.Clear.BonusStage : -1,
+            Loop.Boss is { Active: true, Shown: true } boss ? new(boss.X, boss.Y, boss.Frame, boss.Colour) : null,
+            Loop.Show.On ? Loop.Show.Pictures.ToArray() : []);
 
-    private HudModel Hud() => new(
-        Loop.Scores.Bytes[..HudModel.ScoreBytes],
-        Loop.Scores.Bytes[HudModel.ScoreBytes..],
-        _highScore,
-        (sbyte)Loop.PlayerTable.Lives[0],
-        (sbyte)Loop.PlayerTable.Lives[1],
-        (sbyte)Loop.PlayerTable.Credits + 1);
+    private HudModel Hud()
+        => new(
+            Loop.Scores.Bytes[..HudModel.ScoreBytes],
+            Loop.Scores.Bytes[HudModel.ScoreBytes..],
+            _highScore,
+            (sbyte)Loop.PlayerTable.Lives[0],
+            (sbyte)Loop.PlayerTable.Lives[1],
+            (sbyte)Loop.PlayerTable.Credits + 1);
 
-    private ObjectsModel Objects() => new(
-        Loop.Pop.Drawn,
-        Loop.Pop.DrawnColumn,
-        Loop.Pop.DrawnRow,
-        Loop.Pop.DrawnSubY,
-        _playfield.Colours)
-    {
-        SlotColours = Loop.Pop.DrawnColour.ToArray(),
-    };
+    private ObjectsModel Objects()
+        => new(
+            Loop.Pop.Drawn,
+            Loop.Pop.DrawnColumn,
+            Loop.Pop.DrawnRow,
+            Loop.Pop.DrawnSubY,
+            _playfield.Colours)
+        {
+            SlotColours = Loop.Pop.DrawnColour.ToArray(),
+        };
 
-    private EffectsModel Effects() => new(
-        Loop.Water.Mask != 0,
-        Loop.Water.Columns,
-        Loop.Water.Rows,
-        Loop.Fire.Columns,
-        Loop.Fire.Rows,
-        Loop.Fire.Lengths,
-        Loop.Fire.Characters,
-        _playfield.Colours)
-    {
-        ShowsGiant = Loop.Giant.Shown,
-        GiantColumn = Loop.Giant.Column,
-        GiantRow = Loop.Giant.Row - GiantBubble.TopRows,
-    };
+    private EffectsModel Effects()
+        => new(
+            Loop.Water.Mask != 0,
+            Loop.Water.Columns,
+            Loop.Water.Rows,
+            Loop.Fire.Columns,
+            Loop.Fire.Rows,
+            Loop.Fire.Lengths,
+            Loop.Fire.Characters,
+            _playfield.Colours)
+        {
+            ShowsGiant = Loop.Giant.Shown,
+            GiantColumn = Loop.Giant.Column,
+            GiantRow = Loop.Giant.Row - GiantBubble.TopRows,
+        };
 
     // A room clears the screen and the render pass that draws the level's items is not run while it lasts.
-    private ItemsModel Items() => new(
-        Loop.Room.Active || Loop.SuperRoom.Active ? s_hiddenItems : Loop.Items.Type,
-        Loop.Items.Column,
-        Loop.Items.Row,
-        Loop.Items.Art,
-        Loop.Items.Colour,
-        _playfield.Colours);
+    private ItemsModel Items()
+        => new(
+            Loop.Room.Active || Loop.SuperRoom.Active ? HiddenItems : Loop.Items.Type,
+            Loop.Items.Column,
+            Loop.Items.Row,
+            Loop.Items.Art,
+            Loop.Items.Colour,
+            _playfield.Colours);
 
     // $7FB2-$7FD1: before a skip the border and background flash red ($00 EOR $02), under everything on the screen; and so
     // do they in the colours a routine that waits puts in them ($1AC0, $2F2D).
@@ -517,7 +529,7 @@ public sealed class BubbleBobbleMain : IGame, IGameApp
     {
         private const int Red = 2;
 
-        private static readonly string[] s_colours =
+        private static readonly string[] Colours =
             ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"];
 
         public void Draw()
@@ -530,7 +542,7 @@ public sealed class BubbleBobbleMain : IGame, IGameApp
                     surface.Layout.Screen.Cell(0, 0),
                     surface.Layout.ScreenWidth,
                     surface.Layout.ScreenRows * surface.Layout.CellHeight,
-                    surface.Palette[s_colours[shown]]);
+                    surface.Palette[Colours[shown]]);
             }
         }
     }

@@ -25,29 +25,39 @@ internal sealed unsafe class MusicOutput : IDisposable
 
     internal MusicOutput()
     {
-        SDLGuard.Execute(() => SDL_Init(SDL_InitFlags.SDL_INIT_AUDIO));
+        _ = SDLGuard.Execute(() => SDL_Init(SDL_InitFlags.SDL_INIT_AUDIO));
 
         _selfHandle = GCHandle.Alloc(this);
 
         _stream = SDLGuard.Execute(() => OpenDeviceStream(GCHandle.ToIntPtr(_selfHandle)));
-        SDLGuard.Execute(() => ResumeStreamDevice(_stream));
-    }
-
-    ~MusicOutput()
-    {
-        Dispose(disposing: false);
+        _ = SDLGuard.Execute(() => ResumeStreamDevice(_stream));
     }
 
     public void Dispose()
     {
-        Dispose(disposing: true);
-        GC.SuppressFinalize(this);
+        if (_isDisposed)
+        {
+            return;
+        }
+
+        _isDisposed = true;
+
+        Stop();
+
+        DestroyStream(_stream);
+
+        if (_selfHandle.IsAllocated)
+        {
+            _selfHandle.Free();
+        }
     }
 
     // The caller opens the music outside the gate, since that reads files; only the swap is locked.
-    internal void Play(IMusicSource music) => Swap(music)?.Dispose();
+    internal void Play(IMusicSource music)
+        => Swap(music)?.Dispose();
 
-    internal void Stop() => Swap(null)?.Dispose();
+    internal void Stop()
+        => Swap(music: null)?.Dispose();
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
     private static void FillCallback(nint userData, SDL_AudioStream* stream, int additionalAmount, int totalAmount)
@@ -67,9 +77,11 @@ internal sealed unsafe class MusicOutput : IDisposable
         return (nint)SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, &FillCallback, userData);
     }
 
-    private static bool ResumeStreamDevice(in nint stream) => SDL_ResumeAudioStreamDevice((SDL_AudioStream*)stream);
+    private static bool ResumeStreamDevice(in nint stream)
+        => SDL_ResumeAudioStreamDevice((SDL_AudioStream*)stream);
 
-    private static void DestroyStream(in nint stream) => SDL_DestroyAudioStream((SDL_AudioStream*)stream);
+    private static void DestroyStream(in nint stream)
+        => SDL_DestroyAudioStream((SDL_AudioStream*)stream);
 
     private void Fill(SDL_AudioStream* stream, int additionalAmount)
     {
@@ -107,28 +119,6 @@ internal sealed unsafe class MusicOutput : IDisposable
             IMusicSource? old = _music;
             _music = music;
             return old;
-        }
-    }
-
-    private void Dispose(bool disposing)
-    {
-        if (_isDisposed)
-        {
-            return;
-        }
-
-        _isDisposed = true;
-
-        if (disposing)
-        {
-            Stop();
-        }
-
-        DestroyStream(_stream);
-
-        if (_selfHandle.IsAllocated)
-        {
-            _selfHandle.Free();
         }
     }
 }

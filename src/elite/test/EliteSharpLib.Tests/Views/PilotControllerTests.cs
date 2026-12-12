@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using EliteSharp.Abstractions.Ships;
 using EliteSharp.Abstractions.Views;
 using EliteSharp.Renditions.SixteenBit;
@@ -10,14 +11,12 @@ using EliteSharpLib.Controls;
 using EliteSharpLib.Fakes;
 using EliteSharpLib.Graphics;
 using EliteSharpLib.Lasers;
-using EliteSharpLib.Missions;
 using EliteSharpLib.Ships;
 using EliteSharpLib.Tests.Missions;
 using EliteSharpLib.Trader;
 using EliteSharpLib.Views;
 using SharpKind.Abstraction;
 using SharpKind.Audio;
-using SharpKind.Fakes;
 using SharpKind.Fakes.Audio;
 using SharpKind.Fakes.Input;
 using SharpKind.Input;
@@ -29,7 +28,7 @@ namespace EliteSharpLib.Tests.Views;
 // renderer involved.
 public class PilotControllerTests
 {
-    private static readonly SixteenBitRendition s_rendition = new();
+    private static readonly SixteenBitRendition Rendition = new();
 
     [Fact]
     public void EachDirectionNamesItsOwnView()
@@ -105,7 +104,9 @@ public class PilotControllerTests
         for (int update = 0; update < 7; update++)
         {
             controller.Update();
-            Assert.True(controller.BuildModel().IsFiring, $"the bolt went out after {update + 1} updates");
+            Assert.True(
+                controller.BuildModel().IsFiring,
+                string.Create(CultureInfo.InvariantCulture, $"the bolt went out after {update + 1} updates"));
         }
 
         controller.Update();
@@ -394,45 +395,37 @@ public class PilotControllerTests
         gameState = new(views, TestMissions.Registry());
         ship = new PlayerShip(gameState);
         Trade trade = TestGoods.Trade(gameState, ship);
-        FakeEliteDraw draw = new();
-        RNG rng = new(new FakeRandomSource());
-        FakeShipFactory shipFactory = new(draw);
-        Universe universe = new(shipFactory, rng);
-        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(), new());
-        Stars stars = CreateStars(gameState, draw, ship);
-        Pilot pilot = new(draw, audio, universe, ship, gameState);
-        MissionRunner missions = TestMissions.Runner(gameState, ship, trade);
+        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(StringComparer.Ordinal), new());
+        TestFlight flight = TestFlight.Create(gameState, ship, trade, audio, Rendition, new());
+        Stars stars = CreateStars(gameState, flight.Draw, ship);
 
-        Combat combat = new(
-            gameState,
-            audio,
-            ship,
-            trade,
-            pilot,
-            universe,
-            draw,
-            s_rendition,
-            shipFactory,
-            rng,
-            missions);
         space = new(
             gameState,
             audio,
-            pilot,
-            combat,
+            flight.Pilot,
+            flight.Combat,
             trade,
             ship,
             new PlanetController(gameState),
             stars,
-            universe,
-            draw,
-            s_rendition,
-            rng);
+            flight.Universe,
+            flight.Draw,
+            Rendition,
+            flight.Rng);
 
-        pilotOut = pilot;
+        pilotOut = flight.Pilot;
 
         return NewController(
-            gameState, pilot, ship, stars, space, combat, direction, draw, ShippedControls(keyboard, gamepad), keyboard);
+            gameState,
+            flight.Pilot,
+            ship,
+            stars,
+            space,
+            flight.Combat,
+            direction,
+            flight.Draw,
+            ShippedControls(keyboard, gamepad),
+            keyboard);
     }
 
     // Kept out of CreateController: several more types than that method's coupling budget has room for.
@@ -469,7 +462,7 @@ public class PilotControllerTests
     // limit: the starfield renderer adds two more types to whichever method
     // names it.
     private static Stars CreateStars(GameState gameState, FakeEliteDraw draw, PlayerShip ship)
-        => new(gameState, draw, ship, s_rendition.CreateStarfieldRenderer(draw));
+        => new(gameState, draw, ship, Rendition.CreateStarfieldRenderer(draw));
 
     // An axis only counts as analog once it has reported a position between its extremes.
     private static void MakeAnalog(FakeGamepad gamepad, GamepadAxis axis)

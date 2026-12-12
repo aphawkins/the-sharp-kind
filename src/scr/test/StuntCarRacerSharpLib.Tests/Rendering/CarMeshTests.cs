@@ -13,10 +13,10 @@ namespace StuntCarRacerSharpLib.Tests.Rendering;
 public class CarMeshTests
 {
     // A level, square wheel-corner frame: right = +X, forward = +Z, up = +Y.
-    private static readonly Coord3D s_rearLeft = new(-81, 0, -128);
-    private static readonly Coord3D s_rearRight = new(81, 0, -128);
-    private static readonly Coord3D s_frontLeft = new(-81, 0, 128);
-    private static readonly Coord3D s_frontRight = new(81, 0, 128);
+    private static readonly Coord3D RearLeft = new(-81, 0, -128);
+    private static readonly Coord3D RearRight = new(81, 0, -128);
+    private static readonly Coord3D FrontLeft = new(-81, 0, 128);
+    private static readonly Coord3D FrontRight = new(81, 0, 128);
 
     // Regression lock for the car.obj conversion: same quad count and
     // colours as the original hardcoded CreateCarInVB-derived arrays.
@@ -27,7 +27,7 @@ public class CarMeshTests
         CarMesh carMesh = new(palette);
         List<WorldPolygon> polygons = [];
 
-        carMesh.Append(polygons, s_rearLeft, s_rearRight, s_frontLeft, s_frontRight);
+        carMesh.Append(polygons, RearLeft, RearRight, FrontLeft, FrontRight);
 
         Assert.Equal(10, polygons.Count);
         Assert.All(polygons, p => Assert.Equal(4, p.Points.Length));
@@ -41,8 +41,8 @@ public class CarMeshTests
         Assert.Equal(4, polygons.Count(p => p.Colour == wheelColour));
         Assert.Equal(2, polygons.Count(p => p.Colour == sideColour));
         Assert.Equal(2, polygons.Count(p => p.Colour == endColour));
-        Assert.Single(polygons, p => p.Colour == topColour);
-        Assert.Single(polygons, p => p.Colour == bottomColour);
+        _ = Assert.Single(polygons, p => p.Colour == topColour);
+        _ = Assert.Single(polygons, p => p.Colour == bottomColour);
     }
 
     // A level frame here, so the wheel quads' lowest points should land at the corners' Y (0).
@@ -52,7 +52,7 @@ public class CarMeshTests
         CarMesh carMesh = new(new ScrPalette(AssetLocator.Create()));
         List<WorldPolygon> polygons = [];
 
-        carMesh.Append(polygons, s_rearLeft, s_rearRight, s_frontLeft, s_frontRight);
+        carMesh.Append(polygons, RearLeft, RearRight, FrontLeft, FrontRight);
 
         int lowestY = polygons.SelectMany(p => p.Points.ToArray()).Min(c => c.Y);
 
@@ -67,17 +67,17 @@ public class CarMeshTests
         List<WorldPolygon> atOrigin = [];
         List<WorldPolygon> farAway = [];
 
-        carMesh.Append(atOrigin, s_rearLeft, s_rearRight, s_frontLeft, s_frontRight);
+        carMesh.Append(atOrigin, RearLeft, RearRight, FrontLeft, FrontRight);
 
         // The same square frame, turned 45 degrees about y and moved a long
         // way out along the track.
         const int offset = 100_000;
         carMesh.Append(
             farAway,
-            Turned(s_rearLeft, offset),
-            Turned(s_rearRight, offset),
-            Turned(s_frontLeft, offset),
-            Turned(s_frontRight, offset));
+            Turned(RearLeft, offset),
+            Turned(RearRight, offset),
+            Turned(FrontLeft, offset),
+            Turned(FrontRight, offset));
 
         Coord3D[] first = [.. atOrigin.SelectMany(p => p.Points.ToArray())];
         Coord3D[] second = [.. farAway.SelectMany(p => p.Points.ToArray())];
@@ -97,8 +97,8 @@ public class CarMeshTests
     {
         CarMesh carMesh = new(new ScrPalette(AssetLocator.Create()));
 
-        Assert.Throws<ArgumentNullException>(
-            () => carMesh.Append(null!, s_rearLeft, s_rearRight, s_frontLeft, s_frontRight));
+        _ = Assert.Throws<ArgumentNullException>(
+            () => carMesh.Append(null!, RearLeft, RearRight, FrontLeft, FrontRight));
     }
 
     private static Coord3D Turned(Coord3D corner, int offset)

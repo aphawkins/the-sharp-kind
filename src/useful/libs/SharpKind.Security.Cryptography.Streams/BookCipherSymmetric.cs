@@ -9,14 +9,15 @@ namespace SharpKind.Security.Cryptography;
 /// </summary>
 public sealed class BookCipherSymmetric : ClassicalSymmetricAlgorithm
 {
-    private static readonly Encoding s_encoding = new UnicodeEncoding(false, false);
+    private static readonly Encoding Encoding = new UnicodeEncoding(bigEndian: false, byteOrderMark: false);
 
     private BookCipher _algorithm = new(new BookCipherSettings("A"));
 
     /// <inheritdoc />
     public override byte[] Key
     {
-        get => s_encoding.GetBytes(_algorithm.Settings.KeyText);
+        get
+            => Encoding.GetBytes(_algorithm.Settings.KeyText);
 
         set
         {
@@ -24,7 +25,7 @@ public sealed class BookCipherSymmetric : ClassicalSymmetricAlgorithm
 
             try
             {
-                _algorithm = new BookCipher(new BookCipherSettings(s_encoding.GetString(value)));
+                _algorithm = new BookCipher(new BookCipherSettings(Encoding.GetString(value)));
             }
             catch (ArgumentException ex)
             {
@@ -36,15 +37,18 @@ public sealed class BookCipherSymmetric : ClassicalSymmetricAlgorithm
     }
 
     /// <inheritdoc />
-    private protected override ICipher Cipher => _algorithm;
+    private protected override ICipher Cipher
+        => _algorithm;
 
     /// <inheritdoc />
-    private protected override bool NeedsWholeMessage => true;
+    private protected override bool NeedsWholeMessage
+        => true;
 
     /// <inheritdoc />
     /// <remarks>
     /// The key is a text that both sides already have, such as a book, so a random one is of no use.
     /// This keeps the current key text.
     /// </remarks>
-    public override void GenerateKey() => KeyValue = Key;
+    public override void GenerateKey()
+        => KeyValue = Key;
 }

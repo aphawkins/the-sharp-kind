@@ -114,7 +114,7 @@ public class BitmapReaderTests
         using TempImageFile file = TempImageFile.From(BmpBuilder.Build(1, 1, 16, [0x00, 0x00]));
 
         // Act / Assert
-        Assert.Throws<SharpKindException>(() => BitmapReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => BitmapReader.Read(file.Path));
     }
 
     [Fact]
@@ -124,7 +124,7 @@ public class BitmapReaderTests
         using TempImageFile file = TempImageFile.From(BmpBuilder.Build(1, 1, 8, [0x00, 0x00, 0x00, 0x00], [0xFF0000], 1));
 
         // Act / Assert
-        Assert.Throws<SharpKindException>(() => BitmapReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => BitmapReader.Read(file.Path));
     }
 
     [Fact]
@@ -134,6 +134,6 @@ public class BitmapReaderTests
         using TempImageFile file = TempImageFile.From(BmpBuilder.Build(4, 4, 32, new byte[16]));
 
         // Act / Assert
-        Assert.Throws<SharpKindException>(() => BitmapReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => BitmapReader.Read(file.Path));
     }
 }

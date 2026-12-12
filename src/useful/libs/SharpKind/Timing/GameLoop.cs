@@ -3,7 +3,7 @@
 namespace SharpKind.Timing;
 
 /// <summary>
-/// Accumulator-based fixed-timestep game loop. <c>update</c> runs at a
+/// Accumulator-based fixed-timestep game loop. <c language="csharp">update</c> runs at a
 /// constant rate regardless of how long rendering takes; rendering runs
 /// independently — capped at a maximum frame rate, unlimited, or absent
 /// (when the game draws inside its update).
@@ -23,7 +23,7 @@ public sealed class GameLoop
     private readonly long _renderInterval;
 
     public GameLoop(double updatesPerSecond, Action update, Func<bool> isRunning)
-        : this(updatesPerSecond, update, null, isRunning, 0, TimeProvider.System, Thread.Sleep)
+        : this(updatesPerSecond, update, render: null, isRunning, 0, TimeProvider.System, Thread.Sleep)
     {
     }
 

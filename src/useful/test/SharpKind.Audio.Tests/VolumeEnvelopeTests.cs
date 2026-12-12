@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using SharpKind.Audio.Midi;
 using SharpKind.Audio.SoundFonts;
 
@@ -11,27 +12,28 @@ public sealed class VolumeEnvelopeTests
     private const int AttackTimecents = -7973;
 
     // The SoundFont defaults: every time about a millisecond, full sustain.
-    private static VoiceParameters Parameters => new(
-        SampleStart: 0,
-        SampleEnd: 0,
-        LoopStart: 0,
-        LoopEnd: 0,
-        SampleRate: 44100,
-        RootKey: 60,
-        PitchCorrection: 0,
-        CoarseTune: 0,
-        FineTune: 0,
-        ScaleTuning: 100,
-        Pan: 0,
-        Attenuation: 0,
-        DelayVolEnv: -12000,
-        AttackVolEnv: -12000,
-        HoldVolEnv: -12000,
-        DecayVolEnv: -12000,
-        SustainVolEnv: 0,
-        ReleaseVolEnv: -12000,
-        SampleModes: 0,
-        ExclusiveClass: 0);
+    private static VoiceParameters Parameters
+        => new(
+            SampleStart: 0,
+            SampleEnd: 0,
+            LoopStart: 0,
+            LoopEnd: 0,
+            SampleRate: 44100,
+            RootKey: 60,
+            PitchCorrection: 0,
+            CoarseTune: 0,
+            FineTune: 0,
+            ScaleTuning: 100,
+            Pan: 0,
+            Attenuation: 0,
+            DelayVolEnv: -12000,
+            AttackVolEnv: -12000,
+            HoldVolEnv: -12000,
+            DecayVolEnv: -12000,
+            SustainVolEnv: 0,
+            ReleaseVolEnv: -12000,
+            SampleModes: 0,
+            ExclusiveClass: 0);
 
     [Fact]
     public void AttackReachesFullGainAfterTheDelayAndAttackTimes()
@@ -84,7 +86,7 @@ public sealed class VolumeEnvelopeTests
         envelope.Step();
 
         Assert.InRange(before, 0.01, 0.1);
-        Assert.True(envelope.Gain < before, $"Gain rose from {before} to {envelope.Gain}");
+        Assert.True(envelope.Gain < before, string.Create(CultureInfo.InvariantCulture, $"Gain rose from {before} to {envelope.Gain}"));
     }
 
     private static VolumeEnvelope Start(in VoiceParameters parameters)

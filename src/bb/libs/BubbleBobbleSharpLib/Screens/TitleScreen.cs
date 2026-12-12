@@ -48,7 +48,8 @@ internal sealed class TitleScreen : IGameScreen
         new(4, 23, 1, "! PRESS FIRE FOR BUBBLE BOBBLE !"),
     ]);
 
-    public void Reset() => _play(Song.Title);
+    public void Reset()
+        => _play(Song.Title);
 
     // $4568-$4590, $45A7-$45E1: six keys held together, on the keyboard and not the stick, are the cheat, which the game starts in.
     public void Update()
@@ -65,5 +66,6 @@ internal sealed class TitleScreen : IGameScreen
         }
     }
 
-    public void Draw() => _draw(Model);
+    public void Draw()
+        => _draw(Model);
 }

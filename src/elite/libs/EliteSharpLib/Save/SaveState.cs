@@ -73,8 +73,8 @@ public sealed class SaveState
     /// mission's name. A mission added later is another key, and leaves the
     /// ones already here alone.
     /// </summary>
-    public IDictionary<string, MissionState> Missions { get; init; }
-        = new Dictionary<string, MissionState>(StringComparer.Ordinal);
+    public IDictionary<string, MissionState> Missions { get; init; } =
+        new Dictionary<string, MissionState>(StringComparer.Ordinal);
 
     public int Score { get; set; }
 

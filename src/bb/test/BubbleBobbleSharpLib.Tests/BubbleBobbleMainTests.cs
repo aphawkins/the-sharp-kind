@@ -1,4 +1,4 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
@@ -24,13 +24,13 @@ public sealed class BubbleBobbleMainTests
     // The sheets the views draw from. The game repaints them - in the level's colours for the
     // playfield's two, in the sprite's own colour for the players' - before it draws, so the surface
     // has to be holding them by the time a frame is composed.
-    private static readonly string[] s_sheets =
+    private static readonly string[] Sheets =
         [
             "LevelTiles", "TileEdges", "Sidebars", "SpritesGame", "ObjectSprites", "ItemChars", "EffectChars", "ExtendChars",
             "SuperRoomChars",
         ];
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -38,7 +38,7 @@ public sealed class BubbleBobbleMainTests
         "Levels",
         "levels.json"));
 
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -123,7 +123,7 @@ public sealed class BubbleBobbleMainTests
     {
         RecordingGraphics graphics = new(320, 200);
 
-        foreach (string sheet in s_sheets.Append("BubbleDragonInBubble"))
+        foreach (string sheet in Sheets.Append("BubbleDragonInBubble"))
         {
             graphics.SetImage(sheet, new FastBitmap(4, 8));
         }
@@ -176,7 +176,7 @@ public sealed class BubbleBobbleMainTests
     [Fact]
     public void OpensOnTheTitleOverTheFirstLevel()
     {
-        BubbleBobbleMain game = new(new FakeAbstraction(), new FakeAssetLocator(), new EightBitRendition(), s_levels, s_zones);
+        BubbleBobbleMain game = new(new FakeAbstraction(), new FakeAssetLocator(), new EightBitRendition(), Levels, Zones);
 
         Assert.Equal(BbScreen.Title, game.Screen);
         Assert.Equal(1, game.CurrentLevel);
@@ -193,17 +193,19 @@ public sealed class BubbleBobbleMainTests
 
         // The HUD's layer is the whole screen wide: the EXTEND bonus's screens are drawn over everything from it.
         Assert.Equal(
-            [(new Vector2(0, 0), 320f, 200f),
-             (new Vector2(0, 0), 320f, 200f),
-             (new Vector2(16, 0), 224f, 200f),
-             (new Vector2(16, 0), 224f, 200f),
-             (new Vector2(16, 0), 224f, 200f),
-             (new Vector2(16, 0), 224f, 200f),
-             (new Vector2(0, 0), 256f, 200f),
-             (new Vector2(0, 0), 256f, 200f),
-             (new Vector2(0, 0), 256f, 200f),
-             (new Vector2(0, 0), 256f, 200f),
-             (new Vector2(0, 0), 320f, 200f)],
+            [
+                (new Vector2(0, 0), 320f, 200f),
+                (new Vector2(0, 0), 320f, 200f),
+                (new Vector2(16, 0), 224f, 200f),
+                (new Vector2(16, 0), 224f, 200f),
+                (new Vector2(16, 0), 224f, 200f),
+                (new Vector2(16, 0), 224f, 200f),
+                (new Vector2(0, 0), 256f, 200f),
+                (new Vector2(0, 0), 256f, 200f),
+                (new Vector2(0, 0), 256f, 200f),
+                (new Vector2(0, 0), 256f, 200f),
+                (new Vector2(0, 0), 320f, 200f),
+            ],
             graphics.ClipRegions);
     }
 
@@ -214,9 +216,9 @@ public sealed class BubbleBobbleMainTests
     {
         RecordingGraphics graphics = Draw();
 
-        Assert.Equal(2, graphics.LeftTexts.Count(x => x.Text == "     00"));
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "  20000");
-        Assert.Equal(2, graphics.LeftTexts.Count(x => x.Text == "___"));
+        Assert.Equal(2, graphics.LeftTexts.Count(x => string.Equals(x.Text, "     00", StringComparison.Ordinal)));
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "  20000", StringComparison.Ordinal));
+        Assert.Equal(2, graphics.LeftTexts.Count(x => string.Equals(x.Text, "___", StringComparison.Ordinal)));
     }
 
     // The level is drawn first and the decoration over it, which is the order the reference works in:
@@ -256,7 +258,7 @@ public sealed class BubbleBobbleMainTests
     {
         RecordingGraphics graphics = new(320, 200);
 
-        foreach (string sheet in s_sheets)
+        foreach (string sheet in Sheets)
         {
             graphics.SetImage(sheet, new FastBitmap(4, 8));
         }
@@ -268,7 +270,7 @@ public sealed class BubbleBobbleMainTests
 
     private static BubbleBobbleMain Game(FakeAbstraction abstraction)
     {
-        BubbleBobbleMain game = new(abstraction, new FakeAssetLocator(), new EightBitRendition(), s_levels, s_zones);
+        BubbleBobbleMain game = new(abstraction, new FakeAssetLocator(), new EightBitRendition(), Levels, Zones);
 
         game.Play();
 

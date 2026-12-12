@@ -24,9 +24,11 @@ internal sealed class ToggleSetting(
 {
     private readonly string[] _values = [offLabel, onLabel];
 
-    public string Name => name;
+    public string Name
+        => name;
 
-    public IReadOnlyList<string> Values => _values;
+    public IReadOnlyList<string> Values
+        => _values;
 
     public int SelectedIndex
     {

@@ -36,7 +36,7 @@ public sealed class RenditionLoaderTests : IDisposable
         InstalledRenditions found = RenditionLoader.LoadFrom(_baseDirectory, RenditionNames.EightBit, NullLogger.Instance);
 
         Assert.Equal(Rendition.EightBit, found.Chosen.Rendition);
-        Assert.Equal([RenditionNames.EightBit], found.Names);
+        Assert.Equal([RenditionNames.EightBit], found.GetNames());
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public sealed class RenditionLoaderTests : IDisposable
     {
         Directory.CreateDirectory(Path.Combine(_baseDirectory, RenditionLoader.FolderName));
 
-        Assert.Throws<InvalidOperationException>(
+        _ = Assert.Throws<InvalidOperationException>(
             () => RenditionLoader.LoadFrom(_baseDirectory, RenditionNames.EightBit, NullLogger.Instance));
     }
 

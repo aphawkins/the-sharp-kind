@@ -6,16 +6,19 @@ namespace BubbleBobbleSharpLib.Items;
 
 internal sealed class Scores
 {
-    private static readonly int[] s_last = [0x02, 0x05];
+    private static readonly int[] LastByPlayer = [0x02, 0x05];
 
     private readonly byte[] _bytes = new byte[6];
 
-    internal ReadOnlySpan<byte> Bytes => _bytes;
+    internal ReadOnlySpan<byte> Bytes
+        => _bytes;
 
-    internal static int Last(int player) => s_last[player];
+    internal static int Last(int player)
+        => LastByPlayer[player];
 
     // $0540-$054F: a player's three bytes.
-    internal void Clear(int player) => _bytes.AsSpan(s_last[player] - 2, 3).Clear();
+    internal void Clear(int player)
+        => _bytes.AsSpan(LastByPlayer[player] - 2, 3).Clear();
 
     internal void Add(int index, byte value)
     {

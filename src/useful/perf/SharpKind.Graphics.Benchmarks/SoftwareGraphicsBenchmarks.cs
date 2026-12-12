@@ -24,9 +24,9 @@ public class SoftwareGraphicsBenchmarks : IDisposable
             ScreenWidthPixels,
             ScreenHeightPixels,
             (_) => { },
-            new() { { "TestImage", new FastBitmap(16, 16) } },
+            new Dictionary<string, FastBitmap>(StringComparer.Ordinal) { { "TestImage", new FastBitmap(16, 16) } },
             FontRasteriserSet.Only(new BitmapFontRasteriser(
-                new()
+                new Dictionary<string, BitmapFont>(StringComparer.Ordinal)
                 {
                     {
                         "TestFont",
@@ -38,7 +38,8 @@ public class SoftwareGraphicsBenchmarks : IDisposable
     }
 
     [Benchmark]
-    public void Clear() => _graphics.Clear();
+    public void Clear()
+        => _graphics.Clear();
 
     public void Dispose()
     {
@@ -48,23 +49,28 @@ public class SoftwareGraphicsBenchmarks : IDisposable
     }
 
     [Benchmark]
-    public void DrawCircle() => _graphics.DrawCircle(new(255, 255), 100, BaseColors.White);
+    public void DrawCircle()
+        => _graphics.DrawCircle(new(255, 255), 100, BaseColors.White);
 
     [Benchmark]
-    public void DrawCircleFilled() => _graphics.DrawCircleFilled(new(255, 255), 100, BaseColors.White);
+    public void DrawCircleFilled()
+        => _graphics.DrawCircleFilled(new(255, 255), 100, BaseColors.White);
 
     [Benchmark]
-    public void DrawImage() => _graphics.DrawImage("TestImage", new(1, 1));
+    public void DrawImage()
+        => _graphics.DrawImage("TestImage", new(1, 1));
 
     [Benchmark]
     public void DrawImageCentre()
             => _graphics.DrawImageCentre("TestImage", 10f);
 
     [Benchmark]
-    public void DrawLine() => _graphics.DrawLine(new(0, 0), new(512, 512), BaseColors.White);
+    public void DrawLine()
+        => _graphics.DrawLine(new(0, 0), new(512, 512), BaseColors.White);
 
     [Benchmark]
-    public void DrawPixel() => _graphics.DrawPixel(new(255, 255), BaseColors.White);
+    public void DrawPixel()
+        => _graphics.DrawPixel(new(255, 255), BaseColors.White);
 
     [Benchmark]
     public void DrawPolygon()
@@ -82,23 +88,29 @@ public class SoftwareGraphicsBenchmarks : IDisposable
 
     // Rectangle functions
     [Benchmark]
-    public void DrawRectangle() => _graphics.DrawRectangle(new(1, 1), 10, 6, BaseColors.White);
+    public void DrawRectangle()
+        => _graphics.DrawRectangle(new(1, 1), 10, 6, BaseColors.White);
 
     [Benchmark]
-    public void DrawRectangleCentre() => _graphics.DrawRectangleCentre(10f, 10, 6, BaseColors.White);
+    public void DrawRectangleCentre()
+        => _graphics.DrawRectangleCentre(10f, 10, 6, BaseColors.White);
 
     [Benchmark]
-    public void DrawRectangleFilled() => _graphics.DrawRectangleFilled(new(1, 1), 10, 6, BaseColors.White);
+    public void DrawRectangleFilled()
+        => _graphics.DrawRectangleFilled(new(1, 1), 10, 6, BaseColors.White);
 
     // Text functions - use whitespace where appropriate to exercise early-return paths quickly
     [Benchmark]
-    public void DrawTextCentreWhitespace() => _graphics.DrawTextCentre(0f, "   ", "TestFont", BaseColors.White);
+    public void DrawTextCentreWhitespace()
+        => _graphics.DrawTextCentre(0f, "   ", "TestFont", BaseColors.White);
 
     [Benchmark]
-    public void DrawTextLeftWhitespace() => _graphics.DrawTextLeft(new(0, 0), " ", "TestFont", BaseColors.White);
+    public void DrawTextLeftWhitespace()
+        => _graphics.DrawTextLeft(new(0, 0), " ", "TestFont", BaseColors.White);
 
     [Benchmark]
-    public void DrawTextRightWhitespace() => _graphics.DrawTextRight(new(0, 0), string.Empty, "TestFont", BaseColors.White);
+    public void DrawTextRightWhitespace()
+        => _graphics.DrawTextRight(new(0, 0), string.Empty, "TestFont", BaseColors.White);
 
     // Triangle functions
     [Benchmark]
@@ -120,21 +132,26 @@ public class SoftwareGraphicsBenchmarks : IDisposable
     }
 
     [Benchmark]
-    public void Create() => _graphics = SoftwareGraphics.Create(ScreenWidthPixels, ScreenHeightPixels, (_) => { }, new FakeAssetLocator());
+    public void Create()
+        => _graphics = SoftwareGraphics.Create(ScreenWidthPixels, ScreenHeightPixels, (_) => { }, new FakeAssetLocator());
 
     [Benchmark]
-    public float ScreenHeight() => _graphics.ScreenHeight;
+    public float ScreenHeight()
+        => _graphics.ScreenHeight;
 
     // Screen update and clip region
     [Benchmark]
-    public void ScreenUpdate() => _graphics.ScreenUpdate();
+    public void ScreenUpdate()
+        => _graphics.ScreenUpdate();
 
     // Property getters
     [Benchmark]
-    public float ScreenWidth() => _graphics.ScreenWidth;
+    public float ScreenWidth()
+        => _graphics.ScreenWidth;
 
     [Benchmark]
-    public void SetClipRegion() => _graphics.SetClipRegion(new Vector2(1, 1), 10, 10);
+    public void SetClipRegion()
+        => _graphics.SetClipRegion(new Vector2(1, 1), 10, 10);
 
     protected virtual void Dispose(bool disposing)
     {

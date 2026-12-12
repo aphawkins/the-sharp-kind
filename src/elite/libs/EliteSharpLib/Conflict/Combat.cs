@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -154,10 +154,10 @@ internal sealed partial class Combat
 
     internal bool FireLaser()
     {
-        if (_gameState.IsDocked ||
-            _gameState.DrawLasers ||
-            _laserCounter > 0 ||
-            _gameState.LaserTemp >= GameState.LaserTempOverheated)
+        if (_gameState.IsDocked
+            || _gameState.DrawLasers
+            || _laserCounter > 0
+            || _gameState.LaserTemp >= GameState.LaserTempOverheated)
         {
             return false;
         }
@@ -200,7 +200,7 @@ internal sealed partial class Combat
 
     internal void FireMissile()
     {
-        if (MissileTarget == null || !IsMissileArmed)
+        if (MissileTarget is null || !IsMissileArmed)
         {
             return;
         }
@@ -283,7 +283,7 @@ internal sealed partial class Combat
 
     internal void RemoveShip(IObject obj)
     {
-        if (obj.Id == ObjectIds.None)
+        if (string.Equals(obj.Id, ObjectIds.None, StringComparison.Ordinal))
         {
             return;
         }
@@ -296,7 +296,7 @@ internal sealed partial class Combat
             position.Y = (int)position.Y & 0xFFFF;
             position.Y = (int)position.Y | 0x60000;
             IObject sun = SunFactory.Create(_gameState, _draw, _rendition, _rng);
-            _universe.AddNewShip(sun, position, VectorMaths.GetLeftHandedBasisMatrix, 0, 0);
+            _ = _universe.AddNewShip(sun, position, VectorMaths.GetLeftHandedBasisMatrix, 0, 0);
         }
 
         _universe.RemoveShip(obj);
@@ -325,7 +325,7 @@ internal sealed partial class Combat
             return;
         }
 
-        if (obj.Id == ObjectIds.Missile)
+        if (string.Equals(obj.Id, ObjectIds.Missile, StringComparison.Ordinal))
         {
             return;
         }
@@ -341,14 +341,14 @@ internal sealed partial class Combat
             return;
         }
 
-        if (obj.Id == ObjectIds.CargoCannister)
+        if (string.Equals(obj.Id, ObjectIds.CargoCannister, StringComparison.Ordinal))
         {
             // One draw over the same width as the original's 1..9 range, so the dice land the same.
             ScoopCargo(_trade.DroppedByShips[_rng.Random(_trade.DroppedByShips.Count)], obj);
             return;
         }
 
-        if (obj.ScoopedType != null)
+        if (obj.ScoopedType is not null)
         {
             ScoopCargo(_trade[obj.ScoopedType], obj);
             return;
@@ -360,7 +360,7 @@ internal sealed partial class Combat
 
     internal void Tactics(IShip ship, int un)
     {
-        if (ship.Id == ObjectIds.Missile)
+        if (string.Equals(ship.Id, ObjectIds.Missile, StringComparison.Ordinal))
         {
             if (ship.Flags.HasFlag(ShipProperties.Angry))
             {
@@ -381,7 +381,7 @@ internal sealed partial class Combat
             return;
         }
 
-        if (ship.Id == ObjectIds.RockHermit)
+        if (string.Equals(ship.Id, ObjectIds.RockHermit, StringComparison.Ordinal))
         {
             HermitTactics(ship);
             return;
@@ -392,9 +392,9 @@ internal sealed partial class Combat
             ship.Energy++;
         }
 
-        if (ship.Id == ObjectIds.Tharglet && _universe.ShipCount(ObjectIds.Thargoid) == 0)
+        if (string.Equals(ship.Id, ObjectIds.Tharglet, StringComparison.Ordinal) && _universe.ShipCount(ObjectIds.Thargoid) == 0)
         {
-            ship.Flags = 0;
+            ship.Flags = ShipProperties.None;
             ship.Velocity /= 2;
             return;
         }
@@ -493,14 +493,14 @@ internal sealed partial class Combat
     {
         ShipProperties flags = ship.Flags;
 
-        if (flags.HasFlag(ShipProperties.Slow) &&
-            _rng.Random(256) > 50)
+        if (flags.HasFlag(ShipProperties.Slow)
+            && _rng.Random(256) > 50)
         {
             return;
         }
 
-        if ((flags.HasFlag(ShipProperties.Police) && _gameState.Cmdr.LegalStatus >= 64) ||
-            (flags.HasFlag(ShipProperties.BountyHunter) && _gameState.Cmdr.LegalStatus >= 40))
+        if ((flags.HasFlag(ShipProperties.Police) && _gameState.Cmdr.LegalStatus >= 64)
+            || (flags.HasFlag(ShipProperties.BountyHunter) && _gameState.Cmdr.LegalStatus >= 40))
         {
             flags |= ShipProperties.Angry;
             ship.Flags = flags;
@@ -521,7 +521,7 @@ internal sealed partial class Combat
 
     private void TryLockMissile(IShip obj)
     {
-        if (MissileTarget == null && IsMissileArmed && !obj.Traits.HasFlag(ShipTraits.Stellar))
+        if (MissileTarget is null && IsMissileArmed && !obj.Traits.HasFlag(ShipTraits.Stellar))
         {
             MissileTarget = obj;
             _gameState.InfoMessage("Target Locked");
@@ -536,7 +536,8 @@ internal sealed partial class Combat
             return;
         }
 
-        if (obj.Id is ObjectIds.Constrictor or ObjectIds.Cougar)
+        if (string.Equals(obj.Id, ObjectIds.Constrictor, StringComparison.Ordinal)
+            || string.Equals(obj.Id, ObjectIds.Cougar, StringComparison.Ordinal))
         {
             // only a military laser can hurt these two
             if (_laserType == LaserType.Military)
@@ -562,7 +563,7 @@ internal sealed partial class Combat
     {
         ExplodeObject(obj);
 
-        if (obj.Id == ObjectIds.Asteroid && _laserType == LaserType.Mining)
+        if (string.Equals(obj.Id, ObjectIds.Asteroid, StringComparison.Ordinal) && _laserType == LaserType.Mining)
         {
             LaunchLoot(obj, ObjectIds.RockSplinter);
         }
@@ -618,7 +619,7 @@ internal sealed partial class Combat
             ship.Bravery = 0;
         }
 
-        if (ship.Id == ObjectIds.Anaconda && _rng.Random(256) > 200)
+        if (string.Equals(ship.Id, ObjectIds.Anaconda, StringComparison.Ordinal) && _rng.Random(256) > 200)
         {
             IShip anacondaHunter = _rng.Random(256) > 100 ? _shipFactory.CreateShip("Worm") : _shipFactory.CreateShip("Sidewinder");
             if (!LaunchEnemy(ship, anacondaHunter, ShipProperties.Angry | ShipProperties.HasECM, 113))
@@ -647,9 +648,9 @@ internal sealed partial class Combat
         float direction = VectorMaths.VectorDotProduct(nvec, ship.Rotmat.GetRow(2));
 
         // Original CPX #160 (X <= -32 of magnitude 36): also gates Firing.
-        if (ship.Location.Length() < 8192 &&
-            direction <= -0.889 &&
-            ship.LaserStrength != 0)
+        if (ship.Location.Length() < 8192
+            && direction <= -0.889
+            && ship.LaserStrength != 0)
         {
             FiringTactics(ship, direction, nvec);
             return;
@@ -661,14 +662,16 @@ internal sealed partial class Combat
     /// <summary>
     /// Low energy responses - escape capsule or missile launch.
     /// </summary>
-    /// <returns><c>true</c> if the ship has acted and no further tactics apply.</returns>
+    /// <returns><see langword="true"/> if the ship has acted and no further tactics apply.</returns>
     private bool LowEnergyTactics(IShip ship)
     {
-        if (ship.Energy < ship.EnergyMax / 8 && _rng.Random(256) > 230 && ship.Id != ObjectIds.Thargoid)
+        if (ship.Energy < ship.EnergyMax / 8
+            && _rng.Random(256) > 230
+            && !string.Equals(ship.Id, ObjectIds.Thargoid, StringComparison.Ordinal))
         {
             ship.Flags &= ~ShipProperties.Angry;
             ship.Flags |= ShipProperties.Inactive;
-            if (!LaunchEnemy(ship, _shipFactory.CreateShip("EscapeCapsule"), 0, 126))
+            if (!LaunchEnemy(ship, _shipFactory.CreateShip("EscapeCapsule"), ShipProperties.None, 126))
             {
                 LogMessages.FailedToCreateShip(_logger, "Escape Capsule");
             }
@@ -679,7 +682,7 @@ internal sealed partial class Combat
         if (ship.Missiles != 0 && _ship.EcmActive == 0 && ship.Missiles >= _rng.Random(32))
         {
             ship.Missiles--;
-            if (ship.Id == ObjectIds.Thargoid)
+            if (string.Equals(ship.Id, ObjectIds.Thargoid, StringComparison.Ordinal))
             {
                 if (!LaunchEnemy(ship, _shipFactory.CreateShip("Tharglet"), ShipProperties.Angry, ship.Bravery))
                 {
@@ -710,8 +713,8 @@ internal sealed partial class Combat
         {
             _ship.DamageShip(ship.LaserStrength, ship.Location.Z >= 0.0);
             ship.Acceleration--;
-            if ((ship.Location.Z >= 0.0 && _ship.ShieldFront <= PlayerShip.ShieldMin) ||
-                (ship.Location.Z < 0.0 && _ship.ShieldRear <= PlayerShip.ShieldMin))
+            if ((ship.Location.Z >= 0.0 && _ship.ShieldFront <= PlayerShip.ShieldMin)
+                || (ship.Location.Z < 0.0 && _ship.ShieldRear <= PlayerShip.ShieldMin))
             {
                 _audio.PlayEffect(nameof(SoundEffect.IncomingFire2));
             }
@@ -750,10 +753,10 @@ internal sealed partial class Combat
         const float cnt2 = 0.223f;
         int attacking = 0;
 
-        if ((MathF.Abs(ship.Location.Z) >= 768 ||
-            MathF.Abs(ship.Location.X) >= 512 ||
-            MathF.Abs(ship.Location.Y) >= 512) &&
-            ship.Bravery > _rng.Random(128))
+        if ((MathF.Abs(ship.Location.Z) >= 768
+            || MathF.Abs(ship.Location.X) >= 512
+            || MathF.Abs(ship.Location.Y) >= 512)
+            && ship.Bravery > _rng.Random(128))
         {
             attacking = 1;
             nvec.X = -nvec.X;
@@ -928,7 +931,7 @@ internal sealed partial class Combat
 
         foreach (IObject universeObj in _universe.GetAllObjects())
         {
-            if (universeObj.Id == ObjectIds.Missile && ((IShip)universeObj).Target == obj)
+            if (string.Equals(universeObj.Id, ObjectIds.Missile, StringComparison.Ordinal) && ((IShip)universeObj).Target == obj)
             {
                 universeObj.Flags |= ShipProperties.Dead;
             }
@@ -959,10 +962,9 @@ internal sealed partial class Combat
     {
         // The mission cannot see the universe, so its uniqueness check is done here.
         IShip loneWolf = _missions.LoneWolfSubstitute() is { } substitute
-            && (!substitute.Unique
-                || _universe.ShipCount(substitute.ShipName) == 0)
-            ? _shipFactory.CreateShip(substitute.ShipName)
-            : _shipFactory.CreateLoneWolf();
+            && (!substitute.Unique || _universe.ShipCount(substitute.ShipName) == 0)
+                ? _shipFactory.CreateShip(substitute.ShipName)
+                : _shipFactory.CreateLoneWolf();
 
         if (_universe.AddNewShip(loneWolf))
         {
@@ -972,7 +974,7 @@ internal sealed partial class Combat
                 loneWolf.Flags |= ShipProperties.Angry;
             }
 
-            if (_rng.Random(256) > 200 || loneWolf.Id == ObjectIds.Constrictor)
+            if (_rng.Random(256) > 200 || string.Equals(loneWolf.Id, ObjectIds.Constrictor, StringComparison.Ordinal))
             {
                 loneWolf.Flags |= ShipProperties.HasECM;
             }
@@ -1032,7 +1034,9 @@ internal sealed partial class Combat
         newShip.RotZ *= 2;
         newShip.Bravery = bravery;
 
-        if (newShip.Id is ObjectIds.CargoCannister or ObjectIds.Alloy or ObjectIds.RockSplinter)
+        if (string.Equals(newShip.Id, ObjectIds.CargoCannister, StringComparison.Ordinal)
+            || string.Equals(newShip.Id, ObjectIds.Alloy, StringComparison.Ordinal)
+            || string.Equals(newShip.Id, ObjectIds.RockSplinter, StringComparison.Ordinal))
         {
             newShip.RotZ = ((_rng.Random(256) * 2) & 255) - 128;
             newShip.RotX = ((_rng.Random(256) * 2) & 255) - 128;
@@ -1047,7 +1051,7 @@ internal sealed partial class Combat
     {
         int count;
 
-        if (lootId == ObjectIds.RockSplinter)
+        if (string.Equals(lootId, ObjectIds.RockSplinter, StringComparison.Ordinal))
         {
             count = _rng.Random(4);
         }
@@ -1067,7 +1071,7 @@ internal sealed partial class Combat
         {
             IShip loot = _shipFactory.CreateShip(lootId);
 
-            if (!LaunchEnemy(ship, loot, 0, 0))
+            if (!LaunchEnemy(ship, loot, ShipProperties.None, 0))
             {
                 LogMessages.FailedToCreateShip(_logger, "Loot");
             }
@@ -1076,16 +1080,16 @@ internal sealed partial class Combat
 
     private void LaunchShuttle()
     {
-        if (_universe.ShipCount(ObjectIds.Transporter) != 0 ||
-            _universe.ShipCount(ObjectIds.Shuttle) != 0 ||
-            _rng.Random(256) < 253
+        if (_universe.ShipCount(ObjectIds.Transporter) != 0
+            || _universe.ShipCount(ObjectIds.Shuttle) != 0
+            || _rng.Random(256) < 253
             || _pilot.IsAutoPilotOn)
         {
             return;
         }
 
         IObject? station = _universe.StationOrSun;
-        if (station == null)
+        if (station is null)
         {
             return;
         }
@@ -1128,7 +1132,7 @@ internal sealed partial class Combat
     // (detonated or jammed by the target's ECM).
     private bool TryGetMissileHeading(IShip missile, out Vector4 vec)
     {
-        if (missile.Target == null)
+        if (missile.Target is null)
         {
             if (missile.Location.Length() < 256)
             {
@@ -1165,7 +1169,7 @@ internal sealed partial class Combat
 
         if (_rng.Random(256) < 16 && missile.Target.Flags.HasFlag(ShipProperties.HasECM))
         {
-            ActivateECM(false);
+            ActivateECM(ours: false);
             return false;
         }
 

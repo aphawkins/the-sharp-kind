@@ -1,18 +1,24 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace SharpKind.Security.Cryptography.Tests;
 
 /// <summary>
 /// Builds Enigma settings from the strings of the stream cipher's key, so tests can name a machine in one line.
 /// </summary>
+[SuppressMessage(
+    "Design",
+    "MA0182",
+    Justification = "Also compiled into a test project that does not use it.")]
 internal static class EnigmaFactory
 {
     /// <summary>
     /// Builds the rotors.
     /// </summary>
-    /// <param name="wheels">The wheels, left to right, such as <c>III II I</c>.</param>
-    /// <param name="rings">The ring positions, in the order of the wheels, such as <c>01 06 01</c>.</param>
-    /// <param name="start">The wheel settings, in the order of the wheels, such as <c>A L L</c> or <c>ALL</c>.</param>
+    /// <param name="wheels">The wheels, left to right, such as <c language="csharp">III II I</c>.</param>
+    /// <param name="rings">The ring positions, in the order of the wheels, such as <c language="text">01 06 01</c>.</param>
+    /// <param name="start">The wheel settings, in the order of the wheels, such as <c language="csharp">A L L</c> or <c language="csharp">ALL</c>.</param>
     /// <returns>The rotors.</returns>
     internal static EnigmaRotors Rotors(string wheels, string rings, string start)
     {
@@ -24,7 +30,7 @@ internal static class EnigmaFactory
 
         for (int i = 0; i < positions.Length; i++)
         {
-            rotors[positions[i]] = new EnigmaRotor()
+            rotors[positions[i]] = new EnigmaRotor
             {
                 RotorNumber = Enum.Parse<EnigmaRotorNumber>(numbers[i]),
                 RingPosition = int.Parse(ringNumbers[i], System.Globalization.CultureInfo.InvariantCulture),
@@ -32,16 +38,16 @@ internal static class EnigmaFactory
             };
         }
 
-        return new EnigmaRotors() { Rotors = rotors };
+        return new EnigmaRotors { Rotors = rotors };
     }
 
     /// <summary>
     /// Builds the settings of a machine.
     /// </summary>
-    /// <param name="reflector">The reflector, such as <c>B</c>.</param>
-    /// <param name="wheels">The wheels, left to right, such as <c>III II I</c>.</param>
+    /// <param name="reflector">The reflector, such as <c language="csharp">B</c>.</param>
+    /// <param name="wheels">The wheels, left to right, such as <c language="csharp">III II I</c>.</param>
     /// <param name="rings">The ring positions, in the order of the wheels.</param>
-    /// <param name="plugs">The plugboard pairs, such as <c>AS EI</c>, or nothing.</param>
+    /// <param name="plugs">The plugboard pairs, such as <c language="csharp">AS EI</c>, or nothing.</param>
     /// <param name="start">The wheel settings, in the order of the wheels.</param>
     /// <returns>The settings.</returns>
     internal static EnigmaSettings Settings(string reflector, string wheels, string rings, string plugs, string start)
@@ -49,12 +55,12 @@ internal static class EnigmaFactory
         List<EnigmaPlugboardPair> pairs =
         [
             .. plugs.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                .Select(static pair => new EnigmaPlugboardPair() { From = pair[0], To = pair[1] }),
+                .Select(static pair => new EnigmaPlugboardPair { From = pair[0], To = pair[1] }),
         ];
 
-        return new EnigmaSettings()
+        return new EnigmaSettings
         {
-            Reflector = new EnigmaReflector() { ReflectorNumber = Enum.Parse<EnigmaReflectorNumber>(reflector) },
+            Reflector = new EnigmaReflector { ReflectorNumber = Enum.Parse<EnigmaReflectorNumber>(reflector) },
             Rotors = Rotors(wheels, rings, start),
             Plugboard = new EnigmaPlugboard(pairs),
         };

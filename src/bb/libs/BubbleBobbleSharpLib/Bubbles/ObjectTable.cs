@@ -23,7 +23,8 @@ internal sealed class ObjectTable
     }
 
     // One slot as a whole, for code that works on a single object.
-    internal ObjectSlot Slot(int slot) => _slots[slot];
+    internal ObjectSlot Slot(int slot)
+        => _slots[slot];
 
     internal void Reset()
     {

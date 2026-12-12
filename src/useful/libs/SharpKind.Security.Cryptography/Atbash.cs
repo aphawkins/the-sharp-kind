@@ -8,7 +8,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class Atbash : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Atbash";
+    public string CipherName
+        => "Atbash";
 
     /// <inheritdoc />
     public string Decrypt(string ciphertext)
@@ -30,5 +31,6 @@ public sealed class Atbash : ICipher
     }
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 }

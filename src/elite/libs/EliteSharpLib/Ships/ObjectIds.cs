@@ -5,7 +5,7 @@
 namespace EliteSharpLib.Ships;
 
 /// <summary>
-/// The ids the game itself names. A ship is a row in <c>ships.json</c> now, so
+/// The ids the game itself names. A ship is a row in <c language="text">ships.json</c> now, so
 /// the game recognises one by its id rather than by a member of an enum it had
 /// to be compiled against - which is what lets a table describe a ship nobody
 /// built the game for.

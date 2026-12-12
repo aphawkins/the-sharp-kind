@@ -97,7 +97,7 @@ public sealed class ZBufferRenderer(IGraphics graphics) : IPolygonRenderer
             }
 
             FastColor[]? vertexColors = _polys[i].VertexColors;
-            if (vertexColors == null)
+            if (vertexColors is null)
             {
                 _graphics.DrawPolygonFilledDepth(_polys[i].PointList, _polys[i].Depths, _polys[i].Color, _polys[i].Dither);
                 continue;

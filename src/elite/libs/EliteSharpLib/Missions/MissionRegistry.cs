@@ -51,7 +51,8 @@ internal sealed class MissionRegistry
     /// Gets every mission, for the parts of the game that must ask all of them
     /// - what a system's rumours are, what is waiting in open space.
     /// </summary>
-    public IReadOnlyCollection<IMission> All => _missions.Values;
+    public IReadOnlyCollection<IMission> All
+        => _missions.Values;
 
     /// <summary>
     /// The mission of that name, or null when none is installed - which is what
@@ -60,5 +61,6 @@ internal sealed class MissionRegistry
     /// </summary>
     /// <param name="name">The <see cref="IMission.Name"/> to look up.</param>
     /// <returns>The mission, or null.</returns>
-    public IMission? Find(string name) => _missions.GetValueOrDefault(name);
+    public IMission? Find(string name)
+        => _missions.GetValueOrDefault(name);
 }

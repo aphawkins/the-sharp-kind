@@ -35,13 +35,13 @@ internal sealed class EnemyJump
     private const int RightMiddle = 0x2B;
     private const int RightBottom = 0x53;
 
-    private static readonly byte[] s_jump =
+    private static readonly byte[] Jump =
     [
         0x00, 0x01, 0x01, 0x01, 0x02, 0x02, 0x02, 0x03,
         0x03, 0x03, 0x03, 0x04, 0x04, 0x04, 0x04, 0x04,
     ];
 
-    private static readonly byte[] s_leap =
+    private static readonly byte[] Leap =
     [
         0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
         0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
@@ -97,7 +97,7 @@ internal sealed class EnemyJump
             return;
         }
 
-        _entities.Slot(slot).Y = unchecked((byte)(_entities.Slot(slot).Y - s_jump[rise]));
+        _entities.Slot(slot).Y = unchecked((byte)(_entities.Slot(slot).Y - Jump[rise]));
         EntityAnimation.Step(_entities, slot);
     }
 
@@ -124,7 +124,7 @@ internal sealed class EnemyJump
 
         _entities.Slot(slot).FallCounter++;
 
-        byte y = unchecked((byte)(_entities.Slot(slot).Y + (Leaping(slot) ? s_leap[fall] : s_jump[fall])));
+        byte y = unchecked((byte)(_entities.Slot(slot).Y + (Leaping(slot) ? Leap[fall] : Jump[fall])));
         _entities.Slot(slot).Y = y;
 
         if (y < LandCheckFloor || (unchecked((byte)(y - TopEdge)) & 0x07) >= cell.FineY)
@@ -183,5 +183,6 @@ internal sealed class EnemyJump
         EntityAnimation.Step(_entities, slot);
     }
 
-    private bool Leaping(int slot) => (_entities.Slot(slot).LeftFlag | _entities.Slot(slot).RightFlag) != 0;
+    private bool Leaping(int slot)
+        => (_entities.Slot(slot).LeftFlag | _entities.Slot(slot).RightFlag) != 0;
 }

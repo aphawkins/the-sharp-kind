@@ -18,8 +18,8 @@ public sealed class ControlsFileTests : IDisposable
 {
     private const string FileName = "elite.controls.sharp";
 
-    private readonly string _directory
-        = Path.Combine(Path.GetTempPath(), "EliteControlsFileTests_" + Guid.NewGuid().ToString("N"));
+    private readonly string _directory =
+        Path.Combine(Path.GetTempPath(), "EliteControlsFileTests_" + Guid.NewGuid().ToString("N"));
 
     public void Dispose()
     {
@@ -212,8 +212,8 @@ public sealed class ControlsFileTests : IDisposable
     private ControlBindings Resolve()
     {
         ServiceCollection services = new();
-        services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
-        services.AddEliteControls(_directory);
+        _ = services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
+        _ = services.AddEliteControls(_directory);
 
         using ServiceProvider provider = services.BuildServiceProvider();
 

@@ -13,17 +13,18 @@ namespace EliteSharpLib.Benchmarks;
 
 internal static class Program
 {
-    public static void Main(string[] args) => BenchmarkSwitcher
-        .FromAssembly(typeof(Program).Assembly)
-        .Run(
-            args.Length == 0 ? ["--filter", "*"] : args,
-            ManualConfig
-                .Create(DefaultConfig.Instance)
+    public static void Main(string[] args)
+        => BenchmarkSwitcher
+            .FromAssembly(typeof(Program).Assembly)
+            .Run(
+                args.Length == 0 ? ["--filter", "*"] : args,
+                ManualConfig
+                    .Create(DefaultConfig.Instance)
 
-                // Relative to the project directory, matching .gitignore's src/*/perf/*/reports/ and the workflow's output-file-path.
-                .WithArtifactsPath("reports")
+                    // Relative to the project directory, matching .gitignore's src/*/perf/*/reports/ and the workflow's output-file-path.
+                    .WithArtifactsPath("reports")
 
-                // In-process, not a throwaway generated project: that generation throws if it finds
-                // more than one project of the same name across the repo tree, which a nested git worktree checkout causes.
-                .AddJob(Job.Default.WithToolchain(InProcessNoEmitToolchain.Instance)));
+                    // In-process, not a throwaway generated project: that generation throws if it finds
+                    // more than one project of the same name across the repo tree, which a nested git worktree checkout causes.
+                    .AddJob(Job.Default.WithToolchain(InProcessNoEmitToolchain.Instance)));
 }

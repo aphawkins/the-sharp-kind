@@ -7,14 +7,14 @@ namespace SharpKind.UI.Tests;
 // A cell is placed against a point rather than laid out in a box, letting a units suffix share a column with the quantity it follows.
 public class TableRowTests
 {
-    private static readonly FastColor s_text = new(0xFFFFFFFF);
-    private static readonly FastColor s_highlight = new(0xFFFF0000);
+    private static readonly FastColor Text = new(0xFFFFFFFF);
+    private static readonly FastColor Highlight = new(0xFFFF0000);
 
-    private static readonly ControlStyle s_style = new(
+    private static readonly ControlStyle Style = new(
         "Small",
-        ControlColors.TextOnly(s_text),
-        new(s_highlight, s_text),
-        ControlColors.TextOnly(s_text));
+        ControlColors.TextOnly(Text),
+        new(Highlight, Text),
+        ControlColors.TextOnly(Text));
 
     [Fact]
     public void CellsAreDrawnAtTheirColumnsOffsetFromTheRow()
@@ -63,7 +63,7 @@ public class TableRowTests
         row.Draw();
 
         (_, float width, _, FastColor colour) = Assert.Single(graphics.FilledRectangles);
-        Assert.Equal(s_highlight, colour);
+        Assert.Equal(Highlight, colour);
         Assert.Equal(100, width);
     }
 
@@ -77,7 +77,7 @@ public class TableRowTests
 
         row.Draw();
 
-        Assert.Single(graphics.LeftTexts);
+        _ = Assert.Single(graphics.LeftTexts);
     }
 
     // The binding is read at every draw, so a row cannot be left showing a
@@ -87,7 +87,7 @@ public class TableRowTests
     {
         RecordingGraphics graphics = new();
         MutableCells cells = new() { Values = ["3.6"] };
-        TableRow row = new(graphics, s_style, [new(0, TextAlignment.Left)], cells);
+        TableRow row = new(graphics, Style, [new(0, TextAlignment.Left)], cells);
 
         row.Draw();
         cells.Values = ["9.9"];
@@ -107,16 +107,17 @@ public class TableRowTests
 
         row.Draw();
 
-        Assert.Single(graphics.LeftTexts);
+        _ = Assert.Single(graphics.LeftTexts);
     }
 
     private static TableRow Row(RecordingGraphics graphics, TableColumn[] columns, params string[] cells)
-        => new(graphics, s_style, columns, new MutableCells { Values = cells }) { Width = 100, Height = 8 };
+        => new(graphics, Style, columns, new MutableCells { Values = cells }) { Width = 100, Height = 8 };
 
     private sealed class MutableCells : IRowCells
     {
         public IReadOnlyList<string> Values { get; set; } = [];
 
-        public IReadOnlyList<string> Cells => Values;
+        public IReadOnlyList<string> Cells
+            => Values;
     }
 }

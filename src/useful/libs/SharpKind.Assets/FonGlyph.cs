@@ -1,5 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
+
 namespace SharpKind.Assets;
 
 /// <summary>
@@ -24,7 +26,10 @@ public sealed class FonGlyph
 
         if (ink.Length != width * height)
         {
-            throw new SharpKindException($"A {width}x{height} glyph needs {width * height} pixels, not {ink.Length}.");
+            throw new SharpKindException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"A {width}x{height} glyph needs {width * height} pixels, not {ink.Length}."));
         }
 
         Width = width;
@@ -38,5 +43,6 @@ public sealed class FonGlyph
 
     // True where the glyph has ink. A FON glyph is one bit per pixel - there
     // is no antialiasing to carry - so the colour is the caller's to choose.
-    public bool this[int x, int y] => _ink[(y * Width) + x];
+    public bool this[int x, int y]
+        => _ink[(y * Width) + x];
 }

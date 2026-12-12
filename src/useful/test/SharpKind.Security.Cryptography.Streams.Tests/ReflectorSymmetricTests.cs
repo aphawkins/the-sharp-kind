@@ -10,7 +10,8 @@ namespace SharpKind.Security.Cryptography.Streams.Tests;
 
 public class ReflectorSymmetricTests
 {
-    public static TheoryData<string, string, string> Data => new()
+    public static TheoryData<string, string, string> Data
+        => new()
     {
         { "ABC|ABC", "ABC", "ABC" }, // Default settings
         { "ABC|BAC", "ABC", "BAC" }, // Simple substitution
@@ -87,7 +88,7 @@ public class ReflectorSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(value);
         using ReflectorSymmetric cipher = new();
-        Assert.Throws<ArgumentException>(nameof(value), () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentException>(nameof(value), () => cipher.Key = key);
     }
 
     [Fact]

@@ -1,6 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Numerics;
+using System.Runtime.InteropServices;
 
 namespace SharpKind.Graphics;
 
@@ -27,6 +28,7 @@ namespace SharpKind.Graphics;
 /// over part of a screen - a playfield inset into a border - starts where that
 /// part does.
 /// </param>
+[StructLayout(LayoutKind.Sequential)]
 public readonly record struct CharacterGrid(float CellWidth, float CellHeight, Vector2 Origin)
 {
     /// <summary>
@@ -45,14 +47,16 @@ public readonly record struct CharacterGrid(float CellWidth, float CellHeight, V
     /// </summary>
     /// <param name="column">The column index.</param>
     /// <returns>The x in pixels.</returns>
-    public float Column(int column) => Origin.X + (column * CellWidth);
+    public float Column(int column)
+        => Origin.X + (column * CellWidth);
 
     /// <summary>
     /// Gets the y of a row, 0 being the topmost.
     /// </summary>
     /// <param name="row">The row index.</param>
     /// <returns>The y in pixels.</returns>
-    public float Row(int row) => Origin.Y + (row * CellHeight);
+    public float Row(int row)
+        => Origin.Y + (row * CellHeight);
 
     /// <summary>
     /// Gets the top-left corner of one cell.
@@ -60,21 +64,24 @@ public readonly record struct CharacterGrid(float CellWidth, float CellHeight, V
     /// <param name="column">The column index.</param>
     /// <param name="row">The row index.</param>
     /// <returns>The cell's top-left corner in pixels.</returns>
-    public Vector2 Cell(int column, int row) => new(Column(column), Row(row));
+    public Vector2 Cell(int column, int row)
+        => new(Column(column), Row(row));
 
     /// <summary>
     /// Gets how many whole columns fit in a width.
     /// </summary>
     /// <param name="width">The width in pixels.</param>
     /// <returns>The number of whole columns.</returns>
-    public int ColumnsIn(float width) => (int)(width / CellWidth);
+    public int ColumnsIn(float width)
+        => (int)(width / CellWidth);
 
     /// <summary>
     /// Gets how many whole rows fit in a height.
     /// </summary>
     /// <param name="height">The height in pixels.</param>
     /// <returns>The number of whole rows.</returns>
-    public int RowsIn(float height) => (int)(height / CellHeight);
+    public int RowsIn(float height)
+        => (int)(height / CellHeight);
 
     /// <summary>
     /// Advances a position to the next cell boundary, for text whose place is
@@ -84,7 +91,8 @@ public readonly record struct CharacterGrid(float CellWidth, float CellHeight, V
     /// </summary>
     /// <param name="position">The position to advance.</param>
     /// <returns>The position, on the next cell boundary.</returns>
-    public Vector2 SnapUp(Vector2 position) => new(
-        Origin.X + (MathF.Ceiling((position.X - Origin.X) / CellWidth) * CellWidth),
-        Origin.Y + (MathF.Ceiling((position.Y - Origin.Y) / CellHeight) * CellHeight));
+    public Vector2 SnapUp(Vector2 position)
+        => new(
+            Origin.X + (MathF.Ceiling((position.X - Origin.X) / CellWidth) * CellWidth),
+            Origin.Y + (MathF.Ceiling((position.Y - Origin.Y) / CellHeight) * CellHeight));
 }

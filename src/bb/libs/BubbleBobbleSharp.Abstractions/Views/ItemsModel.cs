@@ -2,6 +2,8 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
+
 namespace BubbleBobbleSharp.Abstractions.Views;
 
 /// <summary>The level's two items: the bonus food and the special item.</summary>
@@ -43,7 +45,8 @@ public sealed class ItemsModel
     }
 
     /// <summary>Gets how many items a level has.</summary>
-    public static int Capacity => 2;
+    public static int Capacity
+        => 2;
 
     /// <summary>Gets the level's colour byte, painted the same as the playfield's.</summary>
     public int Colours { get; }
@@ -51,34 +54,39 @@ public sealed class ItemsModel
     /// <summary>Gets a value indicating whether an item shows.</summary>
     /// <param name="item">The item: 0 the food, 1 the special item.</param>
     /// <returns>Whether it shows.</returns>
-    public bool Shows(int item) => (_type[item] & 0x80) == 0;
+    public bool Shows(int item)
+        => (_type[item] & 0x80) == 0;
 
     /// <summary>Gets the level column of an item's top-left character.</summary>
     /// <param name="item">The item.</param>
     /// <returns>The column.</returns>
-    public byte Column(int item) => _column[item];
+    public byte Column(int item)
+        => _column[item];
 
     /// <summary>Gets the level row of an item's top-left character.</summary>
     /// <param name="item">The item.</param>
     /// <returns>The row.</returns>
-    public byte Row(int item) => _row[item];
+    public byte Row(int item)
+        => _row[item];
 
     /// <summary>Gets an item's block in item-chars.tga.</summary>
     /// <param name="item">The item.</param>
     /// <returns>The block.</returns>
-    public byte Art(int item) => _art[item];
+    public byte Art(int item)
+        => _art[item];
 
     /// <summary>Gets an item's colour RAM byte.</summary>
     /// <param name="item">The item.</param>
     /// <returns>The colour byte.</returns>
-    public byte Colour(int item) => _colour[item];
+    public byte Colour(int item)
+        => _colour[item];
 
     private static void Check(ReadOnlySpan<byte> bytes, string name)
     {
         if (bytes.Length < Capacity)
         {
             throw new ArgumentException(
-                $"There are {Capacity} items, and only {bytes.Length} bytes of '{name}'.",
+                string.Create(CultureInfo.InvariantCulture, $"There are {Capacity} items, and only {bytes.Length} bytes of '{name}'."),
                 name);
         }
     }

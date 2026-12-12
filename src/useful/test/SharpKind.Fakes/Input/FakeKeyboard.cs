@@ -20,7 +20,8 @@ public sealed class FakeKeyboard : IKeyboard, IKeyboardSink
     }
 
     // One-shot, like the real SoftwareKeyboard: a non-consuming fake would let two handlers act on one press.
-    public bool IsPressed(ConsoleKey key) => key != ConsoleKey.None && _pressedKeys.Remove(key);
+    public bool IsPressed(ConsoleKey key)
+        => key != ConsoleKey.None && _pressedKeys.Remove(key);
 
     public bool IsPressed(ConsoleModifiers modifiers)
     {
@@ -33,7 +34,8 @@ public sealed class FakeKeyboard : IKeyboard, IKeyboardSink
         return true;
     }
 
-    public bool IsHeld(ConsoleKey key) => key != ConsoleKey.None && _pressedKeys.Contains(key);
+    public bool IsHeld(ConsoleKey key)
+        => key != ConsoleKey.None && _pressedKeys.Contains(key);
 
     public bool IsHeld(ConsoleModifiers modifiers)
         => modifiers != ConsoleModifiers.None && _pressedModifiers.HasFlag(modifiers);
@@ -63,5 +65,6 @@ public sealed class FakeKeyboard : IKeyboard, IKeyboardSink
         // No-op for the fake. Real implementations may update internal state here.
     }
 
-    public void SetClose(bool value) => Close = value;
+    public void SetClose(bool value)
+        => Close = value;
 }

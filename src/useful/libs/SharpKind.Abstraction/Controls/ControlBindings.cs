@@ -1,6 +1,5 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
-using System.Collections.ObjectModel;
 using SharpKind.Abstraction.Config;
 
 namespace SharpKind.Abstraction.Controls;
@@ -28,7 +27,8 @@ public sealed class ControlBindings
     /// Gets the name a controller entry uses to mean "anything not named by
     /// another entry". It is where a generic pad layout goes.
     /// </summary>
-    public static string AnyDevice => "*";
+    public static string AnyDevice
+        => "*";
 
     /// <summary>
     /// Gets or sets the schema version of the file, as a game's own config
@@ -42,10 +42,10 @@ public sealed class ControlBindings
     /// Gets the keys bound to each action, by action name. Populated in
     /// place by the reader, which is why it has no setter.
     /// </summary>
-    public Dictionary<string, KeyList> Keyboard { get; } = [];
+    public IDictionary<string, KeyList> Keyboard { get; } = new Dictionary<string, KeyList>(StringComparer.Ordinal);
 
     /// <inheritdoc cref="Keyboard"/>
-    public Collection<ControllerBindings> Controllers { get; } = [];
+    public IList<ControllerBindings> Controllers { get; } = [];
 
     /// <summary>
     /// Drops what cannot be honoured - a key or button the game does not

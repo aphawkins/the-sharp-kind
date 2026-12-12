@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using SharpKind.Graphics;
 
@@ -17,7 +17,7 @@ namespace SharpKind.UI;
 /// <see cref="UIControl"/>, but the caller putting a value in a row does need
 /// the row, and casting back out of the container to reach it would be a hole
 /// in the abstraction rather than a convenience. A container of mixed controls
-/// is a <c>Container&lt;UIControl&gt;</c>.
+/// is a <c language="csharp">Container&lt;UIControl&gt;</c>.
 /// </para>
 /// <para>
 /// A container is itself a <see cref="UIControl"/>, so one can hold another.
@@ -47,18 +47,21 @@ public sealed class Container<TControl>(IGraphics graphics, ControlStyle style)
     /// <summary>
     /// Gets the children, in the order they are stacked.
     /// </summary>
-    public IReadOnlyList<TControl> Children => _children;
+    public IReadOnlyList<TControl> Children
+        => _children;
 
     /// <summary>
     /// Adds a child to the bottom of the stack.
     /// </summary>
     /// <param name="child">The control to add.</param>
-    public void Add(TControl child) => _children.Add(child);
+    public void Add(TControl child)
+        => _children.Add(child);
 
     /// <summary>
     /// Removes every child.
     /// </summary>
-    public void Clear() => _children.Clear();
+    public void Clear()
+        => _children.Clear();
 
     /// <summary>
     /// Positions the children and draws them.
@@ -88,10 +91,11 @@ public sealed class Container<TControl>(IGraphics graphics, ControlStyle style)
         }
     }
 
-    private float AlignedX(float childWidth) => ChildAlignment switch
-    {
-        TextAlignment.Right => Position.X + Width - childWidth,
-        TextAlignment.Centre => Position.X + ((Width - childWidth) / 2),
-        _ => Position.X,
-    };
+    private float AlignedX(float childWidth)
+        => ChildAlignment switch
+        {
+            TextAlignment.Right => Position.X + Width - childWidth,
+            TextAlignment.Centre => Position.X + ((Width - childWidth) / 2),
+            _ => Position.X,
+        };
 }

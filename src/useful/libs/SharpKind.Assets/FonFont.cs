@@ -1,5 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
+
 namespace SharpKind.Assets;
 
 /// <summary>
@@ -29,7 +31,9 @@ public sealed class FonFont
         if (lastChar < firstChar || glyphs.Length != lastChar - firstChar + 1)
         {
             throw new SharpKindException(
-                $"A strike covering {(int)firstChar}-{(int)lastChar} needs that many {nameof(glyphs)}, not {glyphs.Length}.");
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"A strike covering {(int)firstChar}-{(int)lastChar} needs that many {nameof(glyphs)}, not {glyphs.Length}."));
         }
 
         PixelHeight = pixelHeight;

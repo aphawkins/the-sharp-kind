@@ -17,7 +17,7 @@ public sealed class SDLAbstraction : IAbstraction, IDisposable
     private bool _isDisposed;
 
     public SDLAbstraction(int screenWidth, int screenHeight, string title, IAssetLocator assetLocator)
-        : this(screenWidth, screenHeight, title, assetLocator, null)
+        : this(screenWidth, screenHeight, title, assetLocator, logger: null)
     {
     }
 

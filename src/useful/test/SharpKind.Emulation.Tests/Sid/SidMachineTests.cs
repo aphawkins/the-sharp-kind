@@ -54,9 +54,9 @@ public class SidMachineTests
         rsid[0] = (byte)'R';
 
         // Act and assert
-        Assert.Throws<SharpKindException>(() => PsidFile.Read(rsid));
-        Assert.Throws<SharpKindException>(() => PsidFile.Read(BuildPsid(1, 1, 0, Load, 0)));
-        Assert.Throws<SharpKindException>(() => PsidFile.Read(BuildPsid(1, 1, 1, Load, Play)));
+        _ = Assert.Throws<SharpKindException>(() => PsidFile.Read(rsid));
+        _ = Assert.Throws<SharpKindException>(() => PsidFile.Read(BuildPsid(1, 1, 0, Load, 0)));
+        _ = Assert.Throws<SharpKindException>(() => PsidFile.Read(BuildPsid(1, 1, 1, Load, Play)));
     }
 
     [Fact]
@@ -81,8 +81,8 @@ public class SidMachineTests
         PsidFile psid = PsidFile.Read(BuildPsid(songs: 3, start: 1, speed: 0, load: Load, play: Play));
 
         // Act and assert
-        Assert.Throws<SharpKindException>(() => machine.StartMusic(psid, 4));
-        Assert.Throws<SharpKindException>(() => machine.StartMusic(psid, 0));
+        _ = Assert.Throws<SharpKindException>(() => machine.StartMusic(psid, 4));
+        _ = Assert.Throws<SharpKindException>(() => machine.StartMusic(psid, 0));
     }
 
     [Fact]

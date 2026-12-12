@@ -51,11 +51,14 @@ internal sealed class Baron
         _timer = timer;
     }
 
-    internal Span<byte> Waiting => _pause;
+    internal Span<byte> Waiting
+        => _pause;
 
-    internal Span<byte> Facing => _facing;
+    internal Span<byte> Facing
+        => _facing;
 
-    internal static bool Is(byte type) => type is PlayerOneType or PlayerTwoType;
+    internal static bool Is(byte type)
+        => type is PlayerOneType or PlayerTwoType;
 
     internal void Step(int slot)
     {
@@ -92,7 +95,8 @@ internal sealed class Baron
         }
     }
 
-    private static byte Cell(byte position, byte edge) => (byte)(unchecked((byte)(position - edge)) >> 3);
+    private static byte Cell(byte position, byte edge)
+        => (byte)(unchecked((byte)(position - edge)) >> 3);
 
     private static byte Corner(byte cell, byte origin)
         => unchecked((byte)((cell << 3) + origin + ((cell >> 5) & 0x01)));

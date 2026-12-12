@@ -77,7 +77,7 @@ public class AssetLocatorRenditionTests : IDisposable
         // Used to find a rendition on disk, so a path separator in the name is refused rather than followed.
         using MemoryStream stream = ToStream(Manifest());
 
-        Assert.Throws<SharpKindException>(() => AssetLocator.Create(stream, _tempRoot, "../escape"));
+        _ = Assert.Throws<SharpKindException>(() => AssetLocator.Create(stream, _tempRoot, "../escape"));
     }
 
     public void Dispose()
@@ -99,7 +99,7 @@ public class AssetLocatorRenditionTests : IDisposable
         {
             if (disposing && Directory.Exists(_tempRoot))
             {
-                Directory.Delete(_tempRoot, true);
+                Directory.Delete(_tempRoot, recursive: true);
             }
         }
         catch (IOException)
@@ -115,29 +115,30 @@ public class AssetLocatorRenditionTests : IDisposable
     private static MemoryStream ToStream(object manifest)
         => new(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(manifest)));
 
-    private static object Manifest() => new
-    {
-        Colours = new { MaxColours = 16, PaletteNamesEveryColour = true, ChannelBits = 8 },
-        Palette = "palette.json",
-        Fonts = new
+    private static object Manifest()
+        => new
         {
-            Bitmap = new Dictionary<string, object>
+            Colours = new { MaxColours = 16, PaletteNamesEveryColour = true, ChannelBits = 8 },
+            Palette = "palette.json",
+            Fonts = new
+            {
+                Bitmap = new Dictionary<string, object>(StringComparer.Ordinal)
             {
                 { "Small", new { File = "font1.bmp", CellWidth = 8, CellHeight = 8, Columns = 16 } },
             },
-            Fon = new Dictionary<string, object>
+                Fon = new Dictionary<string, object>(StringComparer.Ordinal)
             {
                 { "Small", new { File = "terminal.fon", PixelHeight = 8 } },
             },
-            TrueType = new Dictionary<string, object>
+                TrueType = new Dictionary<string, object>(StringComparer.Ordinal)
             {
                 { "Small", new { File = "roboto.ttf", PointSize = 14 } },
             },
-        },
-        Images = new Dictionary<string, string> { { "Logo", "logo.bmp" } },
-        Models = new Dictionary<string, string> { { "Ship", "ship.obj" } },
-        Sfx = new Dictionary<string, string> { { "Beep", "beep.wav" } },
-    };
+            },
+            Images = new Dictionary<string, string>(StringComparer.Ordinal) { { "Logo", "logo.bmp" } },
+            Models = new Dictionary<string, string>(StringComparer.Ordinal) { { "Ship", "ship.obj" } },
+            Sfx = new Dictionary<string, string>(StringComparer.Ordinal) { { "Beep", "beep.wav" } },
+        };
 
     private AssetLocator Locate(string rendition)
     {

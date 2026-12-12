@@ -14,8 +14,8 @@ public sealed unsafe class SDLWindow : IDisposable
     public SDLWindow(int screenWidth, int screenHeight, string title)
     {
         // SDL3 handles the debugger's thread-naming exception internally, so the SDL 2.x-era disable hint is no longer needed here.
-        SDLGuard.Execute(() => SDL_Init(SDL_InitFlags.SDL_INIT_VIDEO));
-        SDLGuard.Execute(() => TTF_Init());
+        _ = SDLGuard.Execute(() => SDL_Init(SDL_InitFlags.SDL_INIT_VIDEO));
+        _ = SDLGuard.Execute(() => TTF_Init());
 
         _window = SDLGuard.Execute(() => (nint)SDL_CreateWindow(
             title,
@@ -25,7 +25,7 @@ public sealed unsafe class SDLWindow : IDisposable
 
         // SDL3's SDL_CreateWindow no longer takes a position, so centre the
         // window explicitly once it has been created.
-        SDLGuard.Execute(() => SDL_SetWindowPosition(
+        _ = SDLGuard.Execute(() => SDL_SetWindowPosition(
             (SDL_Window*)_window,
             (int)SDL_WINDOWPOS_CENTERED,
             (int)SDL_WINDOWPOS_CENTERED));
@@ -45,7 +45,8 @@ public sealed unsafe class SDLWindow : IDisposable
         GC.SuppressFinalize(this);
     }
 
-    public nint ToIntPtr() => _window;
+    public nint ToIntPtr()
+        => _window;
 
     private void Dispose(bool disposing)
     {

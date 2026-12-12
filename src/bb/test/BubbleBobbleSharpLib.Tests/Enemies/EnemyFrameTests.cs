@@ -20,7 +20,7 @@ public sealed class EnemyFrameTests
     private const byte StandX = 0x8C;
     private const byte StandY = 0xB5;
 
-    private static readonly SolidMap s_map = SolidMap.Build(
+    private static readonly SolidMap Map = SolidMap.Build(
         new Level
         {
             Number = 1,
@@ -34,7 +34,7 @@ public sealed class EnemyFrameTests
         (EntityTable entities, EnemyFrame frame) = Walker();
         entities.Slot(Slot).State = 0;
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         Assert.Equal(StandX, entities.Slot(Slot).X);
         Assert.Equal(0, entities.Slot(Slot).AnimationTimer);
@@ -49,7 +49,7 @@ public sealed class EnemyFrameTests
         entities.Slot(Slot).Y = 0x15;
         entities.Slot(Slot).AttackTimer = 0x19;
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         Assert.Equal(0x17, entities.Slot(Slot).Y);
         Assert.Equal(0x00, entities.Slot(Slot).Mode);
@@ -67,7 +67,7 @@ public sealed class EnemyFrameTests
         entities.Slot(Slot).AttackTimer = 0x19;
         entities.Slot(Slot).BubbleTimer = 0x00;
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         Assert.Equal(0x19, entities.Slot(Slot).Y);
         Assert.Equal(0xFF, entities.Slot(Slot).Mode);
@@ -127,7 +127,7 @@ public sealed class EnemyFrameTests
         (EntityTable entities, EnemyFrame frame) = Walker();
         entities.Slot(Slot).HoldTimer = 0x02;
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         Assert.Equal(0x01, entities.Slot(Slot).HoldTimer);
         Assert.Equal(StandX, entities.Slot(Slot).X);
@@ -139,7 +139,7 @@ public sealed class EnemyFrameTests
     {
         (EntityTable entities, EnemyFrame frame) = Walker();
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         Assert.Equal(StandX - 2, entities.Slot(Slot).X);
     }
@@ -155,7 +155,7 @@ public sealed class EnemyFrameTests
         (EntityTable entities, EnemyFrame frame) = Walker();
         entities.Slot(Slot).FlashTimer = 0xFF;
 
-        frame.Step(Slot, (byte)counter, s_map);
+        frame.Step(Slot, (byte)counter, Map);
 
         Assert.Equal(x, entities.Slot(Slot).X);
     }
@@ -168,7 +168,7 @@ public sealed class EnemyFrameTests
         entities.Slot(Slot).FlashTimer = 0xFF;
         entities.Slot(Slot).HoldTimer = 0x02;
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         Assert.Equal(StandX - 2, entities.Slot(Slot).X);
         Assert.Equal(0x01, entities.Slot(Slot).HoldTimer);
@@ -188,7 +188,7 @@ public sealed class EnemyFrameTests
         entities.Slot(1).State = 0x01;
         entities.Slot(1).Y = StandY;
 
-        frame.Step(slot, 0, s_map);
+        frame.Step(slot, 0, Map);
 
         Assert.Equal(leap, entities.Slot(slot).LeapFlag);
     }
@@ -200,7 +200,7 @@ public sealed class EnemyFrameTests
         (EntityTable entities, EnemyFrame frame) = Walker(7);
         Place(entities, 0);
 
-        frame.Step(0, s_map);
+        frame.Step(0, Map);
 
         Assert.Equal(StandX - 2, entities.Slot(7).X);
         Assert.Equal(StandX, entities.Slot(0).X);
@@ -216,7 +216,7 @@ public sealed class EnemyFrameTests
         entities.Slot(Slot).AnimationTimer = 0x01;
         entities.Slot(Slot).Frame = 0x06;
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         Assert.Equal(0x07, entities.Slot(Slot).Frame);
     }
@@ -233,7 +233,7 @@ public sealed class EnemyFrameTests
         entities.Slot(Slot).State = state;
         EnemyFrame frame = TestEnemies.Frame(entities, new(), new(new FakeRandomSource()), new(), flow);
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         Assert.Equal(StandX, entities.Slot(Slot).X);
         Assert.Equal(0, entities.Slot(Slot).AnimationTimer);
@@ -248,7 +248,7 @@ public sealed class EnemyFrameTests
         Place(entities, Slot);
         EnemyFrame frame = TestEnemies.Frame(entities, new(), new(new FakeRandomSource()), new(), flow);
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         Assert.NotEqual(StandX, entities.Slot(Slot).X);
     }
@@ -263,7 +263,7 @@ public sealed class EnemyFrameTests
         byte[] free = Run(state, 0);
 
         Assert.Equal(Convert.ToHexString(free), Convert.ToHexString(frozen));
-        Assert.NotEqual(Convert.ToHexString(Run(state, 0)), Convert.ToHexString(new byte[free.Length]));
+        Assert.NotEqual(Convert.ToHexString(Run(state, 0)), Convert.ToHexString(new byte[free.Length]), StringComparer.Ordinal);
     }
 
     // $1CDB-$1CF3: an enemy still dropping in is not held by the freeze either.
@@ -278,7 +278,7 @@ public sealed class EnemyFrameTests
         entities.Slot(Slot).AttackTimer = 0x19;
         EnemyFrame frame = TestEnemies.Frame(entities, new(), new(new FakeRandomSource()), new(), flow);
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         Assert.Equal(0x17, entities.Slot(Slot).Y);
     }
@@ -292,7 +292,7 @@ public sealed class EnemyFrameTests
         entities.Slot(Slot).Y = 0x80;
         EnemyFrame frame = TestEnemies.Frame(entities, new(), new(new FakeRandomSource()), new(), flow);
 
-        frame.Step(Slot, 0, s_map);
+        frame.Step(Slot, 0, Map);
 
         return [entities.Slot(Slot).X, entities.Slot(Slot).Y, entities.Slot(Slot).Frame, entities.Slot(Slot).State];
     }

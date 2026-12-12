@@ -10,32 +10,35 @@ public sealed class VoiceTests
     private const int SampleLength = 1000;
 
     // Ten cycles of a sine with a 100-sample period, then the padding a SoundFont puts after every sample.
-    private static readonly short[] s_data = [.. Enumerable.Range(0, SampleLength + 46)
-        .Select(i => i < SampleLength ? (short)(16000 * Math.Sin(2 * Math.PI * i / 100)) : (short)0)];
+    private static readonly short[] Data = [
+        .. Enumerable.Range(0, SampleLength + 46)
+            .Select(i => i < SampleLength ? (short)(16000 * Math.Sin(2 * Math.PI * i / 100)) : (short)0),
+    ];
 
     private readonly MidiChannel _channel = new(0);
 
-    private static VoiceParameters Parameters => new(
-        SampleStart: 0,
-        SampleEnd: SampleLength,
-        LoopStart: 0,
-        LoopEnd: SampleLength,
-        SampleRate: 44100,
-        RootKey: 60,
-        PitchCorrection: 0,
-        CoarseTune: 0,
-        FineTune: 0,
-        ScaleTuning: 100,
-        Pan: 0,
-        Attenuation: 0,
-        DelayVolEnv: -12000,
-        AttackVolEnv: -12000,
-        HoldVolEnv: -12000,
-        DecayVolEnv: -12000,
-        SustainVolEnv: 0,
-        ReleaseVolEnv: -12000,
-        SampleModes: 0,
-        ExclusiveClass: 0);
+    private static VoiceParameters Parameters
+        => new(
+            SampleStart: 0,
+            SampleEnd: SampleLength,
+            LoopStart: 0,
+            LoopEnd: SampleLength,
+            SampleRate: 44100,
+            RootKey: 60,
+            PitchCorrection: 0,
+            CoarseTune: 0,
+            FineTune: 0,
+            ScaleTuning: 100,
+            Pan: 0,
+            Attenuation: 0,
+            DelayVolEnv: -12000,
+            AttackVolEnv: -12000,
+            HoldVolEnv: -12000,
+            DecayVolEnv: -12000,
+            SustainVolEnv: 0,
+            ReleaseVolEnv: -12000,
+            SampleModes: 0,
+            ExclusiveClass: 0);
 
     [Fact]
     public void ALoopedSampleKeepsSoundingAfterItsLength()
@@ -88,11 +91,12 @@ public sealed class VoiceTests
     private static Voice Start(in VoiceParameters parameters, int key)
     {
         Voice voice = new();
-        voice.Start(parameters, s_data, channel: 0, key, velocity: 127, startOrder: 0);
+        voice.Start(parameters, Data, channel: 0, key, velocity: 127, startOrder: 0);
         return voice;
     }
 
-    private static float Peak(float[] stereo) => stereo.Max(Math.Abs);
+    private static float Peak(float[] stereo)
+        => stereo.Max(Math.Abs);
 
     private static int ZeroCrossings(float[] stereo)
     {

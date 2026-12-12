@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using Microsoft.Extensions.Logging;
 using SDL;
@@ -20,19 +20,20 @@ public sealed unsafe class SDLInput(ILogger? logger) : IInput, IDisposable
     private IGamepadSink? _gamepad;
     private bool _isDisposed;
 
-    public void Register(IKeyboardSink keyboard) => _keyboard = keyboard;
+    public void Register(IKeyboardSink keyboard)
+        => _keyboard = keyboard;
 
     public void Register(IGamepadSink gamepad)
     {
-        SDLGuard.Execute(() => SDL_Init(SDL_InitFlags.SDL_INIT_GAMEPAD | SDL_InitFlags.SDL_INIT_JOYSTICK));
+        _ = SDLGuard.Execute(() => SDL_Init(SDL_InitFlags.SDL_INIT_GAMEPAD | SDL_InitFlags.SDL_INIT_JOYSTICK));
         _gamepad = gamepad;
     }
 
     public void Poll()
     {
-        while (PollEvent(out SDL_Event sdlEvent) &&
-            sdlEvent.type != (uint)SDL_EventType.SDL_EVENT_POLL_SENTINEL &&
-            _keyboard?.Close != true)
+        while (PollEvent(out SDL_Event sdlEvent)
+            && sdlEvent.type != (uint)SDL_EventType.SDL_EVENT_POLL_SENTINEL
+            && _keyboard?.Close != true)
         {
             switch ((SDL_EventType)sdlEvent.type)
             {
@@ -40,16 +41,13 @@ public sealed unsafe class SDLInput(ILogger? logger) : IInput, IDisposable
                     (ConsoleKey key, ConsoleModifiers modifiers) = SDLHelper.KeyConverter(sdlEvent.key.key);
                     _keyboard?.KeyDown(key, modifiers);
                     break;
-
                 case SDL_EventType.SDL_EVENT_KEY_UP:
                     (ConsoleKey key1, ConsoleModifiers modifiers1) = SDLHelper.KeyConverter(sdlEvent.key.key);
                     _keyboard?.KeyUp(key1, modifiers1);
                     break;
-
                 case SDL_EventType.SDL_EVENT_QUIT:
                     _keyboard?.Close = true;
                     break;
-
                 default:
                     if (_gamepad is not null)
                     {
@@ -106,58 +104,63 @@ public sealed unsafe class SDLInput(ILogger? logger) : IInput, IDisposable
     }
 
     // Axes and triggers normalise the same way; a digital HID stick sits at the range ends, exactly -1/0/+1.
-    private static float Normalise(short value) => Math.Clamp(value / 32767f, -1f, 1f);
+    private static float Normalise(short value)
+        => Math.Clamp(value / 32767f, -1f, 1f);
 
-    private static GamepadButton ConvertGamepadButton(SDL_GamepadButton button) => button switch
-    {
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_SOUTH => GamepadButton.A,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_EAST => GamepadButton.B,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_WEST => GamepadButton.X,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_NORTH => GamepadButton.Y,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_LEFT_SHOULDER => GamepadButton.LeftShoulder,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER => GamepadButton.RightShoulder,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_BACK => GamepadButton.Back,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_START => GamepadButton.Start,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_DPAD_UP => GamepadButton.DPadUp,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_DPAD_DOWN => GamepadButton.DPadDown,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_DPAD_LEFT => GamepadButton.DPadLeft,
-        SDL_GamepadButton.SDL_GAMEPAD_BUTTON_DPAD_RIGHT => GamepadButton.DPadRight,
-        _ => GamepadButton.None,
-    };
+    private static GamepadButton ConvertGamepadButton(SDL_GamepadButton button)
+        => button switch
+        {
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_SOUTH => GamepadButton.A,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_EAST => GamepadButton.B,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_WEST => GamepadButton.X,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_NORTH => GamepadButton.Y,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_LEFT_SHOULDER => GamepadButton.LeftShoulder,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER => GamepadButton.RightShoulder,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_BACK => GamepadButton.Back,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_START => GamepadButton.Start,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_DPAD_UP => GamepadButton.DPadUp,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_DPAD_DOWN => GamepadButton.DPadDown,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_DPAD_LEFT => GamepadButton.DPadLeft,
+            SDL_GamepadButton.SDL_GAMEPAD_BUTTON_DPAD_RIGHT => GamepadButton.DPadRight,
+            _ => GamepadButton.None,
+        };
 
-    private static GamepadAxis? ConvertGamepadAxis(SDL_GamepadAxis axis) => axis switch
-    {
-        SDL_GamepadAxis.SDL_GAMEPAD_AXIS_LEFTX => GamepadAxis.LeftX,
-        SDL_GamepadAxis.SDL_GAMEPAD_AXIS_LEFTY => GamepadAxis.LeftY,
-        SDL_GamepadAxis.SDL_GAMEPAD_AXIS_RIGHTX => GamepadAxis.RightX,
-        SDL_GamepadAxis.SDL_GAMEPAD_AXIS_RIGHTY => GamepadAxis.RightY,
-        SDL_GamepadAxis.SDL_GAMEPAD_AXIS_LEFT_TRIGGER => GamepadAxis.LeftTrigger,
-        SDL_GamepadAxis.SDL_GAMEPAD_AXIS_RIGHT_TRIGGER => GamepadAxis.RightTrigger,
-        _ => null,
-    };
+    private static GamepadAxis? ConvertGamepadAxis(SDL_GamepadAxis axis)
+        => axis switch
+        {
+            SDL_GamepadAxis.SDL_GAMEPAD_AXIS_LEFTX => GamepadAxis.LeftX,
+            SDL_GamepadAxis.SDL_GAMEPAD_AXIS_LEFTY => GamepadAxis.LeftY,
+            SDL_GamepadAxis.SDL_GAMEPAD_AXIS_RIGHTX => GamepadAxis.RightX,
+            SDL_GamepadAxis.SDL_GAMEPAD_AXIS_RIGHTY => GamepadAxis.RightY,
+            SDL_GamepadAxis.SDL_GAMEPAD_AXIS_LEFT_TRIGGER => GamepadAxis.LeftTrigger,
+            SDL_GamepadAxis.SDL_GAMEPAD_AXIS_RIGHT_TRIGGER => GamepadAxis.RightTrigger,
+            _ => null,
+        };
 
     // An unmapped device numbers its buttons/axes with no names, so index order is the only mapping there is.
-    private static GamepadButton ConvertJoystickButton(byte index) => index switch
-    {
-        0 => GamepadButton.A,
-        1 => GamepadButton.B,
-        2 => GamepadButton.X,
-        3 => GamepadButton.Y,
-        4 => GamepadButton.LeftShoulder,
-        5 => GamepadButton.RightShoulder,
-        6 => GamepadButton.Back,
-        7 => GamepadButton.Start,
-        _ => GamepadButton.None,
-    };
+    private static GamepadButton ConvertJoystickButton(byte index)
+        => index switch
+        {
+            0 => GamepadButton.A,
+            1 => GamepadButton.B,
+            2 => GamepadButton.X,
+            3 => GamepadButton.Y,
+            4 => GamepadButton.LeftShoulder,
+            5 => GamepadButton.RightShoulder,
+            6 => GamepadButton.Back,
+            7 => GamepadButton.Start,
+            _ => GamepadButton.None,
+        };
 
-    private static GamepadAxis? ConvertJoystickAxis(byte index) => index switch
-    {
-        0 => GamepadAxis.LeftX,
-        1 => GamepadAxis.LeftY,
-        2 => GamepadAxis.RightX,
-        3 => GamepadAxis.Throttle,
-        _ => null,
-    };
+    private static GamepadAxis? ConvertJoystickAxis(byte index)
+        => index switch
+        {
+            0 => GamepadAxis.LeftX,
+            1 => GamepadAxis.LeftY,
+            2 => GamepadAxis.RightX,
+            3 => GamepadAxis.Throttle,
+            _ => null,
+        };
 
     private static bool PollEvent(out SDL_Event sdlEvent)
     {
@@ -225,37 +228,29 @@ public sealed unsafe class SDLInput(ILogger? logger) : IInput, IDisposable
             case SDL_EventType.SDL_EVENT_GAMEPAD_ADDED:
                 OpenGamepad(sdlEvent.gdevice.which, gamepad);
                 break;
-
             case SDL_EventType.SDL_EVENT_GAMEPAD_REMOVED:
                 CloseGamepad(sdlEvent.gdevice.which, gamepad);
                 break;
-
             case SDL_EventType.SDL_EVENT_GAMEPAD_BUTTON_DOWN:
             case SDL_EventType.SDL_EVENT_GAMEPAD_BUTTON_UP:
                 GamepadButtonEvent(sdlEvent, gamepad);
                 break;
-
             case SDL_EventType.SDL_EVENT_GAMEPAD_AXIS_MOTION:
                 GamepadAxisEvent(sdlEvent, gamepad);
                 break;
-
             case SDL_EventType.SDL_EVENT_JOYSTICK_ADDED:
                 OpenJoystick(sdlEvent.jdevice.which, gamepad);
                 break;
-
             case SDL_EventType.SDL_EVENT_JOYSTICK_REMOVED:
                 CloseJoystick(sdlEvent.jdevice.which, gamepad);
                 break;
-
             case SDL_EventType.SDL_EVENT_JOYSTICK_BUTTON_DOWN:
             case SDL_EventType.SDL_EVENT_JOYSTICK_BUTTON_UP:
                 JoystickButtonEvent(sdlEvent, gamepad);
                 break;
-
             case SDL_EventType.SDL_EVENT_JOYSTICK_AXIS_MOTION:
                 JoystickAxisEvent(sdlEvent, gamepad);
                 break;
-
             case SDL_EventType.SDL_EVENT_JOYSTICK_HAT_MOTION:
                 JoystickHatEvent(sdlEvent, gamepad);
                 break;

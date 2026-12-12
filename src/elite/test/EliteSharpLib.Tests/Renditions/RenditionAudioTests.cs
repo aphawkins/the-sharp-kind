@@ -15,7 +15,8 @@ namespace EliteSharpLib.Tests.Renditions;
 [Trait("Level", "Integration")]
 public class RenditionAudioTests
 {
-    public static TheoryData<SoundEffect> SoundEffects => [.. Enum.GetValues<SoundEffect>()];
+    public static TheoryData<SoundEffect> SoundEffects
+        => [.. Enum.GetValues<SoundEffect>()];
 
     [Theory]
     [InlineData("8-bit")]

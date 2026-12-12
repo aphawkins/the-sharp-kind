@@ -180,5 +180,6 @@ internal sealed class SidEffectEngine(Action<int, byte> writeRegister)
         Write(voice, 3, _pulseWidth);
     }
 
-    private void Write(int voice, int register, byte value) => writeRegister((voice * RegistersPerVoice) + register, value);
+    private void Write(int voice, int register, byte value)
+        => writeRegister((voice * RegistersPerVoice) + register, value);
 }

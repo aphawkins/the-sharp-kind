@@ -21,19 +21,25 @@ internal sealed class RNG : IRandomSource
     }
 
     // Lets tests inject a FakeRandomSource without changing the RNG(Random) constructor the DI container depends on.
-    internal RNG(IRandomSource randomSource) => _randomSource = randomSource;
+    internal RNG(IRandomSource randomSource)
+        => _randomSource = randomSource;
 
     internal RandomSeed Seed { get; set; } = new();
 
-    public int NextInt() => _randomSource.NextInt();
+    public int NextInt()
+        => _randomSource.NextInt();
 
-    public int Random(int toExclusive) => _randomSource.Random(toExclusive);
+    public int Random(int toExclusive)
+        => _randomSource.Random(toExclusive);
 
-    public int Random(int fromInclusive, int toExclusive) => _randomSource.Random(fromInclusive, toExclusive);
+    public int Random(int fromInclusive, int toExclusive)
+        => _randomSource.Random(fromInclusive, toExclusive);
 
-    public bool TrueOrFalse() => _randomSource.TrueOrFalse();
+    public bool TrueOrFalse()
+        => _randomSource.TrueOrFalse();
 
-    public int GaussianRandom(int min, int max) => _randomSource.GaussianRandom(min, max);
+    public int GaussianRandom(int min, int max)
+        => _randomSource.GaussianRandom(min, max);
 
     /// <summary>
     /// Generate a random number between 0 and 255.

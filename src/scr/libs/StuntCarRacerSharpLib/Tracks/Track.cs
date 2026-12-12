@@ -2,6 +2,8 @@
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
+using System.Globalization;
+
 namespace StuntCarRacerSharpLib.Tracks;
 
 // Loads the original Amiga track data (804 byte .bin files) and converts it into world-space track pieces, as Track.cpp does.
@@ -36,30 +38,30 @@ public sealed class Track
     private const int MaxYCoordsPerPiece = MaxSegments + 1;
 
     // Flags for each near section; if bit 7 is set the car cannot be lowered onto it.
-    private static readonly byte[] s_sectionsCarCanBePutOn =
+    private static readonly byte[] SectionsCarCanBePutOn =
     [
         0x00, 0x80, 0x20, 0xc0, 0x00, 0x73, 0x80, 0xc0,
         0xa9, 0x59, 0x00, 0x02, 0xa9, 0x5e, 0x85, 0x4b,
     ];
 
     // Piece templates - only indices 0, 1, 3, 4, 6, 7, 10 are used.
-    private static readonly PieceTemplate?[] s_pieceTemplates =
+    private static readonly PieceTemplate?[] PieceTemplates =
     [
-        new(8, false, 0x00, 128, 0x20, AmigaTrackData.Piece0XZ),
-        new(8, false, 0x80, 135, 0x3e, AmigaTrackData.Piece1XZ),
+        new(8, CurveToLeft: false, 0x00, 128, 0x20, AmigaTrackData.Piece0XZ),
+        new(8, CurveToLeft: false, 0x80, 135, 0x3e, AmigaTrackData.Piece1XZ),
         null,
-        new(8, true, 0xc0, 135, 0x3e, AmigaTrackData.Piece3XZ),
-        new(13, false, 0x40, 128, 0x20, AmigaTrackData.Piece4XZ),
+        new(8, CurveToLeft: true, 0xc0, 135, 0x3e, AmigaTrackData.Piece3XZ),
+        new(13, CurveToLeft: false, 0x40, 128, 0x20, AmigaTrackData.Piece4XZ),
         null,
-        new(9, false, 0x80, 122, 0x32, AmigaTrackData.Piece6XZ),
-        new(9, true, 0xc0, 122, 0x32, AmigaTrackData.Piece7XZ),
+        new(9, CurveToLeft: false, 0x80, 122, 0x32, AmigaTrackData.Piece6XZ),
+        new(9, CurveToLeft: true, 0xc0, 122, 0x32, AmigaTrackData.Piece7XZ),
         null,
         null,
-        new(11, false, 0x40, 124, 0x20, AmigaTrackData.Piece10XZ),
+        new(11, CurveToLeft: false, 0x40, 124, 0x20, AmigaTrackData.Piece10XZ),
     ];
 
     // Converted piece template coordinates, built once from the Amiga data.
-    private static readonly Lazy<ConvertedTemplates> s_converted = new(ConvertAmigaPieceData);
+    private static readonly Lazy<ConvertedTemplates> Converted = new(ConvertAmigaPieceData);
 
     private readonly int[] _map = new int[TrackCubes * TrackCubes];
 
@@ -117,22 +119,25 @@ public sealed class Track
 
     public TrackId Id { get; }
 
-    public string Name => Id switch
-    {
-        TrackId.LittleRamp => "Little Ramp",
-        TrackId.SteppingStones => "Stepping Stones",
-        TrackId.HumpBack => "Hump Back",
-        TrackId.BigRamp => "Big Ramp",
-        TrackId.SkiJump => "Ski Jump",
-        TrackId.DrawBridge => "Draw Bridge",
-        TrackId.HighJump => "High Jump",
-        TrackId.RollerCoaster => "Roller Coaster",
-        _ => string.Empty,
-    };
+    public string Name
+        => Id switch
+        {
+            TrackId.LittleRamp => "Little Ramp",
+            TrackId.SteppingStones => "Stepping Stones",
+            TrackId.HumpBack => "Hump Back",
+            TrackId.BigRamp => "Big Ramp",
+            TrackId.SkiJump => "Ski Jump",
+            TrackId.DrawBridge => "Draw Bridge",
+            TrackId.HighJump => "High Jump",
+            TrackId.RollerCoaster => "Roller Coaster",
+            _ => string.Empty,
+        };
 
-    public IReadOnlyList<TrackPiece> Pieces => _pieces;
+    public IReadOnlyList<TrackPiece> Pieces
+        => _pieces;
 
-    public int NumPieces => _pieces.Length;
+    public int NumPieces
+        => _pieces.Length;
 
     public int NumSegments { get; }
 
@@ -163,18 +168,20 @@ public sealed class Track
     }
 
     // The piece occupying a track map cube, or -1 for empty cubes.
-    public int GetMapPiece(int cubeX, int cubeZ) => _map[(cubeX * TrackCubes) + cubeZ];
+    public int GetMapPiece(int cubeX, int cubeZ)
+        => _map[(cubeX * TrackCubes) + cubeZ];
 
     // If bit 7 is set then the car cannot be lowered onto this near section.
-    internal static byte SectionCarCanBePutOn(int nearSection) => s_sectionsCarCanBePutOn[nearSection];
+    internal static byte SectionCarCanBePutOn(int nearSection)
+        => SectionsCarCanBePutOn[nearSection];
 
     private static ConvertedTemplates ConvertAmigaPieceData()
     {
-        (int X, int Z)[]?[] xz = new (int X, int Z)[]?[s_pieceTemplates.Length];
-        for (int i = 0; i < s_pieceTemplates.Length; i++)
+        (int X, int Z)[]?[] xz = new (int X, int Z)[]?[PieceTemplates.Length];
+        for (int i = 0; i < PieceTemplates.Length; i++)
         {
-            PieceTemplate? template = s_pieceTemplates[i];
-            if (template != null)
+            PieceTemplate? template = PieceTemplates[i];
+            if (template is not null)
             {
                 xz[i] = ConvertAmigaPieceXZ(template.AmigaXZ);
             }
@@ -184,7 +191,7 @@ public sealed class Track
         for (int i = 0; i < AmigaTrackData.PieceYTemplates.Length; i++)
         {
             AmigaPieceY? amiga = AmigaTrackData.PieceYTemplates[i];
-            y[i] = amiga == null ? new int[MaxYCoordsPerPiece] : ConvertAmigaPieceY(amiga);
+            y[i] = amiga is null ? new int[MaxYCoordsPerPiece] : ConvertAmigaPieceY(amiga);
         }
 
         return new(xz, y);
@@ -231,13 +238,14 @@ public sealed class Track
         return dest;
     }
 
-    private static (int X, int Z) GetRotatedPieceXZ((int X, int Z) coord, int roughAngle) => roughAngle switch
-    {
-        0x40 => (coord.Z, 0x800 - coord.X), // 90 degrees clockwise
-        0x80 => (0x800 - coord.X, 0x800 - coord.Z), // 180 degrees
-        0xc0 => (0x800 - coord.Z, coord.X), // 270 degrees clockwise
-        _ => (coord.X, coord.Z), // 0 degrees
-    };
+    private static (int X, int Z) GetRotatedPieceXZ((int X, int Z) coord, int roughAngle)
+        => roughAngle switch
+        {
+            0x40 => (coord.Z, 0x800 - coord.X), // 90 degrees clockwise
+            0x80 => (0x800 - coord.X, 0x800 - coord.Z), // 180 degrees
+            0xc0 => (0x800 - coord.Z, coord.X), // 270 degrees clockwise
+            _ => (coord.X, coord.Z), // 0 degrees
+        };
 
     private static void StorePieceXZ(
         TrackPiece trackPiece,
@@ -331,6 +339,63 @@ public sealed class Track
         }
     }
 
+    private static TrackPiece CreatePiece(
+        int piece,
+        byte position,
+        byte angleAndTemplate,
+        byte rightYId,
+        (short Left, short Right) edgeShifts,
+        int firstSegment)
+    {
+        // Piece's cube position within the world.
+        int cubeX = position & 0x0f;
+        int cubeZ = (position & 0xf0) >> 4;
+
+        // Piece template information.
+        byte c = angleAndTemplate;
+        int templateNum = c & 0x0f;
+        int roughAngle = c & 0xc0;
+        bool reverseOrder = (c & 0x10) != 0;
+
+        PieceTemplate template = PieceTemplates[templateNum]
+            ?? throw new InvalidDataException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"Track piece {piece} uses unknown template {templateNum}."));
+
+        int numSegments = template.NumSegments;
+        return new(numSegments)
+        {
+            CubeX = cubeX,
+            CubeY = 0,
+            CubeZ = cubeZ,
+            RoughPieceAngle = roughAngle * MaxAngle / 0x100,
+            OppositeDirection = reverseOrder,
+            CurveToLeft = template.CurveToLeft,
+            Type = template.Type,
+            LengthReduction = template.LengthReduction,
+            SteeringAmount = template.SteeringAmount,
+            FirstSegment = firstSegment,
+            InitialColour = (rightYId & 0x80) >> 7,
+            AngleAndTemplate = c,
+            LeftYShift = edgeShifts.Left,
+            RightYShift = edgeShifts.Right,
+        };
+    }
+
+    // Road/side surface colours: odd numbered pieces are light, even are dark. Returns the road's.
+    private static byte SetSideColour(TrackPiece trackPiece, int piece)
+    {
+        if ((piece & 1) != 0)
+        {
+            trackPiece.SidesColour = ScrBaseColour + 10;
+            return ScrBaseColour + 2;
+        }
+
+        trackPiece.SidesColour = ScrBaseColour + 15;
+        return ScrBaseColour + 1;
+    }
+
     private TrackPiece[] ConvertAmigaTrack(
         int numPieces,
         byte[] piecePositions,
@@ -340,7 +405,7 @@ public sealed class Track
         short[] leftYShift,
         short[] rightYShift)
     {
-        ConvertedTemplates converted = s_converted.Value;
+        ConvertedTemplates converted = Converted.Value;
         TrackPiece[] pieces = new TrackPiece[numPieces];
 
         Array.Fill(_map, -1);
@@ -348,53 +413,25 @@ public sealed class Track
         int firstSegment = 0;
         for (int piece = 0; piece < numPieces; piece++)
         {
-            // Piece's cube position within the world.
-            int cubeX = piecePositions[piece] & 0x0f;
-            int cubeZ = (piecePositions[piece] & 0xf0) >> 4;
+            TrackPiece trackPiece = CreatePiece(
+                piece,
+                piecePositions[piece],
+                angleAndTemplate[piece],
+                rightYId[piece],
+                (leftYShift[piece], rightYShift[piece]),
+                firstSegment);
 
-            // Piece template information.
-            byte c = angleAndTemplate[piece];
-            int templateNum = c & 0x0f;
-            int roughAngle = c & 0xc0;
-            bool reverseOrder = (c & 0x10) != 0;
-
-            PieceTemplate template = s_pieceTemplates[templateNum]
-                ?? throw new InvalidDataException($"Track piece {piece} uses unknown template {templateNum}.");
-
-            int numSegments = template.NumSegments;
-            TrackPiece trackPiece = new(numSegments)
-            {
-                CubeX = cubeX,
-                CubeY = 0,
-                CubeZ = cubeZ,
-                RoughPieceAngle = roughAngle * MaxAngle / 0x100,
-                OppositeDirection = reverseOrder,
-                CurveToLeft = template.CurveToLeft,
-                Type = template.Type,
-                LengthReduction = template.LengthReduction,
-                SteeringAmount = template.SteeringAmount,
-                FirstSegment = firstSegment,
-                InitialColour = (rightYId[piece] & 0x80) >> 7,
-                AngleAndTemplate = c,
-                LeftYShift = leftYShift[piece],
-                RightYShift = rightYShift[piece],
-            };
+            int numSegments = trackPiece.NumSegments;
+            int cubeX = trackPiece.CubeX;
+            int cubeZ = trackPiece.CubeZ;
+            int templateNum = angleAndTemplate[piece] & 0x0f;
+            int roughAngle = angleAndTemplate[piece] & 0xc0;
+            bool reverseOrder = trackPiece.OppositeDirection;
             firstSegment += numSegments;
 
             _map[(cubeX * TrackCubes) + cubeZ] = piece;
 
-            // Road/side surface colours: odd numbered pieces are light, even are dark.
-            byte roadColour;
-            if ((piece & 1) != 0)
-            {
-                roadColour = ScrBaseColour + 2;
-                trackPiece.SidesColour = ScrBaseColour + 10;
-            }
-            else
-            {
-                roadColour = ScrBaseColour + 1;
-                trackPiece.SidesColour = ScrBaseColour + 15;
-            }
+            byte roadColour = SetSideColour(trackPiece, piece);
 
             int numCoords = numSegments + 1;
 

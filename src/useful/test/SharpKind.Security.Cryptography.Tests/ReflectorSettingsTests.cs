@@ -23,7 +23,7 @@ public class ReflectorSettingsTests
     public void CtorCharacterSetInvalid(string characterSet, string substitutions)
         => Assert.Throws<ArgumentException>(
             nameof(characterSet),
-            () => new ReflectorSettings()
+            () => new ReflectorSettings
             { CharacterSet = characterSet.ToCharArray(), Substitutions = substitutions.ToCharArray() });
 
     [Theory]
@@ -37,7 +37,7 @@ public class ReflectorSettingsTests
     public void CtorSubstitutionsInvalid(string characterSet, string substitutions)
         => Assert.Throws<ArgumentException>(
             nameof(ReflectorSettings.Substitutions),
-            () => new ReflectorSettings()
+            () => new ReflectorSettings
             { CharacterSet = characterSet.ToCharArray(), Substitutions = substitutions.ToCharArray() });
 
     [Theory]
@@ -60,11 +60,11 @@ public class ReflectorSettingsTests
     public void TooFewSubstitutions()
         => Assert.Throws<ArgumentException>(
             nameof(ReflectorSettings.Substitutions),
-            () => new ReflectorSettings() { CharacterSet = [.. "ABCD"], Substitutions = [.. "BA"] });
+            () => new ReflectorSettings { CharacterSet = [.. "ABCD"], Substitutions = [.. "BA"] });
 
     [Fact]
     public void SubstitutionsBeforeCharacterSet()
-        => Assert.Throws<InvalidOperationException>(() => new ReflectorSettings()
+        => Assert.Throws<InvalidOperationException>(() => new ReflectorSettings
         {
             Substitutions = [.. "BACDEFGHIJKLMNOPQRSTUVWXYZ"],
             CharacterSet = [.. "ABCDEFGHIJKLMNOPQRSTUVWXYZ"],
@@ -79,7 +79,7 @@ public class ReflectorSettingsTests
 
         Assert.Equal(initialised, substituted);
         Assert.Equal(initialised.GetHashCode(), substituted.GetHashCode());
-        Assert.NotEqual(initialised, new ReflectorSettings() { CharacterSet = [.. "ABC"] });
+        Assert.NotEqual(initialised, new ReflectorSettings { CharacterSet = [.. "ABC"] });
     }
 
     [Fact]
@@ -100,8 +100,8 @@ public class ReflectorSettingsTests
     public void SettingsAreReadOnly()
     {
         ReflectorSettings settings = new();
-        Assert.Throws<NotSupportedException>(() => settings.CharacterSet[0] = 'Z');
-        Assert.Throws<NotSupportedException>(() => settings.Substitutions[0] = 'Z');
+        _ = Assert.Throws<NotSupportedException>(() => settings.CharacterSet[0] = 'Z');
+        _ = Assert.Throws<NotSupportedException>(() => settings.Substitutions[0] = 'Z');
     }
 
     [Theory]
@@ -109,7 +109,7 @@ public class ReflectorSettingsTests
     public void GetSubstitutionsInvalid(char from, char to)
     {
         ReflectorSettings settings = new();
-        Assert.Throws<ArgumentException>("substitution", () => settings.SetSubstitution(from, to));
+        _ = Assert.Throws<ArgumentException>("substitution", () => settings.SetSubstitution(from, to));
     }
 
     [Theory]
@@ -193,7 +193,7 @@ public class ReflectorSettingsTests
             Substitutions = substitutions.ToCharArray(),
         };
 
-        Assert.Throws<ArgumentException>(parameterName, () => settings.SetSubstitution(from, to));
+        _ = Assert.Throws<ArgumentException>(parameterName, () => settings.SetSubstitution(from, to));
         Assert.Equal([.. characterSet], settings.CharacterSet);
         Assert.Equal([.. substitutions], settings.Substitutions);
         Assert.Equal(substitutionCount, settings.SubstitutionCount);

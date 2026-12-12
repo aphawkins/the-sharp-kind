@@ -4,7 +4,7 @@ namespace SharpKind.Input;
 
 /// <summary>
 /// Producer-facing side of the gamepad: written to by input backends (e.g.
-/// <c>SDLInput</c>) as raw device events arrive. Game code should depend on
+/// <c language="csharp">SDLInput</c>) as raw device events arrive. Game code should depend on
 /// <see cref="IGamepad"/> instead, so it can't inject button events.
 /// </summary>
 /// <remarks>

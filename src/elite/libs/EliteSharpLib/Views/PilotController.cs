@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -78,7 +78,8 @@ internal sealed class PilotController : IScreenController
         _view = view;
     }
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     // Continuous controls need IsHeld, not IsPressed: SDL/Windows key-repeat only re-fires
     // for the most recently pressed key, so a held key would go unresponsive under a second one.
@@ -89,7 +90,8 @@ internal sealed class PilotController : IScreenController
         HandleWeaponCommands();
     }
 
-    public void Reset() => _stars.FlipStars();
+    public void Reset()
+        => _stars.FlipStars();
 
     public void Update()
     {
@@ -102,15 +104,12 @@ internal sealed class PilotController : IScreenController
             case PilotDirection.Front:
                 _stars.FrontStarfield();
                 break;
-
             case PilotDirection.Rear:
                 _stars.RearStarfield();
                 break;
-
             case PilotDirection.Left:
                 _stars.LeftStarfield();
                 break;
-
             case PilotDirection.Right:
                 _stars.RightStarfield();
                 break;
@@ -146,9 +145,11 @@ internal sealed class PilotController : IScreenController
     }
 
     // Yaw is off unless the commander switched it on; with it off nothing reads these controls at all.
-    private bool WantsYawLeft() => DebugYaw.IsEnabled && _controls.IsHeld(EliteAction.YawLeft);
+    private bool WantsYawLeft()
+        => DebugYaw.IsEnabled && _controls.IsHeld(EliteAction.YawLeft);
 
-    private bool WantsYawRight() => DebugYaw.IsEnabled && _controls.IsHeld(EliteAction.YawRight);
+    private bool WantsYawRight()
+        => DebugYaw.IsEnabled && _controls.IsHeld(EliteAction.YawRight);
 
     // The stick's edge is read before the key: || short-circuiting past it would leave the
     // stick's state unrecorded. Both halves must be read every update regardless of the result.
@@ -159,15 +160,20 @@ internal sealed class PilotController : IScreenController
         return _controls.WasPressed(action) || held;
     }
 
-    private bool WantsFireMissile() => WasPressed(EliteAction.FireMissile, _fireMissile);
+    private bool WantsFireMissile()
+        => WasPressed(EliteAction.FireMissile, _fireMissile);
 
-    private bool WantsTargetMissile() => WasPressed(EliteAction.TargetMissile, _targetMissile);
+    private bool WantsTargetMissile()
+        => WasPressed(EliteAction.TargetMissile, _targetMissile);
 
-    private bool WantsUntargetMissile() => WasPressed(EliteAction.UntargetMissile, _untargetMissile);
+    private bool WantsUntargetMissile()
+        => WasPressed(EliteAction.UntargetMissile, _untargetMissile);
 
-    private bool WantsEcm() => WasPressed(EliteAction.Ecm, _ecm);
+    private bool WantsEcm()
+        => WasPressed(EliteAction.Ecm, _ecm);
 
-    private bool WantsWarpJump() => WasPressed(EliteAction.WarpJump, _warpJump);
+    private bool WantsWarpJump()
+        => WasPressed(EliteAction.WarpJump, _warpJump);
 
     private void HandleFlightControls()
     {
@@ -364,8 +370,8 @@ internal sealed class PilotController : IScreenController
 
     private void HandleNavigationCommands()
     {
-        if (_controls.WasPressed(EliteAction.DockingComputerOn) &&
-            !_gameState.IsDocked
+        if (_controls.WasPressed(EliteAction.DockingComputerOn)
+            && !_gameState.IsDocked
             && _ship.HasDockingComputer)
         {
             EngageDockingComputer();
@@ -380,8 +386,8 @@ internal sealed class PilotController : IScreenController
 
         _hyperspace.HandleInput();
 
-        if (WantsWarpJump() &&
-            (!_gameState.IsDocked)
+        if (WantsWarpJump()
+            && (!_gameState.IsDocked)
             && (!_gameState.InWitchspace))
         {
             _space.JumpWarp();
@@ -392,8 +398,8 @@ internal sealed class PilotController : IScreenController
             _gameState.IsGamePaused = true;
         }
 
-        if (_controls.WasPressed(EliteAction.EscapeCapsule) &&
-            (!_gameState.IsDocked)
+        if (_controls.WasPressed(EliteAction.EscapeCapsule)
+            && (!_gameState.IsDocked)
             && _ship.HasEscapeCapsule
             && (!_gameState.InWitchspace))
         {
@@ -434,41 +440,41 @@ internal sealed class PilotController : IScreenController
 
     private void HandleWeaponCommands()
     {
-        if (WantsEcm() &&
-            !_gameState.IsDocked
+        if (WantsEcm()
+            && !_gameState.IsDocked
             && _ship.HasECM)
         {
-            _combat.ActivateECM(true);
+            _combat.ActivateECM(ours: true);
         }
 
-        if (WantsFireMissile() &&
-            !_gameState.IsDocked)
+        if (WantsFireMissile()
+            && !_gameState.IsDocked)
         {
             _combat.FireMissile();
         }
 
-        if (WantsTargetMissile() &&
-            !_gameState.IsDocked)
+        if (WantsTargetMissile()
+            && !_gameState.IsDocked)
         {
             _combat.ArmMissile();
         }
 
-        if (WantsUntargetMissile() &&
-            !_gameState.IsDocked)
+        if (WantsUntargetMissile()
+            && !_gameState.IsDocked)
         {
             _combat.UnarmMissile();
         }
 
-        if (_controls.WasPressed(EliteAction.EnergyBomb) &&
-            (!_gameState.IsDocked)
+        if (_controls.WasPressed(EliteAction.EnergyBomb)
+            && (!_gameState.IsDocked)
             && _ship.HasEnergyBomb)
         {
             _gameState.DetonateBomb = true;
             _ship.HasEnergyBomb = false;
         }
 
-        if (_controls.WasPressed(EliteAction.EscapeCapsule) &&
-            (!_gameState.IsDocked)
+        if (_controls.WasPressed(EliteAction.EscapeCapsule)
+            && (!_gameState.IsDocked)
             && _ship.HasEscapeCapsule
             && (!_gameState.InWitchspace))
         {

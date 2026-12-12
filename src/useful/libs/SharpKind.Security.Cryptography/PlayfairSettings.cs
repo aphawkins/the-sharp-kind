@@ -20,7 +20,8 @@ public sealed record PlayfairSettings : IPlayfairSettings
     /// <exception cref="ArgumentException">The keyword must be letters of the alphabet.</exception>
     public string Keyword
     {
-        get => field ?? string.Empty;
+        get
+            => field ?? string.Empty;
 
         set
         {

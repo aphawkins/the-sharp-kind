@@ -19,8 +19,8 @@ namespace SharpKind.UI.Gallery;
 /// Built on <see cref="GameApp"/> like the two games, rather than standing a
 /// window up for itself: the gallery then gets the same backend choice, the
 /// same window scaling, the same logging and the same failure reporting they
-/// do - and, through <c>GameHost</c>, the <c>GAME_KEY_SCRIPT</c> and
-/// <c>GAME_FRAME_DUMP_DIR</c> facilities, which are how a control can be
+/// do - and, through <c language="csharp">GameHost</c>, the <c language="csharp">GAME_KEY_SCRIPT</c> and
+/// <c language="csharp">GAME_FRAME_DUMP_DIR</c> facilities, which are how a control can be
 /// driven and photographed without injecting keys at the OS.
 /// </para>
 /// </summary>
@@ -55,7 +55,8 @@ internal static class Program
 
     // The engine settings repair themselves; the gallery adds nothing that
     // could need it.
-    private static bool RepairConfig(GalleryConfig config) => config.Repair();
+    private static bool RepairConfig(GalleryConfig config)
+        => config.Repair();
 
     private static ServiceCollection BuildServices(
         string userDataPath,
@@ -78,9 +79,9 @@ internal static class Program
         engine.WindowScale = scale;
 
         ServiceCollection services = new();
-        services.AddGameEngine(engine, Width, height, Title, loggerFactory);
-        services.AddSingleton(engine);
-        services.AddSingleton<IGameApp>(sp => new GalleryMain(
+        _ = services.AddGameEngine(engine, Width, height, Title, loggerFactory);
+        _ = services.AddSingleton(engine);
+        _ = services.AddSingleton<IGameApp>(sp => new GalleryMain(
             sp.GetRequiredService<IAbstraction>(),
             sp.GetRequiredService<EngineConfigSettings>()));
 

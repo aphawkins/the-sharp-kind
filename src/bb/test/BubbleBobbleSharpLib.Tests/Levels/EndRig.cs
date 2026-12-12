@@ -62,7 +62,7 @@ internal sealed class EndRig
             }
             while (waiting);
 
-            hold.Finish(0);
+            _ = hold.Finish(0);
         }
     }
 }

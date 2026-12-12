@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Bubbles;
 using BubbleBobbleSharpLib.Items;
 using BubbleBobbleSharpLib.Levels;
@@ -44,10 +45,11 @@ public sealed class WaterFlowOracleTests
     private const int SlotStart = 0x1CDB;
     private const int SlotEnd = 0x1D24;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Asset("zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Asset("zones.json"));
 
-    public static TheoryData<int, byte, byte> Streams() => new()
+    public static TheoryData<int, byte, byte> Streams()
+        => new()
     {
         { 1, 16, 8 },
         { 1, 5, 6 },
@@ -62,7 +64,7 @@ public sealed class WaterFlowOracleTests
     {
         Assert.SkipUnless(Rebb64Machine.Available, "rebb64-raw.prg is not available.");
 
-        SolidMap map = SolidMap.Build(s_levels.Level(number), s_zones.Zones(number));
+        SolidMap map = SolidMap.Build(Levels.Level(number), Zones.Zones(number));
         Rebb64Machine machine = Start(number);
 
         machine.Poke(Mask, 0xFF);
@@ -98,7 +100,9 @@ public sealed class WaterFlowOracleTests
             string expected = RamImage.Entities(capture.After);
             string actual = RamImage.Entities(entities);
 
-            Assert.True(expected == actual, $"call {call}: {RamImage.EntityDifference(expected, actual)}");
+            Assert.True(
+                string.Equals(expected, actual, StringComparison.Ordinal),
+                string.Create(CultureInfo.InvariantCulture, $"call {call}: {RamImage.EntityDifference(expected, actual)}"));
             Assert.Equal(capture.After[Random], random.Low);
             Assert.Equal(capture.After[Random + 1], random.High);
 
@@ -115,7 +119,7 @@ public sealed class WaterFlowOracleTests
     {
         Assert.SkipUnless(Rebb64Machine.Available, "rebb64-raw.prg is not available.");
 
-        SolidMap map = SolidMap.Build(s_levels.Level(1), s_zones.Zones(1));
+        SolidMap map = SolidMap.Build(Levels.Level(1), Zones.Zones(1));
         Rebb64Machine machine = Start(1);
 
         machine.Poke(Mask, 0xFF);
@@ -127,7 +131,7 @@ public sealed class WaterFlowOracleTests
         for (int call = 0; call < 120 && machine.Peek(Mask) != 0; call++)
         {
             // A stream call, to move the water on; the slot's turn follows in the same frames.
-            machine.Bracket(StreamStart, StreamReturn, 300_000, m => Catch(m, call == 3 ? 3 : -1));
+            _ = machine.Bracket(StreamStart, StreamReturn, 300_000, m => Catch(m, call == 3 ? 3 : -1));
 
             if (machine.Peek(0xB2 + slot) != WaterFlow.CarriedState)
             {
@@ -157,7 +161,9 @@ public sealed class WaterFlowOracleTests
             string expected = RamImage.Entities(turn.After);
             string actual = RamImage.Entities(entities);
 
-            Assert.True(expected == actual, $"call {call}: {RamImage.EntityDifference(expected, actual)}");
+            Assert.True(
+                string.Equals(expected, actual, StringComparison.Ordinal),
+                string.Create(CultureInfo.InvariantCulture, $"call {call}: {RamImage.EntityDifference(expected, actual)}"));
             compared++;
         }
 
@@ -215,11 +221,12 @@ public sealed class WaterFlowOracleTests
         return machine;
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

@@ -34,14 +34,14 @@ public sealed class EnemyAiLoopTests
     private const byte PlayerY = 0x40;
 
     // A level with nothing solid in it and no current, so anything $0E00 drives goes straight up.
-    private static readonly SolidMap s_open = Open(1);
+    private static readonly SolidMap OpenMap = Open(1);
 
     [Fact]
     public void LeavesAnEmptyTableAlone()
     {
         (ObjectTable objects, _, EnemyAiLoop loop) = Table();
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         foreach (byte type in objects.Type)
         {
@@ -63,7 +63,7 @@ public sealed class EnemyAiLoopTests
         Standing(objects);
         objects.Slot(Slot).Type = type;
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         Assert.Equal(type, objects.Slot(Slot).Type);
     }
@@ -83,7 +83,7 @@ public sealed class EnemyAiLoopTests
         objects.Slot(Slot).State = 0x06;
         entities.Slot(0).State = 0x01;
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         Assert.Equal(0x05, objects.Slot(Slot).State);
         Assert.Equal(PlayerX + 8, objects.Slot(Slot).X);
@@ -98,7 +98,7 @@ public sealed class EnemyAiLoopTests
         Standing(objects);
         entities.Slot(0).State = 0x01;
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         Assert.Equal(Caught, objects.Slot(Slot).Type);
         Assert.Equal(Bubble, objects.Slot(Slot).EnemyType);
@@ -115,7 +115,7 @@ public sealed class EnemyAiLoopTests
         entities.Slot(0).State = 0x01;
         entities.Slot(1).State = 0x01;
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         Assert.Equal(1, objects.Slot(Slot).Direction);
     }
@@ -131,7 +131,7 @@ public sealed class EnemyAiLoopTests
         Standing(objects);
         entities.Slot(0).State = state;
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         Assert.Equal(Bubble, objects.Slot(Slot).Type);
     }
@@ -151,7 +151,7 @@ public sealed class EnemyAiLoopTests
         objects.Slot(Slot).Y = y;
         entities.Slot(0).State = 0x01;
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         Assert.Equal(caught ? Caught : Bubble, objects.Slot(Slot).Type);
     }
@@ -175,8 +175,8 @@ public sealed class EnemyAiLoopTests
         right.X[Slot] = 0x4E;
         rightEntities.State[0] = 0x01;
 
-        leftLoop.Update(s_open);
-        rightLoop.Update(s_open);
+        leftLoop.Update(OpenMap);
+        rightLoop.Update(OpenMap);
 
         Assert.Equal(Bubble, left.Type[Slot]);
         Assert.Equal(Caught, right.Type[Slot]);
@@ -192,8 +192,8 @@ public sealed class EnemyAiLoopTests
         Standing(objects);
         entities.Slot(0).State = 0x01;
 
-        loop.Update(s_open);
-        loop.Update(s_open);
+        loop.Update(OpenMap);
+        loop.Update(OpenMap);
 
         Assert.Equal(Caught, objects.Slot(Slot).Type);
         Assert.Equal(Bubble, objects.Slot(Slot).EnemyType);
@@ -215,7 +215,7 @@ public sealed class EnemyAiLoopTests
             objects.Slot(slot).Y = PlayerY;
         }
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         foreach (byte type in objects.Type)
         {
@@ -279,7 +279,7 @@ public sealed class EnemyAiLoopTests
         Standing(objects);
         objects.Slot(Slot).Column = 0x01;
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         Assert.Equal(PlayerX, objects.Slot(Slot).X);
         Assert.Equal(PlayerY - 2, objects.Slot(Slot).Y);
@@ -296,7 +296,7 @@ public sealed class EnemyAiLoopTests
         Neighbour(objects);
         objects.Slot(Slot).Column = 0x01;
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         Assert.Equal(PlayerX + 2, objects.Slot(Slot).X);
         Assert.Equal(PlayerY, objects.Slot(Slot).Y);
@@ -315,7 +315,7 @@ public sealed class EnemyAiLoopTests
         objects.Slot(Slot - 1).Type = type;
         objects.Slot(Slot).Column = 0x01;
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         Assert.Equal(PlayerX, objects.Slot(Slot).X);
         Assert.Equal(PlayerY - 2, objects.Slot(Slot).Y);
@@ -330,7 +330,7 @@ public sealed class EnemyAiLoopTests
         Neighbour(objects);
         objects.Slot(Slot).Column = 0x01;
 
-        loop.Update(s_open);
+        loop.Update(OpenMap);
 
         Assert.Equal(PlayerX, objects.Slot(Slot).X);
         Assert.Equal(PlayerY - 2, objects.Slot(Slot).Y);
@@ -381,22 +381,24 @@ public sealed class EnemyAiLoopTests
         objects.Slot(Slot - 1).Y = PlayerY;
     }
 
-    private static SolidMap Open(int number) => SolidMap.Build(
-        new Level
-        {
-            Number = number,
-            Bitmap = [.. Enumerable.Repeat(new string('.', 32), 23)],
-        },
-        []);
+    private static SolidMap Open(int number)
+        => SolidMap.Build(
+            new Level
+            {
+                Number = number,
+                Bitmap = [.. Enumerable.Repeat(new string('.', 32), 23)],
+            },
+            []);
 
     // An open first level with one cell whose current pushes right.
-    private static SolidMap Current(int row, int column) => SolidMap.Build(
-        new Level
-        {
-            Number = 1,
-            Bitmap = [.. Enumerable.Repeat(new string('.', 32), 23)],
-        },
-        [new ZoneRect { X = column, Y = row, Width = 1, Height = 1, Type = EntityMover.Right }]);
+    private static SolidMap Current(int row, int column)
+        => SolidMap.Build(
+            new Level
+            {
+                Number = 1,
+                Bitmap = [.. Enumerable.Repeat(new string('.', 32), 23)],
+            },
+            [new ZoneRect { X = column, Y = row, Width = 1, Height = 1, Type = EntityMover.Right }]);
 
     // A bubble in the top slot, sitting exactly on the player, with neither player active yet.
     private static void Standing(ObjectTable objects)

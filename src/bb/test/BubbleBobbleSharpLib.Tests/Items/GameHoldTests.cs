@@ -16,8 +16,8 @@ public sealed class GameHoldTests
     private const byte Idle = 0xFF;
     private const int FirstEnemy = 2;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Asset("zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Asset("zones.json"));
 
     // $2EEA: six flashes three frames apart, yellow EOR 2 first, with nothing moving; then the giant, and at last the slots
     // handed back.
@@ -158,7 +158,7 @@ public sealed class GameHoldTests
     private static GameLoop Start()
     {
         GameLoop loop = new(new(new RandomSource(new Random(1))), 1);
-        loop.Start(s_levels.Level(1), s_zones.Zones(1), 1);
+        loop.Start(Levels.Level(1), Zones.Zones(1), 1);
 
         for (int pass = 0; pass < 60; pass++)
         {
@@ -168,11 +168,12 @@ public sealed class GameHoldTests
         return loop;
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

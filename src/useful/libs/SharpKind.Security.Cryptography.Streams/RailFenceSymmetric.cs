@@ -16,7 +16,8 @@ public sealed class RailFenceSymmetric : ClassicalSymmetricAlgorithm
     /// <inheritdoc />
     public override byte[] Key
     {
-        get => Encoding.Unicode.GetBytes(_algorithm.Settings.Rails.ToString(CultureInfo.InvariantCulture));
+        get
+            => Encoding.Unicode.GetBytes(_algorithm.Settings.Rails.ToString(CultureInfo.InvariantCulture));
 
         set
         {
@@ -26,10 +27,12 @@ public sealed class RailFenceSymmetric : ClassicalSymmetricAlgorithm
     }
 
     /// <inheritdoc />
-    private protected override ICipher Cipher => _algorithm;
+    private protected override ICipher Cipher
+        => _algorithm;
 
     /// <inheritdoc />
-    private protected override bool NeedsWholeMessage => true;
+    private protected override bool NeedsWholeMessage
+        => true;
 
     /// <inheritdoc />
     public override void GenerateKey()
@@ -38,15 +41,23 @@ public sealed class RailFenceSymmetric : ClassicalSymmetricAlgorithm
         KeyValue = Key;
     }
 
-    private static RailFenceSettings GetSettings(byte[] key) => key == null
-            ? throw new ArgumentNullException(nameof(key))
-            : !int.TryParse(
-                Encoding.Unicode.GetString(key),
-                NumberStyles.AllowLeadingSign,
-                CultureInfo.InvariantCulture,
-                out int rails)
-            ? throw new ArgumentException("Value must be a number.", nameof(key))
-            : rails < 2 || rails > RailFenceSettings.MaxRails
-            ? throw new ArgumentOutOfRangeException(nameof(key), "Value must be between 2 and 25.")
-            : new RailFenceSettings() { Rails = rails };
+    private static RailFenceSettings GetSettings(byte[] key)
+    {
+        ArgumentNullException.ThrowIfNull(key);
+
+        if (!int.TryParse(
+            Encoding.Unicode.GetString(key),
+            NumberStyles.AllowLeadingSign,
+            CultureInfo.InvariantCulture,
+            out int rails))
+        {
+            throw new ArgumentException("Value must be a number.", nameof(key));
+        }
+
+        bool isInRange = rails >= 2 && rails <= RailFenceSettings.MaxRails;
+
+        return isInRange
+            ? new RailFenceSettings { Rails = rails }
+            : throw new ArgumentOutOfRangeException(nameof(key), "Value must be between 2 and 25.");
+    }
 }

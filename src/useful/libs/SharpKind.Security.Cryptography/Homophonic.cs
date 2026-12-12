@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using System.Text;
 
 namespace SharpKind.Security.Cryptography;
@@ -16,7 +17,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class Homophonic(IHomophonicSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Homophonic";
+    public string CipherName
+        => "Homophonic";
 
     /// <summary>
     /// Gets settings.
@@ -56,7 +58,7 @@ public sealed class Homophonic(IHomophonicSettings settings) : ICipher
     {
         ArgumentNullException.ThrowIfNull(ciphertext);
 
-        Dictionary<string, char> characters = [];
+        Dictionary<string, char> characters = [with(StringComparer.Ordinal)];
         foreach ((char plain, IReadOnlyList<string> symbols) in Settings.Homophones)
         {
             foreach (string symbol in symbols)
@@ -83,7 +85,9 @@ public sealed class Homophonic(IHomophonicSettings settings) : ICipher
             }
             else
             {
-                throw new ArgumentException($"Unknown symbol at position {i}.", nameof(ciphertext));
+                throw new ArgumentException(
+                    string.Create(CultureInfo.InvariantCulture, $"Unknown symbol at position {i}."),
+                    nameof(ciphertext));
             }
         }
 
@@ -93,8 +97,10 @@ public sealed class Homophonic(IHomophonicSettings settings) : ICipher
     /// <summary>
     /// Generates random settings by shuffling the homophones between the plaintext characters.
     /// </summary>
-    public void GenerateSettings() => Settings = HomophonicSettingsGenerator.Generate(Settings);
+    public void GenerateSettings()
+        => Settings = HomophonicSettingsGenerator.Generate(Settings);
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 }

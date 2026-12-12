@@ -1,7 +1,8 @@
-﻿// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
+// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
+using System.Globalization;
 using System.Numerics;
 using SharpKind.Assets;
 using SharpKind.Graphics.Fakes;
@@ -107,7 +108,11 @@ public class TrackRendererTests
 
         // with the player's position the nearby road draws textured
         RecordingGraphics textured = new(640, 400);
-        new TrackRenderer(track, textured, textured.Layout, palette, roadTextures).Draw(camera, null, car.CurrentPiece, car.CurrentSegment);
+        new TrackRenderer(track, textured, textured.Layout, palette, roadTextures).Draw(
+            camera,
+            extraPolygons: null,
+            car.CurrentPiece,
+            car.CurrentSegment);
         Assert.NotEmpty(textured.TexturedPolygons);
         Assert.All(textured.TexturedPolygons, p => Assert.Contains(p.Texture, roadTextures.Textures));
         Assert.All(textured.TexturedPolygons, p => Assert.Equal(p.Points.Length, p.TextureCoords.Length));
@@ -125,7 +130,11 @@ public class TrackRendererTests
 
         ScrPalette palette = new(AssetLocator.Create());
         RecordingGraphics graphics = new(640, 400);
-        new TrackRenderer(track, graphics, graphics.Layout, palette, new(palette)).Draw(camera, null, car.CurrentPiece, car.CurrentSegment);
+        new TrackRenderer(track, graphics, graphics.Layout, palette, new(palette)).Draw(
+            camera,
+            extraPolygons: null,
+            car.CurrentPiece,
+            car.CurrentSegment);
 
         // 11 segments each side of the player plus the player's own, two
         // road triangles each (clipping can split a triangle once more)
@@ -159,20 +168,20 @@ public class TrackRendererTests
             camera.FollowCar(car);
             graphics.FilledPolygons.Clear();
             graphics.TexturedPolygons.Clear();
-            renderer.Draw(camera, null, car.CurrentPiece, car.CurrentSegment);
+            renderer.Draw(camera, extraPolygons: null, car.CurrentPiece, car.CurrentSegment);
 
             foreach ((Vector2[] points, _) in graphics.FilledPolygons)
             {
                 Assert.False(
                     IsMisfillable(points, out string why),
-                    $"Frame {frame}: polygon is {why}: {string.Join(" ", points)}.");
+                    string.Create(CultureInfo.InvariantCulture, $"Frame {frame}: polygon is {why}: {string.Join(' ', points)}."));
             }
 
             foreach ((Vector2[] points, _, _) in graphics.TexturedPolygons)
             {
                 Assert.False(
                     IsMisfillable(points, out string why),
-                    $"Frame {frame}: textured polygon is {why}: {string.Join(" ", points)}.");
+                    string.Create(CultureInfo.InvariantCulture, $"Frame {frame}: textured polygon is {why}: {string.Join(' ', points)}."));
             }
         }
     }
@@ -205,7 +214,7 @@ public class TrackRendererTests
             }
             else if (currentSign != sign)
             {
-                why = $"concave for a fan ({n} points, winding flips at {i})";
+                why = string.Create(CultureInfo.InvariantCulture, $"concave for a fan ({n} points, winding flips at {i})");
                 return true;
             }
         }
@@ -230,7 +239,7 @@ public class TrackRendererTests
 
                 if (SegmentsCross(p[i], p[(i + 1) % n], p[j], p[(j + 1) % n]))
                 {
-                    why = $"self-intersecting ({n} points, edges {i} and {j})";
+                    why = string.Create(CultureInfo.InvariantCulture, $"self-intersecting ({n} points, edges {i} and {j})");
                     return true;
                 }
             }

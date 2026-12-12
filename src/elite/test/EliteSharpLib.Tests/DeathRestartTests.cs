@@ -22,7 +22,7 @@ public class DeathRestartTests
     public void DyingMidCountdownLeavesNoJumpForTheNextRun(bool galactic)
     {
         using HeadlessGameHarness harness = new(randomSeed: 1);
-        harness.Run(3, [new(1, ConsoleKey.N, KeyScriptAction.Tap), new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap)]);
+        _ = harness.Run(3, [new(1, ConsoleKey.N, KeyScriptAction.Tap), new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap)]);
         GameState state = harness.Game.State;
         Space space = harness.Resolve<Space>();
 
@@ -40,11 +40,11 @@ public class DeathRestartTests
             space.StartHyperspace();
         }
 
-        harness.Run(1, []);
+        _ = harness.Run(1, []);
         Assert.True(space.IsHyperspaceReady);
 
         state.GameOver();
-        harness.Run(TicksToRestart, []);
+        _ = harness.Run(TicksToRestart, []);
 
         Assert.Equal(Screen.IntroOne, state.CurrentScreen);
         Assert.False(space.IsHyperspaceReady);

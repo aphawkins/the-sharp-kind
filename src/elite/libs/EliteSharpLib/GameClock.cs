@@ -6,7 +6,7 @@ namespace EliteSharpLib;
 
 /// <summary>
 /// Paces Elite's housekeeping - the jobs the original hung off its
-/// <c>MCount</c> counter - at a fixed rate in real time, whatever rate the
+/// <c language="csharp">MCount</c> counter - at a fixed rate in real time, whatever rate the
 /// game is being updated at.
 /// </summary>
 /// <remarks>
@@ -16,7 +16,7 @@ namespace EliteSharpLib;
 /// timer: shields regenerate on every eighth count, the altitude and the
 /// cabin temperature on the tenth and twentieth of every thirty-two, an
 /// encounter is rolled when it reaches zero. They share one phase, and
-/// <c>Space.JumpWarp</c> re-phases the lot at once by masking the count down
+/// <c language="csharp">Space.JumpWarp</c> re-phases the lot at once by masking the count down
 /// to its low six bits. Give each job a timer of its own and that
 /// relationship is gone - the jobs would drift apart, and a jump warp would
 /// have nothing to re-phase.
@@ -75,7 +75,8 @@ internal sealed class GameClock
     /// Feeding it exactly <see cref="SecondsPerStep"/> takes the same float
     /// away as it added, leaving nothing behind to accumulate into drift.
     /// </remarks>
-    internal int Advance() => Advance(_elapsed);
+    internal int Advance()
+        => Advance(_elapsed);
 
     /// <inheritdoc cref="Advance()"/>
     internal int Advance(float elapsedSeconds)

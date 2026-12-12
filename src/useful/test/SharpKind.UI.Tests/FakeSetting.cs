@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 namespace SharpKind.UI.Tests;
 
@@ -6,7 +6,8 @@ namespace SharpKind.UI.Tests;
 // wrote back without an application behind it.
 internal sealed class FakeSetting(string name, params string[] values) : ISetting
 {
-    public string Name => name;
+    public string Name
+        => name;
 
     public IReadOnlyList<string> Values { get; set; } = values;
 

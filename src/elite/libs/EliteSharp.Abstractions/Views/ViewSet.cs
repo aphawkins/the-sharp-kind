@@ -23,7 +23,8 @@ public sealed class ViewSet
     /// Gets the model types this set holds a view for, which is what the game
     /// checks its screens against.
     /// </summary>
-    public IReadOnlyCollection<Type> ModelTypes => _views.Keys;
+    public IReadOnlyCollection<Type> ModelTypes
+        => _views.Keys;
 
     /// <summary>
     /// Adds the view for one screen. Returns the set so a rendition can chain the
@@ -56,5 +57,6 @@ public sealed class ViewSet
     /// refused to start on, so reaching this means a screen the check does not
     /// know about.
     /// </exception>
-    public IView<TModel> Get<TModel>() => (IView<TModel>)_views[typeof(TModel)];
+    public IView<TModel> Get<TModel>()
+        => (IView<TModel>)_views[typeof(TModel)];
 }

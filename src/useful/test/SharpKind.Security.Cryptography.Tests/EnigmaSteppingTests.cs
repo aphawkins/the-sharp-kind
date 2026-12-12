@@ -10,7 +10,8 @@ namespace SharpKind.Security.Cryptography.Tests;
 /// </summary>
 public class EnigmaSteppingTests
 {
-    public static TheoryData<string, string, string> Steps => new()
+    public static TheoryData<string, string, string> Steps
+        => new()
     {
         { "I II III", "ADU", "ADV AEW BFX BFY BFZ BFA" },
         { "I II III", "AEA", "BFB BFC BFD BFE" },

@@ -1,7 +1,8 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharp.Abstractions.Renditions;
 using EliteSharp.Abstractions.Ships;
@@ -38,10 +39,12 @@ namespace EliteSharpLib.Tests.Renditions;
 [Trait("Level", "Integration")]
 public class RenditionViewTests
 {
-    public static TheoryData<string> Renditions => ["8-bit", "16-bit"];
+    public static TheoryData<string> Renditions
+        => ["8-bit", "16-bit"];
 
     // Models are filled in, not left at defaults: an empty list would let a smoke test pass without reaching the code.
-    private static (Type Model, Action<ViewSet> Draw)[] Screens => [
+    private static (Type Model, Action<ViewSet> Draw)[] Screens
+        => [
         (typeof(CommanderStatusModel), DrawCommanderStatus),
         (typeof(CreditsModel), DrawCredits),
         (typeof(EquipmentModel), DrawEquipment),
@@ -58,15 +61,16 @@ public class RenditionViewTests
         (typeof(SaveCommanderModel), DrawSaveCommander),
         (typeof(ScannerModel), DrawScanner),
         (typeof(ShortRangeChartModel), DrawShortRangeChart),
-    ];
+        ];
 
     // The break pattern is deliberately excluded: it draws into the universe layer and needs that
     // clip, since its widest ring reaches exactly ViewportHeight. BreakPatternTests covers it.
-    private static (string Name, Action<ViewSet, IEliteDraw, IBaseView> Draw)[] Overlays => [
+    private static (string Name, Action<ViewSet, IEliteDraw, IBaseView> Draw)[] Overlays
+        => [
         ("DrawFps", (_, _, baseView) => baseView.DrawFps(60)),
         ("DrawInfoMessage", (_, _, baseView) => baseView.DrawInfoMessage("DOCKING COMPUTER ON")),
         ("DrawHyperspaceCountdown", (_, _, baseView) => baseView.DrawHyperspaceCountdown(4)),
-    ];
+        ];
 
     [Theory]
     [MemberData(nameof(Renditions))]
@@ -144,8 +148,8 @@ public class RenditionViewTests
         // A screen added to a rendition and not added here would go on being
         // drawn by nothing, which is how the 8-bit tier got to nought.
         Assert.Equal(
-            [.. views.ModelTypes.Select(t => t.Name).Order()],
-            [.. Screens.Select(s => s.Model.Name).Order()]);
+            [.. views.ModelTypes.Select(t => t.Name).Order(StringComparer.Ordinal)],
+            [.. Screens.Select(s => s.Model.Name).Order(StringComparer.Ordinal)]);
     }
 
     [Theory]
@@ -158,8 +162,8 @@ public class RenditionViewTests
 
         // Finding these confirms the model reached the page, not just that the page drew something.
         List<string> text = [.. AllText(graphics)];
-        Assert.Contains("LAVE", text);
-        Assert.Contains("Large Cargo Bay", text);
+        Assert.Contains("LAVE", text, StringComparer.Ordinal);
+        Assert.Contains("Large Cargo Bay", text, StringComparer.Ordinal);
     }
 
     [Theory]
@@ -171,44 +175,48 @@ public class RenditionViewTests
         DrawQuit(views);
 
         List<string> text = [.. AllText(graphics)];
-        Assert.Contains("QUIT", text);
-        Assert.Contains("ARE YOU SURE?", text);
+        Assert.Contains("QUIT", text, StringComparer.Ordinal);
+        Assert.Contains("ARE YOU SURE?", text, StringComparer.Ordinal);
     }
 
-    private static void DrawCommanderStatus(ViewSet views) => views.Get<CommanderStatusModel>().Draw(new(
-        "COMMANDER JAMESON",
-        "LAVE",
-        "ZAONCE",
-        "GREEN",
-        "7.0 Light Years",
-        "100.0 Credits",
-        "Clean",
-        "Harmless",
-        ["Large Cargo Bay", "E.C.M. System"]));
+    private static void DrawCommanderStatus(ViewSet views)
+        => views.Get<CommanderStatusModel>().Draw(new(
+            "COMMANDER JAMESON",
+            "LAVE",
+            "ZAONCE",
+            "GREEN",
+            "7.0 Light Years",
+            "100.0 Credits",
+            "Clean",
+            "Harmless",
+            ["Large Cargo Bay", "E.C.M. System"]));
 
     private static void DrawCredits(ViewSet views)
         => views.Get<CreditsModel>().Draw(new("1.0.0", ["ELITE", "BY IAN BELL", "AND DAVID BRABEN"]));
 
-    private static void DrawEquipment(ViewSet views) => views.Get<EquipmentModel>().Draw(new(
-        [
-            new("Fuel", false, true, true, "14.0"),
-            new("Front", true, false, false, "400.0"),
-        ],
-        "Cash: 100.0 Credits"));
+    private static void DrawEquipment(ViewSet views)
+        => views.Get<EquipmentModel>().Draw(new(
+            [
+                new("Fuel", IsIndented: false, IsAffordable: true, IsHighlighted: true, "14.0"),
+                new("Front", IsIndented: true, IsAffordable: false, IsHighlighted: false, "400.0"),
+            ],
+            "Cash: 100.0 Credits"));
 
     private static void DrawEscapeCapsule(ViewSet views)
-        => views.Get<EscapeCapsuleModel>().Draw(new("ESCAPE CAPSULE LAUNCHED", true));
+        => views.Get<EscapeCapsuleModel>().Draw(new("ESCAPE CAPSULE LAUNCHED", IsAlertVisible: true));
 
-    private static void DrawGalacticChart(ViewSet views) => views.Get<GalacticChartModel>().Draw(new(
-        "GALACTIC CHART 1",
-        [new(new Vector2(20, 30), true), new(new Vector2(120, 200), false)],
-        new Vector2(20, 30),
-        7,
-        new Vector2(120, 200),
-        "LAVE",
-        "Distance: 4.7 Light Years"));
+    private static void DrawGalacticChart(ViewSet views)
+        => views.Get<GalacticChartModel>().Draw(new(
+            "GALACTIC CHART 1",
+            [new(new Vector2(20, 30), IsWide: true), new(new Vector2(120, 200), IsWide: false)],
+            new Vector2(20, 30),
+            7,
+            new Vector2(120, 200),
+            "LAVE",
+            "Distance: 4.7 Light Years"));
 
-    private static void DrawGameOver(ViewSet views) => views.Get<GameOverModel>().Draw(new("GAME OVER"));
+    private static void DrawGameOver(ViewSet views)
+        => views.Get<GameOverModel>().Draw(new("GAME OVER"));
 
     private static void DrawIntro1(ViewSet views)
         => views.Get<Intro1Model>().Draw(new(["ELITE", "BY IAN BELL"], "PRESS SPACE"));
@@ -219,71 +227,78 @@ public class RenditionViewTests
     private static void DrawLoadCommander(ViewSet views)
         => views.Get<LoadCommanderModel>().Draw(new("JAMESON", "No such commander"));
 
-    private static void DrawOptions(ViewSet views) => views.Get<OptionsModel>().Draw(new(
-        [
-            new("Save Commander", true),
-            new("Quit", true),
-            new("Load Commander", false),
-        ],
-        1));
+    private static void DrawOptions(ViewSet views)
+        => views.Get<OptionsModel>().Draw(new(
+            [
+                new("Save Commander", IsEnabled: true),
+                new("Quit", IsEnabled: true),
+                new("Load Commander", IsEnabled: false),
+            ],
+            1));
 
-    private static void DrawPilot(ViewSet views) => views.Get<PilotModel>().Draw(new(
-        "FRONT VIEW",
-        "HYPERSPACE 4",
-        LaserType.Beam,
-        true,
-        new Vector2(4, -3),
-        false));
+    private static void DrawPilot(ViewSet views)
+        => views.Get<PilotModel>().Draw(new(
+            "FRONT VIEW",
+            "HYPERSPACE 4",
+            LaserType.Beam,
+            IsFiring: true,
+            new Vector2(4, -3),
+            LaserWireframe: false));
 
-    private static void DrawPlanetData(ViewSet views) => views.Get<PlanetDataModel>().Draw(new(
-        "DATA ON LAVE",
-        "4.7 Light Years",
-        "Rich Agricultural",
-        "Dictatorship",
-        "5",
-        "2.5 Billion",
-        "7000 M CR",
-        "4970 km",
-        "This planet is a tedious little planet."));
+    private static void DrawPlanetData(ViewSet views)
+        => views.Get<PlanetDataModel>().Draw(new(
+            "DATA ON LAVE",
+            "4.7 Light Years",
+            "Rich Agricultural",
+            "Dictatorship",
+            "5",
+            "2.5 Billion",
+            "7000 M CR",
+            "4970 km",
+            "This planet is a tedious little planet."));
 
-    private static void DrawQuit(ViewSet views) => views.Get<QuitModel>().Draw(new("QUIT", "ARE YOU SURE?"));
+    private static void DrawQuit(ViewSet views)
+        => views.Get<QuitModel>().Draw(new("QUIT", "ARE YOU SURE?"));
 
     private static void DrawSaveCommander(ViewSet views)
         => views.Get<SaveCommanderModel>().Draw(new("JAMESON", "Saved"));
 
-    private static void DrawScanner(ViewSet views) => views.Get<ScannerModel>().Draw(new(
-        false,
-        0.8f,
-        0.6f,
-        5.5f,
-        0.2f,
-        0.3f,
-        0.9f,
-        [1f, 0.9f, 0.8f, 0.7f],
-        20,
-        true,
-        3,
-        -2,
-        [MissileIndicator.Locked, MissileIndicator.Armed, MissileIndicator.Stowed, MissileIndicator.Stowed],
-        true,
-        true,
-        new CompassReading(new Vector2(0.3f, -0.4f), false),
-        [new(10, 4, 8, ShipClass.Hostile), new(-20, -6, -12, ShipClass.Station)]));
+    private static void DrawScanner(ViewSet views)
+        => views.Get<ScannerModel>().Draw(new(
+            IsDocked: false,
+            0.8f,
+            0.6f,
+            5.5f,
+            0.2f,
+            0.3f,
+            0.9f,
+            [1f, 0.9f, 0.8f, 0.7f],
+            20,
+            IsSpeedWarning: true,
+            3,
+            -2,
+            [MissileIndicator.Locked, MissileIndicator.Armed, MissileIndicator.Stowed, MissileIndicator.Stowed],
+            IsStationPresent: true,
+            IsEcmActive: true,
+            new CompassReading(new Vector2(0.3f, -0.4f), IsBehind: false),
+            [new(10, 4, 8, ShipClass.Hostile), new(-20, -6, -12, ShipClass.Station)]));
 
-    private static void DrawShortRangeChart(ViewSet views) => views.Get<ShortRangeChartModel>().Draw(new(
-        "SHORT RANGE CHART",
-        [new(new Vector2(100, 90), 4)],
-        [new(new Vector2(104, 85), "Lave")],
-        7,
-        new Vector2(100, 90),
-        "LAVE",
-        "Distance: 0.0 Light Years"));
+    private static void DrawShortRangeChart(ViewSet views)
+        => views.Get<ShortRangeChartModel>().Draw(new(
+            "SHORT RANGE CHART",
+            [new(new Vector2(100, 90), 4)],
+            [new(new Vector2(104, 85), "Lave")],
+            7,
+            new Vector2(100, 90),
+            "LAVE",
+            "Distance: 0.0 Light Years"));
 
-    private static IEnumerable<string> AllText(RecordingGraphics graphics) => [
+    private static IEnumerable<string> AllText(RecordingGraphics graphics)
+        => [
         .. graphics.LeftTexts.Select(t => t.Text),
         .. graphics.RightTexts.Select(t => t.Text),
         .. graphics.CentredTexts.Select(t => t.Text),
-    ];
+        ];
 
     // Draws onto a real framebuffer with the clip full screen, reporting any pixel below the
     // window region (null if none). Fresh graphics each time, so each caller starts from a cleared frame.
@@ -291,7 +306,7 @@ public class RenditionViewTests
         string renditionName,
         Action<ViewSet, IEliteDraw, IBaseView> draw)
     {
-        IRendition rendition = renditionName == "8-bit"
+        IRendition rendition = string.Equals(renditionName, "8-bit", StringComparison.Ordinal)
             ? new EightBitRendition()
             : new SixteenBitRendition();
 
@@ -337,12 +352,12 @@ public class RenditionViewTests
             }
         }
 
-        return lit == 0 ? null : $"{lit} pixels below y={band}, reaching y={lowest}";
+        return lit == 0 ? null : string.Create(CultureInfo.InvariantCulture, $"{lit} pixels below y={band}, reaching y={lowest}");
     }
 
     private static ViewSet CreateViews(string renditionName, out RecordingGraphics graphics)
     {
-        IRendition rendition = renditionName == "8-bit"
+        IRendition rendition = string.Equals(renditionName, "8-bit", StringComparison.Ordinal)
             ? new EightBitRendition()
             : new SixteenBitRendition();
 

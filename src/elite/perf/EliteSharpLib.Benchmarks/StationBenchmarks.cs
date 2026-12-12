@@ -25,7 +25,7 @@ public class StationBenchmarks : IDisposable
     private const int ScreenHeight = 512;
 
     // Fixed seed: the station's shading jitter must not vary between runs.
-    private static readonly Random s_random = new(12345);
+    private static readonly Random Random = new(12345);
 
     private readonly SoftwareGraphics _graphics;
     private readonly EliteDraw _draw;
@@ -49,9 +49,9 @@ public class StationBenchmarks : IDisposable
             assetLocator,
             new SixteenBitRendition(),
             new ZBufferRenderer(_graphics),
-            new RenderRandom(s_random));
+            new RenderRandom(Random));
 
-        ShipFactory factory = ShipFactory.Create(assetLocator, _draw, new RNG(s_random));
+        ShipFactory factory = ShipFactory.Create(assetLocator, _draw, new RNG(Random));
         _station = factory.CreateShip("Coriolis");
         _cobra = factory.CreateShip("CobraMk3");
         _station.Rotmat = VectorMaths.GetLeftHandedBasisMatrix;
@@ -88,10 +88,12 @@ public class StationBenchmarks : IDisposable
     }
 
     [Benchmark(Baseline = true)]
-    public void Station() => DrawFrame(_station);
+    public void Station()
+        => DrawFrame(_station);
 
     [Benchmark]
-    public void Cobra() => DrawFrame(_cobra);
+    public void Cobra()
+        => DrawFrame(_cobra);
 
     public void Dispose()
     {

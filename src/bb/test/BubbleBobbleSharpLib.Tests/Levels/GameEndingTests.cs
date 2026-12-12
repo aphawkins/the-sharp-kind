@@ -16,14 +16,14 @@ public sealed class GameEndingTests
     private const byte Idle = 0xFF;
     private const byte Fire = 0xEF;
 
-    private static readonly string s_assets = Path.Combine(
+    private static readonly string Assets = Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
         "Assets");
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(s_assets, "Levels", "levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(s_assets, "Levels", "zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(Assets, "Levels", "levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(Assets, "Levels", "zones.json"));
 
     [Fact]
     public void ClearingTheLastLevelStartsTheEnding()
@@ -39,7 +39,7 @@ public sealed class GameEndingTests
     public void ThePlayerWhoWonIsPaidAMillion()
     {
         GameLoop loop = Won(1);
-        loop.EndLevel();
+        _ = loop.EndLevel();
 
         Step(loop, 50);
 
@@ -52,7 +52,7 @@ public sealed class GameEndingTests
     public void TheScreenGoesBlankForTheTextAndTheGiantWalks()
     {
         GameLoop loop = Won(0);
-        loop.EndLevel();
+        _ = loop.EndLevel();
 
         Step(loop, 50 + 25);
 
@@ -73,7 +73,7 @@ public sealed class GameEndingTests
     public void TheGiantTurnsAtBothEnds()
     {
         GameLoop loop = Won(0);
-        loop.EndLevel();
+        _ = loop.EndLevel();
         Step(loop, 50 + 25);
 
         Step(loop, (0x8D - 0x23) / 2);
@@ -98,7 +98,7 @@ public sealed class GameEndingTests
     public void TheGameEndsWhenAButtonIsPressedAndLetGo()
     {
         GameLoop loop = Won(0);
-        loop.EndLevel();
+        _ = loop.EndLevel();
         Step(loop, 50 + 25);
 
         loop.Ending.Step([Idle, Idle]);
@@ -114,7 +114,7 @@ public sealed class GameEndingTests
     private static GameLoop Won(int winner)
     {
         GameLoop loop = new(new(new RandomSource(new Random(1))), 2);
-        loop.Start(s_levels.Level(100), s_zones.Zones(100), 100);
+        loop.Start(Levels.Level(100), Zones.Zones(100), 100);
 
         for (int pass = 0; pass < 1000 && !loop.Boss.Active; pass++)
         {

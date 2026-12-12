@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using EliteSharp.Abstractions.Missions;
@@ -59,6 +60,8 @@ internal sealed class SaveFile
 
     private readonly JsonSerializerOptions _options = new()
     {
+        RespectNullableAnnotations = false,
+        RespectRequiredConstructorParameters = false,
         WriteIndented = true,
         Converters = { new JsonStringEnumConverter() },
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -127,7 +130,7 @@ internal sealed class SaveFile
         {
             using FileStream stream = File.OpenRead(path);
             SaveState? save = JsonSerializer.Deserialize<SaveState>(stream, _options);
-            if (save != null)
+            if (save is not null)
             {
                 SaveProblem? problem = FindProblem(save);
 
@@ -216,59 +219,84 @@ internal sealed class SaveFile
     /// <returns>Whether the text is one of the enum's names.</returns>
     private static bool IsNamed<T>(string? value)
         where T : struct, Enum
-        => value != null
-            && !int.TryParse(value, out _)
+        => value is not null
+            && !int.TryParse(value, CultureInfo.InvariantCulture, out _)
             && Enum.TryParse(value, out T parsed)
             && Enum.IsDefined(parsed);
 
-    private static bool IsSeedByte(int value) => value is >= 0 and <= SeedByteMax;
+    private static bool IsSeedByte(int value)
+        => value is >= 0 and <= SeedByteMax;
 
     // Is this one of ours at all, and one this build can read?
     private static SaveProblem? FindFileProblem(SaveState save)
-        => save.FileType != SaveState.CurrentFileType
+        => !string.Equals(save.FileType, SaveState.CurrentFileType, StringComparison.Ordinal)
             ? new("File Type", $"'{save.FileType}' is not '{SaveState.CurrentFileType}'")
             : save.Version != SaveState.CurrentVersion
-                ? new("Version", $"{save.Version}, but this build writes {SaveState.CurrentVersion}")
+                ? new(
+                    "Version",
+                    string.Create(
+                        global::System.Globalization.CultureInfo.InvariantCulture,
+                        $"{save.Version}, but this build writes {SaveState.CurrentVersion}"))
                 : null;
 
     private static SaveProblem? FindNameProblem(SaveState save)
         => string.IsNullOrWhiteSpace(save.CommanderName) ? new("Name", "the commander has no name") : null;
 
     private static SaveProblem? FindScoreProblem(SaveState save)
-        => save.Score < 0 ? new("Score", $"{save.Score} is negative") : null;
+        => save.Score < 0
+            ? new(
+                "Score",
+                string.Create(global::System.Globalization.CultureInfo.InvariantCulture, $"{save.Score} is negative"))
+            : null;
 
     private static SaveProblem? FindLegalStatusProblem(SaveState save)
     {
         if (save.LegalStatus is not { Bounty: >= 0 and <= LegalStatusBand.BountyMax } legal)
         {
-            return new("Legal Status", $"bounty {save.LegalStatus?.Bounty} is outside 0..{LegalStatusBand.BountyMax}");
+            return new(
+                "Legal Status",
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"bounty {save.LegalStatus?.Bounty} is outside 0..{LegalStatusBand.BountyMax}"));
         }
 
         string band = LegalStatusBand.For(legal.Bounty);
 
         return string.Equals(legal.Status, band, StringComparison.Ordinal)
             ? null
-            : new("Legal Status", $"'{legal.Status}' does not match bounty {legal.Bounty} ('{band}')");
+            : new(
+                "Legal Status",
+                string.Create(
+                    global::System.Globalization.CultureInfo.InvariantCulture,
+                    $"'{legal.Status}' does not match bounty {legal.Bounty} ('{band}')"));
     }
 
     private static SaveProblem? FindCreditsProblem(SaveState save)
         => !float.IsFinite(save.Credits) || save.Credits < 0
-            ? new("Credits", $"{save.Credits} is not a cash balance")
+            ? new(
+                "Credits",
+                string.Create(global::System.Globalization.CultureInfo.InvariantCulture, $"{save.Credits} is not a cash balance"))
             : null;
 
     private static SaveProblem? FindFuelProblem(SaveState save, float maxFuel)
         => !float.IsFinite(save.Fuel) || save.Fuel < 0 || save.Fuel > maxFuel
-            ? new("Fuel", $"{save.Fuel} is outside 0..{maxFuel}")
+            ? new("Fuel", string.Create(global::System.Globalization.CultureInfo.InvariantCulture, $"{save.Fuel} is outside 0..{maxFuel}"))
             : null;
 
     private static SaveProblem? FindMissileProblem(SaveState save)
         => save.Missiles is < 0 or > MissilesMax
-            ? new("Missiles", $"{save.Missiles} is outside 0..{MissilesMax}")
+            ? new(
+                "Missiles",
+                string.Create(global::System.Globalization.CultureInfo.InvariantCulture, $"{save.Missiles} is outside 0..{MissilesMax}"))
             : null;
 
     private static SaveProblem? FindCargoBayProblem(SaveState save)
         => save.CargoCapacity is not (CargoCapacityStandard or CargoCapacityLarge)
-            ? new("Cargo Bay", $"{save.CargoCapacity} is neither {CargoCapacityStandard} nor {CargoCapacityLarge}")
+            ? new(
+                "Cargo Bay",
+                string.Create(
+                    global::System.Globalization.CultureInfo.InvariantCulture,
+                    $"{save.CargoCapacity} is neither {CargoCapacityStandard} nor {CargoCapacityLarge}"))
             : null;
 
     private static SaveProblem? FindEnergyUnitProblem(SaveState save)
@@ -304,7 +332,11 @@ internal sealed class SaveFile
 
     private static SaveProblem? FindGalaxyProblem(SaveState save)
         => save.GalaxyNumber is < 0 or > GalaxyNumberMax
-            ? new("Galaxy", $"{save.GalaxyNumber} is outside 0..{GalaxyNumberMax}")
+            ? new(
+                "Galaxy",
+                string.Create(
+                    global::System.Globalization.CultureInfo.InvariantCulture,
+                    $"{save.GalaxyNumber} is outside 0..{GalaxyNumberMax}"))
             : null;
 
     private static SaveProblem? FindSeedProblem(GalaxySeedState? seed)
@@ -323,12 +355,20 @@ internal sealed class SaveFile
 
     private static SaveProblem? FindShipLocationProblem(SaveState save)
         => save.ShipLocation is not { } location || !IsSeedByte(location.D) || !IsSeedByte(location.B)
-            ? new("Ship Location", $"({save.ShipLocation?.D}, {save.ShipLocation?.B}) is not inside 0..{SeedByteMax}")
+            ? new(
+                "Ship Location",
+                string.Create(
+                    global::System.Globalization.CultureInfo.InvariantCulture,
+                    $"({save.ShipLocation?.D}, {save.ShipLocation?.B}) is not inside 0..{SeedByteMax}"))
             : null;
 
     private static SaveProblem? FindMarketProblem(SaveState save)
         => save.MarketRandomiser is < 0 or > SeedByteMax
-            ? new("Market", $"randomiser {save.MarketRandomiser} is outside 0..{SeedByteMax}")
+            ? new(
+                "Market",
+                string.Create(
+                    global::System.Globalization.CultureInfo.InvariantCulture,
+                    $"randomiser {save.MarketRandomiser} is outside 0..{SeedByteMax}"))
             : null;
 
     /// <summary>
@@ -389,7 +429,7 @@ internal sealed class SaveFile
 
             if (quantity is < 0 or > QuantityMax)
             {
-                return new(field, $"'{item.Good.Id}' is {quantity}, outside 0..{QuantityMax}");
+                return new(field, string.Create(CultureInfo.InvariantCulture, $"'{item.Good.Id}' is {quantity}, outside 0..{QuantityMax}"));
             }
         }
 
@@ -442,7 +482,11 @@ internal sealed class SaveFile
         int tonnage = TonnageOf(save.Cargo);
 
         return tonnage > save.CargoCapacity
-            ? new("Cargo", $"{tonnage}t is more than the {save.CargoCapacity}t bay holds")
+            ? new(
+                "Cargo",
+                string.Create(
+                    global::System.Globalization.CultureInfo.InvariantCulture,
+                    $"{tonnage}t is more than the {save.CargoCapacity}t bay holds"))
             : null;
     }
 
@@ -450,63 +494,65 @@ internal sealed class SaveFile
     /// The hold the cargo would take up. Gold, platinum and gem stones are weighed in
     /// kilograms and grams, so they do not count against the cargo bay.
     /// </summary>
-    private int TonnageOf(IDictionary<string, int> cargo) => _trade.StockMarket
-        .Where(item => item.Good.FillsHold)
-        .Sum(item => cargo[item.Good.Id]);
+    private int TonnageOf(IDictionary<string, int> cargo)
+        => _trade.StockMarket
+            .Where(item => item.Good.FillsHold)
+            .Sum(item => cargo[item.Good.Id]);
 
-    private SaveState GameStateToSaveState(string newName) => new()
-    {
-        FileType = SaveState.CurrentFileType,
-        Version = SaveState.CurrentVersion,
-        SavedAtUtc = DateTimeOffset.UtcNow,
-        CargoCapacity = _ship.CargoCapacity,
-        CommanderName = newName,
-        Credits = _trade.Credits,
-        Cargo = _trade.StockMarket.ToDictionary(x => x.Good.Id, x => x.CurrentCargo, StringComparer.Ordinal),
-        EnergyUnit = _ship.EnergyUnit.ToString(),
-        Fuel = _ship.Fuel,
-        GalaxyNumber = _state.Cmdr.GalaxyNumber,
-        GalaxySeed = new()
+    private SaveState GameStateToSaveState(string newName)
+        => new()
         {
-            A = _state.Cmdr.Galaxy.A,
-            B = _state.Cmdr.Galaxy.B,
-            C = _state.Cmdr.Galaxy.C,
-            D = _state.Cmdr.Galaxy.D,
-            E = _state.Cmdr.Galaxy.E,
-            F = _state.Cmdr.Galaxy.F,
-        },
-        HasDockingComputer = _ship.HasDockingComputer,
-        HasECM = _ship.HasECM,
-        HasEnergyBomb = _ship.HasEnergyBomb,
-        HasEscapeCapsule = _ship.HasEscapeCapsule,
-        HasFuelScoop = _ship.HasFuelScoop,
-        HasGalacticHyperdrive = _ship.HasGalacticHyperdrive,
-        Lasers = new()
-        {
-            Front = _ship.LaserFront.Type.ToString(),
-            Rear = _ship.LaserRear.Type.ToString(),
-            Left = _ship.LaserLeft.Type.ToString(),
-            Right = _ship.LaserRight.Type.ToString(),
-        },
-        LegalStatus = new()
-        {
-            Status = LegalStatusBand.For(_state.Cmdr.LegalStatus),
-            Bounty = _state.Cmdr.LegalStatus,
-        },
-        MarketRandomiser = _trade.MarketRandomiser,
-        Missiles = _ship.MissileCount,
-        Missions = _state.Cmdr.Missions.Recorded.ToDictionary(
-            x => x.Key,
-            x => new MissionState { Stage = x.Value },
-            StringComparer.Ordinal),
-        Score = _state.Cmdr.Score,
-        ShipLocation = new()
-        {
-            D = _state.DockedPlanet.D,
-            B = _state.DockedPlanet.B,
-        },
-        StationStock = _trade.StockMarket.ToDictionary(x => x.Good.Id, x => x.StationStock, StringComparer.Ordinal),
-    };
+            FileType = SaveState.CurrentFileType,
+            Version = SaveState.CurrentVersion,
+            SavedAtUtc = TimeProvider.System.GetUtcNow(),
+            CargoCapacity = _ship.CargoCapacity,
+            CommanderName = newName,
+            Credits = _trade.Credits,
+            Cargo = _trade.StockMarket.ToDictionary(x => x.Good.Id, x => x.CurrentCargo, StringComparer.Ordinal),
+            EnergyUnit = _ship.EnergyUnit.ToString(),
+            Fuel = _ship.Fuel,
+            GalaxyNumber = _state.Cmdr.GalaxyNumber,
+            GalaxySeed = new()
+            {
+                A = _state.Cmdr.Galaxy.A,
+                B = _state.Cmdr.Galaxy.B,
+                C = _state.Cmdr.Galaxy.C,
+                D = _state.Cmdr.Galaxy.D,
+                E = _state.Cmdr.Galaxy.E,
+                F = _state.Cmdr.Galaxy.F,
+            },
+            HasDockingComputer = _ship.HasDockingComputer,
+            HasECM = _ship.HasECM,
+            HasEnergyBomb = _ship.HasEnergyBomb,
+            HasEscapeCapsule = _ship.HasEscapeCapsule,
+            HasFuelScoop = _ship.HasFuelScoop,
+            HasGalacticHyperdrive = _ship.HasGalacticHyperdrive,
+            Lasers = new()
+            {
+                Front = _ship.LaserFront.Type.ToString(),
+                Rear = _ship.LaserRear.Type.ToString(),
+                Left = _ship.LaserLeft.Type.ToString(),
+                Right = _ship.LaserRight.Type.ToString(),
+            },
+            LegalStatus = new()
+            {
+                Status = LegalStatusBand.For(_state.Cmdr.LegalStatus),
+                Bounty = _state.Cmdr.LegalStatus,
+            },
+            MarketRandomiser = _trade.MarketRandomiser,
+            Missiles = _ship.MissileCount,
+            Missions = _state.Cmdr.Missions.Recorded.ToDictionary(
+                x => x.Key,
+                x => new MissionState { Stage = x.Value },
+                StringComparer.Ordinal),
+            Score = _state.Cmdr.Score,
+            ShipLocation = new()
+            {
+                D = _state.DockedPlanet.D,
+                B = _state.DockedPlanet.B,
+            },
+            StationStock = _trade.StockMarket.ToDictionary(x => x.Good.Id, x => x.StationStock, StringComparer.Ordinal),
+        };
 
     private void RestoreSavedCommander()
     {

@@ -8,11 +8,14 @@ namespace EliteSharpLib.Lasers;
 
 internal sealed class MilitaryLaser : ILaser
 {
-    public string Name => "Military";
+    public string Name
+        => "Military";
 
-    public int Strength => 151;
+    public int Strength
+        => 151;
 
     public int Temperature { get; set; }
 
-    public LaserType Type => LaserType.Military;
+    public LaserType Type
+        => LaserType.Military;
 }

@@ -12,7 +12,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class RailFence(IRailFenceSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Rail Fence";
+    public string CipherName
+        => "Rail Fence";
 
     /// <summary>
     /// Gets settings.
@@ -38,10 +39,12 @@ public sealed class RailFence(IRailFenceSettings settings) : ICipher
     /// <summary>
     /// Generates random settings.
     /// </summary>
-    public void GenerateSettings() => Settings = RailFenceSettingsGenerator.Generate();
+    public void GenerateSettings()
+        => Settings = RailFenceSettingsGenerator.Generate();
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
     /// <summary>
     /// Gets the letter positions in the order the rails are read off.

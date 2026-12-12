@@ -104,9 +104,9 @@ public sealed class ConstrictorMission : IMission, IMissionEncounters, IMissionK
     /// are the enum's names from before the missions became plugins, so that
     /// commander files written then still load.
     /// </summary>
-    private static readonly MissionStages s_declared = new([None, Briefed, Destroyed, Rewarded]);
+    private static readonly MissionStages Declared = new([None, Briefed, Destroyed, Rewarded]);
 
-    private static readonly ImmutableArray<string> s_rumours =
+    private static readonly ImmutableArray<string> Rumours =
     [
         "THE CONSTRICTOR WAS LAST SEEN AT REESDICE, COMMANDER.",
         "A STRANGE LOOKING SHIP LEFT HERE A WHILE BACK. LOOKED BOUND FOR AREXE.",
@@ -114,18 +114,20 @@ public sealed class ConstrictorMission : IMission, IMissionEncounters, IMissionK
         "I HEAR A WEIRD LOOKING SHIP WAS SEEN AT ERRIUS.",
         "THIS STRANGE SHIP DEHYPED HERE FROM NOWHERE, SUN SKIMMED AND JUMPED. I HEAR IT WENT TO INBIBE.",
         "ROGUE SHIP WENT FOR ME AT AUSAR. MY LASERS DIDN'T EVEN SCRATCH ITS HULL.",
-        "OH DEAR ME YES. A FRIGHTFUL ROGUE WITH WHAT I BELIEVE YOU PEOPLE CALL A LEAD " +
-            "POSTERIOR SHOT UP LOTS OF THOSE BEASTLY PIRATES AND WENT TO USLERI.",
+        "OH DEAR ME YES. A FRIGHTFUL ROGUE WITH WHAT I BELIEVE YOU PEOPLE CALL A LEAD "
+            + "POSTERIOR SHOT UP LOTS OF THOSE BEASTLY PIRATES AND WENT TO USLERI.",
         "YOU CAN TACKLE THE VICIOUS SCOUNDREL IF YOU LIKE. HE'S AT ORARRA.",
         "THERE'S A REAL DEADLY PIRATE OUT THERE.",
         "BOY ARE YOU IN THE WRONG GALAXY!",
     ];
 
     /// <inheritdoc/>
-    public string Name => Id;
+    public string Name
+        => Id;
 
     /// <inheritdoc/>
-    public MissionStages Stages => s_declared;
+    public MissionStages Stages
+        => Declared;
 
     /// <inheritdoc/>
     public MissionStep? Advance(IMissionContext context, string stage)
@@ -138,7 +140,7 @@ public sealed class ConstrictorMission : IMission, IMissionEncounters, IMissionK
             && context.CombatScore >= AboveAverageScore
             && context.GalaxyNumber < 2)
         {
-            return s_declared.Step(
+            return Declared.Step(
                 stage,
                 Briefed,
                 new MissionBriefing
@@ -156,7 +158,7 @@ public sealed class ConstrictorMission : IMission, IMissionEncounters, IMissionK
 
         // The bounty waits for a station: the kill was claimed mid-fight.
         return string.Equals(stage, Destroyed, StringComparison.Ordinal)
-            ? s_declared.Step(
+            ? Declared.Step(
                 stage,
                 Rewarded,
                 new MissionBriefing
@@ -169,7 +171,8 @@ public sealed class ConstrictorMission : IMission, IMissionEncounters, IMissionK
     }
 
     /// <inheritdoc/>
-    public AmbushEncounter? Ambush(IMissionContext context, string stage) => null;
+    public AmbushEncounter? Ambush(IMissionContext context, string stage)
+        => null;
 
     /// <summary>
     /// The stolen ship itself, in place of the lone pirate the system was about
@@ -186,16 +189,16 @@ public sealed class ConstrictorMission : IMission, IMissionEncounters, IMissionK
         return string.Equals(stage, Briefed, StringComparison.Ordinal)
             && context.GalaxyNumber == HuntingGalaxy
             && context.CurrentPlanetNumber == Orarra
-            ? new LoneWolfEncounter(Constrictor, unique: true)
-            : null;
+                ? new LoneWolfEncounter(Constrictor, unique: true)
+                : null;
     }
 
     /// <inheritdoc/>
     public MissionStep? ShipDestroyed(IMissionContext context, string stage, string shipName)
         => string.Equals(stage, Briefed, StringComparison.Ordinal)
             && string.Equals(shipName, Constrictor, StringComparison.Ordinal)
-            ? s_declared.Step(stage, Destroyed)
-            : null;
+                ? Declared.Step(stage, Destroyed)
+                : null;
 
     /// <summary>
     /// What they are saying in this station about the stolen ship. Only while
@@ -214,32 +217,34 @@ public sealed class ConstrictorMission : IMission, IMissionEncounters, IMissionK
         return !string.Equals(stage, Briefed, StringComparison.Ordinal)
             || !context.IsDocked
             || planetNumber != context.CurrentPlanetNumber
-            ? null
-            : context.GalaxyNumber switch
-            {
-                0 => FirstGalaxyRumour(planetNumber),
-                1 => SecondGalaxyRumour(planetNumber),
-                2 => planetNumber == 101 ? s_rumours[9] : null,
-                _ => null,
-            };
+                ? null
+                : context.GalaxyNumber switch
+                {
+                    0 => FirstGalaxyRumour(planetNumber),
+                    1 => SecondGalaxyRumour(planetNumber),
+                    2 => planetNumber == 101 ? Rumours[9] : null,
+                    _ => null,
+                };
     }
 
-    private static string? FirstGalaxyRumour(int planetNumber) => planetNumber switch
-    {
-        150 => s_rumours[0],
-        36 => s_rumours[1],
-        28 => s_rumours[2],
-        _ => null,
-    };
+    private static string? FirstGalaxyRumour(int planetNumber)
+        => planetNumber switch
+        {
+            150 => Rumours[0],
+            36 => Rumours[1],
+            28 => Rumours[2],
+            _ => null,
+        };
 
-    private static string? SecondGalaxyRumour(int planetNumber) => planetNumber switch
-    {
-        32 or 68 or 164 or 220 or 106 or 16 or 162 or 3 or 107 or 26 or 192 or 184 or 5 => s_rumours[3],
-        253 => s_rumours[4],
-        79 => s_rumours[5],
-        53 => s_rumours[6],
-        118 => s_rumours[7],
-        Orarra => s_rumours[8],
-        _ => null,
-    };
+    private static string? SecondGalaxyRumour(int planetNumber)
+        => planetNumber switch
+        {
+            32 or 68 or 164 or 220 or 106 or 16 or 162 or 3 or 107 or 26 or 192 or 184 or 5 => Rumours[3],
+            253 => Rumours[4],
+            79 => Rumours[5],
+            53 => Rumours[6],
+            118 => Rumours[7],
+            Orarra => Rumours[8],
+            _ => null,
+        };
 }

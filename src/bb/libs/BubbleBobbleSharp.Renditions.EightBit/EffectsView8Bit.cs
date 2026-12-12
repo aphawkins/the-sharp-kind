@@ -24,7 +24,7 @@ internal sealed class EffectsView8Bit : IView<EffectsModel>
     private const int GiantWidth = 16;
     private const int GiantHeight = 32;
 
-    private static readonly int[] s_codes = [0x1C, 0x1F, 0x40, 0x41];
+    private static readonly int[] Codes = [0x1C, 0x1F, 0x40, 0x41];
 
     private readonly IGraphics _graphics;
     private readonly BbViewLayout _layout;
@@ -98,7 +98,7 @@ internal sealed class EffectsView8Bit : IView<EffectsModel>
 
     private void DrawCell(MulticolourSheet sheet, byte character, int column, int row)
     {
-        int index = Array.IndexOf(s_codes, character);
+        int index = Array.IndexOf(Codes, character);
 
         if (index < 0)
         {

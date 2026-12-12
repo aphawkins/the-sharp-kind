@@ -18,29 +18,39 @@ namespace EliteSharp.Renditions.SixteenBit;
 /// </summary>
 public sealed class SixteenBitRendition : IRendition
 {
-    public Rendition Rendition => Rendition.SixteenBit;
+    public Rendition Rendition
+        => Rendition.SixteenBit;
 
-    public int ScreenWidth => 640;
+    public int ScreenWidth
+        => 640;
 
-    public int ScreenHeight => 512;
+    public int ScreenHeight
+        => 512;
 
     // Rows of HUD art below where the console's own frame starts.
-    public int ConsoleHeight => 128;
+    public int ConsoleHeight
+        => 128;
 
-    public int DesignScale => 2;
+    public int DesignScale
+        => 2;
 
     // 640x512 doubled is 1280x1024; no room above that on a common display.
-    public IReadOnlyList<int> WindowScales => [1, 2];
+    public IReadOnlyList<int> WindowScales
+        => [1, 2];
 
-    public int DefaultWindowScale => 2;
+    public int DefaultWindowScale
+        => 2;
 
     // 4096-colour palette, so a lit face can take any tone the DAC reaches.
-    public bool ShadesShips => true;
+    public bool ShadesShips
+        => true;
 
     // Hexadecagons, as the 16-bit machines drew them.
-    public int RingSides => 16;
+    public int RingSides
+        => 16;
 
-    public IBaseView CreateBaseView(IViewSurface surface) => new BaseView16Bit(surface);
+    public IBaseView CreateBaseView(IViewSurface surface)
+        => new BaseView16Bit(surface);
 
     public IMissionBriefingView CreateMissionBriefingView(IViewSurface surface)
     {
@@ -135,10 +145,11 @@ public sealed class SixteenBitRendition : IRendition
     }
 
     // One definition, shared by the scanner and the ship's laser beam, so the two cannot disagree.
-    private static ShipColours Ships(IViewSurface surface) => new(
-        Default: surface.Palette["White"],
-        Station: surface.Palette["Green"],
-        Missile: surface.Palette["Lilac"],
-        Police: surface.Palette["Purple"],
-        Hostile: surface.Palette["Yellow"]);
+    private static ShipColours Ships(IViewSurface surface)
+        => new(
+            Default: surface.Palette["White"],
+            Station: surface.Palette["Green"],
+            Missile: surface.Palette["Lilac"],
+            Police: surface.Palette["Purple"],
+            Hostile: surface.Palette["Yellow"]);
 }

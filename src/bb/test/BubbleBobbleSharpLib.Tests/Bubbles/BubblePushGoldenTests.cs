@@ -55,9 +55,9 @@ public sealed class BubblePushGoldenTests
     private const string Plain = "push-level-1.txt";
     private const string OffMap = "push-offmap-level-1.txt";
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Asset("zones.json"));
-    private static readonly SolidMap s_map = SolidMap.Build(s_levels.Level(1), s_zones.Zones(1));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Asset("zones.json"));
+    private static readonly SolidMap Map = SolidMap.Build(Levels.Level(1), Zones.Zones(1));
 
     public static TheoryData<string, int> Lines()
     {
@@ -84,7 +84,7 @@ public sealed class BubblePushGoldenTests
         ObjectTable objects = new();
         Load(before, entities, objects);
 
-        new BubblePush(entities, objects).Update(s_map);
+        new BubblePush(entities, objects).Update(Map);
 
         Assert.Equal(Convert.ToHexString(after), Convert.ToHexString(Save(entities, objects)));
     }
@@ -190,18 +190,21 @@ public sealed class BubblePushGoldenTests
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Bubbles", "Captures", file);
 
-        return [.. File.ReadAllLines(path).Select(line =>
-        {
-            string[] parts = line.Split(' ');
-            return (Convert.FromHexString(parts[0]), Convert.FromHexString(parts[1]));
-        })];
+        return [
+            .. File.ReadAllLines(path).Select(line =>
+            {
+                string[] parts = line.Split(' ');
+                return (Convert.FromHexString(parts[0]), Convert.FromHexString(parts[1]));
+            }),
+        ];
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

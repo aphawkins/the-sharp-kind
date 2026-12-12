@@ -1,4 +1,4 @@
-﻿// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
+// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
@@ -23,7 +23,7 @@ public sealed class BackdropRenderer
     // Original: z of 0x00010000, divided by (4 * FOCUS).
     private const int SceneryScaleFactor = 64;
 
-    private static readonly int[][] s_sceneryTypes =
+    private static readonly int[][] SceneryTypes =
     [
         BackdropData.StandardNumbers,
         BackdropData.TallerNumbers,
@@ -74,11 +74,14 @@ public sealed class BackdropRenderer
     }
 
     // Original render space has y positive downwards, negating the camera's height and x/z rotation directions.
-    private static int RenderY(SceneCamera camera) => -camera.Y;
+    private static int RenderY(SceneCamera camera)
+        => -camera.Y;
 
-    private static int RenderXAngle(SceneCamera camera) => -camera.XAngle & (Track.MaxAngle - 1);
+    private static int RenderXAngle(SceneCamera camera)
+        => -camera.XAngle & (Track.MaxAngle - 1);
 
-    private static int RenderZAngle(SceneCamera camera) => -camera.ZAngle & (Track.MaxAngle - 1);
+    private static int RenderZAngle(SceneCamera camera)
+        => -camera.ZAngle & (Track.MaxAngle - 1);
 
     private void DrawHorizon(int viewpointY, int angleX, int angleZ)
     {
@@ -89,43 +92,8 @@ public sealed class BackdropRenderer
         bool rotatedZNegative = angleX is >= AmigaTrig.Degrees90 and < AmigaTrig.Degrees270;
         int adjustY = (rotatedZNegative ? viewpointY : -viewpointY) / 2;
 
-        // two far points defining the horizon line, rotated about the x and
-        // z axes then projected (the original DrawHorizon projection)
-        int sinX = AmigaTrig.Sin(angleX);
-        int cosX = AmigaTrig.Cos(angleX);
-        int sinZ = AmigaTrig.Sin(angleZ);
-        int cosZ = AmigaTrig.Cos(angleZ);
-
-        // Uses the track's own focus (Scene3D). The original's height*512/480 divisor only matched
-        // it at 4:3, so at other aspect ratios the ground pitched/rolled differently and appeared to float or sink.
-        float focus = width * Scene3D.FocusFactor;
-
         Span<Vector2> screen = stackalloc Vector2[2];
-        for (int i = 0; i < 2; i++)
-        {
-            int x = i == 0 ? -0x00010000 : 0x00010000;
-            int y = adjustY;
-
-            // rotate about x axis
-            long transY = ((long)y * cosX) - (0x00010000L * sinX);
-            long transZ = ((long)y * sinX) + (0x00010000L * cosX);
-
-            // rotate about z axis
-            y = (int)(transY >> Track.LogPrecision);
-            long transX = ((long)x * cosZ) - ((long)y * sinZ);
-            transY = ((long)x * sinZ) + ((long)y * cosZ);
-
-            // perspective projection
-            float z = transZ / focus;
-            if (Math.Abs(z) < 1)
-            {
-                z = 1; // prevent division by zero
-            }
-
-            screen[i] = new(
-                (transX / z) + (width / 2),
-                (transY / z) + (height / 2));
-        }
+        ProjectHorizon(adjustY, angleX, angleZ, screen);
 
         // fill the whole screen with sky, then draw the ground as one large
         // polygon on the ground side of the horizon line
@@ -152,6 +120,49 @@ public sealed class BackdropRenderer
             _palette.Colour(GroundColour));
     }
 
+    private void ProjectHorizon(int adjustY, int angleX, int angleZ, Span<Vector2> screen)
+    {
+        float width = _screen.ScreenWidth;
+        float height = _screen.ScreenHeight;
+
+        // two far points defining the horizon line, rotated about the x and
+        // z axes then projected (the original DrawHorizon projection)
+        int sinX = AmigaTrig.Sin(angleX);
+        int cosX = AmigaTrig.Cos(angleX);
+        int sinZ = AmigaTrig.Sin(angleZ);
+        int cosZ = AmigaTrig.Cos(angleZ);
+
+        // Uses the track's own focus (Scene3D). The original's height*512/480 divisor only matched
+        // it at 4:3, so at other aspect ratios the ground pitched/rolled differently and appeared to float or sink.
+        float focus = width * Scene3D.FocusFactor;
+
+        for (int i = 0; i < 2; i++)
+        {
+            int x = i == 0 ? -0x00010000 : 0x00010000;
+            int y = adjustY;
+
+            // rotate about x axis
+            long transY = ((long)y * cosX) - (0x00010000L * sinX);
+            long transZ = ((long)y * sinX) + (0x00010000L * cosX);
+
+            // rotate about z axis
+            y = (int)(transY >> Track.LogPrecision);
+            long transX = ((long)x * cosZ) - ((long)y * sinZ);
+            transY = ((long)x * sinZ) + ((long)y * cosZ);
+
+            // perspective projection
+            float z = transZ / focus;
+            if (Math.Abs(z) < 1)
+            {
+                z = 1; // prevent division by zero
+            }
+
+            screen[i] = new(
+                (transX / z) + (width / 2),
+                (transY / z) + (height / 2));
+        }
+    }
+
     private void DrawScenery(int viewpointY, int angleX, int angleY, int angleZ)
     {
         float width = _screen.ScreenWidth;
@@ -159,7 +170,7 @@ public sealed class BackdropRenderer
         // same focus as the track and ground projections (see DrawHorizon)
         float focus = width * Scene3D.FocusFactor;
 
-        int[] sceneryNumbers = s_sceneryTypes[_currentSceneryType];
+        int[] sceneryNumbers = SceneryTypes[_currentSceneryType];
 
         // x/z angle are fixed for all scenery objects
         int sinX = AmigaTrig.Sin(angleX);

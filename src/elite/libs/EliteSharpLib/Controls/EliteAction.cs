@@ -7,7 +7,7 @@ namespace EliteSharpLib.Controls;
 /// <summary>
 /// Everything a commander can bind a key or a button to. One name for each,
 /// which is what stops the keyboard and the sticks drifting apart: both
-/// halves of <c>elite.controls.sharp</c> bind to these, and a control that
+/// halves of <c language="csharp">elite.controls.sharp</c> bind to these, and a control that
 /// is not here cannot be rebound.
 /// </summary>
 /// <remarks>

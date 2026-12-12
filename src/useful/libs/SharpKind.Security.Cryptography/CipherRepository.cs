@@ -23,7 +23,8 @@ public sealed class CipherRepository : IRepository<ICipher>
     /// Adds a new cipher to the repository.
     /// </summary>
     /// <param name="item">The new cipher to add.</param>
-    public void Create(ICipher item) => _ciphers.Add(item);
+    public void Create(ICipher item)
+        => _ciphers.Add(item);
 
     /// <summary>
     /// Removes a cipher from the repository.
@@ -33,7 +34,7 @@ public sealed class CipherRepository : IRepository<ICipher>
     {
         ArgumentNullException.ThrowIfNull(item);
 
-        int removeAt = _ciphers.FindIndex(x => x.CipherName == item.CipherName);
+        int removeAt = _ciphers.FindIndex(x => string.Equals(x.CipherName, item.CipherName, StringComparison.Ordinal));
 
         if (removeAt >= 0)
         {
@@ -45,7 +46,8 @@ public sealed class CipherRepository : IRepository<ICipher>
     /// Retrieves all the ciphers.
     /// </summary>
     /// <returns>All the ciphers.</returns>
-    public IEnumerable<ICipher> Read() => _ciphers;
+    public IEnumerable<ICipher> Read()
+        => _ciphers;
 
     /// <summary>
     /// Sets the <see cref="CurrentItem" /> according to the match criteria.
@@ -69,7 +71,7 @@ public sealed class CipherRepository : IRepository<ICipher>
 
         for (int i = 0; i < _ciphers.Count; i++)
         {
-            if (_ciphers[i].CipherName == item.CipherName)
+            if (string.Equals(_ciphers[i].CipherName, item.CipherName, StringComparison.Ordinal))
             {
                 _ciphers[i] = item;
             }

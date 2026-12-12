@@ -18,7 +18,7 @@ public sealed class TrackRenderer
     private const int TexturedSegmentsAroundPlayer = 11;
 
     // u = 0 left edge, 1 right edge (tv always 0), matching original StorePieceTriangle; order matches the road quad below.
-    private static readonly Vector2[] s_roadTextureCoords =
+    private static readonly Vector2[] RoadTextureCoords =
         [new(0, 0), new(0, 0), new(1, 0), new(1, 0)];
 
     private readonly Track _track;
@@ -51,7 +51,8 @@ public sealed class TrackRenderer
         _segmentTextures = RoadTextures.SegmentTextures(track);
     }
 
-    public void Draw(SceneCamera camera) => Draw(camera, null);
+    public void Draw(SceneCamera camera)
+        => Draw(camera, extraPolygons: null);
 
     public void Draw(SceneCamera camera, IEnumerable<WorldPolygon>? extraPolygons)
         => Draw(camera, extraPolygons, -1, 0);
@@ -66,78 +67,94 @@ public sealed class TrackRenderer
             ? -1
             : _track.Pieces[playerPiece].FirstSegment + playerSegment;
 
-        if (extraPolygons != null)
+        if (extraPolygons is not null)
         {
             foreach (WorldPolygon polygon in extraPolygons)
             {
-                DrawWorldPolygon(polygon.Points, polygon.Colour, null, default);
+                DrawWorldPolygon(polygon.Points, polygon.Colour, texture: null, default);
             }
         }
 
         Span<Coord3D> world = stackalloc Coord3D[4];
         for (int pieceIndex = 0; pieceIndex < _track.NumPieces; pieceIndex++)
         {
-            TrackPiece piece = _track.Pieces[pieceIndex];
-
-            // piece's front left corner within the world, in track units
-            int pieceX = piece.CubeX << (Track.CubeSizeLog2 - Track.LogPrecision);
-            int pieceY = piece.CubeY << (Track.CubeSizeLog2 - Track.LogPrecision);
-            int pieceZ = piece.CubeZ << (Track.CubeSizeLog2 - Track.LogPrecision);
-
-            for (int segment = 0; segment < piece.NumSegments; segment++)
-            {
-                int offset = segment * 4;
-
-                // left side: top left, bottom left, next bottom left, next top left (original triangles 0,2,6 and 0,6,4)
-                FastColor sideColour = _palette.Colour(piece.SidesColour);
-                world[0] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset);
-                world[1] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset + 2);
-                world[2] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset + 6);
-                world[3] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset + 4);
-                DrawWorldPolygon(world, sideColour, null, default);
-
-                // right side: next top right, next bottom right, bottom right, top right (original triangles 5,7,3 and 5,3,1)
-                world[0] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset + 5);
-                world[1] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset + 7);
-                world[2] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset + 3);
-                world[3] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset + 1);
-                DrawWorldPolygon(world, sideColour, null, default);
-
-                // road surface: top left, next top left, next top right, top right (original triangles 0,4,5 and 0,5,1)
-                byte roadColour = piece.RoadColours[segment];
-                if (pieceIndex == _track.StartLinePiece && segment == piece.NumSegments - 1)
-                {
-                    // set colour to white for the start line
-                    roadColour = Track.ScrBaseColour + 15;
-                }
-
-                world[0] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset);
-                world[1] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset + 4);
-                world[2] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset + 5);
-                world[3] = PieceVertex(piece, pieceX, pieceY, pieceZ, offset + 1);
-
-                int globalSegment = piece.FirstSegment + segment;
-                if (IsRoadLined(globalSegment, playerGlobalSegment))
-                {
-                    DrawWorldPolygon(
-                        world,
-                        _palette.Colour(roadColour),
-                        _roadTextures.Textures[_segmentTextures[globalSegment]],
-                        s_roadTextureCoords);
-                }
-                else
-                {
-                    DrawWorldPolygon(world, _palette.Colour(roadColour), null, default);
-                }
-            }
+            DrawPiece(pieceIndex, playerGlobalSegment, world);
         }
     }
 
     // y divided by 4 for display, as original GetPieceVertex.
-    private static Coord3D PieceVertex(TrackPiece piece, int pieceX, int pieceY, int pieceZ, int offset)
+    private static Coord3D PieceVertex(TrackPiece piece, Coord3D origin, int offset)
     {
         Coord3D coord = piece.Coords[offset];
-        return new(coord.X + pieceX, (coord.Y / 4) + pieceY, coord.Z + pieceZ);
+        return new(coord.X + origin.X, (coord.Y / 4) + origin.Y, coord.Z + origin.Z);
+    }
+
+    private void DrawPiece(int pieceIndex, int playerGlobalSegment, Span<Coord3D> world)
+    {
+        TrackPiece piece = _track.Pieces[pieceIndex];
+
+        // piece's front left corner within the world, in track units
+        Coord3D origin = new(
+            piece.CubeX << (Track.CubeSizeLog2 - Track.LogPrecision),
+            piece.CubeY << (Track.CubeSizeLog2 - Track.LogPrecision),
+            piece.CubeZ << (Track.CubeSizeLog2 - Track.LogPrecision));
+
+        for (int segment = 0; segment < piece.NumSegments; segment++)
+        {
+            DrawSides(piece, origin, segment * 4, world);
+            DrawRoad(pieceIndex, segment, origin, playerGlobalSegment, world);
+        }
+    }
+
+    private void DrawSides(TrackPiece piece, Coord3D origin, int offset, Span<Coord3D> world)
+    {
+        // left side: top left, bottom left, next bottom left, next top left (original triangles 0,2,6 and 0,6,4)
+        FastColor sideColour = _palette.Colour(piece.SidesColour);
+        world[0] = PieceVertex(piece, origin, offset);
+        world[1] = PieceVertex(piece, origin, offset + 2);
+        world[2] = PieceVertex(piece, origin, offset + 6);
+        world[3] = PieceVertex(piece, origin, offset + 4);
+        DrawWorldPolygon(world, sideColour, texture: null, default);
+
+        // right side: next top right, next bottom right, bottom right, top right (original triangles 5,7,3 and 5,3,1)
+        world[0] = PieceVertex(piece, origin, offset + 5);
+        world[1] = PieceVertex(piece, origin, offset + 7);
+        world[2] = PieceVertex(piece, origin, offset + 3);
+        world[3] = PieceVertex(piece, origin, offset + 1);
+        DrawWorldPolygon(world, sideColour, texture: null, default);
+    }
+
+    private void DrawRoad(int pieceIndex, int segment, Coord3D origin, int playerGlobalSegment, Span<Coord3D> world)
+    {
+        TrackPiece piece = _track.Pieces[pieceIndex];
+        int offset = segment * 4;
+
+        // road surface: top left, next top left, next top right, top right (original triangles 0,4,5 and 0,5,1)
+        byte roadColour = piece.RoadColours[segment];
+        if (pieceIndex == _track.StartLinePiece && segment == piece.NumSegments - 1)
+        {
+            // set colour to white for the start line
+            roadColour = Track.ScrBaseColour + 15;
+        }
+
+        world[0] = PieceVertex(piece, origin, offset);
+        world[1] = PieceVertex(piece, origin, offset + 4);
+        world[2] = PieceVertex(piece, origin, offset + 5);
+        world[3] = PieceVertex(piece, origin, offset + 1);
+
+        int globalSegment = piece.FirstSegment + segment;
+        if (IsRoadLined(globalSegment, playerGlobalSegment))
+        {
+            DrawWorldPolygon(
+                world,
+                _palette.Colour(roadColour),
+                _roadTextures.Textures[_segmentTextures[globalSegment]],
+                RoadTextureCoords);
+        }
+        else
+        {
+            DrawWorldPolygon(world, _palette.Colour(roadColour), texture: null, default);
+        }
     }
 
     // Wraps around the track when measuring distance to the player.
@@ -179,7 +196,7 @@ public sealed class TrackRenderer
             triangle[2] = cameraSpace[i + 1];
 
             int count;
-            if (texture == null)
+            if (texture is null)
             {
                 count = NearPlaneClip.Clip(triangle, Scene3D.NearPlane, clipped);
             }
@@ -196,29 +213,38 @@ public sealed class TrackRenderer
                 continue; // fully behind the near plane
             }
 
-            // emitted as triangles too, so rounding on a long thin quad can't produce a concave fan fill
-            for (int j = 1; j < count - 1; j++)
-            {
-                Vector2[] points =
-                [
-                    _scene.ProjectPoint(clipped[0]),
-                    _scene.ProjectPoint(clipped[j]),
-                    _scene.ProjectPoint(clipped[j + 1]),
-                ];
-                float[] depths = [clipped[0].Z, clipped[j].Z, clipped[j + 1].Z];
+            DrawClippedFan(clipped[..count], clippedUv, colour, texture);
+        }
+    }
 
-                if (texture != null)
-                {
-                    _graphics.DrawPolygonTexturedDepth(
-                        points,
-                        depths,
-                        [clippedUv[0], clippedUv[j], clippedUv[j + 1]],
-                        texture);
-                }
-                else
-                {
-                    _graphics.DrawPolygonFilledDepth(points, depths, colour);
-                }
+    // Emitted as triangles too, so rounding on a long thin quad can't produce a concave fan fill.
+    private void DrawClippedFan(
+        in ReadOnlySpan<Vector3> clipped,
+        in ReadOnlySpan<Vector2> clippedUv,
+        in FastColor colour,
+        FastBitmap? texture)
+    {
+        for (int j = 1; j < clipped.Length - 1; j++)
+        {
+            Vector2[] points =
+            [
+                _scene.ProjectPoint(clipped[0]),
+                _scene.ProjectPoint(clipped[j]),
+                _scene.ProjectPoint(clipped[j + 1]),
+            ];
+            float[] depths = [clipped[0].Z, clipped[j].Z, clipped[j + 1].Z];
+
+            if (texture is not null)
+            {
+                _graphics.DrawPolygonTexturedDepth(
+                    points,
+                    depths,
+                    [clippedUv[0], clippedUv[j], clippedUv[j + 1]],
+                    texture);
+            }
+            else
+            {
+                _graphics.DrawPolygonFilledDepth(points, depths, colour);
             }
         }
     }

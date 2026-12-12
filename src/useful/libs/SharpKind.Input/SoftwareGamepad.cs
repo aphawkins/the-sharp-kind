@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 namespace SharpKind.Input;
 
@@ -29,16 +29,17 @@ public class SoftwareGamepad : IGamepad, IGamepadSink
         Secondary = new SecondaryView(this);
     }
 
-    public bool IsConnected => _arrivals.Count > 0;
+    public bool IsConnected
+        => _arrivals.Count > 0;
 
     public string? PreferredDevice { get; set; }
 
-    public string DeviceName => Active?.Name ?? string.Empty;
+    public string DeviceName
+        => Active?.Name ?? string.Empty;
 
     public IGamepad Secondary { get; }
 
-    public IReadOnlyList<string> AttachedDevices
-        => [.. _arrivals.Select(id => _devices[id].Name)];
+    public IReadOnlyList<string> AttachedDevices { get; private set; } = [];
 
     // The preferred device if attached, else whatever arrived first. Resolved per read so plugging in the preferred stick mid-game picks it up.
     private Device? Active
@@ -101,7 +102,8 @@ public class SoftwareGamepad : IGamepad, IGamepadSink
     public float Axis(GamepadAxis axis)
         => Active is { } active && active.Axes.TryGetValue(axis, out float value) ? value : 0f;
 
-    public bool IsAnalog(GamepadAxis axis) => Active?.AnalogAxes.Contains(axis) == true;
+    public bool IsAnalog(GamepadAxis axis)
+        => Active?.AnalogAxes.Contains(axis) == true;
 
     public void Connected(int deviceId, string name)
     {
@@ -112,6 +114,7 @@ public class SoftwareGamepad : IGamepad, IGamepadSink
 
         _devices[deviceId] = new Device(name ?? string.Empty);
         _arrivals.Add(deviceId);
+        UpdateAttachedDevices();
     }
 
     public void Disconnected(int deviceId)
@@ -120,6 +123,7 @@ public class SoftwareGamepad : IGamepad, IGamepadSink
         if (_devices.Remove(deviceId))
         {
             _ = _arrivals.Remove(deviceId);
+            UpdateAttachedDevices();
         }
     }
 
@@ -163,15 +167,22 @@ public class SoftwareGamepad : IGamepad, IGamepadSink
         device.Axes[axis] = clamped;
     }
 
-    public void Poll() => _input.Poll();
+    public void Poll()
+        => _input.Poll();
+
+    private void UpdateAttachedDevices()
+        => AttachedDevices = [.. _arrivals.Select(id => _devices[id].Name)];
 
     private sealed class SecondaryView(SoftwareGamepad owner) : IGamepad
     {
-        public bool IsConnected => owner.Second is not null;
+        public bool IsConnected
+            => owner.Second is not null;
 
-        public string DeviceName => owner.Second?.Name ?? string.Empty;
+        public string DeviceName
+            => owner.Second?.Name ?? string.Empty;
 
-        public IReadOnlyList<string> AttachedDevices => owner.AttachedDevices;
+        public IReadOnlyList<string> AttachedDevices
+            => owner.AttachedDevices;
 
         public string? PreferredDevice
         {
@@ -179,9 +190,11 @@ public class SoftwareGamepad : IGamepad, IGamepadSink
             set => owner.PreferredDevice = value;
         }
 
-        public IGamepad Secondary => this;
+        public IGamepad Secondary
+            => this;
 
-        public void ClearPressed() => owner.Second?.ClearInput();
+        public void ClearPressed()
+            => owner.Second?.ClearInput();
 
         public bool IsPressed(GamepadButton button)
             => button != GamepadButton.None && owner.Second?.PressedButtons.Remove(button) == true;
@@ -192,9 +205,11 @@ public class SoftwareGamepad : IGamepad, IGamepadSink
         public float Axis(GamepadAxis axis)
             => owner.Second is { } second && second.Axes.TryGetValue(axis, out float value) ? value : 0f;
 
-        public bool IsAnalog(GamepadAxis axis) => owner.Second?.AnalogAxes.Contains(axis) == true;
+        public bool IsAnalog(GamepadAxis axis)
+            => owner.Second?.AnalogAxes.Contains(axis) == true;
 
-        public void Poll() => owner.Poll();
+        public void Poll()
+            => owner.Poll();
     }
 
     private sealed class Device(string name)

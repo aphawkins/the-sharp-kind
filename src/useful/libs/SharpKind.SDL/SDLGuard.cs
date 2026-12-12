@@ -9,15 +9,13 @@ public static class SDLGuard
 {
     public static nint Execute(Func<nint> sdlMethod, [CallerArgumentExpression(nameof(sdlMethod))] string? callerArgument = null)
     {
-        Debug.Assert(sdlMethod != null, "sdlMethod should not be null");
+        Debug.Assert(sdlMethod is not null, "sdlMethod should not be null");
 
         nint result = sdlMethod();
         if (result == nint.Zero)
         {
             SDLHelper.Throw(
-                callerArgument?.StartsWith("() => ", StringComparison.OrdinalIgnoreCase) == true
-                ? callerArgument[6..]
-                : callerArgument);
+                callerArgument?.StartsWith("() => ", StringComparison.OrdinalIgnoreCase) == true ? callerArgument[6..] : callerArgument);
         }
 
         return result;
@@ -33,7 +31,7 @@ public static class SDLGuard
         bool zeroIndicatesError,
         [CallerArgumentExpression(nameof(sdlMethod))] string? callerArgument = null)
     {
-        Debug.Assert(sdlMethod != null, "sdlMethod should not be null");
+        Debug.Assert(sdlMethod is not null, "sdlMethod should not be null");
 
         int result = sdlMethod();
         bool isError = zeroIndicatesError ? result == 0 : result < 0;
@@ -51,7 +49,7 @@ public static class SDLGuard
     // SDL3/SDL3_mixer bool-returning calls use one unambiguous convention (true = success), so this overload needs no zeroIndicatesError equivalent.
     public static bool Execute(Func<bool> sdlMethod, [CallerArgumentExpression(nameof(sdlMethod))] string? callerArgument = null)
     {
-        Debug.Assert(sdlMethod != null, "sdlMethod should not be null");
+        Debug.Assert(sdlMethod is not null, "sdlMethod should not be null");
 
         bool result = sdlMethod();
         if (!result)

@@ -38,7 +38,7 @@ public sealed class GoodsLoaderTests : IDisposable
     {
         _ = Directory.CreateDirectory(GoodsFolder());
 
-        Assert.Throws<InvalidOperationException>(() => GoodsLoader.LoadFrom(_baseDirectory, NullLogger.Instance));
+        _ = Assert.Throws<InvalidOperationException>(() => GoodsLoader.LoadFrom(_baseDirectory, NullLogger.Instance));
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public sealed class GoodsLoaderTests : IDisposable
 
         IGoodsSet set = GoodsLoader.LoadFrom(_baseDirectory, NullLogger.Instance);
 
-        Assert.Contains(set.Goods, good => good.Id == "Grain");
+        Assert.Contains(set.Goods, good => string.Equals(good.Id, "Grain", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -102,7 +102,8 @@ public sealed class GoodsLoaderTests : IDisposable
         }
     }
 
-    private string GoodsFolder() => Path.Combine(_baseDirectory, GoodsLoader.FolderName);
+    private string GoodsFolder()
+        => Path.Combine(_baseDirectory, GoodsLoader.FolderName);
 
     // The classic set reads its table from beside its own assembly, so a copy
     // of it that leaves the table behind is one that cannot be constructed.

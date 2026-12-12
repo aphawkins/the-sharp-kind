@@ -42,7 +42,7 @@ public class HomophonicSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(value);
         using SymmetricAlgorithm cipher = new HomophonicSymmetric();
-        Assert.Throws<ArgumentException>(nameof(value), () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentException>(nameof(value), () => cipher.Key = key);
     }
 
     [Fact]
@@ -50,7 +50,7 @@ public class HomophonicSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(KeyString.Replace("B:BA", "B:AA", StringComparison.Ordinal));
         using SymmetricAlgorithm cipher = new HomophonicSymmetric();
-        Assert.Throws<ArgumentException>("value", () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentException>("value", () => cipher.Key = key);
     }
 
     [Fact]

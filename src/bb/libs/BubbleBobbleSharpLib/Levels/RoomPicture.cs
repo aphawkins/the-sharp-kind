@@ -26,7 +26,7 @@ internal static class RoomPicture
 
         if (loop.Ending.Blank)
         {
-            return new([], 0, 0, playfield.Colours, playfield.Tile, loop.Ending.Lines, false);
+            return new([], 0, 0, playfield.Colours, playfield.Tile, loop.Ending.Lines, Box: false);
         }
 
         SuperBonusRoom super = loop.SuperRoom;
@@ -40,12 +40,12 @@ internal static class RoomPicture
                 playfield.Colours,
                 playfield.Tile,
                 [],
-                false);
+                Box: false);
         }
 
         if (!room.Active)
         {
-            return new([], 0, 0, playfield.Colours, playfield.Tile, [], false);
+            return new([], 0, 0, playfield.Colours, playfield.Tile, [], Box: false);
         }
 
         List<RoomText> lines = [];

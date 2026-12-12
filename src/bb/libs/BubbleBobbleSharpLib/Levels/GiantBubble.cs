@@ -75,7 +75,8 @@ internal sealed class GiantBubble : IGameHold
         _slots = new(objects, pop);
     }
 
-    public bool Paused => true;
+    public bool Paused
+        => true;
 
     // `$1AC0`: the border EOR 7 at each flash, from black.
     public int? Border
@@ -95,11 +96,14 @@ internal sealed class GiantBubble : IGameHold
     internal byte Phase { get; set; }
 
     // Whether the giant is in the level to be drawn: it is the object type `$46` in slot 0, in its column and row.
-    internal bool Shown => Phase != 0 && _objects.Slot(0).Type == Type;
+    internal bool Shown
+        => Phase != 0 && _objects.Slot(0).Type == Type;
 
-    internal int Column => _objects.Slot(0).Column;
+    internal int Column
+        => _objects.Slot(0).Column;
 
-    internal int Row => _objects.Slot(0).Row;
+    internal int Row
+        => _objects.Slot(0).Row;
 
     // `$1B02`-`$1B18`, an update of the objects a frame, at least one, until both slots are free; then `$1ABB`-`$1AC9`.
     public bool Frame()
@@ -143,7 +147,8 @@ internal sealed class GiantBubble : IGameHold
     }
 
     // `$A653`: two to five sweeps.
-    internal void Order() => Sweeps = (byte)((_random.Next() & SweepMask) + FirstSweeps);
+    internal void Order()
+        => Sweeps = (byte)((_random.Next() & SweepMask) + FirstSweeps);
 
     // `$06`..: a level's start clears both.
     internal void Reset()
@@ -155,7 +160,8 @@ internal sealed class GiantBubble : IGameHold
     }
 
     // `$16F7`, `$1621`: the sweeps to come are cancelled, and the one under way finishes.
-    internal void Cancel() => Sweeps = 0;
+    internal void Cancel()
+        => Sweeps = 0;
 
     // `$0A3B`-`$0A45`, `$1AB6`-`$1AE7`: the whole of a start, with how many frames it waited, or none when it does not start.
     internal int Start()
@@ -172,7 +178,7 @@ internal sealed class GiantBubble : IGameHold
             frames++;
         }
 
-        Finish(0);
+        _ = Finish(0);
         return frames;
     }
 
@@ -244,7 +250,8 @@ internal sealed class GiantBubble : IGameHold
     }
 
     // Not below the edge, and less than `$30` past it.
-    private static bool Within(byte value, byte edge) => value >= edge && value - edge < Reach;
+    private static bool Within(byte value, byte edge)
+        => value >= edge && value - edge < Reach;
 
     // `$19E7`-`$1A29`: each of the sixteen objects after the players' two that holds a caught enemy within the giant's reach is
     // popped, and its enemy is let out as food. The game reads the variant it lets it out in from `$AA30,x`, the slot
@@ -286,5 +293,6 @@ internal sealed class GiantBubble : IGameHold
         }
     }
 
-    private bool IsFree(int enemy) => _entities.Slot(enemy + FirstEnemy).State is not 0 and < MaxFree;
+    private bool IsFree(int enemy)
+        => _entities.Slot(enemy + FirstEnemy).State is not 0 and < MaxFree;
 }

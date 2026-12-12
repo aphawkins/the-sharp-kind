@@ -40,7 +40,8 @@ public sealed class RoadTextures
         _textures[5] = Strip(palette.Colour(Track.ScrBaseColour + 15), palette.Colour(Track.ScrBaseColour + 15));
     }
 
-    internal IReadOnlyList<FastBitmap> Textures => _textures;
+    internal IReadOnlyList<FastBitmap> Textures
+        => _textures;
 
     // Original SetSegmentTextures: line colour alternates yellow/red by segment, start line is white, black road stays black.
     internal static int[] SegmentTextures(Track track)
@@ -67,12 +68,14 @@ public sealed class RoadTextures
     }
 
     private static int SegmentTexture(bool startLine, byte roadColourIndex, int roadLinesColour)
-        => startLine ? White : roadColourIndex switch
-        {
-            Track.ScrBaseColour + 1 => roadLinesColour == 0 ? YellowDark : RedDark,
-            Track.ScrBaseColour + 2 => roadLinesColour == 0 ? YellowLight : RedLight,
-            _ => Black,
-        };
+        => startLine
+            ? White
+            : roadColourIndex switch
+            {
+                Track.ScrBaseColour + 1 => roadLinesColour == 0 ? YellowDark : RedDark,
+                Track.ScrBaseColour + 2 => roadLinesColour == 0 ? YellowLight : RedLight,
+                _ => Black,
+            };
 
     private static FastBitmap Strip(in FastColor lineColour, in FastColor roadColour)
     {

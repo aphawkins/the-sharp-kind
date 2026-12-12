@@ -33,7 +33,7 @@ public class DockingComputerReminderTests
             new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap),
             new(4, ConsoleKey.F1, KeyScriptAction.Tap),
         ];
-        harness.Run(40, script);
+        _ = harness.Run(40, script);
 
         harness.Resolve<Pilot>().EngageAutoPilot();
         Assert.True(harness.Game.State.MCount is >= 0 and <= 255);
@@ -54,10 +54,10 @@ public class DockingComputerReminderTests
 
         for (int tick = 0; tick < ticks; tick++)
         {
-            harness.Run(1, []);
+            _ = harness.Run(1, []);
 
             float dwell = harness.Game.State.MessageCount;
-            if (harness.Game.State.MessageString == Reminder && dwell > previousDwell)
+            if (string.Equals(harness.Game.State.MessageString, Reminder, StringComparison.Ordinal) && dwell > previousDwell)
             {
                 count++;
             }

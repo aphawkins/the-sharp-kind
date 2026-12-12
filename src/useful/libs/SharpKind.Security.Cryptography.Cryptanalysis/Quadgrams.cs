@@ -20,7 +20,8 @@ internal sealed class Quadgrams
 
     private readonly Lazy<(float[] Scores, double[] LetterFrequencies)> _tables;
 
-    private Quadgrams(string resource) => _tables = new(() => Load(resource));
+    private Quadgrams(string resource)
+        => _tables = new(() => Load(resource));
 
     /// <summary>
     /// Gets the English statistics.
@@ -35,7 +36,8 @@ internal sealed class Quadgrams
     /// <summary>
     /// Gets the relative frequency, as a percentage, of each letter A-Z in the language.
     /// </summary>
-    internal IReadOnlyList<double> LetterFrequencies => _tables.Value.LetterFrequencies;
+    internal IReadOnlyList<double> LetterFrequencies
+        => _tables.Value.LetterFrequencies;
 
     /// <summary>
     /// Gets the statistics for a language.

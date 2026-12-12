@@ -1,7 +1,8 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using EliteSharp.Abstractions.Views;
 using EliteSharpLib.Graphics;
@@ -16,7 +17,11 @@ using SharpKind.Graphics.Rendering;
 
 namespace EliteSharpLib.Fakes;
 
-internal class FakeEliteDraw : IEliteDraw
+[SuppressMessage(
+    "Design",
+    "MA0182",
+    Justification = "Used by the test project through InternalsVisibleTo.")]
+internal sealed class FakeEliteDraw : IEliteDraw
 {
     public ViewLayout Layout { get; set; } = new(512, 512, 128, 2);
 
@@ -31,7 +36,8 @@ internal class FakeEliteDraw : IEliteDraw
 
     public IGraphics Graphics { get; set; } = new RecordingGraphics();
 
-    public IPaletteCollection Palette => new FakePalette();
+    public IPaletteCollection Palette
+        => new FakePalette();
 
     public ShipColours Ships { get; set; } = new(
         FakeColor.TestColor,
@@ -61,7 +67,8 @@ internal class FakeEliteDraw : IEliteDraw
         => DrawnShadedPolygons.Add((points, depths, cornerColors, z));
 
     // Unlit, so a test asserting on a drawn face's colour sees the model's own.
-    public FastColor ShadeFace(FastColor faceColour, Vector3 cameraNormal, byte fullyLit) => faceColour;
+    public FastColor ShadeFace(FastColor faceColour, Vector3 cameraNormal, byte fullyLit)
+        => faceColour;
 
     // Lambert against a light straight down -Z, so a test can predict a
     // corner's colour from the normal it was handed.

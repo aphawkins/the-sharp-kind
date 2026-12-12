@@ -21,7 +21,7 @@ public sealed class EntityMoverTests
     // The pauses are not here. The capture shows the same Y on some consecutive frames, because the
     // caller does not run the mover every frame - that cadence belongs to whatever drives it, and
     // this is a test of the mover.
-    private static readonly byte[] s_capturedRise =
+    private static readonly byte[] CapturedRise =
     [
         0xDD, 0xDB, 0xD9, 0xD7, 0xD5, 0xD3, 0xD1, 0xCF, 0xCD, 0xCB, 0xC9, 0xC7, 0xC5, 0xC3, 0xC1,
         0xBF, 0xBD, 0xBB, 0xB9, 0xB7, 0xB5, 0xB3, 0xB1, 0xAF, 0xAD, 0xAB, 0xA9, 0xA7, 0xA5, 0xA3,
@@ -35,17 +35,17 @@ public sealed class EntityMoverTests
     [Fact]
     public void ReproducesTheCapturedRise()
     {
-        (ObjectTable objects, EntityMover mover) = Bubble(0x74, s_capturedRise[0]);
-        byte[] actual = new byte[s_capturedRise.Length];
+        (ObjectTable objects, EntityMover mover) = Bubble(0x74, CapturedRise[0]);
+        byte[] actual = new byte[CapturedRise.Length];
         actual[0] = objects.Slot(Slot).Y;
 
-        for (int step = 1; step < s_capturedRise.Length; step++)
+        for (int step = 1; step < CapturedRise.Length; step++)
         {
             mover.Step(Slot, EntityMover.Up);
             actual[step] = objects.Slot(Slot).Y;
         }
 
-        Assert.Equal(s_capturedRise, actual);
+        Assert.Equal(CapturedRise, actual);
     }
 
     // And the horizontal byte is untouched across all of it, which the capture also shows: X stayed
@@ -55,7 +55,7 @@ public sealed class EntityMoverTests
     {
         (ObjectTable objects, EntityMover mover) = Bubble(0x74, 0xDD);
 
-        for (int step = 1; step < s_capturedRise.Length; step++)
+        for (int step = 1; step < CapturedRise.Length; step++)
         {
             mover.Step(Slot, EntityMover.Up);
         }

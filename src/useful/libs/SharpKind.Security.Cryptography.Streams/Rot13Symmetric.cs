@@ -17,7 +17,8 @@ public sealed class Rot13Symmetric : ClassicalSymmetricAlgorithm
     }
 
     /// <inheritdoc />
-    private protected override ICipher Cipher => _algorithm;
+    private protected override ICipher Cipher
+        => _algorithm;
 
     /// <inheritdoc />
     public override void GenerateKey()

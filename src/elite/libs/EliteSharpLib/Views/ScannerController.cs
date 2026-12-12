@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -44,42 +44,47 @@ internal sealed class ScannerController
         _view = view;
     }
 
-    internal void UpdateConsole() => _view.Draw(BuildModel());
+    internal void UpdateConsole()
+        => _view.Draw(BuildModel());
 
     // Exposed for tests: everything the HUD shows, with no layout applied.
-    internal ScannerModel BuildModel() => new(
-        _gameState.IsDocked,
-        Dial(_ship.ShieldFront, PlayerShip.ShieldMin),
-        Dial(_ship.ShieldRear, PlayerShip.ShieldMin),
-        _ship.Fuel > 0 ? _ship.Fuel / _ship.MaxFuel : 0,
-        Dial(_ship.CabinTemperature, PlayerShip.TemperatureMin),
-        Dial(_gameState.LaserTemp, GameState.LaserTempMin),
-        Dial(_ship.Altitude, PlayerShip.AltitudeMin),
-        EnergyBanks(),
-        _ship.Speed / _ship.MaxSpeed,
-        _ship.Speed > (_ship.MaxSpeed * 2 / 3),
+    internal ScannerModel BuildModel()
+        => new(
+            _gameState.IsDocked,
+            Dial(_ship.ShieldFront, PlayerShip.ShieldMin),
+            Dial(_ship.ShieldRear, PlayerShip.ShieldMin),
+            _ship.Fuel > 0 ? _ship.Fuel / _ship.MaxFuel : 0,
+            Dial(_ship.CabinTemperature, PlayerShip.TemperatureMin),
+            Dial(_gameState.LaserTemp, GameState.LaserTempMin),
+            Dial(_ship.Altitude, PlayerShip.AltitudeMin),
+            EnergyBanks(),
+            _ship.Speed / _ship.MaxSpeed,
+            _ship.Speed > (_ship.MaxSpeed * 2 / 3),
 
-        // Roll reads the other way round: a roll to starboard slides left.
-        -_ship.Roll / _ship.MaxRoll,
-        _ship.Pitch / _ship.MaxPitch,
-        Missiles(),
-        !_gameState.IsDocked && _universe.IsStationPresent,
-        _ship.EcmActive != 0,
-        Compass(),
-        Blips());
+            // Roll reads the other way round: a roll to starboard slides left.
+            -_ship.Roll / _ship.MaxRoll,
+            _ship.Pitch / _ship.MaxPitch,
+            Missiles(),
+            !_gameState.IsDocked && _universe.IsStationPresent,
+            _ship.EcmActive != 0,
+            Compass(),
+            Blips());
 
     // A dial below the least it is worth showing reads empty rather than
     // drawing a sliver.
-    private static float Dial(float reading, float minimum) => reading > minimum ? reading : 0;
+    private static float Dial(float reading, float minimum)
+        => reading > minimum ? reading : 0;
 
     private static ShipClass ClassOf(IObject obj)
         => obj.Flags.HasFlag(ShipProperties.Station)
             ? ShipClass.Station
-            : obj.Id == ObjectIds.Missile
+            : string.Equals(obj.Id, ObjectIds.Missile, StringComparison.Ordinal)
                 ? ShipClass.Missile
                 : obj.Flags.HasFlag(ShipProperties.Police)
                     ? ShipClass.Police
-                    : obj.Flags.HasFlag(ShipProperties.Hostile) ? ShipClass.Hostile : ShipClass.Default;
+                    : obj.Flags.HasFlag(ShipProperties.Hostile)
+                        ? ShipClass.Hostile
+                        : ShipClass.Default;
 
     private float[] EnergyBanks()
     {
@@ -110,7 +115,7 @@ internal sealed class ScannerController
 
         if (_combat.IsMissileArmed)
         {
-            missiles[0] = _combat.MissileTarget == null ? MissileIndicator.Armed : MissileIndicator.Locked;
+            missiles[0] = _combat.MissileTarget is null ? MissileIndicator.Armed : MissileIndicator.Locked;
         }
 
         return missiles;
@@ -125,7 +130,7 @@ internal sealed class ScannerController
 
         IObject? obj = _universe.IsStationPresent ? _universe.StationOrSun : _universe.Planet;
 
-        if (obj == null)
+        if (obj is null)
         {
             return null;
         }
@@ -151,10 +156,13 @@ internal sealed class ScannerController
         {
             // The planet, the sun and the player's own proxy are not traffic:
             // the original said so as "not above zero" in the ship numbering.
-            if (obj.Traits.HasFlag(ShipTraits.Stellar) ||
-                obj.Id == ObjectIds.None ||
-                obj.Flags.HasFlag(ShipProperties.Dead) ||
-                obj.Flags.HasFlag(ShipProperties.Cloaked))
+            if (obj.Traits.HasFlag(ShipTraits.Stellar)
+                || string.Equals(
+                    obj.Id,
+                    ObjectIds.None,
+                    StringComparison.Ordinal)
+                || obj.Flags.HasFlag(ShipProperties.Dead)
+                || obj.Flags.HasFlag(ShipProperties.Cloaked))
             {
                 continue;
             }

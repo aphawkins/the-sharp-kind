@@ -51,7 +51,8 @@ internal sealed class MissionBriefingView16Bit : BaseView16Bit, IMissionBriefing
         _colorGold = surface.Palette["Gold"];
     }
 
-    public Vector4 ShipLocation => new(200, 90, 600, 0);
+    public Vector4 ShipLocation
+        => new(200, 90, 600, 0);
 
     public void Draw(MissionBriefingModel model)
     {

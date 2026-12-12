@@ -16,13 +16,16 @@ namespace EliteSharpLib.Config;
 /// <param name="save">Writes the config file.</param>
 internal sealed class SavedSetting(ISetting setting, Action save) : ISetting
 {
-    public string Name => setting.Name;
+    public string Name
+        => setting.Name;
 
-    public IReadOnlyList<string> Values => setting.Values;
+    public IReadOnlyList<string> Values
+        => setting.Values;
 
     public int SelectedIndex
     {
-        get => setting.SelectedIndex;
+        get
+            => setting.SelectedIndex;
 
         set
         {

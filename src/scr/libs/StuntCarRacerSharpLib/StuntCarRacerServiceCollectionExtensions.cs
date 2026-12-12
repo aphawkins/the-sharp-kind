@@ -22,12 +22,12 @@ public static class StuntCarRacerServiceCollectionExtensions
     // assembly that can, exposing only the already-public AudioOptions.
     public static IServiceCollection AddScrConfig(this IServiceCollection services, string userDataPath)
     {
-        services.AddSingleton(sp => new ConfigFile<ScrConfig>(
+        _ = services.AddSingleton(sp => new ConfigFile<ScrConfig>(
             userDataPath,
             ConfigFileName,
             RepairConfig,
             sp.GetRequiredService<ILoggerFactory>().CreateLogger<ConfigFile<ScrConfig>>()));
-        services.AddSingleton(sp =>
+        _ = services.AddSingleton(sp =>
         {
             ScrConfig config = sp.GetRequiredService<ConfigFile<ScrConfig>>().ReadConfig();
             return new AudioOptions { MusicOn = config.Engine.Sound.Music, EffectsOn = config.Engine.Sound.Effects };
@@ -43,24 +43,25 @@ public static class StuntCarRacerServiceCollectionExtensions
     // Single shared source of entropy: unseeded Random in production, replaceable with a seeded one in tests via RandomSource's constructor seam.
     public static IServiceCollection AddScrRandom(this IServiceCollection services)
     {
-        services.AddSingleton(_ => Random.Shared);
-        services.AddSingleton<IRandomSource>(sp => new RandomSource(sp.GetRequiredService<Random>()));
+        _ = services.AddSingleton(_ => Random.Shared);
+        _ = services.AddSingleton<IRandomSource>(sp => new RandomSource(sp.GetRequiredService<Random>()));
         return services;
     }
 
     // Registers the game itself, as AddEliteMain does for Elite: the composition root asks for the game, not its pieces.
     public static IServiceCollection AddScrMain(this IServiceCollection services)
     {
-        services.AddSingleton(sp => new StuntCarRacerMain(
+        _ = services.AddSingleton(sp => new StuntCarRacerMain(
             sp.GetRequiredService<IAbstraction>(),
             sp.GetRequiredService<IAssetLocator>(),
             sp.GetRequiredService<AudioOptions>(),
             sp.GetRequiredService<IRandomSource>()));
-        services.AddSingleton<IGame>(sp => sp.GetRequiredService<StuntCarRacerMain>());
-        services.AddSingleton<IGameApp>(sp => sp.GetRequiredService<StuntCarRacerMain>());
+        _ = services.AddSingleton<IGame>(sp => sp.GetRequiredService<StuntCarRacerMain>());
+        _ = services.AddSingleton<IGameApp>(sp => sp.GetRequiredService<StuntCarRacerMain>());
         return services;
     }
 
     // Stunt Car Racer has no settings of its own yet, so this is just the shared engine repair.
-    internal static bool RepairConfig(ScrConfig config) => config.Repair();
+    internal static bool RepairConfig(ScrConfig config)
+        => config.Repair();
 }

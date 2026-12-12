@@ -89,7 +89,8 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
     public override byte[] IV
     {
         // Example: G M Y
-        get => Encoding.Unicode.GetBytes(RotorSettingString(_algorithm.Settings.Rotors));
+        get
+        => Encoding.Unicode.GetBytes(RotorSettingString(_algorithm.Settings.Rotors));
 
         set
         {
@@ -111,7 +112,8 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
     /// <remarks>
     /// Starts from the rotor settings the message started from, not the settings the last message left behind.
     /// </remarks>
-    public override ICryptoTransform CreateDecryptor() => CreateDecryptor(Key, _startIv);
+    public override ICryptoTransform CreateDecryptor()
+        => CreateDecryptor(Key, _startIv);
 
     /// <inheritdoc />
     public override ICryptoTransform CreateDecryptor(byte[] rgbKey, byte[]? rgbIV)
@@ -126,7 +128,8 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
     /// Starts from the rotor settings the message started from, not the settings the last message left behind.
     /// </remarks>
 #pragma warning disable CA5401 // The IV is the rotor start, which the caller chooses.
-    public override ICryptoTransform CreateEncryptor() => CreateEncryptor(Key, _startIv);
+    public override ICryptoTransform CreateEncryptor()
+        => CreateEncryptor(Key, _startIv);
 #pragma warning restore CA5401
 
     /// <inheritdoc />
@@ -156,7 +159,8 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
     }
 
     /// <inheritdoc/>
-    public override string ToString() => _algorithm.CipherName;
+    public override string ToString()
+        => _algorithm.CipherName;
 
     private static EnigmaSettings GetSettingsKey(byte[] key)
     {
@@ -176,17 +180,17 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
         {
             {
                 EnigmaRotorPosition.Fastest,
-                new EnigmaRotor()
+                new EnigmaRotor
                     { RotorNumber = rotorNumbers[EnigmaRotorPosition.Fastest], RingPosition = rings[EnigmaRotorPosition.Fastest] }
             },
             {
                 EnigmaRotorPosition.Second,
-                new EnigmaRotor()
+                new EnigmaRotor
                     { RotorNumber = rotorNumbers[EnigmaRotorPosition.Second], RingPosition = rings[EnigmaRotorPosition.Second] }
             },
             {
                 EnigmaRotorPosition.Third,
-                new EnigmaRotor()
+                new EnigmaRotor
                     { RotorNumber = rotorNumbers[EnigmaRotorPosition.Third], RingPosition = rings[EnigmaRotorPosition.Third] }
             },
         };
@@ -195,12 +199,12 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
 
         EnigmaPlugboard plugboard = ParsePlugboard(parts[3]);
 
-        return new EnigmaSettings() { Reflector = reflector, Rotors = rotors, Plugboard = plugboard };
+        return new EnigmaSettings { Reflector = reflector, Rotors = rotors, Plugboard = plugboard };
     }
 
     private static IEnigmaSettings GetSettingsIv(IEnigmaSettings settings, byte[] iv)
     {
-        string initVector = iv != null ? Encoding.Unicode.GetString(iv) : string.Empty;
+        string initVector = iv is not null ? Encoding.Unicode.GetString(iv) : string.Empty;
 
         Dictionary<EnigmaRotorPosition, char> rotorSettings = ParseEnigmaRotorSettings(initVector);
 
@@ -211,11 +215,12 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
         return settings;
     }
 
-    private static EnigmaReflector ParseEnigmaReflectorNumber(string reflector) => reflector.Length > 1 ||
-        !char.IsLetter(reflector[0]) ||
-        !Enum.TryParse(reflector, out EnigmaReflectorNumber reflectorNumber)
-            ? throw new ArgumentException("Incorrect reflector.", nameof(reflector))
-            : new EnigmaReflector() { ReflectorNumber = reflectorNumber };
+    private static EnigmaReflector ParseEnigmaReflectorNumber(string reflector)
+        => reflector.Length > 1
+            || !char.IsLetter(reflector[0])
+            || !Enum.TryParse(reflector, out EnigmaReflectorNumber reflectorNumber)
+                ? throw new ArgumentException("Incorrect reflector.", nameof(reflector))
+                : new EnigmaReflector { ReflectorNumber = reflectorNumber };
 
     private static Dictionary<EnigmaRotorPosition, EnigmaRotorNumber> ParseEnigmaRotorNumbers(string rotorNumbers)
     {
@@ -247,7 +252,7 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
             }
 
             if (!Enum.TryParse(rotor, out EnigmaRotorNumber rotorNumber)
-                || rotorNumber.ToString() != rotor)
+                || !string.Equals(rotorNumber.ToString(), rotor, StringComparison.Ordinal))
             {
                 throw new ArgumentException($"Invalid rotor number {rotor}.", nameof(rotorNumbers));
             }
@@ -290,7 +295,7 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
                 throw new ArgumentException("Ring number format incorrect.", nameof(ringSettings));
             }
 
-            if (!int.TryParse(rings[i], out _))
+            if (!int.TryParse(rings[i], CultureInfo.InvariantCulture, out _))
             {
                 throw new ArgumentException("Ring number is not a number.", nameof(ringSettings));
             }
@@ -312,17 +317,17 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
         return rotorSetting.Length == 0
             ? throw new ArgumentException("No rotor settings specified.", nameof(rotorSettings))
             : rotorSetting.Length > rotorPositionsCount
-            ? throw new ArgumentException("Too many rotor settings specified.", nameof(rotorSettings))
-            : rotorSetting.Length < rotorPositionsCount
-            ? throw new ArgumentException("Too few rotor settings specified.", nameof(rotorSettings))
-            : rotorSetting[0].Length == 0
-            ? throw new ArgumentException("No rotor settings specified.", nameof(rotorSettings))
-            : new Dictionary<EnigmaRotorPosition, char>
-        {
-            { EnigmaRotorPosition.Fastest, rotorSetting[2][0] },
-            { EnigmaRotorPosition.Second, rotorSetting[1][0] },
-            { EnigmaRotorPosition.Third, rotorSetting[0][0] },
-        };
+                ? throw new ArgumentException("Too many rotor settings specified.", nameof(rotorSettings))
+                : rotorSetting.Length < rotorPositionsCount
+                    ? throw new ArgumentException("Too few rotor settings specified.", nameof(rotorSettings))
+                    : rotorSetting[0].Length == 0
+                        ? throw new ArgumentException("No rotor settings specified.", nameof(rotorSettings))
+                        : new Dictionary<EnigmaRotorPosition, char>
+                        {
+                            { EnigmaRotorPosition.Fastest, rotorSetting[2][0] },
+                            { EnigmaRotorPosition.Second, rotorSetting[1][0] },
+                            { EnigmaRotorPosition.Third, rotorSetting[0][0] },
+                        };
     }
 
     private static EnigmaPlugboard ParsePlugboard(string plugboard)
@@ -344,7 +349,7 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
                 throw new ArgumentException("Setting must be a pair.", nameof(plugboard));
             }
 
-            if (pairs.Any(pair => pair.From == rawPair[0]))
+            if (pairs.Exists(pair => pair.From == rawPair[0]))
             {
                 throw new ArgumentException("Setting already set.", nameof(plugboard));
             }
@@ -430,9 +435,11 @@ public sealed class EnigmaSymmetric : SymmetricAlgorithm
         return key.ToString();
     }
 
-    private static char GetRandomRotorCurrentSetting() => "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[RandomNumberGenerator.GetInt32(0, 26)];
+    private static char GetRandomRotorCurrentSetting()
+        => "ABCDEFGHIJKLMNOPQRSTUVWXYZ"[RandomNumberGenerator.GetInt32(0, 26)];
 
-    private void RememberStart() => _startIv = Encoding.Unicode.GetBytes(RotorSettingString(_algorithm.Settings.Rotors));
+    private void RememberStart()
+        => _startIv = Encoding.Unicode.GetBytes(RotorSettingString(_algorithm.Settings.Rotors));
 
     private void Reset()
     {

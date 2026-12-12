@@ -3,6 +3,7 @@
 // Elite (C) I.Bell & D.Braben 1984.
 
 using System.Numerics;
+using System.Runtime.InteropServices;
 
 namespace EliteSharp.Abstractions.Views.Suns;
 
@@ -13,4 +14,5 @@ namespace EliteSharp.Abstractions.Views.Suns;
 /// </summary>
 /// <param name="Centre">Where the sun's centre is on screen.</param>
 /// <param name="Radius">How big it is on screen, in pixels.</param>
+[StructLayout(LayoutKind.Sequential)]
 public readonly record struct SunView(Vector2 Centre, float Radius);

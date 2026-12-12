@@ -7,7 +7,7 @@ namespace SharpKind.Graphics.Tests;
 public class QuantiserTests
 {
     // The 8-bit tier's greys, evenly spaced.
-    private static readonly FastColor[] s_greys =
+    private static readonly FastColor[] Greys =
     [
         new(0xFF000000), new(0xFF333333), new(0xFF666666),
         new(0xFF999999), new(0xFFCCCCCC), new(0xFFFFFFFF),
@@ -56,7 +56,7 @@ public class QuantiserTests
     [Fact]
     public void APaletteTakesTheNearestEntryItNames()
     {
-        PaletteQuantiser quantiser = new(s_greys);
+        PaletteQuantiser quantiser = new(Greys);
 
         Assert.Equal(new FastColor(0xFF666666), quantiser.Quantise(new(0xFF6A6A6A), 0, 0));
     }
@@ -64,7 +64,7 @@ public class QuantiserTests
     // Evenly spaced 0x33 apart, so that is the gap a dither has to span.
     [Fact]
     public void APalettesLevelGapIsMeasuredFromItsEntries()
-        => Assert.Equal(0x33, new PaletteQuantiser(s_greys).LevelGap, 0);
+        => Assert.Equal(0x33, new PaletteQuantiser(Greys).LevelGap, 0);
 
     [Fact]
     public void APaletteNeedsAtLeastOneEntry()
@@ -75,7 +75,7 @@ public class QuantiserTests
     [Fact]
     public void ADitherSpreadsOneColourAcrossTheTwoEitherSideOfIt()
     {
-        OrderedDitherQuantiser quantiser = new(new PaletteQuantiser(s_greys));
+        OrderedDitherQuantiser quantiser = new(new PaletteQuantiser(Greys));
         HashSet<uint> produced = [];
 
         for (int y = 0; y < 4; y++)
@@ -94,7 +94,7 @@ public class QuantiserTests
     [Fact]
     public void ADitherKeepsTheAverageWhereTheColourWas()
     {
-        OrderedDitherQuantiser quantiser = new(new PaletteQuantiser(s_greys));
+        OrderedDitherQuantiser quantiser = new(new PaletteQuantiser(Greys));
         int lighter = 0;
 
         for (int y = 0; y < 4; y++)
@@ -114,7 +114,7 @@ public class QuantiserTests
     [Fact]
     public void ADitherLeavesAnExactlyDisplayableColourAlone()
     {
-        OrderedDitherQuantiser quantiser = new(new PaletteQuantiser(s_greys));
+        OrderedDitherQuantiser quantiser = new(new PaletteQuantiser(Greys));
 
         for (int y = 0; y < 4; y++)
         {
@@ -131,8 +131,8 @@ public class QuantiserTests
     public void OnlyADitherDependsOnThePixelPosition()
     {
         IColourQuantiser grid = new ChannelGridQuantiser(4);
-        IColourQuantiser palette = new PaletteQuantiser(s_greys);
-        IColourQuantiser dither = new OrderedDitherQuantiser(new PaletteQuantiser(s_greys));
+        IColourQuantiser palette = new PaletteQuantiser(Greys);
+        IColourQuantiser dither = new OrderedDitherQuantiser(new PaletteQuantiser(Greys));
 
         Assert.Equal(1, grid.Period);
         Assert.Equal(1, palette.Period);
@@ -147,7 +147,7 @@ public class QuantiserTests
     [Fact]
     public void ADithersAnswerRepeatsEveryPeriodPixels()
     {
-        OrderedDitherQuantiser quantiser = new(new PaletteQuantiser(s_greys));
+        OrderedDitherQuantiser quantiser = new(new PaletteQuantiser(Greys));
         FastColor colour = new(0xFF5A5A5A);
 
         for (int y = 0; y < 4; y++)

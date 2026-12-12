@@ -24,7 +24,7 @@ namespace SharpKind.Graphics.Rendering;
 public sealed class OrderedDitherQuantiser : IColourQuantiser
 {
     // Small enough not to read as a texture of its own at these resolutions, large enough for sixteen levels between two colours.
-    private static readonly int[] s_threshold =
+    private static readonly int[] Threshold =
     [
         0, 8, 2, 10,
         12, 4, 14, 6,
@@ -53,16 +53,18 @@ public sealed class OrderedDitherQuantiser : IColourQuantiser
         // cell would land exactly on the midpoint between two displayable colours.
         for (int cell = 0; cell < _nudges.Length; cell++)
         {
-            _nudges[cell] = (((s_threshold[cell] + 0.5f) / 16f) - 0.5f) * inner.LevelGap;
+            _nudges[cell] = (((Threshold[cell] + 0.5f) / 16f) - 0.5f) * inner.LevelGap;
         }
     }
 
     // The Bayer matrix is 4x4, so the nudge repeats every four pixels.
-    public int Period => 4;
+    public int Period
+        => 4;
 
     // Dithering picks differently among the same colours; it does not change
     // how far apart they are.
-    public float LevelGap => _inner.LevelGap;
+    public float LevelGap
+        => _inner.LevelGap;
 
     public FastColor Quantise(in FastColor colour, int x, int y)
     {

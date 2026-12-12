@@ -7,9 +7,10 @@ namespace SharpKind.Assets;
 // Fonts grouped by kind, keyed by font type (Small/Large) matching FontKind. A kind with nothing declared is simply absent - only bitmap sheets are guaranteed.
 public class FontManifest
 {
-    public Dictionary<string, BitmapFontEntry> Bitmap { get; init; } = [];
+    public IDictionary<string, BitmapFontEntry> Bitmap { get; init; } = new Dictionary<string, BitmapFontEntry>(StringComparer.Ordinal);
 
-    public Dictionary<string, FonFontEntry> Fon { get; init; } = [];
+    public IDictionary<string, FonFontEntry> Fon { get; init; } = new Dictionary<string, FonFontEntry>(StringComparer.Ordinal);
 
-    public Dictionary<string, TrueTypeFontEntry> TrueType { get; init; } = [];
+    public IDictionary<string, TrueTypeFontEntry> TrueType { get; init; } =
+        new Dictionary<string, TrueTypeFontEntry>(StringComparer.Ordinal);
 }

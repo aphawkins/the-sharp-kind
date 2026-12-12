@@ -22,11 +22,14 @@ internal sealed class Rings
         _scores = scores;
     }
 
-    internal void Drift(int player) => Score(player, _players.DriftRing[player]);
+    internal void Drift(int player)
+        => Score(player, _players.DriftRing[player]);
 
-    internal void Walk(int player) => Score(player, _players.WalkRing[player]);
+    internal void Walk(int player)
+        => Score(player, _players.WalkRing[player]);
 
-    internal void Blow(int player) => Score(player, _players.BlowRing[player]);
+    internal void Blow(int player)
+        => Score(player, _players.BlowRing[player]);
 
     private void Score(int player, byte ring)
     {

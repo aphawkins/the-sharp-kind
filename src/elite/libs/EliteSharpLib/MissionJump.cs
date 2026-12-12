@@ -15,8 +15,8 @@ namespace EliteSharpLib;
 /// edited save; with <see cref="EnvVar"/> set, Ctrl-M cycles them (see
 /// docs/elite-readme.md).
 /// <para>
-/// Each jump sets the state the screen's own <c>Reset</c> tests for and then
-/// lets that <c>Reset</c> run, rather than forcing the screen straight in:
+/// Each jump sets the state the screen's own <c language="csharp">Reset</c> tests for and then
+/// lets that <c language="csharp">Reset</c> run, rather than forcing the screen straight in:
 /// the briefings choose their text - and, for the Constrictor, spawn the ship
 /// the screen shows - on the way through, so anything that skipped it would
 /// be checking a screen the game never draws.
@@ -34,7 +34,7 @@ internal static class MissionJump
     /// <summary>
     /// Set (to any value) to enable the Ctrl-M jump - a runtime opt-in rather
     /// than a debug build, following the same convention as
-    /// <c>ELITE_DEBUG_COMMANDER</c> (issue #7 took Elite's last
+    /// <c language="csharp">ELITE_DEBUG_COMMANDER</c> (issue #7 took Elite's last
     /// conditional-compilation site out for this reason), so the screens can
     /// be checked in a Release build too. Unset in normal play.
     /// </summary>
@@ -70,12 +70,14 @@ internal static class MissionJump
     /// <summary>
     /// Gets a value indicating whether <see cref="EnvVar"/> is set.
     /// </summary>
-    internal static bool IsEnabled => Environment.GetEnvironmentVariable(EnvVar) is not null;
+    internal static bool IsEnabled
+        => Environment.GetEnvironmentVariable(EnvVar) is not null;
 
     /// <summary>
     /// Gets the number of mission screens <see cref="To"/> can reach.
     /// </summary>
-    internal static int Count => 5;
+    internal static int Count
+        => 5;
 
     /// <summary>
     /// Jumps to one of the mission screens, counted from 0 in the order the
@@ -99,12 +101,10 @@ internal static class MissionJump
                 gameState.Cmdr.GalaxyNumber = 0;
                 gameState.SetView(Screen.MissionBriefing);
                 break;
-
             case 1:
                 MoveTo(gameState, Constrictor, Destroyed);
                 gameState.SetView(Screen.MissionBriefing);
                 break;
-
             case 2:
                 MoveTo(gameState, Constrictor, Rewarded);
                 MoveTo(gameState, Thargoid, NotStarted);
@@ -113,14 +113,12 @@ internal static class MissionJump
                 gameState.Cmdr.Galaxy = GalaxyAt(ThargoidGalaxy);
                 gameState.SetView(Screen.MissionBriefing);
                 break;
-
             case 3:
                 MoveTo(gameState, Constrictor, Rewarded);
                 MoveTo(gameState, Thargoid, Summoned);
                 DockAt(gameState, planet, ThargoidGalaxy, Ceerdi);
                 gameState.SetView(Screen.MissionBriefing);
                 break;
-
             default:
                 MoveTo(gameState, Constrictor, Rewarded);
                 MoveTo(gameState, Thargoid, CarryingPlans);
@@ -189,5 +187,6 @@ internal static class MissionJump
         return galaxy;
     }
 
-    private static int RotateByteLeft(int value) => ((value << 1) | ((value >> 7) & 1)) & 0xFF;
+    private static int RotateByteLeft(int value)
+        => ((value << 1) | ((value >> 7) & 1)) & 0xFF;
 }

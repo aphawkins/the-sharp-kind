@@ -30,7 +30,7 @@ internal sealed class FireStrips
     private const byte YOrigin = 0x15;
     private const byte Standing = 0x10;
 
-    private static readonly byte[] s_characters =
+    private static readonly byte[] CharacterFrames =
         [0x00, 0x00, 0x1C, 0x40, 0x41, 0x40, 0x1C, 0x00, 0x08, 0x08, 0x09, 0x09, 0x08, 0x08, 0x02, 0x02];
 
     private readonly EntityTable _entities;
@@ -53,20 +53,25 @@ internal sealed class FireStrips
     }
 
     // $A761.
-    internal Span<byte> Columns => _columns;
+    internal Span<byte> Columns
+        => _columns;
 
     // $A766.
-    internal Span<byte> Rows => _rows;
+    internal Span<byte> Rows
+        => _rows;
 
     // $A76B.
-    internal Span<byte> Lengths => _lengths;
+    internal Span<byte> Lengths
+        => _lengths;
 
     // $A770.
-    internal Span<byte> Timers => _timers;
+    internal Span<byte> Timers
+        => _timers;
 
     // The character each strip was drawn with in the last pass ($ACBD[timer]), for the rendition. A strip that is free
     // draws nothing.
-    internal Span<byte> Characters => _drawn;
+    internal Span<byte> Characters
+        => _drawn;
 
     // $11F2-$126C: the strip a landed drop makes, in the slot found.
     internal void Light(int strip, byte column, byte row, byte length)
@@ -109,7 +114,7 @@ internal sealed class FireStrips
                 _timers[strip]--;
             }
 
-            byte character = s_characters[timer];
+            byte character = CharacterFrames[timer];
 
             _drawn[strip] = character;
 

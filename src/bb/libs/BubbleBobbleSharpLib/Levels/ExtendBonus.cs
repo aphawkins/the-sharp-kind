@@ -47,9 +47,8 @@ internal sealed class ExtendBonus
     internal ExtendHold? Running { get; private set; }
 
     // The screen shown in place of the level while a wait is going on, or none.
-    internal ExtendPicture? Picture(int tile, int colours) => Running is { Screen: ExtendScreen screen } hold
-        ? new(screen, hold.Player, tile, colours, hold.Art, hold.ColourRam)
-        : null;
+    internal ExtendPicture? Picture(int tile, int colours)
+        => Running is { Screen: ExtendScreen screen } hold ? new(screen, hold.Player, tile, colours, hold.Art, hold.ColourRam) : null;
 
     internal void Update()
     {
@@ -112,34 +111,42 @@ internal sealed class ExtendBonus
 
         private bool _rolled;
 
-        public bool Paused => true;
+        public bool Paused
+            => true;
 
-        public int? Border => null;
+        public int? Border
+            => null;
 
-        internal int Player => player;
+        internal int Player
+            => player;
 
         // IRQs since the call.
         internal int Frames { get; private set; }
 
         // The letter pictures in the player's six places, or none before the first roll and once the level is drawn again.
-        internal IReadOnlyList<int>? Roll => _rolled && Frames is < RedrawFrame or OldScreenFrame ? _roll : null;
+        internal IReadOnlyList<int>? Roll
+            => _rolled && Frames is < RedrawFrame or OldScreenFrame ? _roll : null;
 
         // `$2E79` draws the level again, without the player's letters, and it stays so until the screen is cleared.
-        internal bool Unlettered => Frames is >= RedrawFrame and < ClearFrame and not OldScreenFrame;
+        internal bool Unlettered
+            => Frames is >= RedrawFrame and < ClearFrame and not OldScreenFrame;
 
         // The screen shown in place of the level, or none while the level is.
-        internal ExtendScreen? Screen => Frames switch
-        {
-            < ClearFrame => null,
-            < FruitFrame => ExtendScreen.Cleared,
-            < TurnsFrame => ExtendScreen.Fruit,
-            < LastClearFrame => int.IsEvenInteger((Frames - TurnsFrame) / TurnFrames) ? ExtendScreen.Text : ExtendScreen.Fruit,
-            _ => ExtendScreen.Cleared,
-        };
+        internal ExtendScreen? Screen
+            => Frames switch
+            {
+                < ClearFrame => null,
+                < FruitFrame => ExtendScreen.Cleared,
+                < TurnsFrame => ExtendScreen.Fruit,
+                < LastClearFrame => int.IsEvenInteger((Frames - TurnsFrame) / TurnFrames) ? ExtendScreen.Text : ExtendScreen.Fruit,
+                _ => ExtendScreen.Cleared,
+            };
 
-        internal ReadOnlySpan<byte> Art => _art;
+        internal ReadOnlySpan<byte> Art
+            => _art;
 
-        internal ReadOnlySpan<byte> ColourRam => _colourRam;
+        internal ReadOnlySpan<byte> ColourRam
+            => _colourRam;
 
         public bool Frame()
         {

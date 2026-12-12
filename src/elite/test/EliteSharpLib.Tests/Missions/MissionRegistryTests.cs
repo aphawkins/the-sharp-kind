@@ -85,6 +85,7 @@ public class MissionRegistryTests
 
         public MissionStages Stages { get; } = new(["NotStarted"]);
 
-        public MissionStep? Advance(IMissionContext context, string stage) => null;
+        public MissionStep? Advance(IMissionContext context, string stage)
+            => null;
     }
 }

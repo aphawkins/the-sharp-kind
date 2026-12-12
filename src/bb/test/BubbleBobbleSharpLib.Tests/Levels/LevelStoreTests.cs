@@ -11,7 +11,7 @@ namespace BubbleBobbleSharpLib.Tests.Levels;
 [Trait("Level", "Integration")]
 public sealed class LevelStoreTests
 {
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -26,7 +26,7 @@ public sealed class LevelStoreTests
 
         for (int number = 1; number <= LevelStore.Count; number++)
         {
-            Assert.Equal(number, s_levels.Level(number).Number);
+            Assert.Equal(number, Levels.Level(number).Number);
         }
     }
 
@@ -34,14 +34,14 @@ public sealed class LevelStoreTests
     // right way up and the right way round, which a count alone would not.
     [Fact]
     public void KeepsLevelOnesPlatforms()
-        => Assert.Equal("..##...##################...##..", s_levels.Level(1).Bitmap[8]);
+        => Assert.Equal("..##...##################...##..", Levels.Level(1).Bitmap[8]);
 
     [Fact]
     public void EveryLevelIsThirtyTwoByTwentyThree()
     {
         for (int number = 1; number <= LevelStore.Count; number++)
         {
-            Level level = s_levels.Level(number);
+            Level level = Levels.Level(number);
 
             Assert.Equal(23, level.Bitmap.Count);
             Assert.All(level.Bitmap, x => Assert.Equal(32, x.Length));
@@ -52,7 +52,7 @@ public sealed class LevelStoreTests
     [Fact]
     public void ReadsLevelOnesProperties()
     {
-        Level level = s_levels.Level(1);
+        Level level = Levels.Level(1);
 
         Assert.Equal(0x21, level.Colours);
         Assert.Equal(0x7F, level.Sidebar);
@@ -70,11 +70,11 @@ public sealed class LevelStoreTests
     [Fact]
     public void SuperModeMovesClassZeroToOneAndClassSixToFive()
     {
-        LevelStore harder = s_levels.Super();
+        LevelStore harder = Levels.Super();
 
         for (int number = 1; number <= LevelStore.Count; number++)
         {
-            IList<EnemySpawn> before = s_levels.Level(number).Enemies;
+            IList<EnemySpawn> before = Levels.Level(number).Enemies;
             IList<EnemySpawn> after = harder.Level(number).Enemies;
 
             Assert.Equal(before.Count, after.Count);
@@ -97,14 +97,14 @@ public sealed class LevelStoreTests
     [Fact]
     public void SuperModeLeavesTheOriginalAlone()
     {
-        _ = s_levels.Super();
+        _ = Levels.Super();
 
-        Assert.All(s_levels.Level(1).Enemies, enemy => Assert.Equal(0, enemy.Type));
+        Assert.All(Levels.Level(1).Enemies, enemy => Assert.Equal(0, enemy.Type));
     }
 
     [Theory]
     [InlineData(0)]
     [InlineData(101)]
     public void RefusesALevelNumberTheGameNeverCounts(int number)
-        => Assert.Throws<SharpKindException>(() => s_levels.Level(number));
+        => Assert.Throws<SharpKindException>(() => Levels.Level(number));
 }

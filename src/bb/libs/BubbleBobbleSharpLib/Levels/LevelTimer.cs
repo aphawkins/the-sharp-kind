@@ -33,7 +33,8 @@ internal sealed class LevelTimer
 
     internal byte Ready { get; set; } = Stopped;
 
-    internal bool IsStopped => (sbyte)Frames < 0;
+    internal bool IsStopped
+        => (sbyte)Frames < 0;
 
     // $392A-$393C for the time, $09FD for the frames, and $E07E for the hurry-up. The READY!! text
     // ($A9B1) is set by the round intro ($4B..), to two seconds, and comes off when they are up.

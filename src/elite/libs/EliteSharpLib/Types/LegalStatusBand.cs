@@ -18,7 +18,6 @@ internal static class LegalStatusBand
 
     private const int FugitiveBounty = 50;
 
-    internal static string For(int bounty) => bounty == 0
-        ? "Clean"
-        : bounty >= FugitiveBounty ? "Fugitive" : "Offender";
+    internal static string For(int bounty)
+        => bounty == 0 ? "Clean" : bounty >= FugitiveBounty ? "Fugitive" : "Offender";
 }

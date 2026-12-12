@@ -414,7 +414,7 @@ public sealed class BubblePopTests
         Place(rig, Slot, type);
         rig.Objects.Slot(Slot).SubX = subX;
 
-        Assert.Throws<NotSupportedException>(rig.Pop.Update);
+        _ = Assert.Throws<NotSupportedException>(rig.Pop.Update);
     }
 
     private static void Touched(Rig rig, int slot, byte held, int player)

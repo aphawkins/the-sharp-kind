@@ -9,7 +9,8 @@ namespace SharpKind.Security.Cryptography.Tests;
 /// </summary>
 public class EnigmaRotorTests
 {
-    public static TheoryData<EnigmaRotorNumber, string, string> Data => new()
+    public static TheoryData<EnigmaRotorNumber, string, string> Data
+        => new()
     {
         { EnigmaRotorNumber.I, "EKMFLGDQVZNTOWYHXUSPAIBRCJ", "Q" },
         { EnigmaRotorNumber.II, "AJDKSIRUXBLHWTMCQGZNPYFVOE", "E" },
@@ -63,7 +64,7 @@ public class EnigmaRotorTests
             RotorNumber = EnigmaRotorNumber.I,
             CurrentSetting = 'W',
         };
-        Assert.Throws<ArgumentOutOfRangeException>(() => target.CurrentSetting = 'Å');
+        _ = Assert.Throws<ArgumentOutOfRangeException>(() => target.CurrentSetting = 'Å');
         Assert.Equal('W', target.CurrentSetting);
     }
 
@@ -105,8 +106,8 @@ public class EnigmaRotorTests
             RotorNumber = EnigmaRotorNumber.I,
             RingPosition = 23,
         };
-        Assert.Throws<ArgumentOutOfRangeException>(() => target.RingPosition = 27);
-        Assert.Throws<ArgumentOutOfRangeException>(() => target.RingPosition = 0);
+        _ = Assert.Throws<ArgumentOutOfRangeException>(() => target.RingPosition = 27);
+        _ = Assert.Throws<ArgumentOutOfRangeException>(() => target.RingPosition = 0);
         Assert.Equal(23, target.RingPosition);
     }
 }

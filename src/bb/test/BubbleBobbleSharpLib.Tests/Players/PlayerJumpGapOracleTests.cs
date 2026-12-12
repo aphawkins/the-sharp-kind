@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Bubbles;
 using BubbleBobbleSharpLib.Levels;
 using BubbleBobbleSharpLib.Players;
@@ -35,10 +36,11 @@ public sealed class PlayerJumpGapOracleTests
     private const int OpenRows = 5;
     private const int Turns = 40;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Asset("zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Asset("zones.json"));
 
-    public static TheoryData<int> Spots() => [0, 1, 2];
+    public static TheoryData<int> Spots()
+        => [0, 1, 2];
 
     [Theory]
     [MemberData(nameof(Spots))]
@@ -46,7 +48,7 @@ public sealed class PlayerJumpGapOracleTests
     {
         Assert.SkipUnless(Rebb64Machine.Available, "rebb64-raw.prg is not available.");
 
-        SolidMap map = SolidMap.Build(s_levels.Level(1), s_zones.Zones(1));
+        SolidMap map = SolidMap.Build(Levels.Level(1), Zones.Zones(1));
         (int column, int row) = OpenSpots(map)[spot];
 
         Rebb64Machine machine = new();
@@ -71,7 +73,9 @@ public sealed class PlayerJumpGapOracleTests
             string expected = RamImage.Entities(capture.After);
             string actual = RamImage.Entities(entities);
 
-            Assert.True(expected == actual, $"turn {turn}: {RamImage.EntityDifference(expected, actual)}");
+            Assert.True(
+                string.Equals(expected, actual, StringComparison.Ordinal),
+                string.Create(CultureInfo.InvariantCulture, $"turn {turn}: {RamImage.EntityDifference(expected, actual)}"));
 
             left |= capture.Before[Ground] == 0xFF && capture.After[Ground] != 0xFF;
         }
@@ -120,11 +124,12 @@ public sealed class PlayerJumpGapOracleTests
             new WaterFlow(entities, new BbRandom(new ScriptedRandomSource([]))));
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

@@ -73,12 +73,14 @@ public sealed class LevelTimerRestartGoldenTests
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Levels", "Captures", "restart-level-1.txt");
 
-        return [.. File.ReadAllLines(path)
-            .Select(line =>
-            {
-                string[] parts = line.Split(' ');
-                return (Convert.FromHexString(parts[1]), Convert.FromHexString(parts[2]));
-            })];
+        return [
+            .. File.ReadAllLines(path)
+                .Select(line =>
+                {
+                    string[] parts = line.Split(' ');
+                    return (Convert.FromHexString(parts[1]), Convert.FromHexString(parts[2]));
+                }),
+        ];
     }
 
     private sealed class Rig

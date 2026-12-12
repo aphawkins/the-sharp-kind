@@ -1,7 +1,8 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharp.Abstractions.Views;
 using BubbleBobbleSharpLib.Levels;
 using BubbleBobbleSharpLib.Tests.Oracle;
@@ -33,7 +34,7 @@ public sealed class ExtendPictureOracleTests
     // The frame before the banner, on the other screen, which the port shows as the fruit (see `ExtendHold`).
     private const int Undrawn = 127;
 
-    private static readonly System.Globalization.CultureInfo s_culture = System.Globalization.CultureInfo.InvariantCulture;
+    private static readonly CultureInfo Culture = CultureInfo.InvariantCulture;
 
     [Fact]
     public void ShowsWhatTheGameShows()
@@ -70,14 +71,18 @@ public sealed class ExtendPictureOracleTests
             }
 
             Shown shown = game[frame];
-            Assert.True(PortKind(hold) == shown.Kind, $"IRQ {frame}: the game shows {shown.Kind}, the port {PortKind(hold)}.");
+            Assert.True(
+                string.Equals(PortKind(hold), shown.Kind, StringComparison.Ordinal),
+                string.Create(CultureInfo.InvariantCulture, $"IRQ {frame}: the game shows {shown.Kind}, the port {PortKind(hold)}."));
 
-            if (shown.Kind == "level")
+            if (string.Equals(shown.Kind, "level", StringComparison.Ordinal))
             {
-                Assert.True(PortRoll(hold) == shown.Roll, $"IRQ {frame}: the game rolls {shown.Roll}, the port {PortRoll(hold)}.");
+                Assert.True(
+                    string.Equals(PortRoll(hold), shown.Roll, StringComparison.Ordinal),
+                    string.Create(CultureInfo.InvariantCulture, $"IRQ {frame}: the game rolls {shown.Roll}, the port {PortRoll(hold)}."));
             }
 
-            if (shown.Kind == nameof(ExtendScreen.Fruit))
+            if (string.Equals(shown.Kind, nameof(ExtendScreen.Fruit), StringComparison.Ordinal))
             {
                 Assert.Equal(shown.Fruit, PortFruit(hold));
             }
@@ -109,7 +114,7 @@ public sealed class ExtendPictureOracleTests
                 shown.Add(Read(machine));
             }
 
-            machine.Step();
+            _ = machine.Step();
             Assert.True(machine.Cycles < limit, "The bonus did not return.");
         }
 
@@ -134,7 +139,7 @@ public sealed class ExtendPictureOracleTests
         string Place(int place)
         {
             byte letter = Character(0, SidebarModel.FirstLetterRow + (place * 2));
-            return letter is >= FirstLetter and < FirstFruit ? ((letter - FirstLetter) / 4).ToString(s_culture) : "-";
+            return letter is >= FirstLetter and < FirstFruit ? ((letter - FirstLetter) / 4).ToString(Culture) : "-";
         }
 
         // A block's colour from its lower left: each turn of the screens (`$1853`) puts the corner's colour in the top two
@@ -149,13 +154,14 @@ public sealed class ExtendPictureOracleTests
         string roll = string.Concat(Enumerable.Range(0, SidebarModel.LetterCount).Select(Place));
         string fruit = string.Join(' ', Blocks().Select(Block));
 
-        return new(kind, roll == "------" ? "none" : roll, fruit);
+        return new(kind, string.Equals(roll, "------", StringComparison.Ordinal) ? "none" : roll, fruit);
     }
 
-    private static string PortKind(ExtendBonus.ExtendHold hold) => hold.Screen?.ToString() ?? "level";
+    private static string PortKind(ExtendBonus.ExtendHold hold)
+        => hold.Screen?.ToString() ?? "level";
 
     private static string PortRoll(ExtendBonus.ExtendHold hold)
-        => hold.Roll is { } roll ? string.Concat(roll.Select(picture => picture.ToString(s_culture))) : "none";
+        => hold.Roll is { } roll ? string.Concat(roll.Select(picture => picture.ToString(Culture))) : "none";
 
     private static string PortFruit(ExtendBonus.ExtendHold hold)
     {

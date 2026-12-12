@@ -5,15 +5,12 @@
 using EliteSharp.Abstractions.Views;
 using EliteSharp.Renditions.SixteenBit;
 using EliteSharpLib.Audio;
-using EliteSharpLib.Conflict;
-using EliteSharpLib.Fakes;
 using EliteSharpLib.Ships;
 using EliteSharpLib.Tests.Missions;
 using EliteSharpLib.Trader;
 using EliteSharpLib.Views;
 using SharpKind.Abstraction;
 using SharpKind.Audio;
-using SharpKind.Fakes;
 using SharpKind.Fakes.Audio;
 using SharpKind.Fakes.Input;
 
@@ -197,33 +194,24 @@ public class GameOverControllerTests
         gameState = new(views, TestMissions.Registry());
         ship = new PlayerShip(gameState);
         Trade trade = TestGoods.Trade(gameState, ship);
-        FakeEliteDraw draw = new();
-        RNG rng = new(new FakeRandomSource { RandomValue = randomValue });
-        FakeShipFactory shipFactory = new(draw);
-        universe = new Universe(shipFactory, rng);
         sound = new FakeSound();
 
         // AudioController looks a sample up whether or not effects are
         // switched on, so the one this screen plays has to be there.
-        Dictionary<string, SfxSample> sfx = new()
+        Dictionary<string, SfxSample> sfx = new(StringComparer.Ordinal)
         {
             { nameof(SoundEffect.Gameover), new(17) },
         };
         AudioController audio = new(sound, sfx, new());
-        Pilot pilot = new(draw, audio, universe, ship, gameState);
-        Stars stars = new(gameState, draw, ship, new SixteenBitRendition().CreateStarfieldRenderer(draw));
-        Combat combat = new(
+        TestFlight flight = TestFlight.Create(
             gameState,
-            audio,
             ship,
             trade,
-            pilot,
-            universe,
-            draw,
+            audio,
             new SixteenBitRendition(),
-            shipFactory,
-            rng,
-            TestMissions.Runner(gameState, ship, trade));
+            new() { RandomValue = randomValue });
+        universe = flight.Universe;
+        Stars stars = new(gameState, flight.Draw, ship, new SixteenBitRendition().CreateStarfieldRenderer(flight.Draw));
 
         view = new FakeGameOverView();
 
@@ -232,10 +220,10 @@ public class GameOverControllerTests
             audio,
             stars,
             ship,
-            combat,
+            flight.Combat,
             universe,
-            shipFactory,
-            rng,
+            flight.ShipFactory,
+            flight.Rng,
             view);
     }
 
@@ -244,6 +232,7 @@ public class GameOverControllerTests
     {
         public GameOverModel? Drawn { get; private set; }
 
-        public void Draw(GameOverModel model) => Drawn = model;
+        public void Draw(GameOverModel model)
+            => Drawn = model;
     }
 }

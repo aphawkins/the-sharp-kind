@@ -10,7 +10,7 @@ namespace EliteSharp.Abstractions.Tests;
 
 public class MissionStagesTests
 {
-    private static readonly MissionStages s_stages = new(["NotStarted", "Briefed", "Done"]);
+    private static readonly MissionStages Stages = new(["NotStarted", "Briefed", "Done"]);
 
     [Fact]
     public void RefusesAMissionWithNoStages()
@@ -39,17 +39,17 @@ public class MissionStagesTests
 
     [Fact]
     public void StartsInTheFirstStageDeclared()
-        => Assert.Equal("NotStarted", s_stages.NotStarted);
+        => Assert.Equal("NotStarted", Stages.NotStarted);
 
     [Fact]
     public void DoesNotPlaceAStageItNeverDeclared()
-        => Assert.Equal(-1, s_stages.IndexOf("Rewarded"));
+        => Assert.Equal(-1, Stages.IndexOf("Rewarded"));
 
     [Fact]
     public void BuildsAStepThatMovesForwards()
     {
         // Act
-        MissionStep step = s_stages.Step("NotStarted", "Briefed");
+        MissionStep step = Stages.Step("NotStarted", "Briefed");
 
         // Assert
         Assert.Equal("Briefed", step.Stage);
@@ -59,19 +59,19 @@ public class MissionStagesTests
 
     [Fact]
     public void RefusesAStepToTheStageAlreadyIn()
-        => Assert.Throws<ArgumentException>(() => s_stages.Step("Briefed", "Briefed"));
+        => Assert.Throws<ArgumentException>(() => Stages.Step("Briefed", "Briefed"));
 
     [Fact]
     public void RefusesAStepBackwards()
-        => Assert.Throws<ArgumentException>(() => s_stages.Step("Done", "Briefed"));
+        => Assert.Throws<ArgumentException>(() => Stages.Step("Done", "Briefed"));
 
     [Fact]
     public void RefusesAStepFromAStageItNeverDeclared()
-        => Assert.Throws<ArgumentException>(() => s_stages.Step("Rewarded", "Done"));
+        => Assert.Throws<ArgumentException>(() => Stages.Step("Rewarded", "Done"));
 
     [Fact]
     public void RefusesAStepToAStageItNeverDeclared()
-        => Assert.Throws<ArgumentException>(() => s_stages.Step("NotStarted", "Rewarded"));
+        => Assert.Throws<ArgumentException>(() => Stages.Step("NotStarted", "Rewarded"));
 
     [Fact]
     public void CarriesTheBriefingAndAwardOnTheStep()
@@ -81,7 +81,7 @@ public class MissionStagesTests
         MissionAward award = new(256, 5000);
 
         // Act
-        MissionStep step = s_stages.Step("Briefed", "Done", briefing, award);
+        MissionStep step = Stages.Step("Briefed", "Done", briefing, award);
 
         // Assert
         Assert.Same(briefing, step.Briefing);
@@ -94,13 +94,13 @@ public class MissionStagesTests
         // Arrange: the names are handed out for the save file to be checked
         // against, so a caller must not be able to rewrite the mission's stages
         // through them.
-        ImmutableArray<string> names = s_stages.Names;
+        ImmutableArray<string> names = Stages.Names;
 
         // Act
         _ = names.Add("Smuggled");
 
         // Assert
-        Assert.Equal(3, s_stages.Names.Length);
+        Assert.Equal(3, Stages.Names.Length);
     }
 
     [Fact]

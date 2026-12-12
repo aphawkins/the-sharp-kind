@@ -41,11 +41,15 @@ internal sealed class BbHeadlessHarness : HeadlessGameHarnessBase<int>
 
     public BubbleBobbleMain Game { get; }
 
-    public override int State => Game.CurrentLevel;
+    public override int State
+        => Game.CurrentLevel;
 
-    protected override void UpdateGame() => Game.Update();
+    protected override void UpdateGame()
+        => Game.Update();
 
-    protected override void DrawGame() => Game.Draw();
+    protected override void DrawGame()
+        => Game.Draw();
 
-    private static string RenditionFolder() => Path.Combine(AppContext.BaseDirectory, "Renditions", Rendition);
+    private static string RenditionFolder()
+        => Path.Combine(AppContext.BaseDirectory, "Renditions", Rendition);
 }

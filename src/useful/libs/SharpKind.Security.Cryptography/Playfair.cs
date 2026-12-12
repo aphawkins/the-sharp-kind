@@ -18,7 +18,8 @@ public sealed class Playfair(IPlayfairSettings settings) : ICipher
     private const int Size = 5;
 
     /// <inheritdoc />
-    public string CipherName => "Playfair";
+    public string CipherName
+        => "Playfair";
 
     /// <summary>
     /// Gets settings.
@@ -48,10 +49,12 @@ public sealed class Playfair(IPlayfairSettings settings) : ICipher
     /// <summary>
     /// Generates random settings: a grid of the letters in a random order.
     /// </summary>
-    public void GenerateSettings() => Settings = PlayfairSettingsGenerator.Generate();
+    public void GenerateSettings()
+        => Settings = PlayfairSettingsGenerator.Generate();
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
     private static string Letters(string text)
     {

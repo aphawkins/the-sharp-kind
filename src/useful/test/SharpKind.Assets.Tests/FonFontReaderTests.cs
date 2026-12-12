@@ -21,7 +21,7 @@ public class FonFontReaderTests
             "#..#",
         ];
 
-        string path = WriteFont(new FontSpec(0x0200, 5, false, 'A', 'A', [glyph]));
+        string path = WriteFont(new FontSpec(0x0200, 5, IsProportional: false, 'A', 'A', [glyph]));
 
         try
         {
@@ -46,7 +46,7 @@ public class FonFontReaderTests
         string[] i = ["#", "#", "#"];
         string[] j = ["#.#", "#.#", "###"];
 
-        string path = WriteFont(new FontSpec(0x0200, 3, true, 'i', 'j', [i, j]));
+        string path = WriteFont(new FontSpec(0x0200, 3, IsProportional: true, 'i', 'j', [i, j]));
 
         try
         {
@@ -74,7 +74,7 @@ public class FonFontReaderTests
         // Arrange
         string[] glyph = ["#.#", ".#.", "#.#"];
 
-        string path = WriteFont(new FontSpec(0x0300, 3, false, 'X', 'X', [glyph]));
+        string path = WriteFont(new FontSpec(0x0300, 3, IsProportional: false, 'X', 'X', [glyph]));
 
         try
         {
@@ -102,7 +102,7 @@ public class FonFontReaderTests
             "#########.#",
         ];
 
-        string path = WriteFont(new FontSpec(0x0200, 3, false, 'W', 'W', [glyph]));
+        string path = WriteFont(new FontSpec(0x0200, 3, IsProportional: false, 'W', 'W', [glyph]));
 
         try
         {
@@ -137,8 +137,8 @@ public class FonFontReaderTests
     {
         // Arrange
         string path = WriteFont(
-            new FontSpec(0x0200, 8, false, 'A', 'A', [Block(4, 8)]),
-            new FontSpec(0x0200, 16, false, 'A', 'A', [Block(4, 16)]));
+            new FontSpec(0x0200, 8, IsProportional: false, 'A', 'A', [Block(4, 8)]),
+            new FontSpec(0x0200, 16, IsProportional: false, 'A', 'A', [Block(4, 16)]));
 
         try
         {
@@ -159,8 +159,8 @@ public class FonFontReaderTests
     {
         // Arrange
         string path = WriteFont(
-            new FontSpec(0x0200, 8, false, 'A', 'A', [Block(4, 8)]),
-            new FontSpec(0x0200, 16, false, 'A', 'A', [Block(4, 16)]));
+            new FontSpec(0x0200, 8, IsProportional: false, 'A', 'A', [Block(4, 8)]),
+            new FontSpec(0x0200, 16, IsProportional: false, 'A', 'A', [Block(4, 16)]));
 
         try
         {
@@ -181,7 +181,7 @@ public class FonFontReaderTests
     public void HasNoGlyphOutsideTheDeclaredRange()
     {
         // Arrange
-        string path = WriteFont(new FontSpec(0x0200, 3, false, 'a', 'b', [Block(2, 3), Block(2, 3)]));
+        string path = WriteFont(new FontSpec(0x0200, 3, IsProportional: false, 'a', 'b', [Block(2, 3), Block(2, 3)]));
 
         try
         {
@@ -208,8 +208,8 @@ public class FonFontReaderTests
     {
         // Arrange
         string path = WriteFont(
-            new FontSpec(0x0200, 8, false, 'A', 'A', [Block(4, 8)]),
-            new FontSpec(0x0200, 16, false, 'A', 'A', [Block(4, 16)]));
+            new FontSpec(0x0200, 8, IsProportional: false, 'A', 'A', [Block(4, 8)]),
+            new FontSpec(0x0200, 16, IsProportional: false, 'A', 'A', [Block(4, 16)]));
 
         try
         {
@@ -251,7 +251,7 @@ public class FonFontReaderTests
     public void RejectsAFileThatEndsPartWayThroughAFont()
     {
         // Arrange
-        string full = WriteFont(new FontSpec(0x0200, 8, false, 'A', 'A', [Block(4, 8)]));
+        string full = WriteFont(new FontSpec(0x0200, 8, IsProportional: false, 'A', 'A', [Block(4, 8)]));
         string truncated = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.fon");
         byte[] bytes = File.ReadAllBytes(full);
         File.WriteAllBytes(truncated, bytes[..(bytes.Length / 2)]);

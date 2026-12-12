@@ -15,24 +15,24 @@ public sealed class AssetSetTests
 {
     private const string Rendition = "8-bit";
 
-    private static readonly AssetSet s_assets = AssetSet.Load(AssetLocator.CreateFrom(
+    private static readonly AssetSet Assets = AssetSet.Load(AssetLocator.CreateFrom(
         Path.Combine(AppContext.BaseDirectory, "Renditions", "BubbleBobbleSharp.Renditions.EightBit"),
         Rendition));
 
     [Fact]
     public void LoadsEverySheetTheManifestNames()
     {
-        Assert.Equal(20, s_assets.Images.Count);
-        Assert.All(s_assets.Images.Values, x => Assert.True(x.Width > 0 && x.Height > 0));
+        Assert.Equal(20, Assets.Images.Count);
+        Assert.All(Assets.Images.Values, x => Assert.True(x.Width > 0 && x.Height > 0));
     }
 
     [Fact]
     public void StaysInsideTheCommodoresPalette()
     {
-        Assert.True(s_assets.Budget.IsWithinBudget);
-        Assert.True(s_assets.Budget.IsWithinPalette);
-        Assert.True(s_assets.Budget.IsOnColourGrid);
-        Assert.Equal(0, s_assets.Budget.PartialAlphaCount);
+        Assert.True(Assets.Budget.IsWithinBudget);
+        Assert.True(Assets.Budget.IsWithinPalette);
+        Assert.True(Assets.Budget.IsOnColourGrid);
+        Assert.Equal(0, Assets.Budget.PartialAlphaCount);
     }
 
     // The sheets are C64 multicolour, where bit-pair 00 is the background showing through rather than a
@@ -48,7 +48,7 @@ public sealed class AssetSetTests
     [InlineData("ObjectSprites")]
     public void LeavesTheBackgroundIndexTransparent(string sheet)
     {
-        FastBitmap image = s_assets.Images[sheet];
+        FastBitmap image = Assets.Images[sheet];
         int transparent = 0;
         int opaque = 0;
 
@@ -79,7 +79,7 @@ public sealed class AssetSetTests
     [Fact]
     public void HoldsTheGamesSpritesAsOneRowOfNinetySeven()
     {
-        FastBitmap sheet = s_assets.Images["SpritesGame"];
+        FastBitmap sheet = Assets.Images["SpritesGame"];
 
         Assert.Equal(97 * 12, sheet.Width);
         Assert.Equal(21, sheet.Height);
@@ -88,7 +88,7 @@ public sealed class AssetSetTests
     [Fact]
     public void ReadsTheGamesOwnFont()
     {
-        BitmapFont font = s_assets.BitmapFonts["Small"];
+        BitmapFont font = Assets.BitmapFonts["Small"];
 
         Assert.Equal(8, font.CellWidth);
         Assert.Equal(8, font.CellHeight);
@@ -106,7 +106,7 @@ public sealed class AssetSetTests
     [InlineData('Z')]
     public void PutsGlyphsWhereBitmapFontLooksForThem(char letter)
     {
-        BitmapFont font = s_assets.BitmapFonts["Small"];
+        BitmapFont font = Assets.BitmapFonts["Small"];
 
         Assert.True(font.Has(letter));
 
@@ -118,7 +118,7 @@ public sealed class AssetSetTests
     [Fact]
     public void LeavesUnmappedCellsBlank()
     {
-        BitmapFont font = s_assets.BitmapFonts["Small"];
+        BitmapFont font = Assets.BitmapFonts["Small"];
 
         (int x, int y) = font.CellOrigin(' ');
 

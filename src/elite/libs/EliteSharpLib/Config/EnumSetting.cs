@@ -32,9 +32,11 @@ internal sealed class EnumSetting<TEnum>(
 {
     private readonly string[] _values = [.. choices.Select(choice => choice.Label)];
 
-    public string Name => name;
+    public string Name
+        => name;
 
-    public IReadOnlyList<string> Values => _values;
+    public IReadOnlyList<string> Values
+        => _values;
 
     /// <summary>
     /// Gets or sets the current value's place in the offered list. A stored

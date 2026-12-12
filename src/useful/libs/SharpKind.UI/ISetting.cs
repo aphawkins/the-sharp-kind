@@ -53,14 +53,15 @@ public interface ISetting
     /// </summary>
     public string Value
     {
-        get => SelectedIndex >= 0 && SelectedIndex < Values.Count ? Values[SelectedIndex] : string.Empty;
+        get
+            => SelectedIndex >= 0 && SelectedIndex < Values.Count ? Values[SelectedIndex] : string.Empty;
 
         // An unknown value is not a choice this setting has, so leave it where it is rather than silently landing on the first value.
         set
         {
             for (int i = 0; i < Values.Count; i++)
             {
-                if (Values[i] == value)
+                if (string.Equals(Values[i], value, StringComparison.Ordinal))
                 {
                     SelectedIndex = i;
                     return;

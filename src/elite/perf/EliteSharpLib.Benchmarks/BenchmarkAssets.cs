@@ -13,9 +13,9 @@ internal static class BenchmarkAssets
 
     // Where the benchmark project's build drops the rendition, which is the
     // same arrangement the app ships.
-    private static readonly string s_renditionFolder =
+    private static readonly string RenditionFolder =
         Path.Combine("Renditions", "EliteSharp.Renditions.SixteenBit");
 
     internal static IAssetLocator Locator()
-        => AssetLocator.CreateFrom(Path.Combine(AppContext.BaseDirectory, s_renditionFolder), Rendition);
+        => AssetLocator.CreateFrom(Path.Combine(AppContext.BaseDirectory, RenditionFolder), Rendition);
 }

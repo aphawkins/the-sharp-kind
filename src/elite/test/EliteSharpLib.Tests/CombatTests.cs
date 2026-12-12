@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -46,7 +46,7 @@ public class CombatTests
         combat.CreateThargoid();
 
         // Assert: only the Thargoid itself is in the universe.
-        Assert.Single(universe.GetAllObjects());
+        _ = Assert.Single(universe.GetAllObjects());
     }
 
     [Fact]
@@ -148,7 +148,7 @@ public class CombatTests
             Energy = 100,
             EnergyMax = 100,
         };
-        universe.AddNewShip(enemy, enemy.Location, enemy.Rotmat, 0, 0);
+        _ = universe.AddNewShip(enemy, enemy.Location, enemy.Rotmat, 0, 0);
 
         combat.Tactics(enemy, 0);
 
@@ -174,7 +174,7 @@ public class CombatTests
         Combat combat = CreateCombat(out Universe universe, out _, out _, out GameState gameState, randomValue: 50);
         gameState.Cmdr.LegalStatus = 200;
         FakeShip existingPolice = new(new FakeEliteDraw()) { Id = ObjectIds.Viper };
-        universe.AddNewShip(existingPolice, default, Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(existingPolice, default, Matrix4x4.Identity, 0, 0);
 
         InvokeCheckForPolice(combat);
 
@@ -273,7 +273,7 @@ public class CombatTests
     {
         FakeShip missile = new(new FakeEliteDraw()) { Id = "Missile", Flags = ShipProperties.Missile };
         missile.Flags |= ShipProperties.Angry;
-        universe.AddNewShip(missile, new(0, 0, 500, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(missile, new(0, 0, 500, 0), Matrix4x4.Identity, 0, 0);
         return missile;
     }
 
@@ -281,14 +281,14 @@ public class CombatTests
     {
         MethodInfo method = typeof(Combat).GetMethod("CreateLoneWolf", BindingFlags.Instance | BindingFlags.NonPublic)
             ?? throw new MissingMethodException(nameof(Combat), "CreateLoneWolf");
-        method.Invoke(combat, null);
+        _ = method.Invoke(combat, parameters: null);
     }
 
     private static void InvokeCheckForPolice(Combat combat)
     {
         MethodInfo method = typeof(Combat).GetMethod("CheckForPolice", BindingFlags.Instance | BindingFlags.NonPublic)
             ?? throw new MissingMethodException(nameof(Combat), "CheckForPolice");
-        method.Invoke(combat, null);
+        _ = method.Invoke(combat, parameters: null);
     }
 
     private static void SetLaserType(Combat combat, LaserType laserType)
@@ -302,14 +302,14 @@ public class CombatTests
     {
         MethodInfo method = typeof(Combat).GetMethod("DestroyTarget", BindingFlags.Instance | BindingFlags.NonPublic)
             ?? throw new MissingMethodException(nameof(Combat), "DestroyTarget");
-        method.Invoke(combat, [obj]);
+        _ = method.Invoke(combat, [obj]);
     }
 
     private static void InvokeFiringTactics(Combat combat, IShip ship, float direction, Vector4 nvec)
     {
         MethodInfo method = typeof(Combat).GetMethod("FiringTactics", BindingFlags.Instance | BindingFlags.NonPublic)
             ?? throw new MissingMethodException(nameof(Combat), "FiringTactics");
-        method.Invoke(combat, [ship, direction, nvec]);
+        _ = method.Invoke(combat, [ship, direction, nvec]);
     }
 
     private static Combat CreateCombat(
@@ -323,7 +323,7 @@ public class CombatTests
         RNG rng = new(new FakeRandomSource { RandomValue = randomValue });
         FakeShipFactory shipFactory = new(draw);
         universe = new(shipFactory, rng);
-        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(), new());
+        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(StringComparer.Ordinal), new());
         Pilot pilot = new(draw, audio, universe, ship, gameState);
 
         MissionRunner missions = TestMissions.Runner(gameState, ship, trade);

@@ -27,7 +27,7 @@ internal static class EnigmaRotorGenerator
                 }
             }
 
-            rotors[rotorPosition] = new EnigmaRotor()
+            rotors[rotorPosition] = new EnigmaRotor
             {
                 RotorNumber = EnigmaRotors.RotorSet[nextRandomNumber],
                 RingPosition = RandomNumberGenerator.GetInt32(1, 27),
@@ -35,7 +35,7 @@ internal static class EnigmaRotorGenerator
             };
         }
 
-        return new EnigmaRotors()
+        return new EnigmaRotors
         {
             Rotors = rotors,
         };

@@ -10,73 +10,34 @@ namespace EliteSharp.Renditions.SixteenBit;
 
 internal sealed class StripedPlanetRenderer16Bit : StripedPlanetRendererBase
 {
+    // The stripes from pole to pole, as runs of one colour.
+    private static readonly (string Colour, int Rows)[] Runs =
+    [
+        ("Purple", 2),
+        ("DarkBlue", 4),
+        ("Blue", 4),
+        ("LightBlue", 2),
+        ("LighterGrey", 1),
+        ("Orange", 4),
+        ("LightOrange", 1),
+        ("Orange", 2),
+        ("DarkOrange", 4),
+        ("Orange", 1),
+        ("LightOrange", 1),
+        ("DarkOrange", 6),
+        ("Orange", 2),
+        ("LightOrange", 1),
+        ("Orange", 4),
+        ("LighterGrey", 1),
+        ("LightBlue", 2),
+        ("Blue", 4),
+        ("DarkBlue", 4),
+        ("Purple", 2),
+    ];
+
     internal StripedPlanetRenderer16Bit(IViewSurface surface)
         : base(surface)
-    {
-        FastColor colorPurple = surface.Palette["Purple"];
-        FastColor colorDarkBlue = surface.Palette["DarkBlue"];
-        FastColor colorBlue = surface.Palette["Blue"];
-        FastColor colorLightBlue = surface.Palette["LightBlue"];
-        FastColor colorLighterGrey = surface.Palette["LighterGrey"];
-        FastColor colorOrange = surface.Palette["Orange"];
-        FastColor colorLightOrange = surface.Palette["LightOrange"];
-        FastColor colorDarkOrange = surface.Palette["DarkOrange"];
-        Stripes =
-        [
-            colorPurple,
-            colorPurple,
-            colorDarkBlue,
-            colorDarkBlue,
-            colorDarkBlue,
-            colorDarkBlue,
-            colorBlue,
-            colorBlue,
-            colorBlue,
-            colorBlue,
-            colorLightBlue,
-            colorLightBlue,
-            colorLighterGrey,
-            colorOrange,
-            colorOrange,
-            colorOrange,
-            colorOrange,
-            colorLightOrange,
-            colorOrange,
-            colorOrange,
-            colorDarkOrange,
-            colorDarkOrange,
-            colorDarkOrange,
-            colorDarkOrange,
-            colorOrange,
-            colorLightOrange,
-            colorDarkOrange,
-            colorDarkOrange,
-            colorDarkOrange,
-            colorDarkOrange,
-            colorDarkOrange,
-            colorDarkOrange,
-            colorOrange,
-            colorOrange,
-            colorLightOrange,
-            colorOrange,
-            colorOrange,
-            colorOrange,
-            colorOrange,
-            colorLighterGrey,
-            colorLightBlue,
-            colorLightBlue,
-            colorBlue,
-            colorBlue,
-            colorBlue,
-            colorBlue,
-            colorDarkBlue,
-            colorDarkBlue,
-            colorDarkBlue,
-            colorDarkBlue,
-            colorPurple,
-            colorPurple,
-        ];
-    }
+        => Stripes = [.. Runs.SelectMany(run => Enumerable.Repeat(surface.Palette[run.Colour], run.Rows))];
 
     protected override IReadOnlyList<FastColor> Stripes { get; }
 }

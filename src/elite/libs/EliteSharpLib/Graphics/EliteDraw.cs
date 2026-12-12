@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -84,9 +84,11 @@ internal sealed class EliteDraw : IEliteDraw
 
     // Derived from the tier's height, holding vertical FOV constant; not tied to DesignScale, which only affects chrome.
     // Read from the live config, not captured, so the Field of View setting shows next frame.
-    public float Focus => Layout.ScreenHeight * FocusFactor(_gameState.Config.Engine.FieldOfView);
+    public float Focus
+        => Layout.ScreenHeight * FocusFactor(_gameState.Config.Engine.FieldOfView);
 
-    public IRandomSource Jitter => _rng;
+    public IRandomSource Jitter
+        => _rng;
 
     public IGraphics Graphics { get; }
 
@@ -155,7 +157,8 @@ internal sealed class EliteDraw : IEliteDraw
     public FastColor ShadeVertex(FastColor faceColour, Vector3 cameraNormal, byte fullyLit)
         => Shading.Shade(faceColour, cameraNormal, fullyLit);
 
-    public void SetFullScreenClipRegion() => Graphics.SetClipRegion(new(0, 0), Layout.ScreenWidth, Layout.ScreenHeight);
+    public void SetFullScreenClipRegion()
+        => Graphics.SetClipRegion(new(0, 0), Layout.ScreenWidth, Layout.ScreenHeight);
 
     /// <summary>
     /// Draws an object in the universe. (Ship, Planet, Sun etc).
@@ -173,20 +176,20 @@ internal sealed class EliteDraw : IEliteDraw
             return;
         }
 
-        if (obj.Id == ObjectIds.Planet)
+        if (string.Equals(obj.Id, ObjectIds.Planet, StringComparison.Ordinal))
         {
             obj.Draw();
             return;
         }
 
-        if (obj.Id == ObjectIds.Sun)
+        if (string.Equals(obj.Id, ObjectIds.Sun, StringComparison.Ordinal))
         {
             obj.Draw();
             return;
         }
 
-        if (MathF.Abs(obj.Location.X) > obj.Location.Z ||
-            MathF.Abs(obj.Location.Y) > obj.Location.Z)
+        if (MathF.Abs(obj.Location.X) > obj.Location.Z
+            || MathF.Abs(obj.Location.Y) > obj.Location.Z)
         {
             return;
         }
@@ -194,9 +197,11 @@ internal sealed class EliteDraw : IEliteDraw
         obj.Draw();
     }
 
-    public void RenderEnd() => _shipRenderer.EndFrame();
+    public void RenderEnd()
+        => _shipRenderer.EndFrame();
 
-    public void RenderStart() => _shipRenderer.StartFrame();
+    public void RenderStart()
+        => _shipRenderer.StartFrame();
 
     // One debris offset, uniform inside a disc of radius 128. Points outside are re-rolled rather than clamped, which would pile rejected corners onto the rim.
     internal static Vector2 ScatterOffset(IRandomSource rng)
@@ -214,7 +219,8 @@ internal sealed class EliteDraw : IEliteDraw
 
     // Offset is a radius-128 disc and q a spread, both in the original's 256-wide space, so the result follows the focal length rather than being pixels.
     // Without the focal term the cloud would read twice as large on a 320-wide screen as on a 640-wide one.
-    internal static float ScatterSpread(float q, float focus) => 2 * q / 256 * (focus / 256);
+    internal static float ScatterSpread(float q, float focus)
+        => 2 * q / 256 * (focus / 256);
 
     // Half the screen height over the tangent of the half-angle: the focal length for a vertical FOV of that many degrees, expressed as a factor of the height.
     private static float FocusFactor(int? fieldOfView)

@@ -1,5 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
+
 namespace SharpKind.Emulation.Cpu;
 
 /// <summary>
@@ -73,7 +75,8 @@ public sealed partial class Cpu6502(IBus bus)
     /// <param name="maxCycles">The most cycles to allow before deciding the routine has run away.</param>
     /// <returns>The cycles taken.</returns>
     /// <exception cref="SharpKindException">The routine ran over <paramref name="maxCycles"/>.</exception>
-    public int Call(int address, byte a, int maxCycles) => Call(address, a, maxCycles, 0, 0);
+    public int Call(int address, byte a, int maxCycles)
+        => Call(address, a, maxCycles, 0, 0);
 
     /// <summary>Runs a subroutine as JSR would, and returns the cycles it took.</summary>
     /// <param name="address">Where the subroutine starts.</param>
@@ -99,7 +102,10 @@ public sealed partial class Cpu6502(IBus bus)
         {
             if (used > maxCycles)
             {
-                throw new SharpKindException($"The routine at ${address:X4} ran over {maxCycles} cycles, at ${PC:X4}.");
+                throw new SharpKindException(
+                    string.Create(
+                        CultureInfo.InvariantCulture,
+                        $"The routine at ${address:X4} ran over {maxCycles} cycles, at ${PC:X4}."));
             }
 
             used += Step();
@@ -128,7 +134,7 @@ public sealed partial class Cpu6502(IBus bus)
     {
         int start = PC;
         int code = Fetch();
-        Opcode opcode = s_table[code];
+        Opcode opcode = Table[code];
 
         if (opcode.Operation == Operation.Invalid)
         {
@@ -148,7 +154,8 @@ public sealed partial class Cpu6502(IBus bus)
         return cycles;
     }
 
-    private static int Wrap(int value) => value & 0xFFFF;
+    private static int Wrap(int value)
+        => value & 0xFFFF;
 
     private static int Indexed(int origin, int index, out bool crossed)
     {
@@ -195,9 +202,11 @@ public sealed partial class Cpu6502(IBus bus)
         }
     }
 
-    private int ZeroPageWord(int pointer) => _bus.Read(pointer) | (_bus.Read((pointer + 1) & 0xFF) << 8);
+    private int ZeroPageWord(int pointer)
+        => _bus.Read(pointer) | (_bus.Read((pointer + 1) & 0xFF) << 8);
 
-    private int ReadWord(int address) => _bus.Read(address) | (_bus.Read(Wrap(address + 1)) << 8);
+    private int ReadWord(int address)
+        => _bus.Read(address) | (_bus.Read(Wrap(address + 1)) << 8);
 
     private int Fetch()
     {
@@ -415,6 +424,16 @@ public sealed partial class Cpu6502(IBus bus)
             case Operation.Plp:
                 Status = (byte)Pull();
                 break;
+            default:
+                SetFlag(operation);
+                break;
+        }
+    }
+
+    private void SetFlag(Operation operation)
+    {
+        switch (operation)
+        {
             case Operation.Clc:
                 Carry = false;
                 break;
@@ -507,7 +526,7 @@ public sealed partial class Cpu6502(IBus bus)
     private void Compare(int register, int value)
     {
         Carry = register >= value;
-        SetNegativeZero(register - value);
+        _ = SetNegativeZero(register - value);
     }
 
     private void Add(int operand)
@@ -560,7 +579,7 @@ public sealed partial class Cpu6502(IBus bus)
             return;
         }
 
-        SetNegativeZero(binary);
+        _ = SetNegativeZero(binary);
 
         int low = (A & 0x0F) - (operand & 0x0F) - borrow;
 

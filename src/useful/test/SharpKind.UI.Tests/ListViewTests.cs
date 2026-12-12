@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using SharpKind.Graphics.Fakes;
 
 namespace SharpKind.UI.Tests;
@@ -7,19 +8,19 @@ namespace SharpKind.UI.Tests;
 // A list shorter than its window never scrolls, letting a screen that used to draw a fixed number of rows keep drawing them where it did.
 public class ListViewTests
 {
-    private static readonly FastColor s_text = new(0xFFFFFFFF);
-    private static readonly FastColor s_highlight = new(0xFFFF0000);
+    private static readonly FastColor Text = new(0xFFFFFFFF);
+    private static readonly FastColor Highlight = new(0xFFFF0000);
 
-    private static readonly ControlStyle s_style = new(
+    private static readonly ControlStyle Style = new(
         "Small",
-        ControlColors.TextOnly(s_text),
-        new(s_highlight, s_text),
-        ControlColors.TextOnly(s_text));
+        ControlColors.TextOnly(Text),
+        new(Highlight, Text),
+        ControlColors.TextOnly(Text));
 
     [Fact]
     public void AnEmptyListHasItsCursorAtZero()
     {
-        ListView<Label> list = new(new RecordingGraphics(), s_style);
+        ListView<Label> list = new(new RecordingGraphics(), Style);
 
         list.Move(1);
 
@@ -121,7 +122,7 @@ public class ListViewTests
 
         list.Draw();
 
-        Assert.Equal(s_highlight, Assert.Single(graphics.FilledRectangles).Colour);
+        Assert.Equal(Highlight, Assert.Single(graphics.FilledRectangles).Colour);
     }
 
     [Fact]
@@ -139,11 +140,11 @@ public class ListViewTests
 
     private static ListView<Label> Rows(RecordingGraphics graphics, int count)
     {
-        ListView<Label> list = new(graphics, s_style) { Width = 100, Height = 8, Spacing = 8 };
+        ListView<Label> list = new(graphics, Style) { Width = 100, Height = 8, Spacing = 8 };
 
         for (int i = 0; i < count; i++)
         {
-            list.Add(new Label(graphics, s_style, new TextSetting($"Row {i}")));
+            list.Add(new Label(graphics, Style, new TextSetting(string.Create(CultureInfo.InvariantCulture, $"Row {i}"))));
         }
 
         return list;

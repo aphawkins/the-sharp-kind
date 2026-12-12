@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -14,23 +15,27 @@ internal sealed class SidEffectFile
     private const int MaxEffects = 63;
 
     // Disallow unmapped members so a misspelled field fails at load rather than as a wrong sound later.
-    private static readonly JsonSerializerOptions s_options = new()
+    private static readonly JsonSerializerOptions Options = new()
     {
+        RespectNullableAnnotations = false,
+        RespectRequiredConstructorParameters = false,
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
     };
 
-    private SidEffectFile(IReadOnlyDictionary<string, IReadOnlyList<SidEffectStep>> sounds) => Sounds = sounds;
+    private SidEffectFile(IReadOnlyDictionary<string, IReadOnlyList<SidEffectStep>> sounds)
+        => Sounds = sounds;
 
     internal IReadOnlyDictionary<string, IReadOnlyList<SidEffectStep>> Sounds { get; }
 
-    internal static SidEffectFile Read(string path) => Parse(File.ReadAllText(path), path);
+    internal static SidEffectFile Read(string path)
+        => Parse(File.ReadAllText(path), path);
 
     internal static SidEffectFile Parse(string json, string name)
     {
         FileJson file;
         try
         {
-            file = JsonSerializer.Deserialize<FileJson>(json, s_options)
+            file = JsonSerializer.Deserialize<FileJson>(json, Options)
                 ?? throw new SharpKindException($"'{name}' is empty.");
         }
         catch (JsonException ex)
@@ -43,13 +48,13 @@ internal sealed class SidEffectFile
             throw new SharpKindException($"'{name}' has {file.Effects.Count} effects; at most {MaxEffects} are allowed.");
         }
 
-        Dictionary<string, SidEffect> effects = [];
+        Dictionary<string, SidEffect> effects = [with(StringComparer.Ordinal)];
         foreach ((string effectName, EffectJson row) in file.Effects)
         {
             effects[effectName] = row.ToEffect(effects.Count, $"'{name}' effect '{effectName}'");
         }
 
-        Dictionary<string, IReadOnlyList<SidEffectStep>> sounds = [];
+        Dictionary<string, IReadOnlyList<SidEffectStep>> sounds = [with(StringComparer.Ordinal)];
         foreach ((string soundName, List<StepJson> steps) in file.Sounds)
         {
             sounds[soundName] = [.. steps.Select(step => step.ToStep(effects, $"'{name}' sound '{soundName}'"))];
@@ -59,7 +64,10 @@ internal sealed class SidEffectFile
     }
 
     private static byte Byte(int value, string field, string where)
-        => value is >= 0 and <= 255 ? (byte)value : throw new SharpKindException($"{where}: {field} {value} is not 0-255.");
+        => value is >= 0 and <= 255
+            ? (byte)value
+            : throw new SharpKindException(
+                string.Create(CultureInfo.InvariantCulture, $"{where}: {field} {value} is not 0-255."));
 
     internal sealed class FileJson
     {
@@ -90,7 +98,10 @@ internal sealed class SidEffectFile
         {
             sbyte frequencyChange = FrequencyChange is >= sbyte.MinValue and <= sbyte.MaxValue
                 ? (sbyte)FrequencyChange
-                : throw new SharpKindException($"{where}: FrequencyChange {FrequencyChange} is not -128-127.");
+                : throw new SharpKindException(
+                    string.Create(
+                        CultureInfo.InvariantCulture,
+                        $"{where}: FrequencyChange {FrequencyChange} is not -128-127."));
 
             return new(
                 index,

@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Levels;
 using Xunit;
 
@@ -13,7 +14,7 @@ namespace BubbleBobbleSharpLib.Tests.Levels;
 // carries.
 public sealed class SolidMapTests
 {
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -21,7 +22,7 @@ public sealed class SolidMapTests
         "Levels",
         "levels.json"));
 
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -38,7 +39,7 @@ public sealed class SolidMapTests
     [InlineData(0, SolidMap.Columns)]
     public void ReadsSolidOffTheMap(int row, int column)
     {
-        SolidMap map = SolidMap.Build(s_levels.Level(1), s_zones.Zones(1));
+        SolidMap map = SolidMap.Build(Levels.Level(1), Zones.Zones(1));
 
         Assert.True(map[row, column]);
         Assert.Equal(0, map.Direction(row, column));
@@ -52,14 +53,18 @@ public sealed class SolidMapTests
     {
         for (int number = 1; number <= LevelStore.Count; number++)
         {
-            SolidMap map = SolidMap.Build(s_levels.Level(number), s_zones.Zones(number));
+            SolidMap map = SolidMap.Build(Levels.Level(number), Zones.Zones(number));
 
             for (int row = 0; row < SolidMap.Rows; row++)
             {
-                Assert.True(map[row, 0], $"Level {number}, row {row}, column 0.");
-                Assert.True(map[row, 1], $"Level {number}, row {row}, column 1.");
-                Assert.True(map[row, SolidMap.Columns - 2], $"Level {number}, row {row}, column 30.");
-                Assert.True(map[row, SolidMap.Columns - 1], $"Level {number}, row {row}, column 31.");
+                Assert.True(map[row, 0], string.Create(CultureInfo.InvariantCulture, $"Level {number}, row {row}, column 0."));
+                Assert.True(map[row, 1], string.Create(CultureInfo.InvariantCulture, $"Level {number}, row {row}, column 1."));
+                Assert.True(
+                    map[row, SolidMap.Columns - 2],
+                    string.Create(CultureInfo.InvariantCulture, $"Level {number}, row {row}, column 30."));
+                Assert.True(
+                    map[row, SolidMap.Columns - 1],
+                    string.Create(CultureInfo.InvariantCulture, $"Level {number}, row {row}, column 31."));
             }
         }
     }
@@ -72,8 +77,8 @@ public sealed class SolidMapTests
     {
         for (int number = 1; number <= LevelStore.Count; number++)
         {
-            Level level = s_levels.Level(number);
-            SolidMap map = SolidMap.Build(level, s_zones.Zones(number));
+            Level level = Levels.Level(number);
+            SolidMap map = SolidMap.Build(level, Zones.Zones(number));
 
             for (int row = 0; row < level.Bitmap.Count; row++)
             {
@@ -99,8 +104,8 @@ public sealed class SolidMapTests
 
         for (int column = 0; column < SolidMap.Columns; column++)
         {
-            Assert.True(shut[0, column], $"Closed ceiling, column {column}.");
-            Assert.True(shut[SolidMap.Rows - 1, column], $"Closed floor, column {column}.");
+            Assert.True(shut[0, column], string.Create(CultureInfo.InvariantCulture, $"Closed ceiling, column {column}."));
+            Assert.True(shut[SolidMap.Rows - 1, column], string.Create(CultureInfo.InvariantCulture, $"Closed floor, column {column}."));
         }
 
         // $87 is 1000 0111 over columns 8 to 15, and $E1 is 1110 0001 over 16 to 23, so each
@@ -178,8 +183,8 @@ public sealed class SolidMapTests
     [Fact]
     public void MatchesLevelOnesOwnRowOneByteForByte()
     {
-        Level level = s_levels.Level(1);
-        SolidMap map = SolidMap.Build(level, s_zones.Zones(1));
+        Level level = Levels.Level(1);
+        SolidMap map = SolidMap.Build(level, Zones.Zones(1));
 
         byte[] expected =
         [
@@ -232,7 +237,7 @@ public sealed class SolidMapTests
     [Fact]
     public void ReadsTheCopiedRowsTheWayTheGameHasThemOnLevelOne()
     {
-        SolidMap map = SolidMap.Build(s_levels.Level(1), s_zones.Zones(1));
+        SolidMap map = SolidMap.Build(Levels.Level(1), Zones.Zones(1));
 
         for (int column = 0; column < SolidMap.Columns; column++)
         {

@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -135,7 +135,7 @@ public class CombatWeaponsTests
 
         combat.FireMissile();
 
-        Assert.Single(universe.GetAllObjects());
+        _ = Assert.Single(universe.GetAllObjects());
         Assert.Equal(1, ship.MissileCount);
         Assert.False(combat.IsMissileArmed);
         Assert.Null(combat.MissileTarget);
@@ -354,14 +354,15 @@ public class CombatWeaponsTests
     }
 
     // Inside the ship's own radius, which IsInTarget measures against. Crewed, since that decides whether a ship can be provoked.
-    private static FakeShip InTheCrosshairs() => new(new FakeEliteDraw())
-    {
-        Id = "CobraMk3",
-        Traits = ShipTraits.Crewed,
-        Location = new(0, 0, 1000, 0),
-        Size = 1,
-        Energy = 1000,
-    };
+    private static FakeShip InTheCrosshairs()
+        => new(new FakeEliteDraw())
+        {
+            Id = "CobraMk3",
+            Traits = ShipTraits.Crewed,
+            Location = new(0, 0, 1000, 0),
+            Size = 1,
+            Energy = 1000,
+        };
 
     private static void FitPulseLaserOn(PlayerShip ship, Screen screen)
     {
@@ -370,15 +371,12 @@ public class CombatWeaponsTests
             case Screen.FrontView:
                 ship.LaserFront = new PulseLaser();
                 break;
-
             case Screen.RearView:
                 ship.LaserRear = new PulseLaser();
                 break;
-
             case Screen.LeftView:
                 ship.LaserLeft = new PulseLaser();
                 break;
-
             default:
                 ship.LaserRight = new PulseLaser();
                 break;
@@ -403,7 +401,7 @@ public class CombatWeaponsTests
         RNG rng = new(new FakeRandomSource());
         FakeShipFactory shipFactory = new(draw);
         universe = new Universe(shipFactory, rng);
-        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(), new());
+        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(StringComparer.Ordinal), new());
         Pilot pilot = new(draw, audio, universe, ship, gameState);
 
         return new Combat(

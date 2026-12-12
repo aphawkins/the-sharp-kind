@@ -1,7 +1,8 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using EliteSharpLib.Graphics;
 using SharpKind.Assets;
 using SharpKind.Assets.Models;
@@ -28,7 +29,8 @@ internal sealed class ShipFactory : IShipFactory
         ? (IShip)ship.Clone()
         : throw new EliteException($"Ship model '{shipName}' not found.");
 
-    public IShip CreateAsteroid() => _rng.Random(256) > 253 ? CreateShip("RockHermit") : CreateShip("Asteroid");
+    public IShip CreateAsteroid()
+        => _rng.Random(256) > 253 ? CreateShip("RockHermit") : CreateShip("Asteroid");
 
     public IShip CreateLoneWolf()
     {
@@ -41,7 +43,8 @@ internal sealed class ShipFactory : IShipFactory
             2 => CreateShip("PythonLone"),
             3 => CreateShip("FerDeLance"),
             4 => CreateShip("Moray"),
-            _ => throw new EliteException($"Unexpected lone wolf index '{index}' (rnd '{rnd}')."),
+            _ => throw new EliteException(
+                string.Create(CultureInfo.InvariantCulture, $"Unexpected lone wolf index '{index}' (rnd '{rnd}').")),
         };
     }
 
@@ -62,7 +65,7 @@ internal sealed class ShipFactory : IShipFactory
             5 => CreateShip("CobraMk1"),
             6 => CreateShip("Worm"),
             7 => CreateShip("CobraMk3"),
-            _ => throw new EliteException($"Unexpected pack hunter roll '{rnd}'."),
+            _ => throw new EliteException(string.Create(CultureInfo.InvariantCulture, $"Unexpected pack hunter roll '{rnd}'.")),
         };
     }
 
@@ -75,7 +78,7 @@ internal sealed class ShipFactory : IShipFactory
             1 => CreateShip("Mamba"),
             2 => CreateShip("Krait"),
             3 => CreateShip("Adder"),
-            _ => throw new EliteException($"Unexpected pirate roll '{rnd}'."),
+            _ => throw new EliteException(string.Create(CultureInfo.InvariantCulture, $"Unexpected pirate roll '{rnd}'.")),
         };
     }
 
@@ -88,11 +91,12 @@ internal sealed class ShipFactory : IShipFactory
             1 => CreateShip("Python"),
             2 => CreateShip("Boa"),
             3 => CreateShip("Anaconda"),
-            _ => throw new EliteException($"Unexpected trader roll '{rnd}'."),
+            _ => throw new EliteException(string.Create(CultureInfo.InvariantCulture, $"Unexpected trader roll '{rnd}'.")),
         };
     }
 
-    public List<IShip> CreateParade() => new()
+    public List<IShip> CreateParade()
+        => new()
     {
         { CreateShip("Missile") },
         { CreateShip("Coriolis") },
@@ -137,16 +141,16 @@ internal sealed class ShipFactory : IShipFactory
         ArgumentNullException.ThrowIfNull(definitions);
 
         string? unknown = assetLocator.ModelPaths.Keys.FirstOrDefault(
-            x => !definitions.Any(d => d.Id == x));
+            x => !definitions.Any(d => string.Equals(d.Id, x, StringComparison.Ordinal)));
 
-        if (unknown != null)
+        if (unknown is not null)
         {
             throw new EliteException($"Ship type '{unknown}' could not be found.");
         }
 
         // Every ship the manifest supplies a model for, including the variants
         // that borrow their parent's model.
-        Dictionary<string, IShip> ships = [];
+        Dictionary<string, IShip> ships = [with(StringComparer.Ordinal)];
         foreach (ShipDefinition definition in definitions)
         {
             if (assetLocator.ModelPaths.TryGetValue(definition.Model, out string? modelPath))

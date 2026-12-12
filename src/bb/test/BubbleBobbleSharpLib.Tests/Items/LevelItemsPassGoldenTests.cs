@@ -66,7 +66,7 @@ public sealed class LevelItemsPassGoldenTests
         LevelItems items = new(entities, scores, new(players, entities), new(new FakeRandomSource()));
         Load(before, entities, players, scores, items);
 
-        if (call == "0A13")
+        if (string.Equals(call, "0A13", StringComparison.Ordinal))
         {
             items.Update();
         }

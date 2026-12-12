@@ -13,7 +13,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class Beaufort(IVigenereSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Beaufort";
+    public string CipherName
+        => "Beaufort";
 
     /// <summary>
     /// Gets settings.
@@ -60,13 +61,16 @@ public sealed class Beaufort(IVigenereSettings settings) : ICipher
     }
 
     /// <inheritdoc />
-    public string Decrypt(string ciphertext) => Encrypt(ciphertext);
+    public string Decrypt(string ciphertext)
+        => Encrypt(ciphertext);
 
     /// <summary>
     /// Generates random settings.
     /// </summary>
-    public void GenerateSettings() => Settings = VigenereSettingsGenerator.Generate();
+    public void GenerateSettings()
+        => Settings = VigenereSettingsGenerator.Generate();
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 }

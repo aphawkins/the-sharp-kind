@@ -19,7 +19,8 @@ internal readonly ref struct SlotColumn<TSlot>(TSlot[] slots, SlotField<TSlot> f
 
     public int Length { get; } = length;
 
-    public ref byte this[int slot] => ref _field(_slots[_start + slot]);
+    public ref byte this[int slot]
+        => ref _field(_slots[_start + slot]);
 
     public void Fill(byte value)
     {
@@ -29,11 +30,15 @@ internal readonly ref struct SlotColumn<TSlot>(TSlot[] slots, SlotField<TSlot> f
         }
     }
 
-    public void Clear() => Fill(0);
+    public void Clear()
+        => Fill(0);
 
     public void Load(ReadOnlySpan<byte> values)
     {
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(values.Length, Length);
+        if (values.Length > Length)
+        {
+            throw new ArgumentOutOfRangeException(nameof(values));
+        }
 
         for (int slot = 0; slot < values.Length; slot++)
         {
@@ -58,21 +63,22 @@ internal readonly ref struct SlotColumn<TSlot>(TSlot[] slots, SlotField<TSlot> f
 
     // What `column[start..]` and `column[start..end]` reach.
     public SlotColumn<TSlot> Slice(int start, int length)
-    {
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(start + length, Length);
+        => start + length > Length
+            ? throw new ArgumentOutOfRangeException(nameof(length))
+            : new(_slots, _field, _start + start, length);
 
-        return new(_slots, _field, _start + start, length);
-    }
-
-    public Enumerator GetEnumerator() => new(this);
+    public Enumerator GetEnumerator()
+        => new(this);
 
     internal ref struct Enumerator(SlotColumn<TSlot> column)
     {
         private readonly SlotColumn<TSlot> _column = column;
         private int _slot = -1;
 
-        public readonly byte Current => _column[_slot];
+        public readonly byte Current
+            => _column[_slot];
 
-        public bool MoveNext() => ++_slot < _column.Length;
+        public bool MoveNext()
+            => ++_slot < _column.Length;
     }
 }

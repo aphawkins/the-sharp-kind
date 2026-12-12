@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -21,7 +21,7 @@ internal interface IEliteDraw : IViewSurface
 {
     /// <summary>
     /// Gets the perspective projection's focal length in pixels: a point at
-    /// model-space x projects to <c>Layout.ViewportCentre.X + (x * Focus / z)</c>.
+    /// model-space x projects to <c language="csharp">Layout.ViewportCentre.X + (x * Focus / z)</c>.
     /// Derived from the tier's screen height so the field of view is the same
     /// at every tier, and independent of <see cref="ViewLayout.DesignScale"/>.
     /// </summary>
@@ -40,7 +40,8 @@ internal interface IEliteDraw : IViewSurface
     /// viewport centre. Everything that puts a camera-space point on screen
     /// goes through this, so there is one projection and not five.
     /// </summary>
-    public PerspectiveProjector Projector => new(Focus, Layout.ViewportCentre);
+    public PerspectiveProjector Projector
+        => new(Focus, Layout.ViewportCentre);
 
     /// <summary>
     /// Gets what the rendition paints each sort of ship. The scanner reads it

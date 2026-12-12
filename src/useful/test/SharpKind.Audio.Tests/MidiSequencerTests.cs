@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using SharpKind.Audio.Midi;
 using static SharpKind.Audio.Tests.AudioFixtures;
 
@@ -17,7 +18,9 @@ public sealed class MidiSequencerTests
 
         for (int period = 0; period < 4; period++)
         {
-            Assert.True(Rms(buffer.AsSpan(period * Quarter * 2, Quarter * 2)) > 0.01f, $"Period {period} is silent");
+            Assert.True(
+                Rms(buffer.AsSpan(period * Quarter * 2, Quarter * 2)) > 0.01f,
+                string.Create(CultureInfo.InvariantCulture, $"Period {period} is silent"));
         }
     }
 

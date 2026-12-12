@@ -71,7 +71,8 @@ internal sealed class MissionBriefingController : IScreenController
     // Exposed for tests: the whole of what the view is given.
     internal MissionBriefingModel Briefing { get; private set; } = MissionBriefingModel.Nothing;
 
-    public void Draw() => _view.Draw(Briefing);
+    public void Draw()
+        => _view.Draw(Briefing);
 
     public void HandleInput()
     {
@@ -81,7 +82,8 @@ internal sealed class MissionBriefingController : IScreenController
         }
     }
 
-    public void Reset() => ShowNext(after: null);
+    public void Reset()
+        => ShowNext(after: null);
 
     public void Update()
     {

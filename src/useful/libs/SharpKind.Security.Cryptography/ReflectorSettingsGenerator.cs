@@ -26,13 +26,13 @@ internal static class ReflectorSettingsGenerator
             indexFrom = RandomNumberGenerator.GetInt32(0, allowedLettersCloneFrom.Count);
             from = allowedLettersCloneFrom[indexFrom];
             allowedLettersCloneFrom.RemoveAt(indexFrom);
-            allowedLettersCloneTo.Remove(from);
+            _ = allowedLettersCloneTo.Remove(from);
 
             indexTo = RandomNumberGenerator.GetInt32(0, allowedLettersCloneTo.Count);
             to = allowedLettersCloneTo[indexTo];
 
             allowedLettersCloneTo.RemoveAt(indexTo);
-            allowedLettersCloneFrom.Remove(to);
+            _ = allowedLettersCloneFrom.Remove(to);
 
             settings.SetSubstitution(from, to);
         }

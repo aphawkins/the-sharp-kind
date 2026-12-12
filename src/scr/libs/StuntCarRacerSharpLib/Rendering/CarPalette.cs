@@ -21,7 +21,7 @@ internal static class CarPalette
     {
         ArgumentNullException.ThrowIfNull(palette);
 
-        return new Palette(new Dictionary<string, FastColor>
+        return new Palette(new Dictionary<string, FastColor>(StringComparer.Ordinal)
         {
             ["Wheel"] = palette.Colour(Track.ScrBaseColour + WheelOffset),
             ["Bottom"] = palette.Colour(Track.ScrBaseColour + BottomOffset),

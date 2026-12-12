@@ -59,5 +59,6 @@ internal static class UuDecoder
         return [.. result];
     }
 
-    private static int Value(char c) => (c - ' ') & 0x3F;
+    private static int Value(char c)
+        => (c - ' ') & 0x3F;
 }

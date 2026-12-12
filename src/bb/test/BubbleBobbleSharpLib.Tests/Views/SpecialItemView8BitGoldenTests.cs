@@ -38,7 +38,7 @@ public sealed class SpecialItemView8BitGoldenTests
     private const byte FlashType = 0x18;
     private const int LevelColours = 0x21;
 
-    private static readonly string s_rendition = Path.Combine(
+    private static readonly string Rendition = Path.Combine(
         AppContext.BaseDirectory, "Renditions", "BubbleBobbleSharp.Renditions.EightBit");
 
     [Fact]
@@ -58,9 +58,9 @@ public sealed class SpecialItemView8BitGoldenTests
         foreach (Case @case in Cases())
         {
             RecordingGraphics graphics = new(320, 200);
-            AssetSet assets = AssetSet.Load(AssetLocator.CreateFrom(s_rendition, "8-bit"));
+            AssetSet assets = AssetSet.Load(AssetLocator.CreateFrom(Rendition, "8-bit"));
             graphics.SetImage("ItemChars", assets.Images["ItemChars"]);
-            BbViewSurface surface = new(graphics, new ScreenLayout(320, 200), AssetLocator.CreateFrom(s_rendition, "8-bit"));
+            BbViewSurface surface = new(graphics, new ScreenLayout(320, 200), AssetLocator.CreateFrom(Rendition, "8-bit"));
 
             new EightBitRendition().CreateItemView(surface).Draw(new ItemsModel(
                 [0x8F, @case.Type], [9, Column], [7, Row], [0x26, SpecialArt], [0x0D, @case.Colour], LevelColours));
@@ -77,7 +77,11 @@ public sealed class SpecialItemView8BitGoldenTests
                     row[x] = Index(surface.Palette, painted.GetPixel((int)source.X + (x / 2), (int)source.Y + y).Argb);
                 }
 
-                Assert.True(@case.Pixels[y] == new string(row), $"{@case.Name}: row {y} is {new string(row)}, the C64's {@case.Pixels[y]}");
+                Assert.True(
+                    string.Equals(@case.Pixels[y], new string(row), StringComparison.Ordinal),
+                    string.Create(
+                        CultureInfo.InvariantCulture,
+                        $"{@case.Name}: row {y} is {new string(row)}, the C64's {@case.Pixels[y]}"));
             }
         }
     }

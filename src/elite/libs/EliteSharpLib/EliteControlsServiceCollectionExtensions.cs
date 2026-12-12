@@ -26,7 +26,7 @@ public static class EliteControlsServiceCollectionExtensions
     {
         ArgumentNullException.ThrowIfNull(services);
 
-        services.AddSingleton(sp =>
+        _ = services.AddSingleton(sp =>
         {
             // Settled before the file is opened, since opening it is what creates it.
             bool firstRun = !File.Exists(Path.Combine(userDataPath, ControlsFileName));
@@ -45,7 +45,7 @@ public static class EliteControlsServiceCollectionExtensions
             return bindings;
         });
 
-        services.AddSingleton(sp => EliteControls.Map(
+        _ = services.AddSingleton(sp => EliteControls.Map(
             sp.GetRequiredService<ControlBindings>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<IGamepad>()));

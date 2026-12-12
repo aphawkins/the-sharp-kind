@@ -22,22 +22,28 @@ internal sealed class MidiChannel(int number)
 
     internal int Program { get; private set; }
 
-    internal int Bank => number == PercussionChannel ? SoundFont.PercussionBank : BankSelect;
+    internal int Bank
+        => number == PercussionChannel ? SoundFont.PercussionBank : BankSelect;
 
     internal bool Sustain { get; private set; }
 
-    internal float Gain => Square(_volume / 127f) * Square(_expression / 127f);
+    internal float Gain
+        => Square(_volume / 127f) * Square(_expression / 127f);
 
     // -1 is full left, 1 full right.
-    internal float Pan => (_pan - 64) / 64f;
+    internal float Pan
+        => (_pan - 64) / 64f;
 
-    internal double BendSemitones => (_bend - BendCentre) / (double)BendCentre * (_bendSemitones + (_bendCents / 100.0));
+    internal double BendSemitones
+        => (_bend - BendCentre) / (double)BendCentre * (_bendSemitones + (_bendCents / 100.0));
 
     private int BankSelect { get; set; }
 
-    internal void ProgramChange(int program) => Program = program;
+    internal void ProgramChange(int program)
+        => Program = program;
 
-    internal void PitchBend(int lsb, int msb) => _bend = lsb | (msb << 7);
+    internal void PitchBend(int lsb, int msb)
+        => _bend = lsb | (msb << 7);
 
     internal void ControlChange(int controller, int value)
     {
@@ -76,10 +82,12 @@ internal sealed class MidiChannel(int number)
         }
     }
 
-    private static float Square(float value) => value * value;
+    private static float Square(float value)
+        => value * value;
 
     // Registered parameter 0,0 is the pitch-bend range.
-    private bool IsBendRangeSelected() => _parameterMsb == 0 && _parameterLsb == 0;
+    private bool IsBendRangeSelected()
+        => _parameterMsb == 0 && _parameterLsb == 0;
 
     // Volume, pan, program and bank survive a reset (General MIDI RP-015).
     private void ResetControllers()

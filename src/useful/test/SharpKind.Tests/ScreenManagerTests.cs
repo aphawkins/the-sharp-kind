@@ -26,7 +26,7 @@ public class ScreenManagerTests
         ScreenManager<TestScreenId, FakeScreen> manager = new(new FakeKeyboard());
 
         // Act & Assert
-        Assert.Throws<ArgumentNullException>(() => manager.Add(TestScreenId.First, null!));
+        _ = Assert.Throws<ArgumentNullException>(() => manager.Add(TestScreenId.First, null!));
     }
 
     [Fact]
@@ -37,7 +37,7 @@ public class ScreenManagerTests
 
         // Assert
         Assert.Equal(TestScreenId.None, manager.CurrentId);
-        Assert.Throws<InvalidOperationException>(() => manager.Current);
+        _ = Assert.Throws<InvalidOperationException>(() => manager.Current);
     }
 
     [Fact]
@@ -98,7 +98,8 @@ public class ScreenManagerTests
     {
         public int ResetCount { get; private set; }
 
-        public void Reset() => ResetCount++;
+        public void Reset()
+            => ResetCount++;
 
         public void Update()
         {

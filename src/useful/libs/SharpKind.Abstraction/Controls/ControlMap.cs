@@ -58,7 +58,7 @@ public class ControlMap<TAction, TAxis>
     /// <param name="keyboard">Where key state is read from.</param>
     /// <param name="gamepad">Where controller state is read from.</param>
     public ControlMap(ControlBindings bindings, IKeyboard keyboard, IGamepad gamepad)
-        : this(bindings, keyboard, gamepad, null)
+        : this(bindings, keyboard, gamepad, directions: null)
     {
     }
 
@@ -93,10 +93,12 @@ public class ControlMap<TAction, TAxis>
                 continue;
             }
 
-            _keys[parsed] = [.. keys
-                .Select(key => Enum.TryParse(key, ignoreCase: true, out ConsoleKey k) ? k : (ConsoleKey?)null)
-                .Where(key => key.HasValue)
-                .Select(key => key!.Value)];
+            _keys[parsed] = [
+                .. keys
+                    .Select(key => Enum.TryParse(key, ignoreCase: true, out ConsoleKey k) ? k : (ConsoleKey?)null)
+                    .Where(key => key.HasValue)
+                    .Select(key => key!.Value),
+            ];
         }
 
         foreach (ControllerBindings controller in bindings.Controllers)
@@ -138,7 +140,8 @@ public class ControlMap<TAction, TAxis>
     /// Whether the control is down now: a key held, a button held, or a
     /// trigger past its threshold. For controls polled every frame.
     /// </summary>
-    public bool IsHeld(TAction action) => KeyHeld(action) || DeviceHolds(action);
+    public bool IsHeld(TAction action)
+        => KeyHeld(action) || DeviceHolds(action);
 
     /// <summary>
     /// Whether a bound <em>key</em> is down, ignoring whatever the stick is
@@ -151,7 +154,8 @@ public class ControlMap<TAction, TAxis>
     /// would answer yes to the stick's own axis and the stick would suppress
     /// itself.
     /// </remarks>
-    public bool IsKeyHeld(TAction action) => KeyHeld(action);
+    public bool IsKeyHeld(TAction action)
+        => KeyHeld(action);
 
     /// <summary>
     /// Whether the control was pressed this update, consumed once. For the

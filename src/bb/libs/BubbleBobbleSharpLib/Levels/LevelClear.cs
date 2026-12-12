@@ -38,7 +38,7 @@ internal sealed class LevelClear
     private const byte BonusBase = 9;
     private const byte BonusWrap = 0x2E;
 
-    private static readonly byte[] s_stageColours = [0x07, 0x05, 0x07, 0x0E, 0x04];
+    private static readonly byte[] StageColours = [0x07, 0x05, 0x07, 0x0E, 0x04];
 
     private readonly LevelTimer _timer;
     private readonly EntityTable _entities;
@@ -190,7 +190,7 @@ internal sealed class LevelClear
         // set (an item effect) it also copies the round's stage data to `$7D00`, the giant bonus's sprites.
         if (BonusType != 0 && (sbyte)BonusStage >= 0)
         {
-            BonusColour = s_stageColours[BonusStage];
+            BonusColour = StageColours[BonusStage];
         }
     }
 

@@ -11,7 +11,7 @@ public class SidEnvelopeTests
     {
         // Arrange
         SidEnvelope envelope = new() { AttackRate = 0, DecayRate = 0, SustainLevel = 15, ReleaseRate = 0 };
-        envelope.SetGate(true);
+        envelope.SetGate(gate: true);
         int cycles = 0;
 
         // Act
@@ -30,7 +30,7 @@ public class SidEnvelopeTests
     {
         // Arrange: sustain 8 is $88.
         SidEnvelope envelope = new() { AttackRate = 0, DecayRate = 0, SustainLevel = 8, ReleaseRate = 0 };
-        envelope.SetGate(true);
+        envelope.SetGate(gate: true);
 
         // Act
         for (int i = 0; i < 100_000; i++)
@@ -47,7 +47,7 @@ public class SidEnvelopeTests
     {
         // Arrange
         SidEnvelope envelope = new() { AttackRate = 0, DecayRate = 0, SustainLevel = 15, ReleaseRate = 0 };
-        envelope.SetGate(true);
+        envelope.SetGate(gate: true);
 
         for (int i = 0; i < 9 * 300; i++)
         {
@@ -55,7 +55,7 @@ public class SidEnvelopeTests
         }
 
         // Act
-        envelope.SetGate(false);
+        envelope.SetGate(gate: false);
 
         for (int i = 0; i < 100_000; i++)
         {
@@ -71,14 +71,14 @@ public class SidEnvelopeTests
     {
         // Arrange
         SidEnvelope envelope = new() { AttackRate = 0, DecayRate = 0, SustainLevel = 15, ReleaseRate = 0 };
-        envelope.SetGate(true);
+        envelope.SetGate(gate: true);
 
         for (int i = 0; i < 9 * 300; i++)
         {
             envelope.Clock();
         }
 
-        envelope.SetGate(false);
+        envelope.SetGate(gate: false);
 
         for (int i = 0; i < 9 * 100; i++)
         {
@@ -88,7 +88,7 @@ public class SidEnvelopeTests
         int falling = envelope.Level;
 
         // Act
-        envelope.SetGate(true);
+        envelope.SetGate(gate: true);
 
         for (int i = 0; i < 9 * 20; i++)
         {
@@ -136,7 +136,7 @@ public class SidEnvelopeTests
         SidEnvelope envelope = new() { AttackRate = 15 };
 
         // Act
-        envelope.SetGate(true);
+        envelope.SetGate(gate: true);
 
         // Assert
         Assert.Equal(0, envelope.Level);
@@ -146,13 +146,13 @@ public class SidEnvelopeTests
     private static SidEnvelope Silenced()
     {
         SidEnvelope envelope = new() { AttackRate = 0, DecayRate = 0, SustainLevel = 15, ReleaseRate = 15 };
-        envelope.SetGate(true);
+        envelope.SetGate(gate: true);
         while (envelope.Level < 255)
         {
             envelope.Clock();
         }
 
-        envelope.SetGate(false);
+        envelope.SetGate(gate: false);
         while (envelope.Level > 0)
         {
             envelope.Clock();
@@ -164,14 +164,14 @@ public class SidEnvelopeTests
     private static int[] Levels(SidEnvelope envelope)
     {
         List<int> levels = [];
-        envelope.SetGate(true);
+        envelope.SetGate(gate: true);
         for (int i = 0; i < 5000; i++)
         {
             envelope.Clock();
             levels.Add(envelope.Level);
         }
 
-        envelope.SetGate(false);
+        envelope.SetGate(gate: false);
         for (int i = 0; i < 300_000; i++)
         {
             envelope.Clock();

@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Globalization;
 using System.Text;
@@ -12,7 +12,8 @@ public static class FrameFile
 
     private const string Banner = "# frame signatures v";
 
-    public static string Extension => ".frames";
+    public static string Extension
+        => ".frames";
 
     public static string Write(string scenarioName, IReadOnlyList<FrameSignature> frames)
     {

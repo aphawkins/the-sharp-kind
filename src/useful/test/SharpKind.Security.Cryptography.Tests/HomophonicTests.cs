@@ -51,8 +51,8 @@ public class HomophonicTests
     public void DecryptUnknownSymbol()
     {
         Homophonic cipher = new(Settings);
-        Assert.Throws<ArgumentException>("ciphertext", () => cipher.Decrypt("ZZ"));
-        Assert.Throws<ArgumentException>("ciphertext", () => cipher.Decrypt("A"));
+        _ = Assert.Throws<ArgumentException>("ciphertext", () => cipher.Decrypt("ZZ"));
+        _ = Assert.Throws<ArgumentException>("ciphertext", () => cipher.Decrypt("A"));
     }
 
     [Fact]
@@ -60,7 +60,7 @@ public class HomophonicTests
     {
         Homophonic cipher = new(new HomophonicSettings(new Dictionary<char, IReadOnlyList<string>> { ['A'] = ["X"] }));
         Assert.Equal("XX, 1", cipher.Encrypt("aa, 1"));
-        Assert.Throws<ArgumentException>("plaintext", () => cipher.Encrypt("B"));
+        _ = Assert.Throws<ArgumentException>("plaintext", () => cipher.Encrypt("B"));
     }
 
     [Fact]
@@ -90,21 +90,21 @@ public class HomophonicTests
     {
         Dictionary<char, IReadOnlyList<string>> homophones = Settings.Homophones.ToDictionary();
         homophones['B'] = [symbol];
-        Assert.Throws<ArgumentException>("homophones", () => new HomophonicSettings(homophones));
+        _ = Assert.Throws<ArgumentException>("homophones", () => new HomophonicSettings(homophones));
     }
 
     [Fact]
     public void LowerCasePlaintextCharacter()
     {
         Dictionary<char, IReadOnlyList<string>> homophones = new() { ['a'] = ["X"] };
-        Assert.Throws<ArgumentException>("homophones", () => new HomophonicSettings(homophones));
+        _ = Assert.Throws<ArgumentException>("homophones", () => new HomophonicSettings(homophones));
     }
 
     [Fact]
     public void NoHomophonesForCharacter()
     {
         Dictionary<char, IReadOnlyList<string>> homophones = new() { ['A'] = [] };
-        Assert.Throws<ArgumentException>("homophones", () => new HomophonicSettings(homophones));
+        _ = Assert.Throws<ArgumentException>("homophones", () => new HomophonicSettings(homophones));
     }
 
     [Fact]
@@ -123,7 +123,7 @@ public class HomophonicTests
 
         homophones['B'] = ["Y"];
 
-        Assert.Single(settings.Homophones);
+        _ = Assert.Single(settings.Homophones);
     }
 
     [Fact]
@@ -157,7 +157,7 @@ public class HomophonicTests
     public void RejectsNull()
     {
         Homophonic cipher = new(new HomophonicSettings());
-        Assert.Throws<ArgumentNullException>(() => cipher.Encrypt(null!));
-        Assert.Throws<ArgumentNullException>(() => cipher.Decrypt(null!));
+        _ = Assert.Throws<ArgumentNullException>(() => cipher.Encrypt(null!));
+        _ = Assert.Throws<ArgumentNullException>(() => cipher.Decrypt(null!));
     }
 }

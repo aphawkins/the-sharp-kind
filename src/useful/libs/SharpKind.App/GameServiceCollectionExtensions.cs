@@ -39,10 +39,10 @@ public static class GameServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(engine);
 
-        services.AddSingleton(loggerFactory);
+        _ = services.AddSingleton(loggerFactory);
 
         // The two backends take the same arguments and expose the same abstraction, so the config only decides which one is constructed.
-        services.AddSingleton<IAbstraction>(sp => engine.Backend == Backend.Hardware
+        _ = services.AddSingleton<IAbstraction>(sp => engine.Backend == Backend.Hardware
             ? new SDLAbstraction(
                 screenWidth,
                 screenHeight,
@@ -60,12 +60,12 @@ public static class GameServiceCollectionExtensions
                 engine.Graphics.FontKind,
                 sp.GetRequiredService<ILoggerFactory>().CreateLogger(AssetLogCategory)));
 
-        services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Graphics);
-        services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Layout);
-        services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Sound);
-        services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Keyboard);
-        services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Gamepad);
-        services.AddSingleton<IAssetLocator>(_ => AssetLocator.Create(engine.Rendition));
+        _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Graphics);
+        _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Layout);
+        _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Sound);
+        _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Keyboard);
+        _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Gamepad);
+        _ = services.AddSingleton<IAssetLocator>(_ => AssetLocator.Create(engine.Rendition));
 
         return services;
     }

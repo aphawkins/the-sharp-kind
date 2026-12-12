@@ -13,7 +13,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class Autokey(IVigenereSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Autokey";
+    public string CipherName
+        => "Autokey";
 
     /// <summary>
     /// Gets settings.
@@ -39,10 +40,12 @@ public sealed class Autokey(IVigenereSettings settings) : ICipher
     /// <summary>
     /// Generates random settings.
     /// </summary>
-    public void GenerateSettings() => Settings = VigenereSettingsGenerator.Generate();
+    public void GenerateSettings()
+        => Settings = VigenereSettingsGenerator.Generate();
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
     /// <summary>
     /// Shifts each letter by the next key letter, feeding each plaintext letter onto the end of the key.

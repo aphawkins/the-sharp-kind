@@ -6,9 +6,9 @@ using SharpKind.Abstraction.Renditions;
 namespace SharpKind.Abstraction.Config;
 
 /// <summary>
-/// Settings shared by every game, stored under the config file's <c>engine</c>
+/// Settings shared by every game, stored under the config file's <c language="csharp">engine</c>
 /// element. Graphics and sound have a group each; what's left at the top sits
-/// across both. Game-specific settings live alongside under <c>game</c>; see
+/// across both. Game-specific settings live alongside under <c language="csharp">game</c>; see
 /// <see cref="ConfigSettings{TGameSettings}"/>.
 /// </summary>
 public sealed class EngineConfigSettings

@@ -16,7 +16,7 @@ namespace EliteSharpLib;
 /// These used to come out of <see cref="RNG"/> along with the encounter
 /// rolls, the bounties and the tactics, and that made the simulation depend
 /// on what happened to be on screen. Every one of these draws sits behind a
-/// visibility test - <c>ShipBase.DrawLasers</c> returns before its two draws
+/// visibility test - <c language="csharp">ShipBase.DrawLasers</c> returns before its two draws
 /// when the laser mount faces away, and the explosion scatters sixteen
 /// blocks around each <i>visible</i> projected point - so turning the camera
 /// away from an explosion changed how many numbers were taken and therefore
@@ -33,13 +33,18 @@ internal sealed class RenderRandom(Random random) : IRandomSource
 {
     private readonly RandomSource _source = new(random);
 
-    public int NextInt() => _source.NextInt();
+    public int NextInt()
+        => _source.NextInt();
 
-    public int Random(int toExclusive) => _source.Random(toExclusive);
+    public int Random(int toExclusive)
+        => _source.Random(toExclusive);
 
-    public int Random(int fromInclusive, int toExclusive) => _source.Random(fromInclusive, toExclusive);
+    public int Random(int fromInclusive, int toExclusive)
+        => _source.Random(fromInclusive, toExclusive);
 
-    public bool TrueOrFalse() => _source.TrueOrFalse();
+    public bool TrueOrFalse()
+        => _source.TrueOrFalse();
 
-    public int GaussianRandom(int min, int max) => _source.GaussianRandom(min, max);
+    public int GaussianRandom(int min, int max)
+        => _source.GaussianRandom(min, max);
 }

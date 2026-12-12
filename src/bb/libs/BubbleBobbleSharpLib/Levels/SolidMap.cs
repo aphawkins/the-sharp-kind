@@ -25,7 +25,7 @@ internal sealed class SolidMap
     private const int GapLast = 12;
     private const int GapDirection = 2;
 
-    private static readonly int[][] s_edgeBytes =
+    private static readonly int[][] EdgeBytes =
     [
         [0xFF, 0xFF],
         [0xFF, 0x87],
@@ -50,7 +50,7 @@ internal sealed class SolidMap
         {
             int edge = Copied(row);
 
-            return _tails != null && edge is >= 0 and < Rows && column is >= TailColumn and < TailColumn + TailLength
+            return _tails is not null && edge is >= 0 and < Rows && column is >= TailColumn and < TailColumn + TailLength
                 ? _tails.Solid(edge, column - TailColumn)
                 : !InBounds(edge, column) || (_cells[(edge * Columns) + column] & SolidBit) != 0;
         }
@@ -130,12 +130,13 @@ internal sealed class SolidMap
     private static bool InBounds(int row, int column)
         => row >= 0 && row < Rows && column >= 0 && column < Columns;
 
-    private static int Copied(int row) => row switch
-    {
-        >= -CopiedRows and < 0 => 0,
-        >= Rows and < Rows + CopiedRows => Rows - 1,
-        _ => row,
-    };
+    private static int Copied(int row)
+        => row switch
+        {
+            >= -CopiedRows and < 0 => 0,
+            >= Rows and < Rows + CopiedRows => Rows - 1,
+            _ => row,
+        };
 
     // `$E1D1`: the level's own, or the wall bytes and current of the level whose zone data it runs.
     private static void FillRowDefaults(byte[] cells, Level own)
@@ -190,8 +191,8 @@ internal sealed class SolidMap
 
     private static void Edge(byte[] cells, int row, bool openLeft, bool openRight)
     {
-        int[] left = s_edgeBytes[openLeft ? 1 : 0];
-        int[] right = s_edgeBytes[openRight ? 2 : 0];
+        int[] left = EdgeBytes[openLeft ? 1 : 0];
+        int[] right = EdgeBytes[openRight ? 2 : 0];
 
         int[] bytes = [left[0], left[1], right[0], right[1]];
 

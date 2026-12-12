@@ -179,7 +179,7 @@ public class TgaReaderTests
         // 32 is not a type the format defines.
         using TempImageFile file = TempImageFile.From(TgaBuilder.Build(1, 1, 32, 24, [0x00, 0x00, 0x00]));
 
-        Assert.Throws<SharpKindException>(() => TgaReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => TgaReader.Read(file.Path));
     }
 
     [Fact]
@@ -188,7 +188,7 @@ public class TgaReaderTests
         // The header claims four pixels and the file carries one.
         using TempImageFile file = TempImageFile.From(TgaBuilder.Build(2, 2, TrueColour, 24, [0x00, 0x00, 0xFF]));
 
-        Assert.Throws<SharpKindException>(() => TgaReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => TgaReader.Read(file.Path));
     }
 
     [Fact]
@@ -197,6 +197,6 @@ public class TgaReaderTests
         // A run of 128 into a one-pixel image.
         using TempImageFile file = TempImageFile.From(TgaBuilder.Build(1, 1, RunLengthTrueColour, 24, [0xFF, 0x00, 0x00, 0xFF]));
 
-        Assert.Throws<SharpKindException>(() => TgaReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => TgaReader.Read(file.Path));
     }
 }

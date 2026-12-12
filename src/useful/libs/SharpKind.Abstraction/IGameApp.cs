@@ -8,8 +8,8 @@ namespace SharpKind.Abstraction;
 /// </summary>
 /// <remarks>
 /// Deliberately separate from <see cref="IGame"/>, which is the other side of
-/// the same object - the per-tick <c>Update</c>/<c>Draw</c> pair that
-/// <c>GameHost</c> consumes while <see cref="Run"/> is executing. The host and
+/// the same object - the per-tick <c language="csharp">Update</c>/<c language="csharp">Draw</c> pair that
+/// <c language="csharp">GameHost</c> consumes while <see cref="Run"/> is executing. The host and
 /// the composition root want different things from a game, so they ask for
 /// them through different interfaces.
 /// </remarks>

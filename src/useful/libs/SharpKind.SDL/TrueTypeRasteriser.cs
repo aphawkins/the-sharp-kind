@@ -13,7 +13,7 @@ namespace SharpKind.SDL;
 /// <summary>
 /// Draws text from TrueType faces, through SDL_ttf. The only font kind whose
 /// rasteriser needs SDL, which is why it lives here rather than beside the
-/// other two in <c>SharpKind.Graphics</c> - that library draws every backend's
+/// other two in <c language="csharp">SharpKind.Graphics</c> - that library draws every backend's
 /// pixels and must not depend on any one of them.
 /// </summary>
 /// <remarks>
@@ -28,7 +28,8 @@ public sealed unsafe class TrueTypeRasteriser : IFontRasteriser, IDisposable
     private readonly Dictionary<string, nint> _fonts;
     private bool _isDisposed;
 
-    private TrueTypeRasteriser(Dictionary<string, nint> fonts) => _fonts = fonts;
+    private TrueTypeRasteriser(Dictionary<string, nint> fonts)
+        => _fonts = fonts;
 
     /// <summary>
     /// Opens every TrueType face a rendition declares. SDL_ttf must already be
@@ -40,7 +41,7 @@ public sealed unsafe class TrueTypeRasteriser : IFontRasteriser, IDisposable
     {
         ArgumentNullException.ThrowIfNull(fonts);
 
-        return new(fonts.ToDictionary(x => x.Key, x => LoadFont(x.Value)));
+        return new(fonts.ToDictionary(x => x.Key, x => LoadFont(x.Value), StringComparer.Ordinal));
     }
 
     public FastBitmap Rasterise(string text, string fontType, FastColor color)
@@ -122,11 +123,12 @@ public sealed unsafe class TrueTypeRasteriser : IFontRasteriser, IDisposable
     }
 
     // ARGB, matching FastColor's decoding - not RGBA.
-    private static SDL_Color ToSDLColor(in FastColor color) => new()
-    {
-        r = color.R,
-        g = color.G,
-        b = color.B,
-        a = color.A,
-    };
+    private static SDL_Color ToSDLColor(in FastColor color)
+        => new()
+        {
+            r = color.R,
+            g = color.G,
+            b = color.B,
+            a = color.A,
+        };
 }

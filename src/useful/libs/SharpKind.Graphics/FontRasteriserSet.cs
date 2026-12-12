@@ -17,10 +17,10 @@ namespace SharpKind.Graphics;
 /// </remarks>
 public sealed class FontRasteriserSet : IFontRasteriser, IDisposable
 {
-    private readonly Dictionary<FontKind, IFontRasteriser> _rasterisers;
+    private readonly IDictionary<FontKind, IFontRasteriser> _rasterisers;
     private bool _isDisposed;
 
-    public FontRasteriserSet(Dictionary<FontKind, IFontRasteriser> rasterisers, FontKind kind)
+    public FontRasteriserSet(IDictionary<FontKind, IFontRasteriser> rasterisers, FontKind kind)
     {
         ArgumentNullException.ThrowIfNull(rasterisers);
 
@@ -47,14 +47,15 @@ public sealed class FontRasteriserSet : IFontRasteriser, IDisposable
     /// <param name="rasteriser">The only rasteriser available.</param>
     /// <returns>A set holding just that one.</returns>
     public static FontRasteriserSet Only(IFontRasteriser rasteriser)
-        => new(new() { { FontKind.Bitmap, rasteriser } }, FontKind.Bitmap);
+        => new(new Dictionary<FontKind, IFontRasteriser> { { FontKind.Bitmap, rasteriser } }, FontKind.Bitmap);
 
     /// <summary>
     /// Whether the rendition offers <paramref name="kind"/>.
     /// </summary>
     /// <param name="kind">The kind to look for.</param>
     /// <returns><see langword="true"/> if it can be drawn with.</returns>
-    public bool Has(FontKind kind) => _rasterisers.ContainsKey(kind);
+    public bool Has(FontKind kind)
+        => _rasterisers.ContainsKey(kind);
 
     /// <summary>
     /// Draws with <paramref name="kind"/> from now on, or with the
@@ -72,7 +73,8 @@ public sealed class FontRasteriserSet : IFontRasteriser, IDisposable
     public FastBitmap Rasterise(string text, string fontType, FastColor color)
         => _rasterisers[Kind].Rasterise(text, fontType, color);
 
-    public Vector2 Measure(string text, string fontType) => _rasterisers[Kind].Measure(text, fontType);
+    public Vector2 Measure(string text, string fontType)
+        => _rasterisers[Kind].Measure(text, fontType);
 
     public void Dispose()
     {
@@ -92,5 +94,6 @@ public sealed class FontRasteriserSet : IFontRasteriser, IDisposable
         _isDisposed = true;
     }
 
-    private FontKind Resolve(FontKind kind) => _rasterisers.ContainsKey(kind) ? kind : FontKind.Bitmap;
+    private FontKind Resolve(FontKind kind)
+        => _rasterisers.ContainsKey(kind) ? kind : FontKind.Bitmap;
 }

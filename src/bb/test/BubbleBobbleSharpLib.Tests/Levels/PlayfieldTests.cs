@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharp.Abstractions.Views;
 using BubbleBobbleSharpLib.Levels;
 using Xunit;
@@ -16,10 +17,10 @@ public sealed class PlayfieldTests
 {
     // The screen codes the renderer can leave behind: a space, the level's own tile, or one of the
     // six the tile's edges and shadow are drawn with.
-    private static readonly byte[] s_expected =
+    private static readonly byte[] Expected =
         [PlayfieldModel.Space, PlayfieldModel.LevelTile, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F];
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -32,7 +33,7 @@ public sealed class PlayfieldTests
     {
         for (int number = 1; number <= LevelStore.Count; number++)
         {
-            PlayfieldModel model = Playfield.Build(s_levels.Level(number));
+            PlayfieldModel model = Playfield.Build(Levels.Level(number));
 
             for (int row = 0; row < PlayfieldModel.Rows; row++)
             {
@@ -41,8 +42,8 @@ public sealed class PlayfieldTests
                     byte character = model.Character(column, row);
 
                     Assert.True(
-                        s_expected.Contains(character),
-                        $"Level {number} has {character:X2} at column {column}, row {row}.");
+                        Expected.Contains(character),
+                        string.Create(CultureInfo.InvariantCulture, $"Level {number} has {character:X2} at column {column}, row {row}."));
                 }
             }
         }
@@ -56,7 +57,7 @@ public sealed class PlayfieldTests
     {
         for (int number = 1; number <= LevelStore.Count; number++)
         {
-            PlayfieldModel model = Playfield.Build(s_levels.Level(number));
+            PlayfieldModel model = Playfield.Build(Levels.Level(number));
 
             for (int row = 1; row < PlayfieldModel.Rows - 1; row++)
             {
@@ -70,9 +71,9 @@ public sealed class PlayfieldTests
     [Fact]
     public void ClosesTheCeilingAndTheFloorWhenTheLevelOpensNeither()
     {
-        PlayfieldModel model = Playfield.Build(s_levels.Level(1));
+        PlayfieldModel model = Playfield.Build(Levels.Level(1));
 
-        Assert.Equal(0, s_levels.Level(1).WrapOpenings);
+        Assert.Equal(0, Levels.Level(1).WrapOpenings);
 
         for (int column = 0; column < PlayfieldModel.Columns; column++)
         {
@@ -120,9 +121,9 @@ public sealed class PlayfieldTests
     [Fact]
     public void EndsAPlatformWithTheEdgeThatStandsOverNothing()
     {
-        PlayfieldModel model = Playfield.Build(s_levels.Level(1));
+        PlayfieldModel model = Playfield.Build(Levels.Level(1));
 
-        Assert.Equal("..##...##################...##..", s_levels.Level(1).Bitmap[8]);
+        Assert.Equal("..##...##################...##..", Levels.Level(1).Bitmap[8]);
 
         for (int column = 0; column < 4; column++)
         {
@@ -139,7 +140,7 @@ public sealed class PlayfieldTests
     [Fact]
     public void ShadowsThePlatformOnToTheRowBelow()
     {
-        PlayfieldModel model = Playfield.Build(s_levels.Level(1));
+        PlayfieldModel model = Playfield.Build(Levels.Level(1));
 
         Assert.Equal(0x0F, model.Character(2, 10));
         Assert.Equal(0x0D, model.Character(3, 10));
@@ -151,11 +152,12 @@ public sealed class PlayfieldTests
     [Fact]
     public void TakesTheLevelsOwnTile()
     {
-        Assert.Equal(0, Playfield.Build(s_levels.Level(1)).Tile);
-        Assert.Equal(99, Playfield.Build(s_levels.Level(100)).Tile);
+        Assert.Equal(0, Playfield.Build(Levels.Level(1)).Tile);
+        Assert.Equal(99, Playfield.Build(Levels.Level(100)).Tile);
     }
 
-    private static Level FirstLevelWith(int opening) => Enumerable.Range(1, LevelStore.Count)
-        .Select(s_levels.Level)
-        .First(x => (x.WrapOpenings & opening) != 0);
+    private static Level FirstLevelWith(int opening)
+        => Enumerable.Range(1, LevelStore.Count)
+            .Select(Levels.Level)
+            .First(x => (x.WrapOpenings & opening) != 0);
 }

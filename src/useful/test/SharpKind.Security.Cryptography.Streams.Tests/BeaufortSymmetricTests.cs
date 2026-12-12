@@ -35,7 +35,7 @@ public class BeaufortSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(keyString);
         using SymmetricAlgorithm cipher = new BeaufortSymmetric();
-        Assert.Throws<ArgumentException>("value", () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentException>("value", () => cipher.Key = key);
     }
 
     [Fact]

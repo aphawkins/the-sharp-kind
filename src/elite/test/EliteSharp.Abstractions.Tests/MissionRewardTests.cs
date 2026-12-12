@@ -47,14 +47,14 @@ public class MissionRewardTests
     [InlineData("")]
     [InlineData("   ")]
     public void RefusesALoneWolfWithNoName(string blank)
-        => Assert.Throws<ArgumentException>(() => new LoneWolfEncounter(blank, true));
+        => Assert.Throws<ArgumentException>(() => new LoneWolfEncounter(blank, unique: true));
 
     [Fact]
     public void KeepsWhatTheEncountersWereBuiltWith()
     {
         // Act
         AmbushEncounter ambush = new("Thargoid", 10);
-        LoneWolfEncounter loneWolf = new("Constrictor", true);
+        LoneWolfEncounter loneWolf = new("Constrictor", unique: true);
 
         // Assert
         Assert.Equal("Thargoid", ambush.ShipName);

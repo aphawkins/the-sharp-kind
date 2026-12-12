@@ -79,7 +79,8 @@ internal sealed class GalacticChartView16Bit : BaseView16Bit, IView<GalacticChar
     }
 
     // Star field space is fixed at 512-wide; centred in the viewport with a +64 offset.
-    private Vector2 ToScreen(Vector2 galaxy) => new(
-        (galaxy.X * _surface.Layout.DesignScale) + _surface.Layout.ViewportLeft + 64,
-        (galaxy.Y * _surface.Layout.DesignScale / 2) + (18 * _surface.Layout.DesignScale) + 1);
+    private Vector2 ToScreen(Vector2 galaxy)
+        => new(
+            (galaxy.X * _surface.Layout.DesignScale) + _surface.Layout.ViewportLeft + 64,
+            (galaxy.Y * _surface.Layout.DesignScale / 2) + (18 * _surface.Layout.DesignScale) + 1);
 }

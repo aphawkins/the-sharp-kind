@@ -21,11 +21,11 @@ namespace SharpKind.UI;
 public sealed class TextBox : UIControl
 {
     // Listed rather than ranged over: ConsoleKey's space, digits and letters are three separate stretches of the enum.
-    private static readonly ConsoleKey[] s_typeable =
+    private static readonly ConsoleKey[] Typeable =
     [
         ConsoleKey.Spacebar,
-        .. Enumerable.Range((int)ConsoleKey.D0, 10).Select(key => (ConsoleKey)key),
-        .. Enumerable.Range((int)ConsoleKey.A, 26).Select(key => (ConsoleKey)key),
+        .. Enumerable.Range((int)ConsoleKey.D0, 10).Cast<ConsoleKey>(),
+        .. Enumerable.Range((int)ConsoleKey.A, 26).Cast<ConsoleKey>(),
     ];
 
     private readonly Label _text;
@@ -113,7 +113,7 @@ public sealed class TextBox : UIControl
     // The character typed this tick, or null for none.
     private static string? Typed(IKeyboard keyboard)
     {
-        foreach (ConsoleKey key in s_typeable)
+        foreach (ConsoleKey key in Typeable)
         {
             if (keyboard.IsPressed(key))
             {
@@ -125,19 +125,22 @@ public sealed class TextBox : UIControl
     }
 
     // D0 to D9 are the digits with a letter in front; A to Z are themselves.
-    private static string CharacterOf(ConsoleKey key) => key switch
-    {
-        ConsoleKey.Spacebar => " ",
-        >= ConsoleKey.D0 and <= ConsoleKey.D9 => ((char)('0' + (key - ConsoleKey.D0))).ToString(CultureInfo.InvariantCulture),
-        _ => key.ToString(),
-    };
+    private static string CharacterOf(ConsoleKey key)
+        => key switch
+        {
+            ConsoleKey.Spacebar => " ",
+            >= ConsoleKey.D0 and <= ConsoleKey.D9 => ((char)('0' + (key - ConsoleKey.D0))).ToString(CultureInfo.InvariantCulture),
+            _ => key.ToString(),
+        };
 
     // Read through rather than stored, so the label cannot show a name that has since been typed into.
     private sealed class Shown(ISetting setting, TextBox box) : ISetting
     {
-        public string Name => setting.Value + (box.State == ControlState.Selected ? box.Cursor : string.Empty);
+        public string Name
+            => setting.Value + (box.State == ControlState.Selected ? box.Cursor : string.Empty);
 
-        public IReadOnlyList<string> Values => setting.Values;
+        public IReadOnlyList<string> Values
+            => setting.Values;
 
         public int SelectedIndex
         {

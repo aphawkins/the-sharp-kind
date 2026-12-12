@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -108,7 +109,8 @@ internal static class AudioFixtures
     }
 
     // A key or velocity range generator's value.
-    internal static short Range(int low, int high) => (short)(low | (high << 8));
+    internal static short Range(int low, int high)
+        => (short)(low | (high << 8));
 
     internal static byte[] BuildChunk(string chunkId, byte[] content)
     {
@@ -255,7 +257,7 @@ internal static class AudioFixtures
         for (int i = 0; i <= presets.Length; i++)
         {
             bool terminator = i == presets.Length;
-            writer.Write(Ascii20(terminator ? "EOP" : "Test" + i));
+            writer.Write(Ascii20(terminator ? "EOP" : "Test" + i.ToString(CultureInfo.InvariantCulture)));
             writer.Write((ushort)(terminator ? 0 : presets[i].Patch));
             writer.Write((ushort)(terminator ? 0 : presets[i].Bank));
             writer.Write((ushort)bagStarts[i]);

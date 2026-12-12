@@ -95,12 +95,14 @@ public sealed class LevelClearGoldenTests
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Levels", "Captures", "clear-level-1.txt");
 
-        return [.. File.ReadAllLines(path)
-            .Select(line =>
-            {
-                string[] parts = line.Split(' ');
-                return (Convert.FromHexString(parts[1]), Convert.FromHexString(parts[2]));
-            })];
+        return [
+            .. File.ReadAllLines(path)
+                .Select(line =>
+                {
+                    string[] parts = line.Split(' ');
+                    return (Convert.FromHexString(parts[1]), Convert.FromHexString(parts[2]));
+                }),
+        ];
     }
 
     private sealed class Rig
@@ -173,7 +175,7 @@ public sealed class LevelClearGoldenTests
             for (int timer = 0; timer < 0x100; timer++)
             {
                 BbRandom candidate = new(new FakeRandomSource { RandomValue = timer }) { Low = b[RandomAt], High = b[RandomAt + 1] };
-                candidate.Next();
+                _ = candidate.Next();
 
                 if (candidate.Low == low)
                 {

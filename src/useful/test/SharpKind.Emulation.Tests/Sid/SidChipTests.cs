@@ -188,7 +188,8 @@ public class SidChipTests
         Assert.InRange(chip.Cycles, (long)SidChip.ClockRate - 1, (long)SidChip.ClockRate + 1);
     }
 
-    private static float Peak(float[] buffer) => buffer.Skip(buffer.Length / 2).Max(Math.Abs);
+    private static float Peak(float[] buffer)
+        => buffer.Skip(buffer.Length / 2).Max(Math.Abs);
 
     private static void PlaySaw(SidChip chip, byte modeVolume)
     {

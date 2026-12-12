@@ -155,7 +155,8 @@ internal sealed class BubbleSpawner
         Place(slot, column, row);
     }
 
-    private static bool Free(bool solid, int direction, int wanted) => !solid && direction == wanted;
+    private static bool Free(bool solid, int direction, int wanted)
+        => !solid && direction == wanted;
 
     private (byte Column, byte Row)? Corner(SolidMap map)
     {

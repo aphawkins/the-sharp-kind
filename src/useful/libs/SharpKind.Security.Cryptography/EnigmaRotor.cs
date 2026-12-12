@@ -36,7 +36,8 @@ public sealed class EnigmaRotor : IEnigmaRotor
     /// <inheritdoc />
     public char CurrentSetting
     {
-        get => CharacterSet[_currentSetting];
+        get
+            => CharacterSet[_currentSetting];
 
         set
         {
@@ -101,7 +102,8 @@ public sealed class EnigmaRotor : IEnigmaRotor
         currentPosition = CharacterSet.IndexOf(newLetter, StringComparison.InvariantCulture);
         newLet = (currentPosition - _currentSetting + RingPosition - 1 + CharacterSet.Length) % CharacterSet.Length;
         return newLet < 0 || newLet >= CharacterSet.Length
-            ? throw new ArgumentOutOfRangeException(nameof(letter)) : CharacterSet[newLet];
+            ? throw new ArgumentOutOfRangeException(nameof(letter))
+            : CharacterSet[newLet];
     }
 
     /// <inheritdoc />
@@ -123,8 +125,8 @@ public sealed class EnigmaRotor : IEnigmaRotor
 
     private static (MonoAlphabeticSettings WiringSettings, string Notches) GetWiring(EnigmaRotorNumber rotorNumber)
     {
-        Dictionary<EnigmaRotorNumber, (string RotorWiring, string Notches)> wiring
-            = new()
+        Dictionary<EnigmaRotorNumber, (string RotorWiring, string Notches)> wiring =
+            new()
         {
             { EnigmaRotorNumber.I, ("EKMFLGDQVZNTOWYHXUSPAIBRCJ", "Q") },
             { EnigmaRotorNumber.II, ("AJDKSIRUXBLHWTMCQGZNPYFVOE", "E") },

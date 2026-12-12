@@ -8,11 +8,14 @@ namespace EliteSharpLib.Lasers;
 
 internal sealed class MiningLaser : ILaser
 {
-    public string Name => "Mining";
+    public string Name
+        => "Mining";
 
-    public int Strength => 50;
+    public int Strength
+        => 50;
 
     public int Temperature { get; set; }
 
-    public LaserType Type => LaserType.Mining;
+    public LaserType Type
+        => LaserType.Mining;
 }

@@ -31,19 +31,19 @@ public sealed class PlayerSteerGoldenTests
     private const byte StartFrame = 0x02;
     private const byte StartTimer = 0x00;
 
-    private static readonly byte[] s_x =
+    private static readonly byte[] X =
     [
         0x39, 0x3B, 0x3C, 0x3E, 0x3F, 0x41, 0x42, 0x44, 0x45,
         0x47, 0x48, 0x4A, 0x4B, 0x4D, 0x4E, 0x50, 0x51,
     ];
 
-    private static readonly byte[] s_y =
+    private static readonly byte[] Y =
     [
         0xD5, 0xD1, 0xCD, 0xC9, 0xC6, 0xC3, 0xC0, 0xBD, 0xBA,
         0xB8, 0xB6, 0xB4, 0xB3, 0xB2, 0xB2, 0xB3, 0xB4,
     ];
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -60,7 +60,7 @@ public sealed class PlayerSteerGoldenTests
         PlayerDescent descent = new(entities);
         PlayerLanding landing = new(entities, descent);
         PlayerJump jump = new(entities, drift, landing);
-        SolidMap map = SolidMap.Build(s_levels.Level(1), []);
+        SolidMap map = SolidMap.Build(Levels.Level(1), []);
 
         entities.Slot(0).X = StartX;
         entities.Slot(0).Y = StartY;
@@ -74,18 +74,18 @@ public sealed class PlayerSteerGoldenTests
         entities.Slot(0).RightFlag = 0xFF;
         entities.Slot(0).LeftFlag = 0x00;
 
-        byte[] x = new byte[s_x.Length];
-        byte[] y = new byte[s_y.Length];
+        byte[] x = new byte[X.Length];
+        byte[] y = new byte[Y.Length];
 
-        for (int tick = 0; tick < s_x.Length; tick++)
+        for (int tick = 0; tick < X.Length; tick++)
         {
             jump.Step(0, PushUpAndRight, PlayerCell.Of(entities.Slot(0).X, entities.Slot(0).Y), map);
             x[tick] = entities.Slot(0).X;
             y[tick] = entities.Slot(0).Y;
         }
 
-        Assert.Equal(s_y, y);
-        Assert.Equal(s_x, x);
+        Assert.Equal(Y, y);
+        Assert.Equal(X, x);
     }
 
     // The tell-tale on its own: two pixels then one, repeating. A drift-only translation gives a
@@ -93,11 +93,11 @@ public sealed class PlayerSteerGoldenTests
     [Fact]
     public void MovesTwoPixelsThenOneWhileSteering()
     {
-        int[] deltas = new int[s_x.Length - 1];
+        int[] deltas = new int[X.Length - 1];
 
-        for (int i = 1; i < s_x.Length; i++)
+        for (int i = 1; i < X.Length; i++)
         {
-            deltas[i - 1] = s_x[i] - s_x[i - 1];
+            deltas[i - 1] = X[i] - X[i - 1];
         }
 
         for (int i = 0; i < deltas.Length; i++)

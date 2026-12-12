@@ -17,7 +17,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class BookCipher(IBookCipherSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Book";
+    public string CipherName
+        => "Book";
 
     /// <summary>
     /// Gets settings.
@@ -68,7 +69,8 @@ public sealed class BookCipher(IBookCipherSettings settings) : ICipher
     }
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
     /// <inheritdoc />
     /// <remarks>

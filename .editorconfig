@@ -1,4 +1,4 @@
-﻿# editorconfig.org
+# editorconfig.org
 
 # top-most EditorConfig file
 root = true
@@ -7,6 +7,7 @@ root = true
 # Default Settings #
 ####################
 [*]
+charset = utf-8
 insert_final_newline = true
 indent_style = space
 indent_size = 4
@@ -31,7 +32,7 @@ insert_final_newline = true
 #################
 
 # Set default analyzer level
-dotnet_analyzer_diagnostic.severity = warning
+dotnet_analyzer_diagnostic.severity = error
 
 # dotnet_code_quality.api_surface = all
 
@@ -45,10 +46,10 @@ dotnet_analyzer_diagnostic.severity = warning
 
 # IDE0003: Remove this or Me qualification
 # IDE0009: Add this or Me qualification
-dotnet_style_qualification_for_field = false:warning
-dotnet_style_qualification_for_property = false:warning
-dotnet_style_qualification_for_method = false:warning
-dotnet_style_qualification_for_event = false:warning
+dotnet_style_qualification_for_field = false:error
+dotnet_style_qualification_for_property = false:error
+dotnet_style_qualification_for_method = false:error
+dotnet_style_qualification_for_event = false:error
 
 # IDE0004: Remove Unnecessary Cast
 
@@ -56,114 +57,114 @@ dotnet_style_qualification_for_event = false:warning
 
 # IDE0007: Use implicit type
 # IDE0008: Use explicit type
-csharp_style_var_for_built_in_types = false:warning
-csharp_style_var_when_type_is_apparent = false:warning
-csharp_style_var_elsewhere = false:warning
+csharp_style_var_for_built_in_types = false:error
+csharp_style_var_when_type_is_apparent = false:error
+csharp_style_var_elsewhere = false:error
 
 # IDE0010: Add missing cases
 
 # IDE0011: Add braces
-csharp_prefer_braces = true:warning
+csharp_prefer_braces = true:error
 
 # IDE0016: Use 'throw' expression
-csharp_style_throw_expression = true:warning
+csharp_style_throw_expression = true:error
 
 # IDE0017: Simplify object initialization
-dotnet_style_object_initializer = true:warning
+dotnet_style_object_initializer = true:error
 
 # IDE0018: Inline variable declaration
-csharp_style_inlined_variable_declaration = true:warning
+csharp_style_inlined_variable_declaration = true:error
 
 # IDE0019: Use pattern matching to avoid as followed by a null check
 # IDE0260	Use pattern matching
-csharp_style_pattern_matching_over_as_with_null_check = true:warning
+csharp_style_pattern_matching_over_as_with_null_check = true:error
 
 # IDE0020: Use pattern matching to avoid is check followed by a cast (with variable)
 # IDE0038	Use pattern matching to avoid is check followed by a cast (without variable)
-csharp_style_pattern_matching_over_is_with_cast_check = true:warning
+csharp_style_pattern_matching_over_is_with_cast_check = true:error
 
 # IDE0021: Use expression body for constructors
-csharp_style_expression_bodied_constructors = true:warning
+csharp_style_expression_bodied_constructors = true:error
 
 # IDE0022: Use expression body for methods
-csharp_style_expression_bodied_methods = true:warning
+csharp_style_expression_bodied_methods = true:error
 
 # IDE0023: Use expression body for operators
 # IDE0024: Use expression body for operators
-csharp_style_expression_bodied_operators = true:warning
+csharp_style_expression_bodied_operators = true:error
 
 # IDE0025: Use expression body for properties
-csharp_style_expression_bodied_properties = true:warning
+csharp_style_expression_bodied_properties = true:error
 
 # IDE0026: Use expression body for indexers
-csharp_style_expression_bodied_indexers = true:warning
+csharp_style_expression_bodied_indexers = true:error
 
 # IDE0027: Use expression body for accessors
-csharp_style_expression_bodied_accessors = true:warning
+csharp_style_expression_bodied_accessors = true:error
 
 # IDE0028: Simplify collection initialization
-dotnet_style_collection_initializer = true:warning
+dotnet_style_collection_initializer = true:error
 
 # IDE0029: Use coalesce expression
 # IDE0030: Use coalesce expression
 # IDE0270	Null check can be simplified
-dotnet_style_coalesce_expression = true:warning
+dotnet_style_coalesce_expression = true:error
 
 # IDE0031: Use null propagation
-dotnet_style_null_propagation = true:warning
+dotnet_style_null_propagation = true:error
 
 # IDE0032: Use auto property
-dotnet_style_prefer_auto_properties = true:warning
+dotnet_style_prefer_auto_properties = true:error
 
 # IDE0033: Use explicitly provided tuple name
-dotnet_style_explicit_tuple_names = true:warning
+dotnet_style_explicit_tuple_names = true:error
 
 # IDE0034: Simplify 'default' expression
-csharp_prefer_simple_default_expression = true:warning
+csharp_prefer_simple_default_expression = true:error
 
 # IDE0035: Remove unreachable code
 
 # IDE0036: Order modifiers
-csharp_preferred_modifier_order = public,private,protected,internal,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,volatile,async:warning
+csharp_preferred_modifier_order = public,private,protected,internal,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,volatile,async:error
 # visual_basic_preferred_modifier_order
 
 # IDE0037: Use inferred member name
-dotnet_style_prefer_inferred_tuple_names = true:warning
-dotnet_style_prefer_inferred_anonymous_type_member_names = true:warning
+dotnet_style_prefer_inferred_tuple_names = true:error
+dotnet_style_prefer_inferred_anonymous_type_member_names = true:error
 
 # IDE0038: => IDE0020
 
 # IDE0039: Use local function
-csharp_style_prefer_local_over_anonymous_function = true:warning
+csharp_style_prefer_local_over_anonymous_function = true:error
 
 # IDE0040: Add accessibility modifiers
-dotnet_style_require_accessibility_modifiers = always:warning
+dotnet_style_require_accessibility_modifiers = always:error
 
 # IDE0041: Use 'is null' check
-dotnet_style_prefer_is_null_check_over_reference_equality_method = true:warning
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:error
 
 # IDE0042: Deconstruct variable declaration
-csharp_style_deconstructed_variable_declaration = true:warning
+csharp_style_deconstructed_variable_declaration = true:error
 
 # IDE0044: Add readonly modifier
-dotnet_style_readonly_field = true:warning
+dotnet_style_readonly_field = true:error
 
 # IDE0045: Use conditional expression for assignment
-dotnet_style_prefer_conditional_expression_over_assignment = true:warning
+dotnet_style_prefer_conditional_expression_over_assignment = true:error
 
 # IDE0046: Use conditional expression for return
-dotnet_style_prefer_conditional_expression_over_return = true:warning
+dotnet_style_prefer_conditional_expression_over_return = true:error
 
 # IDE0047: Remove unnecessary parentheses
 # IDE0048: Add parentheses for clarity
-dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:warning
-dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity:warning
-dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:warning
-dotnet_style_parentheses_in_other_operators = always_for_clarity:warning
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:error
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity:error
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:error
+dotnet_style_parentheses_in_other_operators = always_for_clarity:error
 
 # IDE0049: Use language keywords instead of framework type names for type references
-dotnet_style_predefined_type_for_locals_parameters_members = true:warning
-dotnet_style_predefined_type_for_member_access = true:warning
+dotnet_style_predefined_type_for_locals_parameters_members = true:error
+dotnet_style_predefined_type_for_member_access = true:error
 
 # IDE0050: Convert anonymous type to tuple
 
@@ -172,70 +173,70 @@ dotnet_style_predefined_type_for_member_access = true:warning
 # IDE0052: Remove unread private members
 
 # IDE0053: Use expression body for lambdas
-csharp_style_expression_bodied_lambdas = true:warning
+csharp_style_expression_bodied_lambdas = true:error
 
 # IDE0054: Use compound assignment
 # IDE0074: Use compound assignment
-dotnet_style_prefer_compound_assignment = true:warning
+dotnet_style_prefer_compound_assignment = true:error
 
 # IDE0055: Fix formatting
 # (Too many to list here. See .NET formatting options and C# formatting options.)
 
 # IDE0056: Use index operator
-csharp_style_prefer_index_operator = true:warning
+csharp_style_prefer_index_operator = true:error
 
 # IDE0057: Use range operator
-csharp_style_prefer_range_operator = true:warning
+csharp_style_prefer_range_operator = true:error
 
 # IDE0058: Expression value is never used
-csharp_style_unused_value_expression_statement_preference = unused_local_variable:none
+csharp_style_unused_value_expression_statement_preference = discard_variable:error
 # visual_basic_style_unused_value_expression_statement_preference
 
 # IDE0059: Unnecessary assignment of a value
-csharp_style_unused_value_assignment_preference = unused_local_variable:warning
+csharp_style_unused_value_assignment_preference = unused_local_variable:error
 # visual_basic_style_unused_value_assignment_preference
 
 # IDE0060: Remove unused parameter
-dotnet_code_quality_unused_parameters = all:warning
+dotnet_code_quality_unused_parameters = all:error
 
 # IDE0061: Use expression body for local functions
-csharp_style_expression_bodied_local_functions = true:warning
+csharp_style_expression_bodied_local_functions = true:error
 
 # IDE0062: Make local function 'static'
-csharp_prefer_static_local_function = true:warning
+csharp_prefer_static_local_function = true:error
 
 # IDE0063: Use simple 'using' statement
-csharp_prefer_simple_using_statement = true:warning
+csharp_prefer_simple_using_statement = true:error
 
 # IDE0064: Make readonly fields writable
 
 # IDE0065: Misplaced using directive
-csharp_using_directive_placement = outside_namespace:warning
+csharp_using_directive_placement = outside_namespace:error
 
 # IDE0066: Convert switch statement to expression
-csharp_style_prefer_switch_expression = true:warning
+csharp_style_prefer_switch_expression = true:error
 
 # IDE0070: Use 'System.HashCode'
 
 # IDE0071: Simplify interpolation
-dotnet_style_prefer_simplified_interpolation = true:warning
+dotnet_style_prefer_simplified_interpolation = true:error
 
 # IDE0072: Add missing cases
 
 # IDE0073: => IDE0054
 
 # IDE0075: Simplify conditional expression
-dotnet_style_prefer_simplified_boolean_expressions = true:warning
+dotnet_style_prefer_simplified_boolean_expressions = true:error
 
 # IDE0076: Invalid global 'SuppressMessageAttribute'
 
 # IDE0077: Avoid legacy format target in 'SuppressMessageAttribute'
 
 # IDE0078: Use pattern matching
-csharp_style_prefer_pattern_matching = true:warning
+csharp_style_prefer_pattern_matching = true:error
 
 # IDE0079: Remove unnecessary suppression
-dotnet_remove_unnecessary_suppression_exclusions = none:warning
+dotnet_remove_unnecessary_suppression_exclusions = none:error
 
 # IDE0080: Remove unnecessary suppression operator
 
@@ -244,13 +245,13 @@ dotnet_remove_unnecessary_suppression_exclusions = none:warning
 # IDE0082: 'typeof' can be converted  to 'nameof'
 
 # IDE0083: Use pattern matching
-csharp_style_prefer_not_pattern = true:warning
+csharp_style_prefer_not_pattern = true:error
 
 # IDE0084: Use pattern matching (IsNot operator)
 # visual_basic_style_prefer_isnot_expression
 
 # IDE0090: Use 'new(...)'
-csharp_style_implicit_object_creation_when_type_is_apparent = true:warning
+csharp_style_implicit_object_creation_when_type_is_apparent = true:error
 
 # IDE0100: Remove redundant equality
 
@@ -259,46 +260,46 @@ csharp_style_implicit_object_creation_when_type_is_apparent = true:warning
 # IDE0120: Simplify LINQ expression
 
 # IDE0130: Namespace does not match folder structure
-dotnet_style_namespace_match_folder = true:warning
+dotnet_style_namespace_match_folder = true:error
 
 # IDE0140: Simplify object creation
 # visual_basic_style_prefer_simplified_object_creation
 
 # IDE0150: Prefer 'null' check over type check
-csharp_style_prefer_null_check_over_type_check = true:warning
+csharp_style_prefer_null_check_over_type_check = true:error
 
 # IDE0160: Convert to block scoped namespace
 # IDE0161: Convert to file-scoped namespace
-csharp_style_namespace_declarations = block_scoped:none
+csharp_style_namespace_declarations = file_scoped:error
 
 # IDE0170: Simplify property pattern
-csharp_style_prefer_extended_property_pattern = true:warning
+csharp_style_prefer_extended_property_pattern = true:error
 
 # IDE0180: Use tuple swap
-csharp_style_prefer_tuple_swap = true:warning
+csharp_style_prefer_tuple_swap = true:error
 
 # IDE0200: Remove unnecessary lambda expression
-csharp_style_prefer_method_group_conversion = true:warning
+csharp_style_prefer_method_group_conversion = true:error
 
 # IDE0210: Use top-level statements
 # IDE0211: Use program main
-csharp_style_prefer_top_level_statements = true:warning
+csharp_style_prefer_top_level_statements = true:error
 
 # IDE0220: foreach cast
 dotnet_style_prefer_foreach_explicit_cast_in_source = always:warrning
 
 # IDE0230: Use UTF8 string literal
-csharp_style_prefer_utf8_string_literals = true:warning
+csharp_style_prefer_utf8_string_literals = true:error
 
 # IDE0240: Remove redundant nullable directive
 
 # IDE0241: Remove unnecessary nullable directive
 
 # IDE0250: Make struct readonly
-csharp_style_prefer_readonly_struct = true:warning
+csharp_style_prefer_readonly_struct = true:error
 
 # IDE0251: Member can be made 'readonly'
-csharp_style_prefer_readonly_struct_member = true:warning
+csharp_style_prefer_readonly_struct_member = true:error
 
 # IDE0260: Use pattern matching
 
@@ -307,26 +308,26 @@ csharp_style_prefer_readonly_struct_member = true:warning
 # IDE0280: Use 'nameof'
 
 # IDE1005: Delegate invocation can be simplified.
-csharp_style_conditional_delegate_call = true:warning
+csharp_style_conditional_delegate_call = true:error
 
 # IDE1006: Naming styles
 
 # IDE2000: Allow multiple blank lines
-dotnet_style_allow_multiple_blank_lines_experimental = false:warning
+dotnet_style_allow_multiple_blank_lines_experimental = false:error
 
 # IDE2001: Embedded statements must be on their own line
-csharp_style_allow_embedded_statements_on_same_line_experimental = false:warning
+csharp_style_allow_embedded_statements_on_same_line_experimental = false:error
 
 # IDE2002: Consecutive braces must not have blank line between them
-csharp_style_allow_blank_lines_between_consecutive_braces_experimental = false:warning
+csharp_style_allow_blank_lines_between_consecutive_braces_experimental = false:error
 
 # IDE2003: Allow statement immediately after block
-dotnet_style_allow_statement_immediately_after_block_experimental = false:warning
+dotnet_style_allow_statement_immediately_after_block_experimental = false:error
 
 # IDE2004: Blank line not allowed after constructor initializer colon
-csharp_style_allow_blank_line_after_colon_in_constructor_initializer_experimental = false:warning
-csharp_style_allow_blank_line_after_token_in_conditional_expression_experimental = false:warning
-csharp_style_allow_blank_line_after_token_in_arrow_expression_clause_experimental = false:warning
+csharp_style_allow_blank_line_after_colon_in_constructor_initializer_experimental = false:error
+csharp_style_allow_blank_line_after_token_in_conditional_expression_experimental = false:error
+csharp_style_allow_blank_line_after_token_in_arrow_expression_clause_experimental = false:error
 
 # New line preferences
 csharp_new_line_before_open_brace = all
@@ -346,15 +347,24 @@ csharp_indent_switch_labels = true
 csharp_indent_labels = one_less_than_current
 
 # name all constant fields using PascalCase
-dotnet_naming_rule.constant_fields_should_be_pascal_case.severity = warning
+dotnet_naming_rule.constant_fields_should_be_pascal_case.severity = error
 dotnet_naming_rule.constant_fields_should_be_pascal_case.symbols  = constant_fields
 dotnet_naming_rule.constant_fields_should_be_pascal_case.style = pascal_case_style
 dotnet_naming_symbols.constant_fields.applicable_kinds   = field
 dotnet_naming_symbols.constant_fields.required_modifiers = const
 dotnet_naming_style.pascal_case_style.capitalization = pascal_case
 
+# static readonly fields are PascalCase. The accessibilities and two modifiers make this rule
+# more specific than the s_ prefix rule, so it wins for static readonly fields.
+dotnet_naming_rule.static_readonly_fields_should_be_pascal_case.severity = error
+dotnet_naming_rule.static_readonly_fields_should_be_pascal_case.symbols = static_readonly_fields
+dotnet_naming_rule.static_readonly_fields_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_symbols.static_readonly_fields.applicable_kinds = field
+dotnet_naming_symbols.static_readonly_fields.required_modifiers = static, readonly
+dotnet_naming_symbols.static_readonly_fields.applicable_accessibilities = private, internal, private_protected
+
 # static fields should have s_ prefix
-dotnet_naming_rule.static_fields_should_have_prefix.severity = warning
+dotnet_naming_rule.static_fields_should_have_prefix.severity = error
 dotnet_naming_rule.static_fields_should_have_prefix.symbols  = static_fields
 dotnet_naming_rule.static_fields_should_have_prefix.style = static_prefix_style
 dotnet_naming_symbols.static_fields.applicable_kinds   = field
@@ -364,7 +374,7 @@ dotnet_naming_style.static_prefix_style.required_prefix = s_
 dotnet_naming_style.static_prefix_style.capitalization = camel_case
 
 # internal and private fields should be _camelCase
-dotnet_naming_rule.camel_case_for_private_internal_fields.severity = warning
+dotnet_naming_rule.camel_case_for_private_internal_fields.severity = error
 dotnet_naming_rule.camel_case_for_private_internal_fields.symbols  = private_internal_fields
 dotnet_naming_rule.camel_case_for_private_internal_fields.style = camel_case_underscore_style
 dotnet_naming_symbols.private_internal_fields.applicable_kinds = field
@@ -374,12 +384,12 @@ dotnet_naming_style.camel_case_underscore_style.capitalization = camel_case
 
 # Code style defaults
 dotnet_sort_system_directives_first = true
-csharp_preserve_single_line_blocks = true:warning
-csharp_preserve_single_line_statements = false:warning
+csharp_preserve_single_line_blocks = true:error
+csharp_preserve_single_line_statements = false:error
 
 # Other features
-csharp_style_pattern_local_over_anonymous_function = false:warning
-csharp_style_prefer_primary_constructors = true:warning
+csharp_style_pattern_local_over_anonymous_function = false:error
+csharp_style_prefer_primary_constructors = true:error
 
 # Space preferences
 csharp_space_after_cast = false
@@ -410,31 +420,31 @@ csharp_space_between_square_brackets = false
 ######################
 
 # AD0001: Analyzer threw an exception
-dotnet_diagnostic.AD0001.severity = warning
+dotnet_diagnostic.AD0001.severity = error
 
 # BCL0001: Ensure minimum API surface is respected
-dotnet_diagnostic.BCL0001.severity = warning
+dotnet_diagnostic.BCL0001.severity = error
 
 # BCL0010: AppContext default value expected to be true
-dotnet_diagnostic.BCL0010.severity = warning
+dotnet_diagnostic.BCL0010.severity = error
 
 # BCL0011: AppContext default value defined in if statement with incorrect pattern
-dotnet_diagnostic.BCL0011.severity = warning
+dotnet_diagnostic.BCL0011.severity = error
 
 # BCL0012: AppContext default value defined in if statement at root of switch case
-dotnet_diagnostic.BCL0012.severity = warning
+dotnet_diagnostic.BCL0012.severity = error
 
 # BCL0015: Invalid P/Invoke call
-dotnet_diagnostic.BCL0015.severity = warning
+dotnet_diagnostic.BCL0015.severity = error
 
 # BCL0020: Invalid SR.Format call
-dotnet_diagnostic.BCL0020.severity = warning
+dotnet_diagnostic.BCL0020.severity = error
 
 # SYSLIB1045: Convert to 'GeneratedRegexAttribute'.
-dotnet_diagnostic.SYSLIB1045.severity = warning
+dotnet_diagnostic.SYSLIB1045.severity = error
 
 # SYSLIB1054: Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
-dotnet_diagnostic.SYSLIB1054.severity = warning
+dotnet_diagnostic.SYSLIB1054.severity = error
 
 # SYSLIB1055: Invalid 'CustomMarshallerAttribute' usage
 dotnet_diagnostic.SYSLIB1055.severity = error
@@ -455,1382 +465,1381 @@ dotnet_diagnostic.SYSLIB1060.severity = error
 dotnet_diagnostic.SYSLIB1061.severity = error
 
 # CA1000: Do not declare static members on generic types
-dotnet_diagnostic.CA1000.severity = warning
+dotnet_diagnostic.CA1000.severity = error
 
 # CA1001: Types that own disposable fields should be disposable
-dotnet_diagnostic.CA1001.severity = warning
+dotnet_diagnostic.CA1001.severity = error
 
 # CA1002: Do not expose generic lists
-dotnet_diagnostic.CA1002.severity = warning
+dotnet_diagnostic.CA1002.severity = error
 
 # CA1003: Use generic event handler instances
-dotnet_diagnostic.CA1003.severity = warning
+dotnet_diagnostic.CA1003.severity = error
 
 # CA1005: Avoid excessive parameters on generic types
-dotnet_diagnostic.CA1005.severity = warning
+dotnet_diagnostic.CA1005.severity = error
 
 # CA1008: Enums should have zero value
-dotnet_diagnostic.CA1008.severity = warning
+dotnet_diagnostic.CA1008.severity = error
 
 # CA1010: Generic interface should also be implemented
-dotnet_diagnostic.CA1010.severity = warning
+dotnet_diagnostic.CA1010.severity = error
 
 # CA1012: Abstract types should not have public constructors
-dotnet_diagnostic.CA1012.severity = warning
+dotnet_diagnostic.CA1012.severity = error
 
 # CA1014: Mark assemblies with CLSCompliant
-dotnet_diagnostic.CA1014.severity = warning
+dotnet_diagnostic.CA1014.severity = error
 
 # CA1016: Mark assemblies with assembly version
-dotnet_diagnostic.CA1016.severity = warning
+dotnet_diagnostic.CA1016.severity = error
 
 # CA1017: Mark assemblies with ComVisible
-dotnet_diagnostic.CA1017.severity = warning
+dotnet_diagnostic.CA1017.severity = error
 
 # CA1018: Mark attributes with AttributeUsageAttribute
-dotnet_diagnostic.CA1018.severity = warning
+dotnet_diagnostic.CA1018.severity = error
 
 # CA1019: Define accessors for attribute arguments
-dotnet_diagnostic.CA1019.severity = warning
+dotnet_diagnostic.CA1019.severity = error
 
 # CA1021: Avoid out parameters
-dotnet_diagnostic.CA1021.severity = warning
+dotnet_diagnostic.CA1021.severity = error
 
 # CA1024: Use properties where appropriate
-dotnet_diagnostic.CA1024.severity = warning
+dotnet_diagnostic.CA1024.severity = error
 
 # CA1027: Mark enums with FlagsAttribute
-dotnet_diagnostic.CA1027.severity = warning
+dotnet_diagnostic.CA1027.severity = error
 
 # CA1028: Enum Storage should be Int32
-dotnet_diagnostic.CA1028.severity = warning
+dotnet_diagnostic.CA1028.severity = error
 
 # CA1030: Use events where appropriate
-dotnet_diagnostic.CA1030.severity = warning
+dotnet_diagnostic.CA1030.severity = error
 
 # CA1031: Do not catch general exception types
-dotnet_diagnostic.CA1031.severity = warning
+dotnet_diagnostic.CA1031.severity = error
 
 # CA1032: Implement standard exception constructors
-dotnet_diagnostic.CA1032.severity = warning
+dotnet_diagnostic.CA1032.severity = error
 
 # CA1033: Interface methods should be callable by child types
-dotnet_diagnostic.CA1033.severity = warning
+dotnet_diagnostic.CA1033.severity = error
 
 # CA1034: Nested types should not be visible
-dotnet_diagnostic.CA1034.severity = warning
+dotnet_diagnostic.CA1034.severity = error
 
 # CA1036: Override methods on comparable types
-dotnet_diagnostic.CA1036.severity = warning
+dotnet_diagnostic.CA1036.severity = error
 
 # CA1040: Avoid empty interfaces
-dotnet_diagnostic.CA1040.severity = warning
+dotnet_diagnostic.CA1040.severity = error
 
 # CA1041: Provide ObsoleteAttribute message
-dotnet_diagnostic.CA1041.severity = warning
+dotnet_diagnostic.CA1041.severity = error
 
 # CA1043: Use Integral Or String Argument For Indexers
-dotnet_diagnostic.CA1043.severity = warning
+dotnet_diagnostic.CA1043.severity = error
 
 # CA1044: Properties should not be write only
-dotnet_diagnostic.CA1044.severity = warning
+dotnet_diagnostic.CA1044.severity = error
 
 # CA1045: Do not pass types by reference
-dotnet_diagnostic.CA1045.severity = warning
+dotnet_diagnostic.CA1045.severity = error
 
 # CA1046: Do not overload equality operator on reference types
-dotnet_diagnostic.CA1046.severity = warning
+dotnet_diagnostic.CA1046.severity = error
 
 # CA1047: Do not declare protected member in sealed type
-dotnet_diagnostic.CA1047.severity = warning
+dotnet_diagnostic.CA1047.severity = error
 
 # CA1050: Declare types in namespaces
-dotnet_diagnostic.CA1050.severity = warning
+dotnet_diagnostic.CA1050.severity = error
 
 # CA1051: Do not declare visible instance fields
-dotnet_diagnostic.CA1051.severity = warning
+dotnet_diagnostic.CA1051.severity = error
 
 # CA1052: Static holder types should be Static or NotInheritable
-dotnet_diagnostic.CA1052.severity = warning
+dotnet_diagnostic.CA1052.severity = error
 dotnet_code_quality.CA1052.api_surface = private, internal
 
 # CA1054: URI-like parameters should not be strings
-dotnet_diagnostic.CA1054.severity = warning
+dotnet_diagnostic.CA1054.severity = error
 
 # CA1055: URI-like return values should not be strings
-dotnet_diagnostic.CA1055.severity = warning
+dotnet_diagnostic.CA1055.severity = error
 
 # CA1056: URI-like properties should not be strings
-dotnet_diagnostic.CA1056.severity = warning
+dotnet_diagnostic.CA1056.severity = error
 
 # CA1058: Types should not extend certain base types
-dotnet_diagnostic.CA1058.severity = warning
+dotnet_diagnostic.CA1058.severity = error
 
 # CA1060: Move pinvokes to native methods class
-dotnet_diagnostic.CA1060.severity = warning
+dotnet_diagnostic.CA1060.severity = error
 
 # CA1061: Do not hide base class methods
-dotnet_diagnostic.CA1061.severity = warning
+dotnet_diagnostic.CA1061.severity = error
 
 # CA1062: Validate arguments of public methods
-dotnet_diagnostic.CA1062.severity = warning
+dotnet_diagnostic.CA1062.severity = error
 
 # CA1063: Implement IDisposable Correctly
-dotnet_diagnostic.CA1063.severity = warning
+dotnet_diagnostic.CA1063.severity = error
 
 # CA1064: Exceptions should be public
-dotnet_diagnostic.CA1064.severity = warning
+dotnet_diagnostic.CA1064.severity = error
 
 # CA1065: Do not raise exceptions in unexpected locations
-dotnet_diagnostic.CA1065.severity = warning
+dotnet_diagnostic.CA1065.severity = error
 
 # CA1066: Implement IEquatable when overriding Object.Equals
-dotnet_diagnostic.CA1066.severity = warning
+dotnet_diagnostic.CA1066.severity = error
 
 # CA1067: Override Object.Equals(object) when implementing IEquatable<T>
-dotnet_diagnostic.CA1067.severity = warning
+dotnet_diagnostic.CA1067.severity = error
 
 # CA1068: CancellationToken parameters must come last
-dotnet_diagnostic.CA1068.severity = warning
+dotnet_diagnostic.CA1068.severity = error
 
 # CA1069: Enums values should not be duplicated
-dotnet_diagnostic.CA1069.severity = warning
+dotnet_diagnostic.CA1069.severity = error
 
 # CA1070: Do not declare event fields as virtual
-dotnet_diagnostic.CA1070.severity = warning
+dotnet_diagnostic.CA1070.severity = error
 
 # CA1200: Avoid using cref tags with a prefix
-dotnet_diagnostic.CA1200.severity = warning
+dotnet_diagnostic.CA1200.severity = error
 
 # CA1303: Do not pass literals as localized parameters
-dotnet_diagnostic.CA1303.severity = warning
+dotnet_diagnostic.CA1303.severity = error
 
 # CA1304: Specify CultureInfo
-dotnet_diagnostic.CA1304.severity = warning
+dotnet_diagnostic.CA1304.severity = error
 
 # CA1305: Specify IFormatProvider
-dotnet_diagnostic.CA1305.severity = warning
+dotnet_diagnostic.CA1305.severity = error
 
 # CA1307: Specify StringComparison for clarity
-dotnet_diagnostic.CA1307.severity = warning
+dotnet_diagnostic.CA1307.severity = error
 
 # CA1308: Normalize strings to uppercase
-dotnet_diagnostic.CA1308.severity = warning
+dotnet_diagnostic.CA1308.severity = error
 
 # CA1309: Use ordinal string comparison
-dotnet_diagnostic.CA1309.severity = warning
+dotnet_diagnostic.CA1309.severity = error
 
 # CA1310: Specify StringComparison for correctness
-dotnet_diagnostic.CA1310.severity = warning
+dotnet_diagnostic.CA1310.severity = error
 
 # CA1311: Specify a culture or use an invariant version
-dotnet_diagnostic.CA1311.severity = warning
+dotnet_diagnostic.CA1311.severity = error
 
 # CA1401: P/Invokes should not be visible
-dotnet_diagnostic.CA1401.severity = warning
+dotnet_diagnostic.CA1401.severity = error
 
 # CA1416: Validate platform compatibility
-dotnet_diagnostic.CA1416.severity = warning
+dotnet_diagnostic.CA1416.severity = error
 
 # CA1417: Do not use 'OutAttribute' on string parameters for P/Invokes
-dotnet_diagnostic.CA1417.severity = warning
+dotnet_diagnostic.CA1417.severity = error
 
 # CA1418: Use valid platform string
-dotnet_diagnostic.CA1418.severity = warning
+dotnet_diagnostic.CA1418.severity = error
 
 # CA1419: Provide a parameterless constructor that is as visible as the containing type for concrete types derived from 'System.Runtime.InteropServices.SafeHandle'
-dotnet_diagnostic.CA1419.severity = warning
+dotnet_diagnostic.CA1419.severity = error
 
 # CA1420: Property, type, or attribute requires runtime marshalling
-dotnet_diagnostic.CA1420.severity = warning
+dotnet_diagnostic.CA1420.severity = error
 
 # CA1421: This method uses runtime marshalling even when the 'DisableRuntimeMarshallingAttribute' is applied
-dotnet_diagnostic.CA1421.severity = warning
+dotnet_diagnostic.CA1421.severity = error
 
 # CA1422: Validate platform compatibility
-dotnet_diagnostic.CA1422.severity = warning
+dotnet_diagnostic.CA1422.severity = error
 
 # CA1501: Avoid excessive inheritance
-dotnet_diagnostic.CA1501.severity = warning
+dotnet_diagnostic.CA1501.severity = error
 
 # CA1502: Avoid excessive complexity
-dotnet_diagnostic.CA1502.severity = warning
+dotnet_diagnostic.CA1502.severity = error
 
 # CA1505: Avoid unmaintainable code
-dotnet_diagnostic.CA1505.severity = warning
+dotnet_diagnostic.CA1505.severity = error
 
 # CA1506: Avoid excessive class coupling
-dotnet_diagnostic.CA1506.severity = warning
+dotnet_diagnostic.CA1506.severity = error
 
 # CA1507: Use nameof to express symbol names
-dotnet_diagnostic.CA1507.severity = warning
+dotnet_diagnostic.CA1507.severity = error
 
 # CA1508: Avoid dead conditional code
-dotnet_diagnostic.CA1508.severity = warning
+dotnet_diagnostic.CA1508.severity = error
 
 # CA1509: Invalid entry in code metrics rule specification file
-dotnet_diagnostic.CA1509.severity = warning
+dotnet_diagnostic.CA1509.severity = error
 
 # CA1510: Use ArgumentNullException throw helper
-dotnet_diagnostic.CA1510.severity = warning
+dotnet_diagnostic.CA1510.severity = error
 
 # CA1511: Use ArgumentException throw helper
-dotnet_diagnostic.CA1511.severity = warning
+dotnet_diagnostic.CA1511.severity = error
 
 # CA1512: Use ArgumentOutOfRangeException throw helper
-dotnet_diagnostic.CA1512.severity = warning
+dotnet_diagnostic.CA1512.severity = error
 
 # CA1513: Use ObjectDisposedException throw helper
-dotnet_diagnostic.CA1513.severity = warning
+dotnet_diagnostic.CA1513.severity = error
 
 # CA1515: Consider making public types internal
-dotnet_diagnostic.CA1515.severity = warning
+dotnet_diagnostic.CA1515.severity = error
 
 # CA1700: Do not name enum values 'Reserved'
-dotnet_diagnostic.CA1700.severity = warning
+dotnet_diagnostic.CA1700.severity = error
 
 # CA1707: Identifiers should not contain underscores
-dotnet_diagnostic.CA1707.severity = warning
+dotnet_diagnostic.CA1707.severity = error
 
 # CA1708: Identifiers should differ by more than case
-dotnet_diagnostic.CA1708.severity = warning
+dotnet_diagnostic.CA1708.severity = error
 
 # CA1710: Identifiers should have correct suffix
-dotnet_diagnostic.CA1710.severity = warning
+dotnet_diagnostic.CA1710.severity = error
 
 # CA1711: Identifiers should not have incorrect suffix
-dotnet_diagnostic.CA1711.severity = warning
+dotnet_diagnostic.CA1711.severity = error
 
 # CA1712: Do not prefix enum values with type name
-dotnet_diagnostic.CA1712.severity = warning
+dotnet_diagnostic.CA1712.severity = error
 
 # CA1713: Events should not have 'Before' or 'After' prefix
-dotnet_diagnostic.CA1713.severity = warning
+dotnet_diagnostic.CA1713.severity = error
 
 # CA1715: Identifiers should have correct prefix
-dotnet_diagnostic.CA1715.severity = warning
+dotnet_diagnostic.CA1715.severity = error
 
 # CA1716: Identifiers should not match keywords
-dotnet_diagnostic.CA1716.severity = warning
+dotnet_diagnostic.CA1716.severity = error
 
 # CA1720: Identifier contains type name
-dotnet_diagnostic.CA1720.severity = warning
+dotnet_diagnostic.CA1720.severity = error
 
 # CA1721: Property names should not match get methods
-dotnet_diagnostic.CA1721.severity = warning
+dotnet_diagnostic.CA1721.severity = error
 
 # CA1724: Type names should not match namespaces
-dotnet_diagnostic.CA1724.severity = warning
+dotnet_diagnostic.CA1724.severity = error
 
 # CA1725: Parameter names should match base declaration
-dotnet_diagnostic.CA1725.severity = warning
+dotnet_diagnostic.CA1725.severity = error
 
 # CA1727: Use PascalCase for named placeholders
-dotnet_diagnostic.CA1727.severity = warning
+dotnet_diagnostic.CA1727.severity = error
 
 # CA1802: Use literals where appropriate
-dotnet_diagnostic.CA1802.severity = warning
+dotnet_diagnostic.CA1802.severity = error
 dotnet_code_quality.CA1802.api_surface = private, internal
 
 # CA1805: Do not initialize unnecessarily
-dotnet_diagnostic.CA1805.severity = warning
+dotnet_diagnostic.CA1805.severity = error
 
 # CA1806: Do not ignore method results
-dotnet_diagnostic.CA1806.severity = warning
+dotnet_diagnostic.CA1806.severity = error
 
 # CA1810: Initialize reference type static fields inline
-dotnet_diagnostic.CA1810.severity = warning
+dotnet_diagnostic.CA1810.severity = error
 
 # CA1812: Avoid uninstantiated internal classes
-dotnet_diagnostic.CA1812.severity = warning
+dotnet_diagnostic.CA1812.severity = error
 
 # CA1813: Avoid unsealed attributes
-dotnet_diagnostic.CA1813.severity = warning
+dotnet_diagnostic.CA1813.severity = error
 
 # CA1814: Prefer jagged arrays over multidimensional
 dotnet_diagnostic.CA1814.severity = silent
 
 # CA1815: Override equals and operator equals on value types
-dotnet_diagnostic.CA1815.severity = warning
+dotnet_diagnostic.CA1815.severity = error
 
 # CA1816: Dispose methods should call SuppressFinalize
-dotnet_diagnostic.CA1816.severity = warning
+dotnet_diagnostic.CA1816.severity = error
 
 # CA1819: Properties should not return arrays
-dotnet_diagnostic.CA1819.severity = warning
+dotnet_diagnostic.CA1819.severity = error
 
 # CA1820: Test for empty strings using string length
-dotnet_diagnostic.CA1820.severity = warning
+dotnet_diagnostic.CA1820.severity = error
 
 # CA1821: Remove empty Finalizers
-dotnet_diagnostic.CA1821.severity = warning
+dotnet_diagnostic.CA1821.severity = error
 
 # CA1822: Mark members as static
-dotnet_diagnostic.CA1822.severity = warning
+dotnet_diagnostic.CA1822.severity = error
 dotnet_code_quality.CA1822.api_surface = private, internal
 
 # CA1823: Avoid unused private fields
-dotnet_diagnostic.CA1823.severity = warning
+dotnet_diagnostic.CA1823.severity = error
 
 # CA1824: Mark assemblies with NeutralResourcesLanguageAttribute
-dotnet_diagnostic.CA1824.severity = warning
+dotnet_diagnostic.CA1824.severity = error
 
 # CA1825: Avoid zero-length array allocations
-dotnet_diagnostic.CA1825.severity = warning
+dotnet_diagnostic.CA1825.severity = error
 
 # CA1826: Do not use Enumerable methods on indexable collections
-dotnet_diagnostic.CA1826.severity = warning
+dotnet_diagnostic.CA1826.severity = error
 
 # CA1827: Do not use Count() or LongCount() when Any() can be used
-dotnet_diagnostic.CA1827.severity = warning
+dotnet_diagnostic.CA1827.severity = error
 
 # CA1828: Do not use CountAsync() or LongCountAsync() when AnyAsync() can be used
-dotnet_diagnostic.CA1828.severity = warning
+dotnet_diagnostic.CA1828.severity = error
 
 # CA1829: Use Length/Count property instead of Count() when available
-dotnet_diagnostic.CA1829.severity = warning
+dotnet_diagnostic.CA1829.severity = error
 
 # CA1830: Prefer strongly-typed Append and Insert method overloads on StringBuilder
-dotnet_diagnostic.CA1830.severity = warning
+dotnet_diagnostic.CA1830.severity = error
 
 # CA1831: Use AsSpan or AsMemory instead of Range-based indexers when appropriate
-dotnet_diagnostic.CA1831.severity = warning
+dotnet_diagnostic.CA1831.severity = error
 
 # CA1832: Use AsSpan or AsMemory instead of Range-based indexers when appropriate
-dotnet_diagnostic.CA1832.severity = warning
+dotnet_diagnostic.CA1832.severity = error
 
 # CA1833: Use AsSpan or AsMemory instead of Range-based indexers when appropriate
-dotnet_diagnostic.CA1833.severity = warning
+dotnet_diagnostic.CA1833.severity = error
 
 # CA1834: Consider using 'StringBuilder.Append(char)' when applicable
-dotnet_diagnostic.CA1834.severity = warning
+dotnet_diagnostic.CA1834.severity = error
 
 # CA1835: Prefer the 'Memory'-based overloads for 'ReadAsync' and 'WriteAsync'
-dotnet_diagnostic.CA1835.severity = warning
+dotnet_diagnostic.CA1835.severity = error
 
 # CA1836: Prefer IsEmpty over Count
-dotnet_diagnostic.CA1836.severity = warning
+dotnet_diagnostic.CA1836.severity = error
 
 # CA1837: Use 'Environment.ProcessId'
-dotnet_diagnostic.CA1837.severity = warning
+dotnet_diagnostic.CA1837.severity = error
 
 # CA1838: Avoid 'StringBuilder' parameters for P/Invokes
-dotnet_diagnostic.CA1838.severity = warning
+dotnet_diagnostic.CA1838.severity = error
 
 # CA1839: Use 'Environment.ProcessPath'
-dotnet_diagnostic.CA1839.severity = warning
+dotnet_diagnostic.CA1839.severity = error
 
 # CA1840: Use 'Environment.CurrentManagedThreadId'
-dotnet_diagnostic.CA1840.severity = warning
+dotnet_diagnostic.CA1840.severity = error
 
 # CA1841: Prefer Dictionary.Contains methods
-dotnet_diagnostic.CA1841.severity = warning
+dotnet_diagnostic.CA1841.severity = error
 
 # CA1842: Do not use 'WhenAll' with a single task
-dotnet_diagnostic.CA1842.severity = warning
+dotnet_diagnostic.CA1842.severity = error
 
 # CA1843: Do not use 'WaitAll' with a single task
-dotnet_diagnostic.CA1843.severity = warning
+dotnet_diagnostic.CA1843.severity = error
 
 # CA1844: Provide memory-based overrides of async methods when subclassing 'Stream'
-dotnet_diagnostic.CA1844.severity = warning
+dotnet_diagnostic.CA1844.severity = error
 
 # CA1845: Use span-based 'string.Concat'
-dotnet_diagnostic.CA1845.severity = warning
+dotnet_diagnostic.CA1845.severity = error
 
 # CA1846: Prefer 'AsSpan' over 'Substring'
-dotnet_diagnostic.CA1846.severity = warning
+dotnet_diagnostic.CA1846.severity = error
 
 # CA1847: Use char literal for a single character lookup
-dotnet_diagnostic.CA1847.severity = warning
+dotnet_diagnostic.CA1847.severity = error
 
 # CA1848: Use the LoggerMessage delegates
-dotnet_diagnostic.CA1848.severity = warning
+dotnet_diagnostic.CA1848.severity = error
 
 # CA1849: Call async methods when in an async method
-dotnet_diagnostic.CA1849.severity = warning
+dotnet_diagnostic.CA1849.severity = error
 
 # CA1850: Prefer static 'HashData' method over 'ComputeHash'
-dotnet_diagnostic.CA1850.severity = warning
+dotnet_diagnostic.CA1850.severity = error
 
 # CA1851: Possible multiple enumerations of 'IEnumerable' collection
-dotnet_diagnostic.CA1851.severity = warning
+dotnet_diagnostic.CA1851.severity = error
 
 # CA1852: Seal internal types
-dotnet_diagnostic.CA1852.severity = warning
+dotnet_diagnostic.CA1852.severity = error
 
 # CA1853: Unnecessary call to 'Dictionary.ContainsKey(key)'
-dotnet_diagnostic.CA1853.severity = warning
+dotnet_diagnostic.CA1853.severity = error
 
 # CA1854: Prefer the 'IDictionary.TryGetValue(TKey, out TValue)' method
-dotnet_diagnostic.CA1854.severity = warning
+dotnet_diagnostic.CA1854.severity = error
 
 # CA1855: Prefer 'Clear' over 'Fill'
-dotnet_diagnostic.CA1855.severity = warning
+dotnet_diagnostic.CA1855.severity = error
 
 # CA1856: Incorrect usage of ConstantExpected attribute
 dotnet_diagnostic.CA1856.severity = error
 
 # CA1857: A constant is expected for the parameter
-dotnet_diagnostic.CA1857.severity = warning
+dotnet_diagnostic.CA1857.severity = error
 
 # CA1858: Use 'StartsWith' instead of 'IndexOf'
-dotnet_diagnostic.CA1858.severity = warning
+dotnet_diagnostic.CA1858.severity = error
 
 # CA1859: Use concrete types when possible for improved performance
-dotnet_diagnostic.CA1859.severity = warning
+dotnet_diagnostic.CA1859.severity = error
 
 # CA1860: Avoid using 'Enumerable.Any()' extension method
-dotnet_diagnostic.CA1860.severity = warning
+dotnet_diagnostic.CA1860.severity = error
 
 # CA1861: Avoid constant arrays as arguments
-dotnet_diagnostic.CA1861.severity = warning
+dotnet_diagnostic.CA1861.severity = error
 
 # CA1862: Prefer using 'StringComparer'/'StringComparison' to perform case-insensitive string comparisons
-dotnet_diagnostic.CA1862.severity = warning
+dotnet_diagnostic.CA1862.severity = error
 
 # CA1863: Use 'CompositeFormat'
-dotnet_diagnostic.CA1863.severity = warning
+dotnet_diagnostic.CA1863.severity = error
 
 # CA1864: Prefer the 'IDictionary.TryAdd(TKey, TValue)' method
-dotnet_diagnostic.CA1864.severity = warning
+dotnet_diagnostic.CA1864.severity = error
 
 # CA1865: Use 'string.Method(char)' instead of 'string.Method(string)' for string with single char
-dotnet_diagnostic.CA1865.severity = warning
+dotnet_diagnostic.CA1865.severity = error
 
 # CA1866: Use 'string.Method(char)' instead of 'string.Method(string)' for string with single char
-dotnet_diagnostic.CA1866.severity = warning
+dotnet_diagnostic.CA1866.severity = error
 
 # CA1867: Use 'string.Method(char)' instead of 'string.Method(string)' for string with single char
-dotnet_diagnostic.CA1867.severity = warning
+dotnet_diagnostic.CA1867.severity = error
 
 # CA1868: Unnecessary call to 'Contains' for sets
-dotnet_diagnostic.CA1868.severity = warning
+dotnet_diagnostic.CA1868.severity = error
 
 # CA1869: Cache and reuse 'JsonSerializerOptions' instances
-dotnet_diagnostic.CA1869.severity = warning
+dotnet_diagnostic.CA1869.severity = error
 
 # CA1870: Use a cached 'SearchValues' instance
-dotnet_diagnostic.CA1870.severity = warning
+dotnet_diagnostic.CA1870.severity = error
 
 # CA2000: Dispose objects before losing scope
-dotnet_diagnostic.CA2000.severity = warning
+dotnet_diagnostic.CA2000.severity = error
 
 # CA2002: Do not lock on objects with weak identity
-dotnet_diagnostic.CA2002.severity = warning
+dotnet_diagnostic.CA2002.severity = error
 
 # CA2007: Consider calling ConfigureAwait on the awaited task
-dotnet_diagnostic.CA2007.severity = warning
+dotnet_diagnostic.CA2007.severity = error
 
 # CA2008: Do not create tasks without passing a TaskScheduler
-dotnet_diagnostic.CA2008.severity = warning
+dotnet_diagnostic.CA2008.severity = error
 
 # CA2009: Do not call ToImmutableCollection on an ImmutableCollection value
-dotnet_diagnostic.CA2009.severity = warning
+dotnet_diagnostic.CA2009.severity = error
 
 # CA2011: Avoid infinite recursion
-dotnet_diagnostic.CA2011.severity = warning
+dotnet_diagnostic.CA2011.severity = error
 
 # CA2012: Use ValueTasks correctly
-dotnet_diagnostic.CA2012.severity = warning
+dotnet_diagnostic.CA2012.severity = error
 
 # CA2013: Do not use ReferenceEquals with value types
-dotnet_diagnostic.CA2013.severity = warning
+dotnet_diagnostic.CA2013.severity = error
 
 # CA2014: Do not use stackalloc in loops
-dotnet_diagnostic.CA2014.severity = warning
+dotnet_diagnostic.CA2014.severity = error
 
 # CA2015: Do not define finalizers for types derived from MemoryManager<T>
-dotnet_diagnostic.CA2015.severity = warning
+dotnet_diagnostic.CA2015.severity = error
 
 # CA2016: Forward the 'CancellationToken' parameter to methods
-dotnet_diagnostic.CA2016.severity = warning
+dotnet_diagnostic.CA2016.severity = error
 
 # CA2017: Parameter count mismatch
-dotnet_diagnostic.CA2017.severity = warning
+dotnet_diagnostic.CA2017.severity = error
 
 # CA2018: 'Buffer.BlockCopy' expects the number of bytes to be copied for the 'count' argument
-dotnet_diagnostic.CA2018.severity = warning
+dotnet_diagnostic.CA2018.severity = error
 
 # CA2019: Improper 'ThreadStatic' field initialization
-dotnet_diagnostic.CA2019.severity = warning
+dotnet_diagnostic.CA2019.severity = error
 
 # CA2020: Prevent behavioral change
-dotnet_diagnostic.CA2020.severity = warning
+dotnet_diagnostic.CA2020.severity = error
 
 # CA2021: Do not call Enumerable.Cast<T> or Enumerable.OfType<T> with incompatible types
-dotnet_diagnostic.CA2021.severity = warning
+dotnet_diagnostic.CA2021.severity = error
 
 # CA2100: Review SQL queries for security vulnerabilities
-dotnet_diagnostic.CA2100.severity = warning
+dotnet_diagnostic.CA2100.severity = error
 
 # CA2101: Specify marshaling for P/Invoke string arguments
-dotnet_diagnostic.CA2101.severity = warning
+dotnet_diagnostic.CA2101.severity = error
 
 # CA2119: Seal methods that satisfy private interfaces
-dotnet_diagnostic.CA2119.severity = warning
+dotnet_diagnostic.CA2119.severity = error
 
 # CA2153: Do Not Catch Corrupted State Exceptions
-dotnet_diagnostic.CA2153.severity = warning
+dotnet_diagnostic.CA2153.severity = error
 
 # CA2200: Rethrow to preserve stack details
-dotnet_diagnostic.CA2200.severity = warning
+dotnet_diagnostic.CA2200.severity = error
 
 # CA2201: Do not raise reserved exception types
-dotnet_diagnostic.CA2201.severity = warning
+dotnet_diagnostic.CA2201.severity = error
 
 # CA2207: Initialize value type static fields inline
-dotnet_diagnostic.CA2207.severity = warning
+dotnet_diagnostic.CA2207.severity = error
 
 # CA2208: Instantiate argument exceptions correctly
-dotnet_diagnostic.CA2208.severity = warning
+dotnet_diagnostic.CA2208.severity = error
 dotnet_code_quality.CA2208.api_surface = public
 
 # CA2211: Non-constant fields should not be visible
-dotnet_diagnostic.CA2211.severity = warning
+dotnet_diagnostic.CA2211.severity = error
 
 # CA2213: Disposable fields should be disposed
-dotnet_diagnostic.CA2213.severity = warning
+dotnet_diagnostic.CA2213.severity = error
 
 # CA2214: Do not call overridable methods in constructors
-dotnet_diagnostic.CA2214.severity = warning
+dotnet_diagnostic.CA2214.severity = error
 
 # CA2215: Dispose methods should call base class dispose
-dotnet_diagnostic.CA2215.severity = warning
+dotnet_diagnostic.CA2215.severity = error
 
 # CA2216: Disposable types should declare finalizer
-dotnet_diagnostic.CA2216.severity = warning
+dotnet_diagnostic.CA2216.severity = error
 
 # CA2217: Do not mark enums with FlagsAttribute
-dotnet_diagnostic.CA2217.severity = warning
+dotnet_diagnostic.CA2217.severity = error
 
 # CA2218: Override GetHashCode on overriding Equals
-dotnet_diagnostic.CA2218.severity = warning
+dotnet_diagnostic.CA2218.severity = error
 
 # CA2219: Do not raise exceptions in finally clauses
-dotnet_diagnostic.CA2219.severity = warning
+dotnet_diagnostic.CA2219.severity = error
 
 # CA2224: Override Equals on overloading operator equals
-dotnet_diagnostic.CA2224.severity = warning
+dotnet_diagnostic.CA2224.severity = error
 
 # CA2225: Operator overloads have named alternates
-dotnet_diagnostic.CA2225.severity = warning
+dotnet_diagnostic.CA2225.severity = error
 
 # CA2226: Operators should have symmetrical overloads
-dotnet_diagnostic.CA2226.severity = warning
+dotnet_diagnostic.CA2226.severity = error
 
 # CA2227: Collection properties should be read only
-dotnet_diagnostic.CA2227.severity = warning
+dotnet_diagnostic.CA2227.severity = error
 
 # CA2228: Do not ship unreleased resource formats
-dotnet_diagnostic.CA2228.severity = warning
+dotnet_diagnostic.CA2228.severity = error
 
 # CA2229: Implement serialization constructors
-dotnet_diagnostic.CA2229.severity = warning
+dotnet_diagnostic.CA2229.severity = error
 
 # CA2231: Overload operator equals on overriding value type Equals
-dotnet_diagnostic.CA2231.severity = warning
+dotnet_diagnostic.CA2231.severity = error
 
 # CA2234: Pass system uri objects instead of strings
-dotnet_diagnostic.CA2234.severity = warning
+dotnet_diagnostic.CA2234.severity = error
 
 # CA2235: Mark all non-serializable fields
-dotnet_diagnostic.CA2235.severity = warning
+dotnet_diagnostic.CA2235.severity = error
 
 # CA2237: Mark ISerializable types with serializable
-dotnet_diagnostic.CA2237.severity = warning
+dotnet_diagnostic.CA2237.severity = error
 
 # CA2241: Provide correct arguments to formatting methods
-dotnet_diagnostic.CA2241.severity = warning
+dotnet_diagnostic.CA2241.severity = error
 
 # CA2242: Test for NaN correctly
-dotnet_diagnostic.CA2242.severity = warning
+dotnet_diagnostic.CA2242.severity = error
 
 # CA2243: Attribute string literals should parse correctly
-dotnet_diagnostic.CA2243.severity = warning
+dotnet_diagnostic.CA2243.severity = error
 
 # CA2244: Do not duplicate indexed element initializations
-dotnet_diagnostic.CA2244.severity = warning
+dotnet_diagnostic.CA2244.severity = error
 
 # CA2245: Do not assign a property to itself
-dotnet_diagnostic.CA2245.severity = warning
+dotnet_diagnostic.CA2245.severity = error
 
 # CA2246: Assigning symbol and its member in the same statement
-dotnet_diagnostic.CA2246.severity = warning
+dotnet_diagnostic.CA2246.severity = error
 
 # CA2247: Argument passed to TaskCompletionSource constructor should be TaskCreationOptions enum instead of TaskContinuationOptions enum
-dotnet_diagnostic.CA2247.severity = warning
+dotnet_diagnostic.CA2247.severity = error
 
 # CA2248: Provide correct 'enum' argument to 'Enum.HasFlag'
-dotnet_diagnostic.CA2248.severity = warning
+dotnet_diagnostic.CA2248.severity = error
 
 # CA2249: Consider using 'string.Contains' instead of 'string.IndexOf'
-dotnet_diagnostic.CA2249.severity = warning
+dotnet_diagnostic.CA2249.severity = error
 
 # CA2250: Use 'ThrowIfCancellationRequested'
-dotnet_diagnostic.CA2250.severity = warning
+dotnet_diagnostic.CA2250.severity = error
 
 # CA2251: Use 'string.Equals'
-dotnet_diagnostic.CA2251.severity = warning
+dotnet_diagnostic.CA2251.severity = error
 
 # CA2252: This API requires opting into preview features
 dotnet_diagnostic.CA2252.severity = error
 
 # CA2253: Named placeholders should not be numeric values
-dotnet_diagnostic.CA2253.severity = warning
+dotnet_diagnostic.CA2253.severity = error
 
 # CA2254: Template should be a static expression
-dotnet_diagnostic.CA2254.severity = warning
+dotnet_diagnostic.CA2254.severity = error
 
 # CA2255: The 'ModuleInitializer' attribute should not be used in libraries
-dotnet_diagnostic.CA2255.severity = warning
+dotnet_diagnostic.CA2255.severity = error
 
 # CA2256: All members declared in parent interfaces must have an implementation in a DynamicInterfaceCastableImplementation-attributed interface
-dotnet_diagnostic.CA2256.severity = warning
+dotnet_diagnostic.CA2256.severity = error
 
 # CA2257: Members defined on an interface with the 'DynamicInterfaceCastableImplementationAttribute' should be 'static'
-dotnet_diagnostic.CA2257.severity = warning
+dotnet_diagnostic.CA2257.severity = error
 
 # CA2258: Providing a 'DynamicInterfaceCastableImplementation' interface in Visual Basic is unsupported
-dotnet_diagnostic.CA2258.severity = warning
+dotnet_diagnostic.CA2258.severity = error
 
 # CA2259: 'ThreadStatic' only affects static fields
-dotnet_diagnostic.CA2259.severity = warning
+dotnet_diagnostic.CA2259.severity = error
 
 # CA2260: Use correct type parameter
-dotnet_diagnostic.CA2260.severity = warning
+dotnet_diagnostic.CA2260.severity = error
 
 # CA2261: Do not use ConfigureAwaitOptions.SuppressThrowing with Task<TResult>
-dotnet_diagnostic.CA2261.severity = warning
+dotnet_diagnostic.CA2261.severity = error
 
 # CA2300: Do not use insecure deserializer BinaryFormatter
-dotnet_diagnostic.CA2300.severity = warning
+dotnet_diagnostic.CA2300.severity = error
 
 # CA2301: Do not call BinaryFormatter.Deserialize without first setting BinaryFormatter.Binder
-dotnet_diagnostic.CA2301.severity = warning
+dotnet_diagnostic.CA2301.severity = error
 
 # CA2302: Ensure BinaryFormatter.Binder is set before calling BinaryFormatter.Deserialize
-dotnet_diagnostic.CA2302.severity = warning
+dotnet_diagnostic.CA2302.severity = error
 
 # CA2305: Do not use insecure deserializer LosFormatter
-dotnet_diagnostic.CA2305.severity = warning
+dotnet_diagnostic.CA2305.severity = error
 
 # CA2310: Do not use insecure deserializer NetDataContractSerializer
-dotnet_diagnostic.CA2310.severity = warning
+dotnet_diagnostic.CA2310.severity = error
 
 # CA2311: Do not deserialize without first setting NetDataContractSerializer.Binder
-dotnet_diagnostic.CA2311.severity = warning
+dotnet_diagnostic.CA2311.severity = error
 
 # CA2312: Ensure NetDataContractSerializer.Binder is set before deserializing
-dotnet_diagnostic.CA2312.severity = warning
+dotnet_diagnostic.CA2312.severity = error
 
 # CA2315: Do not use insecure deserializer ObjectStateFormatter
-dotnet_diagnostic.CA2315.severity = warning
+dotnet_diagnostic.CA2315.severity = error
 
 # CA2321: Do not deserialize with JavaScriptSerializer using a SimpleTypeResolver
-dotnet_diagnostic.CA2321.severity = warning
+dotnet_diagnostic.CA2321.severity = error
 
 # CA2322: Ensure JavaScriptSerializer is not initialized with SimpleTypeResolver before deserializing
-dotnet_diagnostic.CA2322.severity = warning
+dotnet_diagnostic.CA2322.severity = error
 
-# CA2326: Do not use TypeNameHandling values other than warning
-dotnet_diagnostic.CA2326.severity = warning
+# CA2326: Do not use TypeNameHandling values other than error
+dotnet_diagnostic.CA2326.severity = error
 
 # CA2327: Do not use insecure JsonSerializerSettings
-dotnet_diagnostic.CA2327.severity = warning
+dotnet_diagnostic.CA2327.severity = error
 
 # CA2328: Ensure that JsonSerializerSettings are secure
-dotnet_diagnostic.CA2328.severity = warning
+dotnet_diagnostic.CA2328.severity = error
 
 # CA2329: Do not deserialize with JsonSerializer using an insecure configuration
-dotnet_diagnostic.CA2329.severity = warning
+dotnet_diagnostic.CA2329.severity = error
 
 # CA2330: Ensure that JsonSerializer has a secure configuration when deserializing
-dotnet_diagnostic.CA2330.severity = warning
+dotnet_diagnostic.CA2330.severity = error
 
 # CA2350: Do not use DataTable.ReadXml() with untrusted data
-dotnet_diagnostic.CA2350.severity = warning
+dotnet_diagnostic.CA2350.severity = error
 
 # CA2351: Do not use DataSet.ReadXml() with untrusted data
-dotnet_diagnostic.CA2351.severity = warning
+dotnet_diagnostic.CA2351.severity = error
 
 # CA2352: Unsafe DataSet or DataTable in serializable type can be vulnerable to remote code execution attacks
-dotnet_diagnostic.CA2352.severity = warning
+dotnet_diagnostic.CA2352.severity = error
 
 # CA2353: Unsafe DataSet or DataTable in serializable type
-dotnet_diagnostic.CA2353.severity = warning
+dotnet_diagnostic.CA2353.severity = error
 
 # CA2354: Unsafe DataSet or DataTable in deserialized object graph can be vulnerable to remote code execution attacks
-dotnet_diagnostic.CA2354.severity = warning
+dotnet_diagnostic.CA2354.severity = error
 
 # CA2355: Unsafe DataSet or DataTable type found in deserializable object graph
-dotnet_diagnostic.CA2355.severity = warning
+dotnet_diagnostic.CA2355.severity = error
 
 # CA2356: Unsafe DataSet or DataTable type in web deserializable object graph
-dotnet_diagnostic.CA2356.severity = warning
+dotnet_diagnostic.CA2356.severity = error
 
 # CA2361: Ensure auto-generated class containing DataSet.ReadXml() is not used with untrusted data
-dotnet_diagnostic.CA2361.severity = warning
+dotnet_diagnostic.CA2361.severity = error
 
 # CA2362: Unsafe DataSet or DataTable in auto-generated serializable type can be vulnerable to remote code execution attacks
-dotnet_diagnostic.CA2362.severity = warning
+dotnet_diagnostic.CA2362.severity = error
 
 # CA3001: Review code for SQL injection vulnerabilities
-dotnet_diagnostic.CA3001.severity = warning
+dotnet_diagnostic.CA3001.severity = error
 
 # CA3002: Review code for XSS vulnerabilities
-dotnet_diagnostic.CA3002.severity = warning
+dotnet_diagnostic.CA3002.severity = error
 
 # CA3003: Review code for file path injection vulnerabilities
-dotnet_diagnostic.CA3003.severity = warning
+dotnet_diagnostic.CA3003.severity = error
 
 # CA3004: Review code for information disclosure vulnerabilities
-dotnet_diagnostic.CA3004.severity = warning
+dotnet_diagnostic.CA3004.severity = error
 
 # CA3005: Review code for LDAP injection vulnerabilities
-dotnet_diagnostic.CA3005.severity = warning
+dotnet_diagnostic.CA3005.severity = error
 
 # CA3006: Review code for process command injection vulnerabilities
-dotnet_diagnostic.CA3006.severity = warning
+dotnet_diagnostic.CA3006.severity = error
 
 # CA3007: Review code for open redirect vulnerabilities
-dotnet_diagnostic.CA3007.severity = warning
+dotnet_diagnostic.CA3007.severity = error
 
 # CA3008: Review code for XPath injection vulnerabilities
-dotnet_diagnostic.CA3008.severity = warning
+dotnet_diagnostic.CA3008.severity = error
 
 # CA3009: Review code for XML injection vulnerabilities
-dotnet_diagnostic.CA3009.severity = warning
+dotnet_diagnostic.CA3009.severity = error
 
 # CA3010: Review code for XAML injection vulnerabilities
-dotnet_diagnostic.CA3010.severity = warning
+dotnet_diagnostic.CA3010.severity = error
 
 # CA3011: Review code for DLL injection vulnerabilities
-dotnet_diagnostic.CA3011.severity = warning
+dotnet_diagnostic.CA3011.severity = error
 
 # CA3012: Review code for regex injection vulnerabilities
-dotnet_diagnostic.CA3012.severity = warning
+dotnet_diagnostic.CA3012.severity = error
 
 # CA3061: Do Not Add Schema By URL
-dotnet_diagnostic.CA3061.severity = warning
+dotnet_diagnostic.CA3061.severity = error
 
 # CA3075: Insecure DTD processing in XML
-dotnet_diagnostic.CA3075.severity = warning
+dotnet_diagnostic.CA3075.severity = error
 
 # CA3076: Insecure XSLT script processing
-dotnet_diagnostic.CA3076.severity = warning
+dotnet_diagnostic.CA3076.severity = error
 
 # CA3077: Insecure Processing in API Design, XmlDocument and XmlTextReader
-dotnet_diagnostic.CA3077.severity = warning
+dotnet_diagnostic.CA3077.severity = error
 
 # CA3147: Mark Verb Handlers With Validate Antiforgery Token
-dotnet_diagnostic.CA3147.severity = warning
+dotnet_diagnostic.CA3147.severity = error
 
 # CA5350: Do Not Use Weak Cryptographic Algorithms
-dotnet_diagnostic.CA5350.severity = warning
+dotnet_diagnostic.CA5350.severity = error
 
 # CA5351: Do Not Use Broken Cryptographic Algorithms
-dotnet_diagnostic.CA5351.severity = warning
+dotnet_diagnostic.CA5351.severity = error
 
 # CA5358: Review cipher mode usage with cryptography experts
-dotnet_diagnostic.CA5358.severity = warning
+dotnet_diagnostic.CA5358.severity = error
 
 # CA5359: Do Not Disable Certificate Validation
-dotnet_diagnostic.CA5359.severity = warning
+dotnet_diagnostic.CA5359.severity = error
 
 # CA5360: Do Not Call Dangerous Methods In Deserialization
-dotnet_diagnostic.CA5360.severity = warning
+dotnet_diagnostic.CA5360.severity = error
 
 # CA5361: Do Not Disable SChannel Use of Strong Crypto
-dotnet_diagnostic.CA5361.severity = warning
+dotnet_diagnostic.CA5361.severity = error
 
 # CA5362: Potential reference cycle in deserialized object graph
-dotnet_diagnostic.CA5362.severity = warning
+dotnet_diagnostic.CA5362.severity = error
 
 # CA5363: Do Not Disable Request Validation
-dotnet_diagnostic.CA5363.severity = warning
+dotnet_diagnostic.CA5363.severity = error
 
 # CA5364: Do Not Use Deprecated Security Protocols
-dotnet_diagnostic.CA5364.severity = warning
+dotnet_diagnostic.CA5364.severity = error
 
 # CA5365: Do Not Disable HTTP Header Checking
-dotnet_diagnostic.CA5365.severity = warning
+dotnet_diagnostic.CA5365.severity = error
 
 # CA5366: Use XmlReader for 'DataSet.ReadXml()'
-dotnet_diagnostic.CA5366.severity = warning
+dotnet_diagnostic.CA5366.severity = error
 
 # CA5367: Do Not Serialize Types With Pointer Fields
-dotnet_diagnostic.CA5367.severity = warning
+dotnet_diagnostic.CA5367.severity = error
 
 # CA5368: Set ViewStateUserKey For Classes Derived From Page
-dotnet_diagnostic.CA5368.severity = warning
+dotnet_diagnostic.CA5368.severity = error
 
 # CA5369: Use XmlReader for 'XmlSerializer.Deserialize()'
-dotnet_diagnostic.CA5369.severity = warning
+dotnet_diagnostic.CA5369.severity = error
 
 # CA5370: Use XmlReader for XmlValidatingReader constructor
-dotnet_diagnostic.CA5370.severity = warning
+dotnet_diagnostic.CA5370.severity = error
 
 # CA5371: Use XmlReader for 'XmlSchema.Read()'
-dotnet_diagnostic.CA5371.severity = warning
+dotnet_diagnostic.CA5371.severity = error
 
 # CA5372: Use XmlReader for XPathDocument constructor
-dotnet_diagnostic.CA5372.severity = warning
+dotnet_diagnostic.CA5372.severity = error
 
 # CA5373: Do not use obsolete key derivation function
-dotnet_diagnostic.CA5373.severity = warning
+dotnet_diagnostic.CA5373.severity = error
 
 # CA5374: Do Not Use XslTransform
-dotnet_diagnostic.CA5374.severity = warning
+dotnet_diagnostic.CA5374.severity = error
 
 # CA5375: Do Not Use Account Shared Access Signature
-dotnet_diagnostic.CA5375.severity = warning
+dotnet_diagnostic.CA5375.severity = error
 
 # CA5376: Use SharedAccessProtocol HttpsOnly
-dotnet_diagnostic.CA5376.severity = warning
+dotnet_diagnostic.CA5376.severity = error
 
 # CA5377: Use Container Level Access Policy
-dotnet_diagnostic.CA5377.severity = warning
+dotnet_diagnostic.CA5377.severity = error
 
 # CA5378: Do not disable ServicePointManagerSecurityProtocols
-dotnet_diagnostic.CA5378.severity = warning
+dotnet_diagnostic.CA5378.severity = error
 
 # CA5379: Ensure Key Derivation Function algorithm is sufficiently strong
-dotnet_diagnostic.CA5379.severity = warning
+dotnet_diagnostic.CA5379.severity = error
 
 # CA5380: Do Not Add Certificates To Root Store
-dotnet_diagnostic.CA5380.severity = warning
+dotnet_diagnostic.CA5380.severity = error
 
 # CA5381: Ensure Certificates Are Not Added To Root Store
-dotnet_diagnostic.CA5381.severity = warning
+dotnet_diagnostic.CA5381.severity = error
 
 # CA5382: Use Secure Cookies In ASP.NET Core
-dotnet_diagnostic.CA5382.severity = warning
+dotnet_diagnostic.CA5382.severity = error
 
 # CA5383: Ensure Use Secure Cookies In ASP.NET Core
-dotnet_diagnostic.CA5383.severity = warning
+dotnet_diagnostic.CA5383.severity = error
 
 # CA5384: Do Not Use Digital Signature Algorithm (DSA)
-dotnet_diagnostic.CA5384.severity = warning
+dotnet_diagnostic.CA5384.severity = error
 
 # CA5385: Use Rivest-Shamir-Adleman (RSA) Algorithm With Sufficient Key Size
-dotnet_diagnostic.CA5385.severity = warning
+dotnet_diagnostic.CA5385.severity = error
 
 # CA5386: Avoid hardcoding SecurityProtocolType value
-dotnet_diagnostic.CA5386.severity = warning
+dotnet_diagnostic.CA5386.severity = error
 
 # CA5387: Do Not Use Weak Key Derivation Function With Insufficient Iteration Count
-dotnet_diagnostic.CA5387.severity = warning
+dotnet_diagnostic.CA5387.severity = error
 
 # CA5388: Ensure Sufficient Iteration Count When Using Weak Key Derivation Function
-dotnet_diagnostic.CA5388.severity = warning
+dotnet_diagnostic.CA5388.severity = error
 
 # CA5389: Do Not Add Archive Item's Path To The Target File System Path
-dotnet_diagnostic.CA5389.severity = warning
+dotnet_diagnostic.CA5389.severity = error
 
 # CA5390: Do not hard-code encryption key
-dotnet_diagnostic.CA5390.severity = warning
+dotnet_diagnostic.CA5390.severity = error
 
 # CA5391: Use antiforgery tokens in ASP.NET Core MVC controllers
-dotnet_diagnostic.CA5391.severity = warning
+dotnet_diagnostic.CA5391.severity = error
 
 # CA5392: Use DefaultDllImportSearchPaths attribute for P/Invokes
-dotnet_diagnostic.CA5392.severity = warning
+dotnet_diagnostic.CA5392.severity = error
 
 # CA5393: Do not use unsafe DllImportSearchPath value
-dotnet_diagnostic.CA5393.severity = warning
+dotnet_diagnostic.CA5393.severity = error
 
 # CA5394: Do not use insecure randomness
-dotnet_diagnostic.CA5394.severity = warning
+dotnet_diagnostic.CA5394.severity = error
 
 # CA5395: Miss HttpVerb attribute for action methods
-dotnet_diagnostic.CA5395.severity = warning
+dotnet_diagnostic.CA5395.severity = error
 
 # CA5396: Set HttpOnly to true for HttpCookie
-dotnet_diagnostic.CA5396.severity = warning
+dotnet_diagnostic.CA5396.severity = error
 
 # CA5397: Do not use deprecated SslProtocols values
-dotnet_diagnostic.CA5397.severity = warning
+dotnet_diagnostic.CA5397.severity = error
 
 # CA5398: Avoid hardcoded SslProtocols values
-dotnet_diagnostic.CA5398.severity = warning
+dotnet_diagnostic.CA5398.severity = error
 
 # CA5399: HttpClients should enable certificate revocation list checks
-dotnet_diagnostic.CA5399.severity = warning
+dotnet_diagnostic.CA5399.severity = error
 
 # CA5400: Ensure HttpClient certificate revocation list check is not disabled
-dotnet_diagnostic.CA5400.severity = warning
+dotnet_diagnostic.CA5400.severity = error
 
 # CA5401: Do not use CreateEncryptor with non-default IV
-dotnet_diagnostic.CA5401.severity = warning
+dotnet_diagnostic.CA5401.severity = error
 
 # CA5402: Use CreateEncryptor with the default IV
-dotnet_diagnostic.CA5402.severity = warning
+dotnet_diagnostic.CA5402.severity = error
 
 # CA5403: Do not hard-code certificate
-dotnet_diagnostic.CA5403.severity = warning
+dotnet_diagnostic.CA5403.severity = error
 
 # CA5404: Do not disable token validation checks
-dotnet_diagnostic.CA5404.severity = warning
+dotnet_diagnostic.CA5404.severity = error
 
 # CA5405: Do not always skip token validation in delegates
-dotnet_diagnostic.CA5405.severity = warning
+dotnet_diagnostic.CA5405.severity = error
 
 # IL3000: Avoid using accessing Assembly file path when publishing as a single-file
-dotnet_diagnostic.IL3000.severity = warning
+dotnet_diagnostic.IL3000.severity = error
 
 # IL3001: Avoid using accessing Assembly file path when publishing as a single-file
-dotnet_diagnostic.IL3001.severity = warning
+dotnet_diagnostic.IL3001.severity = error
 
 # IL3002: Using member with RequiresAssemblyFilesAttribute can break functionality when embedded in a single-file app
-dotnet_diagnostic.IL3002.severity = warning
+dotnet_diagnostic.IL3002.severity = error
 
 # RS1001: Missing diagnostic analyzer attribute
-dotnet_diagnostic.RS1001.severity = warning
+dotnet_diagnostic.RS1001.severity = error
 
 # RS1002: Missing kind argument when registering an analyzer action
-dotnet_diagnostic.RS1002.severity = warning
+dotnet_diagnostic.RS1002.severity = error
 
 # RS1003: Unsupported SymbolKind argument when registering a symbol analyzer action
-dotnet_diagnostic.RS1003.severity = warning
+dotnet_diagnostic.RS1003.severity = error
 
 # RS1004: Recommend adding language support to diagnostic analyzer
-dotnet_diagnostic.RS1004.severity = warning
+dotnet_diagnostic.RS1004.severity = error
 
 # RS1005: ReportDiagnostic invoked with an unsupported DiagnosticDescriptor
-dotnet_diagnostic.RS1005.severity = warning
+dotnet_diagnostic.RS1005.severity = error
 
 # RS1006: Invalid type argument for DiagnosticAnalyzer's Register method
-dotnet_diagnostic.RS1006.severity = warning
+dotnet_diagnostic.RS1006.severity = error
 
 # RS1007: Provide localizable arguments to diagnostic descriptor constructor
-dotnet_diagnostic.RS1007.severity = warning
+dotnet_diagnostic.RS1007.severity = error
 
 # RS1008: Avoid storing per-compilation data into the fields of a diagnostic analyzer
-dotnet_diagnostic.RS1008.severity = warning
+dotnet_diagnostic.RS1008.severity = error
 
 # RS1009: Only internal implementations of this interface are allowed
 dotnet_diagnostic.RS1009.severity = error
 
 # RS1010: Create code actions should have a unique EquivalenceKey for FixAll occurrences support
-dotnet_diagnostic.RS1010.severity = warning
+dotnet_diagnostic.RS1010.severity = error
 
 # RS1011: Use code actions that have a unique EquivalenceKey for FixAll occurrences support
-dotnet_diagnostic.RS1011.severity = warning
+dotnet_diagnostic.RS1011.severity = error
 
 # RS1012: Start action has no registered actions
-dotnet_diagnostic.RS1012.severity = warning
+dotnet_diagnostic.RS1012.severity = error
 
 # RS1013: Start action has no registered non-end actions
-dotnet_diagnostic.RS1013.severity = warning
+dotnet_diagnostic.RS1013.severity = error
 
 # RS1014: Do not ignore values returned by methods on immutable objects
-dotnet_diagnostic.RS1014.severity = warning
+dotnet_diagnostic.RS1014.severity = error
 
 # RS1015: Provide non-null 'helpLinkUri' value to diagnostic descriptor constructor
-dotnet_diagnostic.RS1015.severity = warning
+dotnet_diagnostic.RS1015.severity = error
 
 # RS1016: Code fix providers should provide FixAll support
-dotnet_diagnostic.RS1016.severity = warning
+dotnet_diagnostic.RS1016.severity = error
 
 # RS1017: DiagnosticId for analyzers must be a non-null constant
-dotnet_diagnostic.RS1017.severity = warning
+dotnet_diagnostic.RS1017.severity = error
 
 # RS1018: DiagnosticId for analyzers must be in specified format
-dotnet_diagnostic.RS1018.severity = warning
+dotnet_diagnostic.RS1018.severity = error
 
 # RS1019: DiagnosticId must be unique across analyzers
-dotnet_diagnostic.RS1019.severity = warning
+dotnet_diagnostic.RS1019.severity = error
 
 # RS1020: Category for analyzers must be from the specified values
-dotnet_diagnostic.RS1020.severity = warning
+dotnet_diagnostic.RS1020.severity = error
 
 # RS1021: Invalid entry in analyzer category and diagnostic ID range specification file
-dotnet_diagnostic.RS1021.severity = warning
+dotnet_diagnostic.RS1021.severity = error
 
 # RS1022: Do not use types from Workspaces assembly in an analyzer
-dotnet_diagnostic.RS1022.severity = warning
+dotnet_diagnostic.RS1022.severity = error
 
 # RS1023: Upgrade MSBuildWorkspace
-dotnet_diagnostic.RS1023.severity = warning
+dotnet_diagnostic.RS1023.severity = error
 
 # RS1024: Symbols should be compared for equality
-dotnet_diagnostic.RS1024.severity = warning
+dotnet_diagnostic.RS1024.severity = error
 
 # RS1025: Configure generated code analysis
-dotnet_diagnostic.RS1025.severity = warning
+dotnet_diagnostic.RS1025.severity = error
 
 # RS1026: Enable concurrent execution
-dotnet_diagnostic.RS1026.severity = warning
+dotnet_diagnostic.RS1026.severity = error
 
 # RS1027: Types marked with DiagnosticAnalyzerAttribute(s) should inherit from DiagnosticAnalyzer
-dotnet_diagnostic.RS1027.severity = warning
+dotnet_diagnostic.RS1027.severity = error
 
 # RS1028: Provide non-null 'customTags' value to diagnostic descriptor constructor
-dotnet_diagnostic.RS1028.severity = warning
+dotnet_diagnostic.RS1028.severity = error
 
 # RS1029: Do not use reserved diagnostic IDs
-dotnet_diagnostic.RS1029.severity = warning
+dotnet_diagnostic.RS1029.severity = error
 
 # RS1030: Do not invoke Compilation.GetSemanticModel() method within a diagnostic analyzer
-dotnet_diagnostic.RS1030.severity = warning
+dotnet_diagnostic.RS1030.severity = error
 
 # RS1031: Define diagnostic title correctly
-dotnet_diagnostic.RS1031.severity = warning
+dotnet_diagnostic.RS1031.severity = error
 
 # RS1032: Define diagnostic message correctly
-dotnet_diagnostic.RS1032.severity = warning
+dotnet_diagnostic.RS1032.severity = error
 
 # RS1033: Define diagnostic description correctly
-dotnet_diagnostic.RS1033.severity = warning
+dotnet_diagnostic.RS1033.severity = error
 
 # RS1034: Prefer 'IsKind' for checking syntax kinds
-dotnet_diagnostic.RS1034.severity = warning
+dotnet_diagnostic.RS1034.severity = error
 
 # RS1035: Do not use APIs banned for analyzers
 dotnet_diagnostic.RS1035.severity = error
 
 # RS1036: Specify analyzer banned API enforcement setting
-dotnet_diagnostic.RS1036.severity = warning
+dotnet_diagnostic.RS1036.severity = error
 
 # RS1037: Add "CompilationEnd" custom tag to compilation end diagnostic descriptor
-dotnet_diagnostic.RS1037.severity = warning
+dotnet_diagnostic.RS1037.severity = error
 
 # RS1038: Compiler extensions should be implemented in assemblies with compiler-provided references
-dotnet_diagnostic.RS1038.severity = warning
+dotnet_diagnostic.RS1038.severity = error
 
 # RS2000: Add analyzer diagnostic IDs to analyzer release
-dotnet_diagnostic.RS2000.severity = warning
+dotnet_diagnostic.RS2000.severity = error
 
 # RS2001: Ensure up-to-date entry for analyzer diagnostic IDs are added to analyzer release
-dotnet_diagnostic.RS2001.severity = warning
+dotnet_diagnostic.RS2001.severity = error
 
 # RS2002: Do not add removed analyzer diagnostic IDs to unshipped analyzer release
-dotnet_diagnostic.RS2002.severity = warning
+dotnet_diagnostic.RS2002.severity = error
 
 # RS2003: Shipped diagnostic IDs that are no longer reported should have an entry in the 'Removed Rules' table in unshipped file
-dotnet_diagnostic.RS2003.severity = warning
+dotnet_diagnostic.RS2003.severity = error
 
 # RS2004: Diagnostic IDs marked as removed in analyzer release file should not be reported by analyzers
-dotnet_diagnostic.RS2004.severity = warning
+dotnet_diagnostic.RS2004.severity = error
 
 # RS2005: Remove duplicate entries for diagnostic ID in the same analyzer release
-dotnet_diagnostic.RS2005.severity = warning
+dotnet_diagnostic.RS2005.severity = error
 
 # RS2006: Remove duplicate entries for diagnostic ID between analyzer releases
-dotnet_diagnostic.RS2006.severity = warning
+dotnet_diagnostic.RS2006.severity = error
 
 # RS2007: Invalid entry in analyzer release file
-dotnet_diagnostic.RS2007.severity = warning
+dotnet_diagnostic.RS2007.severity = error
 
 # RS2008: Enable analyzer release tracking
-dotnet_diagnostic.RS2008.severity = warning
+dotnet_diagnostic.RS2008.severity = error
 
 ###################################################################################################
 # StyleCop #
 ############
 
-dotnet_analyzer_diagnostic.category-StyleCop.CSharp.AlternativeRules.severity = warning
-dotnet_analyzer_diagnostic.category-StyleCop.CSharp.DocumentationRules.severity = warning
-dotnet_analyzer_diagnostic.category-StyleCop.CSharp.LayoutRules.severity = warning
-dotnet_analyzer_diagnostic.category-StyleCop.CSharp.MaintainabilityRules.severity = warning
-dotnet_analyzer_diagnostic.category-StyleCop.CSharp.NamingRules.severity = warning
-dotnet_analyzer_diagnostic.category-StyleCop.CSharp.OrderingRules.severity = warning
-dotnet_analyzer_diagnostic.category-StyleCop.CSharp.ReadabilityRules.severity = warning
-dotnet_analyzer_diagnostic.category-StyleCop.CSharp.SpacingRules.severity = warning
-dotnet_analyzer_diagnostic.category-StyleCop.CSharp.SpecialRules.severity = warning
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.AlternativeRules.severity = error
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.DocumentationRules.severity = error
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.LayoutRules.severity = error
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.MaintainabilityRules.severity = error
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.NamingRules.severity = error
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.OrderingRules.severity = error
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.ReadabilityRules.severity = error
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.SpacingRules.severity = error
+dotnet_analyzer_diagnostic.category-StyleCop.CSharp.SpecialRules.severity = error
 
 # SA0001: XML comments
 dotnet_diagnostic.SA0001.severity = none
 
 # SA1002: Semicolons Must Be Spaced Correctly
-dotnet_diagnostic.SA0002.severity = warning
+dotnet_diagnostic.SA0002.severity = error
 
 # SA1000: Spacing around keywords
-# warning until https://github.com/DotNetAnalyzers/StyleCopAnalyzers/issues/3478 is resolved
-dotnet_diagnostic.SA1000.severity = warning
+dotnet_diagnostic.SA1000.severity = error
 
 # SA1001: Commas should not be preceded by whitespace
-dotnet_diagnostic.SA1001.severity = warning
+dotnet_diagnostic.SA1001.severity = error
 
 # SA1002: Semicolons should not be preceded by a space
-dotnet_diagnostic.SA1002.severity = warning
+dotnet_diagnostic.SA1002.severity = error
 
 # SA1003: Operator should not appear at the end of a line
-dotnet_diagnostic.SA1003.severity = warning
+dotnet_diagnostic.SA1003.severity = error
 
 # SA1004: Documentation line should begin with a space
-dotnet_diagnostic.SA1004.severity = warning
+dotnet_diagnostic.SA1004.severity = error
 
 # SA1005: Single line comment should begin with a space
-dotnet_diagnostic.SA1005.severity = warning
+dotnet_diagnostic.SA1005.severity = error
 
 # SA1006: Preprocessor Keywords Must Not Be Preceded By Space
-dotnet_diagnostic.SA1006.severity = warning
+dotnet_diagnostic.SA1006.severity = error
 
 # SA1007: Operator Keyword Must Be Followed By Space
-dotnet_diagnostic.SA1007.severity = warning
+dotnet_diagnostic.SA1007.severity = error
 
 # SA1008: Opening Parenthesis Must Be Spaced Correctly
-dotnet_diagnostic.SA1008.severity = warning
+dotnet_diagnostic.SA1008.severity = error
 
 # SA1009: Closing parenthesis should not be followed by a space
-dotnet_diagnostic.SA1009.severity = warning
+dotnet_diagnostic.SA1009.severity = error
 
 # SA1010: Opening square brackets should not be preceded by a space
-dotnet_diagnostic.SA1010.severity = warning
+dotnet_diagnostic.SA1010.severity = error
 
 # SA1011: Closing square bracket should be followed by a space
-dotnet_diagnostic.SA1011.severity = warning
+dotnet_diagnostic.SA1011.severity = error
 
 # SA1012: Opening brace should be followed by a space
-dotnet_diagnostic.SA1012.severity = warning
+dotnet_diagnostic.SA1012.severity = error
 
 # SA1013: Closing brace should be preceded by a space
-dotnet_diagnostic.SA1013.severity = warning
+dotnet_diagnostic.SA1013.severity = error
 
 # SA1014: Opening generic brackets should not be preceded by a space
-dotnet_diagnostic.SA1014.severity = warning
+dotnet_diagnostic.SA1014.severity = error
 
 # SA1015: Closing generic bracket should not be followed by a space
-dotnet_diagnostic.SA1015.severity = warning
+dotnet_diagnostic.SA1015.severity = error
 
 # SA1016: Opening Attribute Brackets Must Be Spaced Correctly
-dotnet_diagnostic.SA1016.severity = warning
+dotnet_diagnostic.SA1016.severity = error
 
 # SA1017: Closing Attribute Brackets Must Be Spaced Correctly
-dotnet_diagnostic.SA1017.severity = warning
+dotnet_diagnostic.SA1017.severity = error
 
 # SA1018: Nullable type symbol should not be preceded by a space
-dotnet_diagnostic.SA1018.severity = warning
+dotnet_diagnostic.SA1018.severity = error
 
 # SA1019: Member Access Symbols Must Be Spaced Correctly
-dotnet_diagnostic.SA1019.severity = warning
+dotnet_diagnostic.SA1019.severity = error
 
 # SA1020: Increment symbol should not be preceded by a space
-dotnet_diagnostic.SA1020.severity = warning
+dotnet_diagnostic.SA1020.severity = error
 
 # SA1021: Negative sign should be preceded by a space
-dotnet_diagnostic.SA1021.severity = warning
+dotnet_diagnostic.SA1021.severity = error
 
 # SA1023: Dereference symbol '*' should not be preceded by a space."
-dotnet_diagnostic.SA1023.severity = warning
+dotnet_diagnostic.SA1023.severity = error
 
 # SA1024: Colon should be followed by a space
-dotnet_diagnostic.SA1024.severity = warning
+dotnet_diagnostic.SA1024.severity = error
 
 # SA1025: Code should not contain multiple whitespace characters in a row
-dotnet_diagnostic.SA1025.severity = warning
+dotnet_diagnostic.SA1025.severity = error
 
 # SA1026: Keyword followed by span or blank line
-dotnet_diagnostic.SA1026.severity = warning
+dotnet_diagnostic.SA1026.severity = error
 
 # SA1027: Tabs and spaces should be used correctly
-dotnet_diagnostic.SA1027.severity = warning
+dotnet_diagnostic.SA1027.severity = error
 
 # SA1028: Code should not contain trailing whitespace
-dotnet_diagnostic.SA1028.severity = warning
+dotnet_diagnostic.SA1028.severity = error
 
 # SA1100: Do not prefix calls with base unless local implementation exists
-dotnet_diagnostic.SA1100.severity = warning
+dotnet_diagnostic.SA1100.severity = error
 
 # SA1101: Prefix local calls with this
 dotnet_diagnostic.SA1101.severity = none
 
 # SA1102: Query clause should follow previous clause
-dotnet_diagnostic.SA1102.severity = warning
+dotnet_diagnostic.SA1102.severity = error
 
 # SA1103: Query clauses should be on separate lines or all on one line
-dotnet_diagnostic.SA1103.severity = warning
+dotnet_diagnostic.SA1103.severity = error
 
 # SA1104: Query clause should begin on new line when previous clause spans multiple lines
-dotnet_diagnostic.SA1104.severity = warning
+dotnet_diagnostic.SA1104.severity = error
 
 # SA1105: Query clauses spanning multiple lines should begin on own line
-dotnet_diagnostic.SA1105.severity = warning
+dotnet_diagnostic.SA1105.severity = error
 
 # SA1106: Code should not contain empty statements
-dotnet_diagnostic.SA1106.severity = warning
+dotnet_diagnostic.SA1106.severity = error
 
 # SA1107: Code should not contain multiple statements on one line
-dotnet_diagnostic.SA1107.severity = warning
+dotnet_diagnostic.SA1107.severity = error
 
 # SA1108: Block statements should not contain embedded comments
-dotnet_diagnostic.SA1108.severity = warning
+dotnet_diagnostic.SA1108.severity = error
 
 # SA1109: Block Statements Must Not Contain Embedded Regions
-dotnet_diagnostic.SA1109.severity = warning
+dotnet_diagnostic.SA1109.severity = error
 
 # SA1110: Opening parenthesis or bracket should be on declaration line
-dotnet_diagnostic.SA1110.severity = warning
+dotnet_diagnostic.SA1110.severity = error
 
 # SA1111: Closing parenthesis should be on line of last parameter
-dotnet_diagnostic.SA1111.severity = warning
+dotnet_diagnostic.SA1111.severity = error
 
 # SA1112: Closing Parenthesis Must Be On Line Of Opening Parenthesis
-dotnet_diagnostic.SA1112.severity = warning
+dotnet_diagnostic.SA1112.severity = error
 
 # SA1113: Comma should be on the same line as previous parameter
-dotnet_diagnostic.SA1113.severity = warning
+dotnet_diagnostic.SA1113.severity = error
 
 # SA1114: Parameter list should follow declaration
-dotnet_diagnostic.SA1114.severity = warning
+dotnet_diagnostic.SA1114.severity = error
 
 # SA1115: Parameter should begin on the line after the previous parameter
-dotnet_diagnostic.SA1115.severity = warning
+dotnet_diagnostic.SA1115.severity = error
 
 # SA1116: Split parameters should start on line after declaration
-dotnet_diagnostic.SA1116.severity = warning
+dotnet_diagnostic.SA1116.severity = error
 
 # SA1117: Parameters should be on same line or separate lines
-dotnet_diagnostic.SA1117.severity = warning
+dotnet_diagnostic.SA1117.severity = error
 
 # SA1118: Parameter should not span multiple lines
-dotnet_diagnostic.SA1118.severity = warning
+dotnet_diagnostic.SA1118.severity = error
 
 # SA1119: Statement should not use unnecessary parenthesis
-dotnet_diagnostic.SA1119.severity = warning
+dotnet_diagnostic.SA1119.severity = error
 
 # SA1120: Comments should contain text
-dotnet_diagnostic.SA1120.severity = warning
+dotnet_diagnostic.SA1120.severity = error
 
 # SA1121: Use built-in type alias
-dotnet_diagnostic.SA1121.severity = warning
+dotnet_diagnostic.SA1121.severity = error
 
 # SA1122: Use string.Empty for empty strings
-dotnet_diagnostic.SA1122.severity = warning
+dotnet_diagnostic.SA1122.severity = error
 
 # SA1123: Region should not be located within a code element
-dotnet_diagnostic.SA1123.severity = warning
+dotnet_diagnostic.SA1123.severity = error
 
 # SA1124: Do not use regions
-dotnet_diagnostic.SA1124.severity = warning
+dotnet_diagnostic.SA1124.severity = error
 
 # SA1125: Use shorthand for nullable types
-dotnet_diagnostic.SA1125.severity = warning
+dotnet_diagnostic.SA1125.severity = error
 
 # SA1126: Prefix Calls Correctly
-dotnet_diagnostic.SA1126.severity = warning
+dotnet_diagnostic.SA1126.severity = error
 
 # SA1127: Generic type constraints should be on their own line
-dotnet_diagnostic.SA1127.severity = warning
+dotnet_diagnostic.SA1127.severity = error
 
 # SA1128: Put constructor initializers on their own line
-dotnet_diagnostic.SA1128.severity = warning
+dotnet_diagnostic.SA1128.severity = error
 
 # SA1129: Do not use default value type constructor
-dotnet_diagnostic.SA1129.severity = warning
+dotnet_diagnostic.SA1129.severity = error
 
 # SA1130: Use lambda syntax
-dotnet_diagnostic.SA1130.severity = warning
+dotnet_diagnostic.SA1130.severity = error
 
 # SA1131: Constant values should appear on the right-hand side of comparisons
-dotnet_diagnostic.SA1131.severity = warning
+dotnet_diagnostic.SA1131.severity = error
 
 # SA1132: Do not combine fields
-dotnet_diagnostic.SA1132.severity = warning
+dotnet_diagnostic.SA1132.severity = error
 
 # SA1133: Do not combine attributes
-dotnet_diagnostic.SA1133.severity = warning
+dotnet_diagnostic.SA1133.severity = error
 
 # SA1134: Each attribute should be placed on its own line of code
-dotnet_diagnostic.SA1134.severity = warning
+dotnet_diagnostic.SA1134.severity = error
 
 # SA1135: Using directive should be qualified
-dotnet_diagnostic.SA1135.severity = warning
+dotnet_diagnostic.SA1135.severity = error
 
 # SA1136: Enum values should be on separate lines
-dotnet_diagnostic.SA1136.severity = warning
+dotnet_diagnostic.SA1136.severity = error
 
 # SA1137: Elements should have the same indentation
-dotnet_diagnostic.SA1137.severity = warning
+dotnet_diagnostic.SA1137.severity = error
 
 # SA1139: Use literal suffix notation instead of casting
-dotnet_diagnostic.SA1139.severity = warning
+dotnet_diagnostic.SA1139.severity = error
 
 # SA1141: Use tuple syntax
-dotnet_diagnostic.SA1141.severity = warning
+dotnet_diagnostic.SA1141.severity = error
 
 # SA1142: Refer to tuple elements by name
-dotnet_diagnostic.SA1142.severity = warning
+dotnet_diagnostic.SA1142.severity = error
 
 # SA1200: Using directive should appear within a namespace declaration
-dotnet_diagnostic.SA1200.severity = warning
+dotnet_diagnostic.SA1200.severity = none # IDE0065 owns using placement (outside the namespace)
 
 # SA1201: Elements should appear in the correct order
-dotnet_diagnostic.SA1201.severity = warning
+dotnet_diagnostic.SA1201.severity = error
 
 # SA1202: Elements should be ordered by access
-dotnet_diagnostic.SA1202.severity = warning
+dotnet_diagnostic.SA1202.severity = error
 
 # SA1203: Constants should appear before fields
-dotnet_diagnostic.SA1203.severity = warning
+dotnet_diagnostic.SA1203.severity = error
 
 # SA1204: Static elements should appear before instance elements
-dotnet_diagnostic.SA1204.severity = warning
+dotnet_diagnostic.SA1204.severity = error
 
 # SA1205: Partial elements should declare an access modifier
-dotnet_diagnostic.SA1205.severity = warning
+dotnet_diagnostic.SA1205.severity = error
 
-# SA1206: Keyword ordering - TODO Re-enable as warning after https://github.com/DotNetAnalyzers/StyleCopAnalyzers/issues/3527
-dotnet_diagnostic.SA1206.severity = warning
+# SA1206: Keyword ordering
+dotnet_diagnostic.SA1206.severity = error
 
 # SA1207: Protected Must Come Before Internal
-dotnet_diagnostic.SA1207.severity = warning
+dotnet_diagnostic.SA1207.severity = error
 
 # SA1208: Using directive ordering
-dotnet_diagnostic.SA1208.severity = warning
+dotnet_diagnostic.SA1208.severity = error
 
 # SA1209: Using alias directives should be placed after all using namespace directives
-dotnet_diagnostic.SA1209.severity = warning
+dotnet_diagnostic.SA1209.severity = error
 
 # SA1210: Using directives should be ordered alphabetically by the namespaces
-dotnet_diagnostic.SA1210.severity = warning
+dotnet_diagnostic.SA1210.severity = error
 
 # SA1211: Using alias directive ordering
-dotnet_diagnostic.SA1211.severity = warning
+dotnet_diagnostic.SA1211.severity = error
 
 # SA1212: A get accessor appears after a set accessor within a property or indexer
-dotnet_diagnostic.SA1212.severity = warning
+dotnet_diagnostic.SA1212.severity = error
 
 # SA1213: Event Accessors Must Follow Order
-dotnet_diagnostic.SA1213.severity = warning
+dotnet_diagnostic.SA1213.severity = error
 
 # SA1214: Readonly fields should appear before non-readonly fields
-dotnet_diagnostic.SA1214.severity = warning
+dotnet_diagnostic.SA1214.severity = error
 
 # SA1215: Instance Readonly Elements Must Appear Before Instance Non Readonly Elements
-dotnet_diagnostic.SA1215.severity = warning
+dotnet_diagnostic.SA1215.severity = error
 
 # SA1216: Using static directives should be placed at the correct location
-dotnet_diagnostic.SA1216.severity = warning
+dotnet_diagnostic.SA1216.severity = error
 
 # SA1217: Using Static Directives Must Be Ordered Alphabetically
-dotnet_diagnostic.SA1217.severity = warning
+dotnet_diagnostic.SA1217.severity = error
 
 # SA1300: Element should begin with an uppercase letter
-dotnet_diagnostic.SA1300.severity = warning
+dotnet_diagnostic.SA1300.severity = error
 
 # SA1301: Element Must Begin With Lower Case Letter
-dotnet_diagnostic.SA1301.severity = warning
+dotnet_diagnostic.SA1301.severity = error
 
 # SA1302: Interface names should begin with I
-dotnet_diagnostic.SA1302.severity = warning
+dotnet_diagnostic.SA1302.severity = error
 
 # SA1303: Const field names should begin with upper-case letter
-dotnet_diagnostic.SA1303.severity = warning
+dotnet_diagnostic.SA1303.severity = error
 
 # SA1304: Non-private readonly fields should begin with upper-case letter
-dotnet_diagnostic.SA1304.severity = warning
+dotnet_diagnostic.SA1304.severity = error
 
 # SA1305: Field Names Must Not Use Hungarian Notation
-dotnet_diagnostic.SA1305.severity = warning
+dotnet_diagnostic.SA1305.severity = error
 
 # SA1306: Field should begin with lower-case letter
-dotnet_diagnostic.SA1306.severity = warning
+dotnet_diagnostic.SA1306.severity = error
 
 # SA1307: Field should begin with upper-case letter
-dotnet_diagnostic.SA1307.severity = warning
+dotnet_diagnostic.SA1307.severity = error
 
 # SA1308: Field should not begin with the prefix 's_'
 dotnet_diagnostic.SA1308.severity = none
@@ -1839,130 +1848,130 @@ dotnet_diagnostic.SA1308.severity = none
 dotnet_diagnostic.SA1309.severity = none
 
 # SA1310: Field should not contain an underscore
-dotnet_diagnostic.SA1310.severity = warning
+dotnet_diagnostic.SA1310.severity = error
 
 # SA1311: Static readonly fields should begin with upper-case letter
 dotnet_diagnostic.SA1311.severity = none
 
 # SA1312: Variable should begin with lower-case letter
-dotnet_diagnostic.SA1312.severity = warning
+dotnet_diagnostic.SA1312.severity = error
 
 # SA1313: Parameter should begin with lower-case letter
-dotnet_diagnostic.SA1313.severity = warning
+dotnet_diagnostic.SA1313.severity = error
 
 # SA1314: Type parameter names should begin with T
-dotnet_diagnostic.SA1314.severity = warning
+dotnet_diagnostic.SA1314.severity = error
 
 # SA1316: Tuple element names should use correct casing
-dotnet_diagnostic.SA1316.severity = warning
+dotnet_diagnostic.SA1316.severity = error
 
 # SA1400: Member should declare an access modifier
-dotnet_diagnostic.SA1400.severity = warning
+dotnet_diagnostic.SA1400.severity = error
 
 # SA1401: Fields should be private
-dotnet_diagnostic.SA1401.severity = warning
+dotnet_diagnostic.SA1401.severity = error
 
 # SA1402: File may only contain a single type
-dotnet_diagnostic.SA1402.severity = warning
+dotnet_diagnostic.SA1402.severity = error
 
 # SA1403: File may only contain a single namespace
-dotnet_diagnostic.SA1403.severity = warning
+dotnet_diagnostic.SA1403.severity = error
 
 # SA1404: Code analysis suppression should have justification
-dotnet_diagnostic.SA1404.severity = warning
+dotnet_diagnostic.SA1404.severity = error
 
 # SA1405: Debug.Assert should provide message text
-dotnet_diagnostic.SA1405.severity = warning
+dotnet_diagnostic.SA1405.severity = error
 
 # SA1406: Debug Fail Must Provide Message Text
-dotnet_diagnostic.SA1406.severity = warning
+dotnet_diagnostic.SA1406.severity = error
 
 # SA1407: Arithmetic expressions should declare precedence
-dotnet_diagnostic.SA1407.severity = warning
+dotnet_diagnostic.SA1407.severity = error
 
 # SA1408: Conditional expressions should declare precedence
-dotnet_diagnostic.SA1408.severity = warning
+dotnet_diagnostic.SA1408.severity = error
 
 # SA1409: Remove Unnecessary Code
-dotnet_diagnostic.SA1409.severity = warning
+dotnet_diagnostic.SA1409.severity = error
 
 # SA1410: Remove delegate parens when possible
-dotnet_diagnostic.SA1410.severity = warning
+dotnet_diagnostic.SA1410.severity = error
 
 # SA1411: Attribute constructor shouldn't use unnecessary parenthesis
-dotnet_diagnostic.SA1411.severity = warning
+dotnet_diagnostic.SA1411.severity = error
 
 # SA1412: Store Files As Utf8
 dotnet_diagnostic.SA1412.severity = none
 
 # SA1413: Use trailing comma in multi-line initializers
-dotnet_diagnostic.SA1413.severity = warning
+dotnet_diagnostic.SA1413.severity = error
 
 # SA1414: Tuple types in signatures should have element names
-dotnet_diagnostic.SA1414.severity = warning
+dotnet_diagnostic.SA1414.severity = error
 
 # SA1500: Braces for multi-line statements should not share line
-dotnet_diagnostic.SA1500.severity = warning
+dotnet_diagnostic.SA1500.severity = error
 
 # SA1501: Statement should not be on a single line
-dotnet_diagnostic.SA1501.severity = warning
+dotnet_diagnostic.SA1501.severity = error
 
 # SA1502: Element should not be on a single line
-dotnet_diagnostic.SA1502.severity = warning
+dotnet_diagnostic.SA1502.severity = error
 
 # SA1503: Braces should not be omitted
-dotnet_diagnostic.SA1503.severity = warning
+dotnet_diagnostic.SA1503.severity = error
 
 # SA1504: All accessors should be single-line or multi-line
-dotnet_diagnostic.SA1504.severity = warning
+dotnet_diagnostic.SA1504.severity = error
 
 # SA1505: An opening brace should not be followed by a blank line
-dotnet_diagnostic.SA1505.severity = warning
+dotnet_diagnostic.SA1505.severity = error
 
 # SA1506: Element documentation headers should not be followed by blank line
-dotnet_diagnostic.SA1506.severity = warning
+dotnet_diagnostic.SA1506.severity = error
 
 # SA1507: Code should not contain multiple blank lines in a row
-dotnet_diagnostic.SA1507.severity = warning
+dotnet_diagnostic.SA1507.severity = error
 
 # SA1508: A closing brace should not be preceded by a blank line
-dotnet_diagnostic.SA1508.severity = warning
+dotnet_diagnostic.SA1508.severity = error
 
 # SA1509: Opening braces should not be preceded by blank line
-dotnet_diagnostic.SA1509.severity = warning
+dotnet_diagnostic.SA1509.severity = error
 
 # SA1510: 'else' statement should not be preceded by a blank line
-dotnet_diagnostic.SA1510.severity = warning
+dotnet_diagnostic.SA1510.severity = error
 
 # SA1511: While Do Footer Must Not Be Preceded By Blank Line
-dotnet_diagnostic.SA1511.severity = warning
+dotnet_diagnostic.SA1511.severity = error
 
 # SA1512: Single-line comments should not be followed by blank line
-dotnet_diagnostic.SA1512.severity = warning
+dotnet_diagnostic.SA1512.severity = error
 
 # SA1513: Closing brace should be followed by blank line
-dotnet_diagnostic.SA1513.severity = warning
+dotnet_diagnostic.SA1513.severity = error
 
 # SA1514: Element documentation header should be preceded by blank line
-dotnet_diagnostic.SA1514.severity = warning
+dotnet_diagnostic.SA1514.severity = error
 
 # SA1515: Single-line comment should be preceded by blank line
-dotnet_diagnostic.SA1515.severity = warning
+dotnet_diagnostic.SA1515.severity = error
 
 # SA1516: Elements should be separated by blank line
-dotnet_diagnostic.SA1516.severity = warning
+dotnet_diagnostic.SA1516.severity = error
 
 # SA1517: Code should not contain blank lines at start of file
-dotnet_diagnostic.SA1517.severity = warning
+dotnet_diagnostic.SA1517.severity = error
 
 # SA1518: Code should not contain blank lines at the end of the file
-dotnet_diagnostic.SA1518.severity = warning
+dotnet_diagnostic.SA1518.severity = error
 
 # SA1519: Braces should not be omitted from multi-line child statement
-dotnet_diagnostic.SA1519.severity = warning
+dotnet_diagnostic.SA1519.severity = error
 
 # SA1520: Use braces consistently
-dotnet_diagnostic.SA1520.severity = warning
+dotnet_diagnostic.SA1520.severity = error
 
 # SA1600: Elements should be documented
 dotnet_diagnostic.SA1600.severity = none
@@ -1974,40 +1983,40 @@ dotnet_diagnostic.SA1601.severity = none
 dotnet_diagnostic.SA1602.severity = none
 
 # SA1603: Documentation Must Contain Valid Xml
-dotnet_diagnostic.SA1603.severity = warning
+dotnet_diagnostic.SA1603.severity = error
 
 # SA1604: Element documentation should have summary
-dotnet_diagnostic.SA1604.severity = warning
+dotnet_diagnostic.SA1604.severity = error
 
 # SA1605: Partial element documentation should have summary
-dotnet_diagnostic.SA1605.severity = warning
+dotnet_diagnostic.SA1605.severity = error
 
 # SA1606: Element documentation should have summary text
-dotnet_diagnostic.SA1606.severity = warning
+dotnet_diagnostic.SA1606.severity = error
 
 # SA1607: Partial Element Documentation Must Have Summary Text
-dotnet_diagnostic.SA1607.severity = warning
+dotnet_diagnostic.SA1607.severity = error
 
 # SA1608: Element documentation should not have default summary
-dotnet_diagnostic.SA1608.severity = warning
+dotnet_diagnostic.SA1608.severity = error
 
 # SA1609: Property Documentation Must Have Value
 dotnet_diagnostic.SA1609.severity = none
 
 # SA1610: Property documentation should have value text
-dotnet_diagnostic.SA1610.severity = warning
+dotnet_diagnostic.SA1610.severity = error
 
 # SA1611: The documentation for parameter 'message' is missing
 dotnet_diagnostic.SA1611.severity = none
 
 # SA1612: The parameter documentation is at incorrect position
-dotnet_diagnostic.SA1612.severity = warning
+dotnet_diagnostic.SA1612.severity = error
 
 # SA1613: Element Parameter Documentation Must Declare Parameter Name
-dotnet_diagnostic.SA1613.severity = warning
+dotnet_diagnostic.SA1613.severity = error
 
 # SA1614: Element parameter documentation should have text
-dotnet_diagnostic.SA1614.severity = warning
+dotnet_diagnostic.SA1614.severity = error
 
 # SA1615: Element return value should be documented
 dotnet_diagnostic.SA1615.severity = none
@@ -2016,574 +2025,598 @@ dotnet_diagnostic.SA1615.severity = none
 dotnet_diagnostic.SA1616.severity = none
 
 # SA1617: Void Return Value Must Not Be Documented
-dotnet_diagnostic.SA1617.severity = warning
+dotnet_diagnostic.SA1617.severity = error
 
 # SA1618: The documentation for type parameter is missing
-dotnet_diagnostic.SA1618.severity = warning
+dotnet_diagnostic.SA1618.severity = none # documentation rules are on only in projects whose public types are used outside their module
 
 # SA1619: The documentation for type parameter is missing
-dotnet_diagnostic.SA1619.severity = warning
+dotnet_diagnostic.SA1619.severity = error
 
 # SA1620: Generic Type Parameter Documentation Must Match Type Parameters
-dotnet_diagnostic.SA1620.severity = warning
+dotnet_diagnostic.SA1620.severity = error
 
 # SA1621: Generic Type Parameter Documentation Must Declare Parameter Name
-dotnet_diagnostic.SA1621.severity = warning
+dotnet_diagnostic.SA1621.severity = error
 
 # SA1622: Generic type parameter documentation should have text
-dotnet_diagnostic.SA1622.severity = warning
+dotnet_diagnostic.SA1622.severity = error
 
 # SA1623: Property documentation text
-dotnet_diagnostic.SA1623.severity = warning
+dotnet_diagnostic.SA1623.severity = none # documentation rules are on only in projects whose public types are used outside their module
 
 # SA1624: Because the property only contains a visible get accessor, the documentation summary text should begin with 'Gets'
-dotnet_diagnostic.SA1624.severity = warning
+dotnet_diagnostic.SA1624.severity = error
 
 # SA1625: Element documentation should not be copied and pasted
-dotnet_diagnostic.SA1625.severity = warning
+dotnet_diagnostic.SA1625.severity = error
 
 # SA1626: Single-line comments should not use documentation style slashes
-dotnet_diagnostic.SA1626.severity = warning
+dotnet_diagnostic.SA1626.severity = error
 
 # SA1627: The documentation text within the \'exception\' tag should not be empty
-dotnet_diagnostic.SA1627.severity = warning
+dotnet_diagnostic.SA1627.severity = error
 
 # SA1628: Documentation Text Must Begin With A Capital Letter
-dotnet_diagnostic.SA1628.severity = warning
+dotnet_diagnostic.SA1628.severity = error
 
 # SA1629: Documentation text should end with a period
-dotnet_diagnostic.SA1629.severity = warning
+dotnet_diagnostic.SA1629.severity = none # documentation rules are on only in projects whose public types are used outside their module
 
 # SA1630: Documentation Text Must Contain Whitespace
-dotnet_diagnostic.SA1630.severity = warning
+dotnet_diagnostic.SA1630.severity = error
 
 # SA1631: Documentation Must Meet Character Percentage
-dotnet_diagnostic.SA1631.severity = warning
+dotnet_diagnostic.SA1631.severity = error
 
 # SA1632: Documentation Text Must Meet Minimum Character Length
-dotnet_diagnostic.SA1632.severity = warning
+dotnet_diagnostic.SA1632.severity = error
 
 # SA1633: File should have header
 dotnet_diagnostic.SA1633.severity = none
 
 # SA1634: File Header Must Show Copyright
-dotnet_diagnostic.SA1634.severity = warning
+dotnet_diagnostic.SA1634.severity = error
 
 # SA1635: File Header Must Have Copyright Text
-dotnet_diagnostic.SA1635.severity = warning
+dotnet_diagnostic.SA1635.severity = error
 
 # SA1636: File Header Copyright Text Must Match
-dotnet_diagnostic.SA1636.severity = warning
+dotnet_diagnostic.SA1636.severity = error
 
 # SA1637: File Header Must Contain File Name
-dotnet_diagnostic.SA1637.severity = warning
+dotnet_diagnostic.SA1637.severity = error
 
 # SA1638: File Header File Name Documentation Must Match File Name
-dotnet_diagnostic.SA1638.severity = warning
+dotnet_diagnostic.SA1638.severity = error
 
 # SA1639: File Header Must Have Summary
-dotnet_diagnostic.SA1639.severity = warning
+dotnet_diagnostic.SA1639.severity = error
 
 # SA1640: File Header Must Have Valid Company Text
-dotnet_diagnostic.SA1640.severity = warning
+dotnet_diagnostic.SA1640.severity = error
 
 # SA1641: File Header Company Name Text Must Match
-dotnet_diagnostic.SA1641.severity = warning
+dotnet_diagnostic.SA1641.severity = error
 
 # SA1642: Constructor summary documentation should begin with standard text
-dotnet_diagnostic.SA1642.severity = warning
+dotnet_diagnostic.SA1642.severity = error
 
 # SA1643: Destructor summary documentation should begin with standard text
-dotnet_diagnostic.SA1643.severity = warning
+dotnet_diagnostic.SA1643.severity = error
 
 # SA1644: Documentation Headers Must Not Contain Blank Lines
-dotnet_diagnostic.SA1644.severity = warning
+dotnet_diagnostic.SA1644.severity = error
 
 # SA1645: Included Documentation File Does Not Exist
-dotnet_diagnostic.SA1645.severity = warning
+dotnet_diagnostic.SA1645.severity = error
 
 # SA1646: Included Documentation XPath Does Not Exist
-dotnet_diagnostic.SA1646.severity = warning
+dotnet_diagnostic.SA1646.severity = error
 
 # SA1647: Include Node Does Not Contain Valid File And Path
-dotnet_diagnostic.SA1647.severity = warning
+dotnet_diagnostic.SA1647.severity = error
 
 # SA1648: Inherit Doc Must Be Used With Inheriting Class
-dotnet_diagnostic.SA1648.severity = warning
+dotnet_diagnostic.SA1648.severity = error
 
 # SA1649: File name should match first type name
-dotnet_diagnostic.SA1649.severity = warning
+dotnet_diagnostic.SA1649.severity = error
 
 # SA1650: Element Documentation Must Be Spelled Correctly
-dotnet_diagnostic.SA1650.severity = warning
+dotnet_diagnostic.SA1650.severity = error
 
 # SA1651: Do Not Use Placeholder Elements
-dotnet_diagnostic.SA1651.severity = warning
+dotnet_diagnostic.SA1651.severity = error
 
 # SA1652: Enable Xml Documentation Output
-dotnet_diagnostic.SA1652.severity = warning
+dotnet_diagnostic.SA1652.severity = error
 
 # SX1101: Do Not Prefix Local Members With This
-dotnet_diagnostic.SX1101.severity = warning
+dotnet_diagnostic.SX1101.severity = error
 
 # SX1309: Field Names Must Begin With Underscore
-dotnet_diagnostic.SX1309.severity = warning
+dotnet_diagnostic.SX1309.severity = error
 
 # SX1309S: Static Field Names Must Begin With Underscore
-dotnet_diagnostic.SX1309S.severity = warning
+dotnet_diagnostic.SX1309S.severity = none # IDE naming rules own field prefixes (s_ for static fields)
 
 ###################################################################################################
 # IDE #
 #######
 
 # IDE0001: Simplify name
-dotnet_diagnostic.IDE0001.severity = warning
+dotnet_diagnostic.IDE0001.severity = error
 
 # IDE0002: Simplify member access
-dotnet_diagnostic.IDE0002.severity = warning
+dotnet_diagnostic.IDE0002.severity = error
 
 # IDE0003: Remove this or Me qualification
-dotnet_diagnostic.IDE0003.severity = warning
+dotnet_diagnostic.IDE0003.severity = error
 
 # IDE0004: Remove Unnecessary Cast
-dotnet_diagnostic.IDE0004.severity = warning
+dotnet_diagnostic.IDE0004.severity = error
 
 # IDE0005: Using directive is unnecessary.
-dotnet_diagnostic.IDE0005.severity = warning
+dotnet_diagnostic.IDE0005.severity = error
 
 # IDE0007: Use implicit type
-dotnet_diagnostic.IDE0007.severity = warning
+dotnet_diagnostic.IDE0007.severity = error
 
 # IDE0008: Use explicit type
-dotnet_diagnostic.IDE0008.severity = warning
+dotnet_diagnostic.IDE0008.severity = error
 
 # IDE0009: Add this or Me qualification
-dotnet_diagnostic.IDE0009.severity = warning
+dotnet_diagnostic.IDE0009.severity = error
 
 # IDE0010: Add missing cases
 dotnet_diagnostic.IDE0010.severity = silent
 
 # IDE0011: Add braces
-dotnet_diagnostic.IDE0011.severity = warning
+dotnet_diagnostic.IDE0011.severity = error
 
 # IDE0016: Use 'throw' expression
-dotnet_diagnostic.IDE0016.severity = warning
+dotnet_diagnostic.IDE0016.severity = error
 
 # IDE0017: Simplify object initialization
-dotnet_diagnostic.IDE0017.severity = warning
+dotnet_diagnostic.IDE0017.severity = error
 
 # IDE0018: Inline variable declaration
-dotnet_diagnostic.IDE0018.severity = warning
+dotnet_diagnostic.IDE0018.severity = error
 
 # IDE0019: Use pattern matching to avoid as followed by a null check
-dotnet_diagnostic.IDE0019.severity = warning
+dotnet_diagnostic.IDE0019.severity = error
 
 # IDE0020: Use pattern matching to avoid is check followed by a cast (with variable)
-dotnet_diagnostic.IDE0020.severity = warning
+dotnet_diagnostic.IDE0020.severity = error
 
 # IDE0021: Use expression body for constructors
-dotnet_diagnostic.IDE0021.severity = warning
+dotnet_diagnostic.IDE0021.severity = error
 
 # IDE0022: Use expression body for methods
-dotnet_diagnostic.IDE0022.severity = warning
+dotnet_diagnostic.IDE0022.severity = error
 
 # IDE0023: Use expression body for operators
-dotnet_diagnostic.IDE0023.severity = warning
+dotnet_diagnostic.IDE0023.severity = error
 
 # IDE0024: Use expression body for operators
-dotnet_diagnostic.IDE0024.severity = warning
+dotnet_diagnostic.IDE0024.severity = error
 
 # IDE0025: Use expression body for properties
-dotnet_diagnostic.IDE0025.severity = warning
+dotnet_diagnostic.IDE0025.severity = error
 
 # IDE0026: Use expression body for indexers
-dotnet_diagnostic.IDE0026.severity = warning
+dotnet_diagnostic.IDE0026.severity = error
 
 # IDE0027: Use expression body for accessors
-dotnet_diagnostic.IDE0027.severity = warning
+dotnet_diagnostic.IDE0027.severity = error
 
 # IDE0028: Simplify collection initialization
-dotnet_diagnostic.IDE0028.severity = warning
+dotnet_diagnostic.IDE0028.severity = error
 
 # IDE0029: Use coalesce expression
-dotnet_diagnostic.IDE0029.severity = warning
+dotnet_diagnostic.IDE0029.severity = error
 
 # IDE0030: Use coalesce expression
-dotnet_diagnostic.IDE0030.severity = warning
+dotnet_diagnostic.IDE0030.severity = error
 
 # IDE0031: Use null propagation
-dotnet_diagnostic.IDE0031.severity = warning
+dotnet_diagnostic.IDE0031.severity = error
 
 # IDE0032: Use auto property
-dotnet_diagnostic.IDE0032.severity = warning
+dotnet_diagnostic.IDE0032.severity = error
 
 # IDE0033: Use explicitly provided tuple name
-dotnet_diagnostic.IDE0033.severity = warning
+dotnet_diagnostic.IDE0033.severity = error
 
 # IDE0034: Simplify 'default' expression
-dotnet_diagnostic.IDE0034.severity = warning
+dotnet_diagnostic.IDE0034.severity = error
 
 # IDE0035: Remove unreachable code
-dotnet_diagnostic.IDE0035.severity = warning
+dotnet_diagnostic.IDE0035.severity = error
 
 # IDE0036: Order modifiers
-dotnet_diagnostic.IDE0036.severity = warning
+dotnet_diagnostic.IDE0036.severity = error
 
 # IDE0037: Use inferred member name
-dotnet_diagnostic.IDE0037.severity = warning
+dotnet_diagnostic.IDE0037.severity = error
 
 # IDE0038: Use pattern matching to avoid is check followed by a cast (without variable)
-dotnet_diagnostic.IDE0038.severity = warning
+dotnet_diagnostic.IDE0038.severity = error
 
 # IDE0039: Use local function
-dotnet_diagnostic.IDE0039.severity = warning
+dotnet_diagnostic.IDE0039.severity = error
 
 # IDE0040: Add accessibility modifiers
-dotnet_diagnostic.IDE0040.severity = warning
+dotnet_diagnostic.IDE0040.severity = error
 
 # IDE0041: Use 'is null' check
-dotnet_diagnostic.IDE0041.severity = warning
+dotnet_diagnostic.IDE0041.severity = error
 
 # IDE0042: Deconstruct variable declaration
-dotnet_diagnostic.IDE0042.severity = warning
+dotnet_diagnostic.IDE0042.severity = error
 
 # IDE0043: Invalid format string
-dotnet_diagnostic.IDE0043.severity = warning
+dotnet_diagnostic.IDE0043.severity = error
 
 # IDE0044: Add readonly modifier
-dotnet_diagnostic.IDE0044.severity = warning
+dotnet_diagnostic.IDE0044.severity = error
 
 # IDE0045: Use conditional expression for assignment
-dotnet_diagnostic.IDE0045.severity = warning
+dotnet_diagnostic.IDE0045.severity = error
 
 # IDE0046: Use conditional expression for return
-dotnet_diagnostic.IDE0046.severity = warning
+dotnet_diagnostic.IDE0046.severity = error
 
 # IDE0047: Remove unnecessary parentheses
-dotnet_diagnostic.IDE0047.severity = warning
+dotnet_diagnostic.IDE0047.severity = error
 
 # IDE0048: Add parentheses for clarity
-dotnet_diagnostic.IDE0048.severity = warning
+dotnet_diagnostic.IDE0048.severity = error
 
 # IDE0049: Use language keywords instead of framework type names for type references
-dotnet_diagnostic.IDE0049.severity = warning
+dotnet_diagnostic.IDE0049.severity = error
 
 # IDE0050: Convert anonymous type to tuple
-dotnet_diagnostic.IDE0050.severity = warning
+dotnet_diagnostic.IDE0050.severity = error
 
 # IDE0051: Remove unused private members
-dotnet_diagnostic.IDE0051.severity = warning
+dotnet_diagnostic.IDE0051.severity = error
 
 # IDE0052: Remove unread private members
-dotnet_diagnostic.IDE0052.severity = warning
+dotnet_diagnostic.IDE0052.severity = error
 
 # IDE0053: Use expression body for lambdas
-dotnet_diagnostic.IDE0053.severity = warning
+dotnet_diagnostic.IDE0053.severity = error
 
 # IDE0054: Use compound assignment
-dotnet_diagnostic.IDE0054.severity = warning
+dotnet_diagnostic.IDE0054.severity = error
 
 # IDE0055: Fix formatting
-dotnet_diagnostic.IDE0055.severity = warning
+dotnet_diagnostic.IDE0055.severity = error
 
 # IDE0056: Use index operator
-dotnet_diagnostic.IDE0056.severity = warning
+dotnet_diagnostic.IDE0056.severity = error
 
 # IDE0057: Use range operator
-dotnet_diagnostic.IDE0057.severity = warning
+dotnet_diagnostic.IDE0057.severity = error
 
-# IDE0058: Expression value is never used
-dotnet_diagnostic.IDE0058.severity = suggestion
+# IDE0058: Expression value is never used. Power of 10, rule 7: discard a result on purpose with "_ =".
+dotnet_diagnostic.IDE0058.severity = error
 
 # IDE0059: Unnecessary assignment of a value
-dotnet_diagnostic.IDE0059.severity = warning
+dotnet_diagnostic.IDE0059.severity = error
 
 # IDE0060: Remove unused parameter
-dotnet_diagnostic.IDE0060.severity = warning
+dotnet_diagnostic.IDE0060.severity = error
 dotnet_code_quality_unused_parameters = non_public
 
 # IDE0061: Use expression body for local functions
-dotnet_diagnostic.IDE0061.severity = warning
+dotnet_diagnostic.IDE0061.severity = error
 
 # IDE0062: Make local function 'static'
-dotnet_diagnostic.IDE0062.severity = warning
+dotnet_diagnostic.IDE0062.severity = error
 
 # IDE0063: Use simple 'using' statement
-dotnet_diagnostic.IDE0063.severity = warning
+dotnet_diagnostic.IDE0063.severity = error
 
 # IDE0064: Make readonly fields writable
-dotnet_diagnostic.IDE0064.severity = warning
+dotnet_diagnostic.IDE0064.severity = error
 
 # IDE0065: Misplaced using directive
-dotnet_diagnostic.IDE0065.severity = warning
+dotnet_diagnostic.IDE0065.severity = error
 
 # IDE0066: Convert switch statement to expression
-dotnet_diagnostic.IDE0066.severity = warning
+dotnet_diagnostic.IDE0066.severity = error
 
 # IDE0070: Use 'System.HashCode'
-dotnet_diagnostic.IDE0070.severity = warning
+dotnet_diagnostic.IDE0070.severity = error
 
 # IDE0071: Simplify interpolation
-dotnet_diagnostic.IDE0071.severity = warning
+dotnet_diagnostic.IDE0071.severity = error
 
 # IDE0072: Add missing cases
 dotnet_diagnostic.IDE0072.severity = silent
 
 # IDE0073: The file header is missing or not located at the top of the file
-dotnet_diagnostic.IDE0073.severity = warning
+dotnet_diagnostic.IDE0073.severity = error
 
 # IDE0074: Use compound assignment
-dotnet_diagnostic.IDE0074.severity = warning
+dotnet_diagnostic.IDE0074.severity = error
 
 # IDE0075: Simplify conditional expression
-dotnet_diagnostic.IDE0075.severity = warning
+dotnet_diagnostic.IDE0075.severity = error
 
 # IDE0076: Invalid global 'SuppressMessageAttribute'
-dotnet_diagnostic.IDE0076.severity = warning
+dotnet_diagnostic.IDE0076.severity = error
 
 # IDE0077: Avoid legacy format target in 'SuppressMessageAttribute'
-dotnet_diagnostic.IDE0077.severity = warning
+dotnet_diagnostic.IDE0077.severity = error
 
 # IDE0078: Use pattern matching
-dotnet_diagnostic.IDE0078.severity = warning
+dotnet_diagnostic.IDE0078.severity = error
 
 # IDE0079: Remove unnecessary suppression
-dotnet_diagnostic.IDE0079.severity = warning
+dotnet_diagnostic.IDE0079.severity = error
 
 # IDE0080: Remove unnecessary suppression operator
-dotnet_diagnostic.IDE0080.severity = warning
+dotnet_diagnostic.IDE0080.severity = error
 
 # IDE0081: Remove unnecessary suppression operator
-dotnet_diagnostic.IDE0081.severity = warning
+dotnet_diagnostic.IDE0081.severity = error
 
 # IDE0082: 'typeof' can be converted  to 'nameof'
-dotnet_diagnostic.IDE0082.severity = warning
+dotnet_diagnostic.IDE0082.severity = error
 
 # IDE0083: Use pattern matching
-dotnet_diagnostic.IDE0083.severity = warning
+dotnet_diagnostic.IDE0083.severity = error
 
 # IDE0084: Use pattern matching (IsNot operator)
-dotnet_diagnostic.IDE0084.severity = warning
+dotnet_diagnostic.IDE0084.severity = error
 
 # IDE0090: Use 'new(...)'
-dotnet_diagnostic.IDE0090.severity = warning
+dotnet_diagnostic.IDE0090.severity = error
 
 # IDE0100: Remove redundant equality
-dotnet_diagnostic.IDE0100.severity = warning
+dotnet_diagnostic.IDE0100.severity = error
 
 # IDE0110: Remove unnecessary discard
-dotnet_diagnostic.IDE0110.severity = warning
+dotnet_diagnostic.IDE0110.severity = error
 
 # IDE0120: Simplify LINQ expression
-dotnet_diagnostic.IDE0120.severity = warning
+dotnet_diagnostic.IDE0120.severity = error
 
 # IDE0130: Namespace does not match folder structure
-dotnet_diagnostic.IDE0130.severity = warning
+dotnet_diagnostic.IDE0130.severity = error
 
 # IDE0140: Simplify object creation
-dotnet_diagnostic.IDE0140.severity = warning
+dotnet_diagnostic.IDE0140.severity = error
 
 # IDE0150: Prefer 'null' check over type check
-dotnet_diagnostic.IDE0150.severity = warning
+dotnet_diagnostic.IDE0150.severity = error
 
 # IDE0160: Convert to block scoped namespace
 dotnet_diagnostic.IDE0160.severity = none
 
 # IDE0161: Convert to file-scoped namespace
-dotnet_diagnostic.IDE0161.severity = warning
+dotnet_diagnostic.IDE0161.severity = error
 
 # IDE0170: Simplify property pattern
-dotnet_diagnostic.IDE0170.severity = warning
+dotnet_diagnostic.IDE0170.severity = error
 
 # IDE0180: Use tuple swap
-dotnet_diagnostic.IDE0180.severity = warning
+dotnet_diagnostic.IDE0180.severity = error
 
 # IDE0200: Remove unnecessary lambda expression
-dotnet_diagnostic.IDE0200.severity = warning
+dotnet_diagnostic.IDE0200.severity = error
 
 # IDE0210: Use top-level statements
-dotnet_diagnostic.IDE0210.severity = warning
+dotnet_diagnostic.IDE0210.severity = error
 
 # IDE0211: Use program main
-dotnet_diagnostic.IDE0211.severity = warning
+dotnet_diagnostic.IDE0211.severity = error
 
 # IDE0220: foreach cast
-dotnet_diagnostic.IDE0220.severity = warning
+dotnet_diagnostic.IDE0220.severity = error
 
 # IDE0230: Use UTF8 string literal
-dotnet_diagnostic.IDE0230.severity = warning
+dotnet_diagnostic.IDE0230.severity = error
 
 # IDE0240: Remove redundant nullable directive
-dotnet_diagnostic.IDE0240.severity = warning
+dotnet_diagnostic.IDE0240.severity = error
 
 # IDE0241: Remove unnecessary nullable directive
-dotnet_diagnostic.IDE0241.severity = warning
+dotnet_diagnostic.IDE0241.severity = error
 
 # IDE0250: Make struct readonly
-dotnet_diagnostic.IDE0250.severity = warning
+dotnet_diagnostic.IDE0250.severity = error
 # IDE0251: Member can be made 'readonly'
-dotnet_diagnostic.IDE0251.severity = warning
+dotnet_diagnostic.IDE0251.severity = error
 
 # IDE0260: Use pattern matching
-dotnet_diagnostic.IDE0260.severity = warning
+dotnet_diagnostic.IDE0260.severity = error
 
 # IDE0270: Use coalesce expression
-dotnet_diagnostic.IDE0270.severity = warning
+dotnet_diagnostic.IDE0270.severity = error
 
 # IDE0280: Use 'nameof'
-dotnet_diagnostic.IDE0280.severity = warning
+dotnet_diagnostic.IDE0280.severity = error
 
 # IDE1005: Delegate invocation can be simplified.
-dotnet_diagnostic.IDE1005.severity = warning
+dotnet_diagnostic.IDE1005.severity = error
 
 # IDE1006: Naming styles
-dotnet_diagnostic.IDE1006.severity = warning
+dotnet_diagnostic.IDE1006.severity = error
 
 # IDE2000: Allow multiple blank lines
-dotnet_diagnostic.IDE2000.severity = warning
+dotnet_diagnostic.IDE2000.severity = error
 
 # IDE2001: Embedded statements must be on their own line
-dotnet_diagnostic.IDE2001.severity = warning
+dotnet_diagnostic.IDE2001.severity = error
 
 # IDE2002: Consecutive braces must not have blank line between them
-dotnet_diagnostic.IDE2002.severity = warning
+dotnet_diagnostic.IDE2002.severity = error
 
 # IDE2003: Allow statement immediately after block
-dotnet_diagnostic.IDE2003.severity = warning
+dotnet_diagnostic.IDE2003.severity = error
 
 # IDE2004: Blank line not allowed after constructor initializer colon
-dotnet_diagnostic.IDE2004.severity = warning
+dotnet_diagnostic.IDE2004.severity = error
 
 ###################################################################################################
 # Roslynator #
 ##############
 
 # Set severity for all analyzers that are enabled by default (https://docs.microsoft.com/en-us/visualstudio/code-quality/use-roslyn-analyzers?view=vs-2022#set-rule-severity-of-multiple-analyzer-rules-at-once-in-an-editorconfig-file)
-dotnet_analyzer_diagnostic.category-roslynator.severity = warning
+dotnet_analyzer_diagnostic.category-roslynator.severity = error
+dotnet_diagnostic.ROS0003.severity = error # Report an enabled analyzer whose required option is not set
 roslynator_refactorings.enabled = true
 roslynator_compiler_diagnostic_fixes.enabled = true
 roslynator_accessor_braces_style = single_line_when_expression_is_on_single_line
+roslynator_arrow_token_new_line = before
+roslynator_binary_operator_new_line = before
+roslynator_blank_line_after_file_scoped_namespace_declaration = true
+roslynator_blank_line_between_closing_brace_and_switch_section = false
+roslynator_blank_line_between_single_line_accessors = false
+roslynator_blank_line_between_switch_sections = omit
+roslynator_blank_line_between_using_directives = never
+roslynator_conditional_operator_condition_parentheses_style = omit
+roslynator_conditional_operator_new_line = before
+roslynator_empty_string_style = field
+roslynator_enum_has_flag_style = method
+roslynator_equals_token_new_line = after
+roslynator_infinite_loop_style = while
+roslynator_new_line_before_while_in_do_statement = true
+roslynator_null_check_style = pattern_matching
+roslynator_null_conditional_operator_new_line = before
+roslynator_object_creation_parentheses_style = omit
 
 # Exclusions & Rules that are not enabled by default
-dotnet_diagnostic.RCS0001.severity = warning
-dotnet_diagnostic.RCS0002.severity = warning
+dotnet_diagnostic.RCS0001.severity = error
+dotnet_diagnostic.RCS0002.severity = error
 dotnet_diagnostic.RCS0003.severity = none # Add blank line between single-line declarations of different kind
-dotnet_diagnostic.RCS0004.severity = warning
-dotnet_diagnostic.RCS0005.severity = warning
-dotnet_diagnostic.RCS0006.severity = warning
-dotnet_diagnostic.RCS0007.severity = warning
-dotnet_diagnostic.RCS0008.severity = warning
-dotnet_diagnostic.RCS0009.severity = warning
+dotnet_diagnostic.RCS0004.severity = error
+dotnet_diagnostic.RCS0005.severity = error
+dotnet_diagnostic.RCS0006.severity = error
+dotnet_diagnostic.RCS0007.severity = error
+dotnet_diagnostic.RCS0008.severity = error
+dotnet_diagnostic.RCS0009.severity = error
 dotnet_diagnostic.RCS0010.severity = none # Add blank line between declarations
-dotnet_diagnostic.RCS0011.severity = warning
+dotnet_diagnostic.RCS0011.severity = error
 dotnet_diagnostic.RCS0012.severity = none # Add blank line between single-line declarations
 dotnet_diagnostic.RCS0013.severity = none # Add blank line between single-line declarations of different kind
-dotnet_diagnostic.RCS0014.severity = warning
-dotnet_diagnostic.RCS0015.severity = warning
-dotnet_diagnostic.RCS0016.severity = warning
-dotnet_diagnostic.RCS0017.severity = warning
-dotnet_diagnostic.RCS0018.severity = warning
-dotnet_diagnostic.RCS0019.severity = warning
-dotnet_diagnostic.RCS0020.severity = warning
-dotnet_diagnostic.RCS0021.severity = warning
-dotnet_diagnostic.RCS0022.severity = warning
-dotnet_diagnostic.RCS0023.severity = warning
-dotnet_diagnostic.RCS0024.severity = warning
-dotnet_diagnostic.RCS0025.severity = warning
-dotnet_diagnostic.RCS0026.severity = warning
-dotnet_diagnostic.RCS0027.severity = warning
-dotnet_diagnostic.RCS0028.severity = warning
-dotnet_diagnostic.RCS0029.severity = warning
-dotnet_diagnostic.RCS0030.severity = warning
-dotnet_diagnostic.RCS0031.severity = warning
-dotnet_diagnostic.RCS0032.severity = warning
-dotnet_diagnostic.RCS0033.severity = warning
-dotnet_diagnostic.RCS0034.severity = warning
+dotnet_diagnostic.RCS0014.severity = error
+dotnet_diagnostic.RCS0015.severity = error
+dotnet_diagnostic.RCS0016.severity = error
+dotnet_diagnostic.RCS0017.severity = error
+dotnet_diagnostic.RCS0018.severity = error
+dotnet_diagnostic.RCS0019.severity = error
+dotnet_diagnostic.RCS0020.severity = error
+dotnet_diagnostic.RCS0021.severity = error
+dotnet_diagnostic.RCS0022.severity = error
+dotnet_diagnostic.RCS0023.severity = error
+dotnet_diagnostic.RCS0024.severity = error
+dotnet_diagnostic.RCS0025.severity = error
+dotnet_diagnostic.RCS0026.severity = error
+dotnet_diagnostic.RCS0027.severity = error
+dotnet_diagnostic.RCS0028.severity = error
+dotnet_diagnostic.RCS0029.severity = error
+dotnet_diagnostic.RCS0030.severity = error
+dotnet_diagnostic.RCS0031.severity = error
+dotnet_diagnostic.RCS0032.severity = error
+dotnet_diagnostic.RCS0033.severity = error
+dotnet_diagnostic.RCS0034.severity = error
 dotnet_diagnostic.RCS0036.severity = none # Remove blank line between single-line declarations of same kind
-dotnet_diagnostic.RCS0038.severity = warning
-dotnet_diagnostic.RCS0039.severity = warning
-dotnet_diagnostic.RCS0040.severity = warning
+dotnet_diagnostic.RCS0038.severity = error
+dotnet_diagnostic.RCS0039.severity = error
+dotnet_diagnostic.RCS0040.severity = error
 dotnet_diagnostic.RCS0041.severity = none # Add 'param' element to documentation comment
-dotnet_diagnostic.RCS0042.severity = warning
+dotnet_diagnostic.RCS0042.severity = error
 dotnet_diagnostic.RCS0043.severity = none # Format accessor's braces on a single line when expression is on single line
 dotnet_diagnostic.RCS0044.severity = none # Use carriage return + linefeed as new line
-dotnet_diagnostic.RCS0045.severity = warning # Use linefeed as new line
-dotnet_diagnostic.RCS0046.severity = warning
-dotnet_diagnostic.RCS0047.severity = warning
+dotnet_diagnostic.RCS0045.severity = error # Use linefeed as new line
+dotnet_diagnostic.RCS0046.severity = error
+dotnet_diagnostic.RCS0047.severity = error
 dotnet_diagnostic.RCS0048.severity = none # Put initializer on a single line
-dotnet_diagnostic.RCS0049.severity = warning
-dotnet_diagnostic.RCS0050.severity = warning
-dotnet_diagnostic.RCS0051.severity = warning
-dotnet_diagnostic.RCS0052.severity = warning
-dotnet_diagnostic.RCS0053.severity = warning
-dotnet_diagnostic.RCS0054.severity = warning
-dotnet_diagnostic.RCS0055.severity = warning
-dotnet_diagnostic.RCS0056.severity = warning
-dotnet_diagnostic.RCS0057.severity = warning
-dotnet_diagnostic.RCS0058.severity = warning
-dotnet_diagnostic.RCS0059.severity = warning
-dotnet_diagnostic.RCS0060.severity = warning
+dotnet_diagnostic.RCS0049.severity = error
+dotnet_diagnostic.RCS0050.severity = error
+dotnet_diagnostic.RCS0051.severity = error
+dotnet_diagnostic.RCS0052.severity = error
+dotnet_diagnostic.RCS0053.severity = error
+dotnet_diagnostic.RCS0054.severity = error
+dotnet_diagnostic.RCS0055.severity = error
+dotnet_diagnostic.RCS0056.severity = error
+dotnet_diagnostic.RCS0057.severity = error
+dotnet_diagnostic.RCS0058.severity = none # Owned by SA1518
+dotnet_diagnostic.RCS0059.severity = error
+dotnet_diagnostic.RCS0060.severity = error
+dotnet_diagnostic.RCS0061.severity = error
+dotnet_diagnostic.RCS0062.severity = error
+dotnet_diagnostic.RCS0063.severity = error
 dotnet_diagnostic.RCS1002.severity = none # Remove braces
 dotnet_diagnostic.RCS1004.severity = none # Remove braces from if-else
-dotnet_diagnostic.RCS1007.severity = warning
-dotnet_diagnostic.RCS1008.severity = warning # Use explicit type instead of 'var' (when the type is not obvious)
-dotnet_diagnostic.RCS1009.severity = warning # Use explicit type instead of 'var' (foreach variable)
+dotnet_diagnostic.RCS1007.severity = error
+dotnet_diagnostic.RCS1008.severity = error # Use explicit type instead of 'var' (when the type is not obvious)
+dotnet_diagnostic.RCS1009.severity = error # Use explicit type instead of 'var' (foreach variable)
 dotnet_diagnostic.RCS1010.severity = none # Use 'var' instead of explicit type (when the type is obvious)
-dotnet_diagnostic.RCS1012.severity = warning # Use explicit type instead of 'var' (when the type is obvious)
-dotnet_diagnostic.RCS1013.severity = warning
-dotnet_diagnostic.RCS1014.severity = warning
-dotnet_diagnostic.RCS1016.severity = warning
-dotnet_diagnostic.RCS1018.severity = warning
+dotnet_diagnostic.RCS1012.severity = error # Use explicit type instead of 'var' (when the type is obvious)
+dotnet_diagnostic.RCS1013.severity = error
+dotnet_diagnostic.RCS1014.severity = none # Owned by IDE0300
+dotnet_diagnostic.RCS1016.severity = none # Owned by IDE0021-IDE0027 and IDE0061
+dotnet_diagnostic.RCS1018.severity = none # Owned by IDE0040
 dotnet_diagnostic.RCS1019.severity = none # Order modifiers
 dotnet_diagnostic.RCS1035.severity = none # [deprecated] Remove redundant comma in initializer.
-dotnet_diagnostic.RCS1038.severity = warning
-dotnet_diagnostic.RCS1040.severity = warning
-dotnet_diagnostic.RCS1041.severity = warning
-dotnet_diagnostic.RCS1046.severity = warning
-dotnet_diagnostic.RCS1050.severity = warning
-dotnet_diagnostic.RCS1051.severity = warning
-dotnet_diagnostic.RCS1052.severity = warning
-dotnet_diagnostic.RCS1056.severity = warning
-dotnet_diagnostic.RCS1060.severity = warning
-dotnet_diagnostic.RCS1064.severity = warning
+dotnet_diagnostic.RCS1036.severity = none # [deprecated] Use RCS0063 instead
+dotnet_diagnostic.RCS1038.severity = error
+dotnet_diagnostic.RCS1040.severity = error
+dotnet_diagnostic.RCS1041.severity = error
+dotnet_diagnostic.RCS1046.severity = error
+dotnet_diagnostic.RCS1050.severity = error
+dotnet_diagnostic.RCS1051.severity = error
+dotnet_diagnostic.RCS1052.severity = error
+dotnet_diagnostic.RCS1056.severity = error
+dotnet_diagnostic.RCS1060.severity = error
+dotnet_diagnostic.RCS1064.severity = error
 dotnet_diagnostic.RCS1065.severity = none # [deprecated] Avoid usage of while statement to create an infinite loop
-dotnet_diagnostic.RCS1066.severity = warning
-dotnet_diagnostic.RCS1069.severity = warning # Remove unnecessary case label
-dotnet_diagnostic.RCS1070.severity = warning # Remove redundant default switch section
-dotnet_diagnostic.RCS1072.severity = warning
-dotnet_diagnostic.RCS1078.severity = warning
-dotnet_diagnostic.RCS1079.severity = warning
-dotnet_diagnostic.RCS1080.severity = warning
-dotnet_diagnostic.RCS1081.severity = warning
-dotnet_diagnostic.RCS1090.severity = warning
-dotnet_diagnostic.RCS1091.severity = warning
-dotnet_diagnostic.RCS1094.severity = warning
-dotnet_diagnostic.RCS1096.severity = warning
+dotnet_diagnostic.RCS1066.severity = error
+dotnet_diagnostic.RCS1069.severity = error # Remove unnecessary case label
+dotnet_diagnostic.RCS1070.severity = error # Remove redundant default switch section
+dotnet_diagnostic.RCS1072.severity = error
+dotnet_diagnostic.RCS1078.severity = error
+dotnet_diagnostic.RCS1079.severity = error
+dotnet_diagnostic.RCS1080.severity = error
+dotnet_diagnostic.RCS1081.severity = error
+dotnet_diagnostic.RCS1090.severity = error
+dotnet_diagnostic.RCS1091.severity = error
+dotnet_diagnostic.RCS1094.severity = error
+dotnet_diagnostic.RCS1096.severity = error
 dotnet_diagnostic.RCS1100.severity = none # Format documentation summary on a single line
-dotnet_diagnostic.RCS1101.severity = warning
-dotnet_diagnostic.RCS1106.severity = warning
+dotnet_diagnostic.RCS1101.severity = error
+dotnet_diagnostic.RCS1106.severity = error
 dotnet_diagnostic.RCS1111.severity = none # Add braces to switch section with multiple statements
-dotnet_diagnostic.RCS1126.severity = warning
+dotnet_diagnostic.RCS1126.severity = error
 dotnet_diagnostic.RCS1141.severity = none # Add 'param' element to documentation comment
 dotnet_diagnostic.RCS1154.severity = none # Sort enum members
-dotnet_diagnostic.RCS1162.severity = warning
-dotnet_diagnostic.RCS1174.severity = warning
+dotnet_diagnostic.RCS1162.severity = error
+dotnet_diagnostic.RCS1174.severity = none # Owned by MA0214, which requires await (ADR-0021: MA owns async misuse)
 dotnet_diagnostic.RCS1176.severity = none # Use 'var' instead of explicit type (when the type is not obvious).
 dotnet_diagnostic.RCS1177.severity = none # Use 'var' instead of explicit type (in foreach).
 dotnet_diagnostic.RCS1181.severity = none # Convert comment to documentation comment
-dotnet_diagnostic.RCS1198.severity = warning # Avoid unnecessary boxing of value type.
-dotnet_diagnostic.RCS1207.severity = warning
+dotnet_diagnostic.RCS1198.severity = error # Avoid unnecessary boxing of value type.
+dotnet_diagnostic.RCS1207.severity = none # Owned by IDE0200
+dotnet_diagnostic.RCS1208.severity = none # Reduce 'if' nesting: inverting a trailing if makes the code harder to read
 dotnet_diagnostic.RCS1223.severity = none # Mark publicly visible type with DebuggerDisplay attribute
-dotnet_diagnostic.RCS1231.severity = warning # Make parameter ref read-only
+dotnet_diagnostic.RCS1231.severity = error # Make parameter ref read-only
 dotnet_diagnostic.RCS1237.severity = none # ([deprecated] use RCS1254 instead) Use bit shift operator
 dotnet_diagnostic.RCS1238.severity = none # Avoid nested ?: operators
-dotnet_diagnostic.RCS1248.severity = warning
-dotnet_diagnostic.RCS1250.severity = warning
-dotnet_diagnostic.RCS1252.severity = warning
-dotnet_diagnostic.RCS1253.severity = warning
-dotnet_diagnostic.RCS1255.severity = warning
-dotnet_diagnostic.RCS1260.severity = warning
-dotnet_diagnostic.RCS1305.severity = warning
+dotnet_diagnostic.RCS1248.severity = error
+dotnet_diagnostic.RCS1250.severity = none # Owned by IDE0090
+dotnet_diagnostic.RCS1252.severity = error
+dotnet_diagnostic.RCS1253.severity = error
+dotnet_diagnostic.RCS1255.severity = error
+dotnet_diagnostic.RCS1260.severity = none # Owned by SA1413
+dotnet_diagnostic.RCS1264.severity = none # Owned by IDE0007 and IDE0008
+dotnet_diagnostic.RCS1305.severity = error
 
 ###################################################################################################
 # SonarQube #
@@ -2591,61 +2624,63 @@ dotnet_diagnostic.RCS1305.severity = warning
 
 # Exclusions & Rules that are not enabled by default
 dotnet_diagnostic.S101.severity = none # Types should be named in PascalCase
-dotnet_diagnostic.S103.severity = warning
-dotnet_diagnostic.S104.severity = warning
-dotnet_diagnostic.S106.severity = warning
+dotnet_diagnostic.S103.severity = error
+dotnet_diagnostic.S104.severity = error
+dotnet_diagnostic.S106.severity = error
 dotnet_diagnostic.S107.severity = none # Methods should not have too many parameters
 dotnet_diagnostic.S109.severity = none # Magic numbers should not be used
-dotnet_diagnostic.S110.severity = warning
-dotnet_diagnostic.S121.severity = warning
+dotnet_diagnostic.S110.severity = error
+dotnet_diagnostic.S121.severity = error
 dotnet_diagnostic.S126.severity = none # "if ... else if" constructs should end with "else" clauses
 dotnet_diagnostic.S131.severity = none # "switch/Select" statements should contain a "default/Case Else" clauses
 dotnet_diagnostic.S134.severity = none # Control flow statements "if", "switch", "for", "foreach", "while", "do" and "try" should not be nested too deeply
+dotnet_diagnostic.S907.severity = error # Power of 10, rule 1 (WMS0001): no goto
 dotnet_diagnostic.S1067.severity = none # Expressions should not be too complex
 dotnet_diagnostic.S1135.severity = none # Track uses of "TODO" tags
-dotnet_diagnostic.S1147.severity = warning # Exit methods should not be called
-dotnet_diagnostic.S1186.severity = warning # Methods should not be empty
-dotnet_diagnostic.S1226.severity = warning
-dotnet_diagnostic.S1244.severity = warning
+dotnet_diagnostic.S1147.severity = error # Exit methods should not be called
+dotnet_diagnostic.S1186.severity = error # Methods should not be empty
+dotnet_diagnostic.S1226.severity = error
+dotnet_diagnostic.S1244.severity = error
 dotnet_diagnostic.S1309.severity = none # Track uses of in-source issue suppressions
-dotnet_diagnostic.S1313.severity = warning
-dotnet_diagnostic.S1451.severity = warning # Track lack of copyright and license headers
+dotnet_diagnostic.S1313.severity = error
+dotnet_diagnostic.S1450.severity = error # Power of 10, rule 6 (WMS0006): a field used only as a local
+dotnet_diagnostic.S1451.severity = error # Track lack of copyright and license headers
 dotnet_diagnostic.S1541.severity = none # Methods and properties should not be too complex
-dotnet_diagnostic.S1821.severity = warning
-dotnet_diagnostic.S1994.severity = warning
-dotnet_diagnostic.S2197.severity = warning
-dotnet_diagnostic.S2234.severity = warning # Arguments should be passed in the same order as the method parameters
-dotnet_diagnostic.S2228.severity = warning
-dotnet_diagnostic.S2302.severity = warning
-dotnet_diagnostic.S2330.severity = warning
-dotnet_diagnostic.S2339.severity = warning
-dotnet_diagnostic.S2360.severity = warning
-dotnet_diagnostic.S2387.severity = warning
-dotnet_diagnostic.S2583.severity = warning # Conditionally executed code should be reachable
-dotnet_diagnostic.S2674.severity = warning
-dotnet_diagnostic.S2699.severity = none # Loops should be simplified with "LINQ" expressions
-dotnet_diagnostic.S2701.severity = warning
-dotnet_diagnostic.S2931.severity = warning
-dotnet_diagnostic.S2952.severity = warning # Classes should "Dispose" of members from the classes' own "Dispose" methods
-dotnet_diagnostic.S2955.severity = warning
-dotnet_diagnostic.S3215.severity = warning
-dotnet_diagnostic.S3216.severity = warning
+dotnet_diagnostic.S1821.severity = error
+dotnet_diagnostic.S1994.severity = error
+dotnet_diagnostic.S2197.severity = error
+dotnet_diagnostic.S2228.severity = error
+dotnet_diagnostic.S2234.severity = error # Arguments should be passed in the same order as the method parameters
+dotnet_diagnostic.S2302.severity = error
+dotnet_diagnostic.S2330.severity = error
+dotnet_diagnostic.S2339.severity = error
+dotnet_diagnostic.S2360.severity = error
+dotnet_diagnostic.S2387.severity = error
+dotnet_diagnostic.S2583.severity = error # Conditionally executed code should be reachable
+dotnet_diagnostic.S2674.severity = error
+dotnet_diagnostic.S2699.severity = none # Tests should include assertions
+dotnet_diagnostic.S2701.severity = error
+dotnet_diagnostic.S2931.severity = error
+dotnet_diagnostic.S2952.severity = error # Classes should "Dispose" of members from the classes' own "Dispose" methods
+dotnet_diagnostic.S2955.severity = error
+dotnet_diagnostic.S3215.severity = error
+dotnet_diagnostic.S3216.severity = error
 dotnet_diagnostic.S3267.severity = none # Loops should be simplified with "LINQ" expressions
-dotnet_diagnostic.S3353.severity = warning
+dotnet_diagnostic.S3353.severity = error
 dotnet_diagnostic.S3358.severity = none # Ternary operators should not be nested
-dotnet_diagnostic.S3441.severity = warning
+dotnet_diagnostic.S3441.severity = error
 dotnet_diagnostic.S3604.severity = none # Member initializer values should not be redundant
-dotnet_diagnostic.S3776.severity = warning # Cognitive Complexity of methods should not be too high
-dotnet_diagnostic.S3874.severity = warning
-dotnet_diagnostic.S3884.severity = warning
-dotnet_diagnostic.S3937.severity = warning
-dotnet_diagnostic.S4000.severity = warning
-dotnet_diagnostic.S4025.severity = warning
-dotnet_diagnostic.S4039.severity = warning
-dotnet_diagnostic.S4212.severity = warning
-dotnet_diagnostic.S4462.severity = warning
-dotnet_diagnostic.S4564.severity = warning
-dotnet_diagnostic.S6507.severity = warning
+dotnet_diagnostic.S3776.severity = error # Cognitive Complexity of methods should not be too high
+dotnet_diagnostic.S3874.severity = error
+dotnet_diagnostic.S3884.severity = error
+dotnet_diagnostic.S3937.severity = error
+dotnet_diagnostic.S4000.severity = error
+dotnet_diagnostic.S4025.severity = error
+dotnet_diagnostic.S4039.severity = error
+dotnet_diagnostic.S4212.severity = error
+dotnet_diagnostic.S4462.severity = error
+dotnet_diagnostic.S4564.severity = error
+dotnet_diagnostic.S6507.severity = error
 
 ###################################################################################################
 # Nuget #
@@ -2659,12 +2694,93 @@ dotnet_diagnostic.NU1701.severity = none # This package may not be fully compati
 #########
 
 # xUnit Analyzer
-dotnet_diagnostic.xUnit1004.severity = warning # Test methods should not be skipped
+dotnet_diagnostic.xUnit1004.severity = error # Test methods should not be skipped
 
 ###################################################################################################
+# Compiler #
+###########
+
+dotnet_diagnostic.CS1591.severity = none # ADR-0021: documentation rules are on only in projects whose public types are used outside their module
+
+###################################################################################################
+# Meziantou #
+############
+
+# Meziantou Analyzer. Every rule is an error (MeziantouAnalysisMode in Directory.Build.props); the exclusions are here.
+dotnet_diagnostic.MA0001.severity = error # StringComparison is missing
+dotnet_diagnostic.MA0002.severity = error # IEqualityComparer<string> or IComparer<string> is missing
+dotnet_diagnostic.MA0004.severity = none # ADR-0021: no ConfigureAwait; see RCS1090
+dotnet_diagnostic.MA0005.severity = none # Owned by CA1825
+dotnet_diagnostic.MA0006.severity = error # Use String.Equals instead of equality operator
+dotnet_diagnostic.MA0007.severity = none # Owned by SA1413
+dotnet_diagnostic.MA0010.severity = none # Owned by CA1018
+dotnet_diagnostic.MA0011.severity = error # IFormatProvider is missing
+dotnet_diagnostic.MA0012.severity = none # Owned by CA2201
+dotnet_diagnostic.MA0013.severity = none # Owned by CA1058
+dotnet_diagnostic.MA0014.severity = none # Owned by CA2201
+dotnet_diagnostic.MA0015.severity = none # Exception parameter names are the public property names
+dotnet_diagnostic.MA0017.severity = none # Owned by S3442
+dotnet_diagnostic.MA0018.severity = none # [deprecated] Owned by CA1000
+dotnet_diagnostic.MA0027.severity = none # Owned by CA2200
+dotnet_diagnostic.MA0028.severity = none # Owned by CA1830 and CA1834
+dotnet_diagnostic.MA0033.severity = none # Owned by CA2259
+dotnet_diagnostic.MA0038.severity = none # ADR-0021: deprecated duplicate of CA1822, which owns it
+dotnet_diagnostic.MA0039.severity = none # Owned by CA5359
+dotnet_diagnostic.MA0041.severity = none # [deprecated] Owned by CA1822
+dotnet_diagnostic.MA0043.severity = none # Owned by CA1507
+dotnet_diagnostic.MA0045.severity = none # Do not use blocking calls, even when the calling method must become async: MA0042 covers async methods
+dotnet_diagnostic.MA0047.severity = none # Owned by CA1050
+dotnet_diagnostic.MA0048.severity = none # Owned by SA1649
+dotnet_diagnostic.MA0049.severity = none # Owned by CA1724
+dotnet_diagnostic.MA0051.severity = error # Power of 10, rule 4 (WMS0004): at most 60 lines a method
+dotnet_diagnostic.MA0057.severity = none # Owned by CA1710
+dotnet_diagnostic.MA0058.severity = none # Owned by CA1710
+dotnet_diagnostic.MA0059.severity = none # Owned by CA1710
+dotnet_diagnostic.MA0062.severity = none # Owned by CA2217
+dotnet_diagnostic.MA0069.severity = none # Owned by CA2211
+dotnet_diagnostic.MA0070.severity = none # Owned by CA1041
+dotnet_diagnostic.MA0072.severity = none # Owned by CA2219
+dotnet_diagnostic.MA0074.severity = error # Avoid implicit culture-sensitive methods
+dotnet_diagnostic.MA0076.severity = error # Do not use implicit culture-sensitive ToString in interpolated strings
+dotnet_diagnostic.MA0082.severity = none # Owned by CA2242
+dotnet_diagnostic.MA0086.severity = none # Owned by CA1065
+dotnet_diagnostic.MA0087.severity = none # Owned by S3450
+dotnet_diagnostic.MA0095.severity = none # Owned by CA1067
+dotnet_diagnostic.MA0097.severity = none # Owned by CA1036
+dotnet_diagnostic.MA0104.severity = none # Type names that match a .NET type are deliberate
+dotnet_diagnostic.MA0109.severity = none # No Span<T> overloads for their own sake
+dotnet_diagnostic.MA0112.severity = none # Owned by CA1860
+dotnet_diagnostic.MA0131.severity = none # Owned by CA2264
+dotnet_diagnostic.MA0136.severity = none # Raw strings follow the repo line ending (LF)
+dotnet_diagnostic.MA0148.severity = none # Use 'is' patterns instead of '==' for constant values: style churn
+dotnet_diagnostic.MA0149.severity = none # Use 'is not' patterns instead of '!=' for constant values: style churn
+dotnet_diagnostic.MA0157.severity = none # Do not use 'Async' suffix for IAsyncEnumerable<T>: MA0156 requires the suffix
+dotnet_diagnostic.MA0171.severity = none # Use 'is null' instead of Nullable<T>.HasValue: style churn
+dotnet_diagnostic.MA0174.severity = none # Record should use explicit 'class' keyword: MA0175 omits it
+dotnet_diagnostic.MA0177.severity = none # Use single-line XML comment syntax: the code mixes styles, see RCS1253
+dotnet_diagnostic.MA0181.severity = none # Do not use cast: too strict
+dotnet_diagnostic.MA0209.severity = none # Use in keyword for in parameter: noise at call sites
+dotnet_diagnostic.MA0211.severity = none # Use multi-line XML summary syntax: the code mixes styles, see RCS1253
+dotnet_diagnostic.MA0215.severity = none # Return the task instead of awaiting it: MA0214 requires await
+dotnet_diagnostic.MA0217.severity = none # Use a static lambda: style churn
+
+###################################################################################################
+# Banned APIs #
+##############
+
+# Microsoft.CodeAnalysis.BannedApiAnalyzers, with the list in BannedSymbols.txt
+dotnet_diagnostic.RS0030.severity = error # Do not use banned APIs
+
+# Test projects pass null on purpose, to check argument guards.
+[src/**/test/**.cs]
+dotnet_diagnostic.MA0191.severity = none
 
 # Generated code
 [*{_AssemblyInfo.cs,.notsupported.cs,AsmOffsets.cs}]
+generated_code = true
+
+# The SDK that Kiota generates
+[src/Warehouse.Sdk/Generated/**.cs]
 generated_code = true
 dotnet_style_operator_placement_when_wrapping = beginning_of_line
 tab_width = 4
@@ -2705,10 +2821,18 @@ charset = utf-8
 # Shell scripts
 [*.sh]
 end_of_line = lf
-[*.{cmd,bat}]
+[*.{cmd,bat,ps1}]
 end_of_line = crlf
 
 # JSON config files
 [*.{json}]
 indent_size = 2
 charset = utf-8
+
+# Markdown: trailing spaces can be line breaks
+[*.md]
+trim_trailing_whitespace = false
+
+# Solution files
+[*.slnx]
+indent_size = 2

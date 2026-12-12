@@ -141,13 +141,13 @@ public sealed class SpriteModelTests
         byte[] all = new byte[SpriteModel.Capacity];
         byte[] one = new byte[1];
 
-        Assert.Throws<ArgumentException>("state", () => new SpriteModel(one, all, all, all, all, all, all, 0xFF));
-        Assert.Throws<ArgumentException>("x", () => new SpriteModel(all, one, all, all, all, all, all, 0xFF));
-        Assert.Throws<ArgumentException>("y", () => new SpriteModel(all, all, one, all, all, all, all, 0xFF));
-        Assert.Throws<ArgumentException>("frame", () => new SpriteModel(all, all, all, one, all, all, all, 0xFF));
-        Assert.Throws<ArgumentException>("spriteBase", () => new SpriteModel(all, all, all, all, one, all, all, 0xFF));
-        Assert.Throws<ArgumentException>("colour", () => new SpriteModel(all, all, all, all, all, one, all, 0xFF));
-        Assert.Throws<ArgumentException>("flashTimer", () => new SpriteModel(all, all, all, all, all, all, one, 0xFF));
+        _ = Assert.Throws<ArgumentException>("state", () => new SpriteModel(one, all, all, all, all, all, all, 0xFF));
+        _ = Assert.Throws<ArgumentException>("x", () => new SpriteModel(all, one, all, all, all, all, all, 0xFF));
+        _ = Assert.Throws<ArgumentException>("y", () => new SpriteModel(all, all, one, all, all, all, all, 0xFF));
+        _ = Assert.Throws<ArgumentException>("frame", () => new SpriteModel(all, all, all, one, all, all, all, 0xFF));
+        _ = Assert.Throws<ArgumentException>("spriteBase", () => new SpriteModel(all, all, all, all, one, all, all, 0xFF));
+        _ = Assert.Throws<ArgumentException>("colour", () => new SpriteModel(all, all, all, all, all, one, all, 0xFF));
+        _ = Assert.Throws<ArgumentException>("flashTimer", () => new SpriteModel(all, all, all, all, all, all, one, 0xFF));
     }
 
     // Slot 0 holds the byte given; the other seven are zero.

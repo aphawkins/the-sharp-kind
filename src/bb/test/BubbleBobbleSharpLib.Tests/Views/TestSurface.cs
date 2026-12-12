@@ -1,4 +1,4 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
@@ -46,9 +46,11 @@ internal sealed class TestSurface : IViewSurface
     public IPaletteCollection Palette { get; } = new Palette(
         Enumerable.Range(0, 16).ToDictionary(
             x => x.ToString(CultureInfo.InvariantCulture),
-            x => FastColor.FromUInt32(0xFF000000u | (uint)x)));
+            x => FastColor.FromUInt32(0xFF000000u | (uint)x),
+            StringComparer.Ordinal));
 
-    internal static FastColor Colour(int index) => FastColor.FromUInt32(0xFF000000u | (uint)index);
+    internal static FastColor Colour(int index)
+        => FastColor.FromUInt32(0xFF000000u | (uint)index);
 
     // A sheet as the exporter writes one: the pixel is the two-bit entry number, wearing the palette
     // colour of the same number. Column x holds entry x, so every entry is somewhere in the sheet.

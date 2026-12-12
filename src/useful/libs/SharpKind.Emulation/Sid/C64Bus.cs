@@ -35,7 +35,8 @@ public sealed class C64Bus(SidChip sid) : IBus
     }
 
     /// <summary>Zeroes the RAM.</summary>
-    public void Clear() => Array.Clear(_memory);
+    public void Clear()
+        => Array.Clear(_memory);
 
     /// <summary>Copies bytes into RAM, ignoring the SID window.</summary>
     /// <param name="address">Where the first byte goes.</param>

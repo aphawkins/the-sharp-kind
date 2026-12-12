@@ -51,7 +51,7 @@ public class HeadlessGameHarnessTests
             new(1, ConsoleKey.S, KeyScriptAction.Hold),
             new(5, ConsoleKey.S, KeyScriptAction.Release),
         ];
-        harness.Run(6, startRace);
+        _ = harness.Run(6, startRace);
         int opponentPieceAtRaceStart = harness.State.OpponentPiece;
 
         // no scripted input for the player: the opponent still drives
@@ -66,7 +66,7 @@ public class HeadlessGameHarnessTests
     public void SaveFrameWritesABmpOfTheWholeGame()
     {
         using HeadlessGameHarness harness = new();
-        harness.Run(2, []);
+        _ = harness.Run(2, []);
 
         string path = Path.Combine(Path.GetTempPath(), $"harness_frame_{Guid.NewGuid():N}.bmp");
         try

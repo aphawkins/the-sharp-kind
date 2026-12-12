@@ -83,11 +83,13 @@ public sealed class BaronGoldenTests
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Enemies", "Captures", "baron-level-1.txt");
 
-        return [.. File.ReadAllLines(path).Select(line =>
-        {
-            string[] parts = line.Split(' ');
-            return (Convert.FromHexString(parts[0]), Convert.FromHexString(parts[1]));
-        })];
+        return [
+            .. File.ReadAllLines(path).Select(line =>
+            {
+                string[] parts = line.Split(' ');
+                return (Convert.FromHexString(parts[0]), Convert.FromHexString(parts[1]));
+            }),
+        ];
     }
 
     private static void Load(ObjectTable objects, EntityTable entities, Baron baron, byte[] b)
@@ -107,11 +109,12 @@ public sealed class BaronGoldenTests
         }
     }
 
-    private static byte[] Save(ObjectTable objects, EntityTable entities, Baron baron) => [
+    private static byte[] Save(ObjectTable objects, EntityTable entities, Baron baron)
+        => [
         entities.Slot(0).State, entities.Slot(1).State, entities.Slot(0).X, entities.Slot(1).X, entities.Slot(0).Y, entities.Slot(1).Y,
         objects.Slot(0).Type, objects.Slot(1).Type, objects.Slot(0).Column, objects.Slot(1).Column,
         objects.Slot(0).Row, objects.Slot(1).Row,
         objects.Slot(0).Variant, objects.Slot(1).Variant, objects.Slot(0).EnemyType, objects.Slot(1).EnemyType,
         baron.Waiting[0], baron.Waiting[1], baron.Facing[0], baron.Facing[1],
-    ];
+        ];
 }

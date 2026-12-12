@@ -123,26 +123,8 @@ internal sealed class WorldEffects
 
         switch (type)
         {
-            case 1:
-                _clear.Schedule(0x1B, 0x10, 0);
-                break;
-            case 21:
-                _clear.Schedule(0x1B, 0x20, 0);
-                break;
-            case 2:
-                _clear.Schedule(0x18, 0x20, 1);
-                break;
-            case 23:
-                _clear.Schedule(0x18, 0x30, 1);
-                break;
-            case 25:
-                _clear.Schedule(0x29, 0x30, 2);
-                break;
-            case 26:
-                _clear.Schedule(0x2B, 0x40, 3);
-                break;
-            case 27:
-                _clear.Schedule(0x2C, 0x50, 4);
+            case 1 or 2 or 21 or 23 or 25 or 26 or 27:
+                ScheduleClear(type);
                 break;
             case 15:
                 Freeze();
@@ -224,7 +206,8 @@ internal sealed class WorldEffects
     }
 
     // `$7FA4`-`$7FB2`: three or seven levels on, no further than the last.
-    private void Skip(byte levels) => SkipTo = Math.Min(Level + levels, LastLevel);
+    private void Skip(byte levels)
+        => SkipTo = Math.Min(Level + levels, LastLevel);
 
     // `$2DD7`-`$2E15`: the water and the fire stop (`$7BA6`), every object is reset (`$2E79`) and no more until the next level
     // (`$58BF`), and the level's two items are hidden (`$52`, `$46`). Then the wipe.
@@ -275,5 +258,21 @@ internal sealed class WorldEffects
         }
 
         _entities.EnemyCount = 0;
+    }
+
+    private void ScheduleClear(int type)
+    {
+        (byte First, byte Second, byte Third) clear = type switch
+        {
+            1 => (0x1B, 0x10, 0),
+            21 => (0x1B, 0x20, 0),
+            2 => (0x18, 0x20, 1),
+            23 => (0x18, 0x30, 1),
+            25 => (0x29, 0x30, 2),
+            26 => (0x2B, 0x40, 3),
+            _ => (0x2C, 0x50, 4),
+        };
+
+        _clear.Schedule(clear.First, clear.Second, clear.Third);
     }
 }

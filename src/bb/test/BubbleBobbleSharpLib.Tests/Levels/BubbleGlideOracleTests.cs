@@ -60,7 +60,7 @@ public sealed class BubbleGlideOracleTests
                 places.Add((machine.Peek(PlayerX), machine.Peek(PlayerY)));
             }
 
-            machine.Step();
+            _ = machine.Step();
         }
 
         Assert.Equal(GlideReturn, machine.Cpu.PC);

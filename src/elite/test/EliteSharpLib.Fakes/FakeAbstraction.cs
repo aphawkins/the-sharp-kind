@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Diagnostics.CodeAnalysis;
 using SharpKind.Abstraction;
 using SharpKind.Audio;
 using SharpKind.Fakes.Audio;
@@ -12,6 +13,10 @@ using SharpKind.Input;
 
 namespace EliteSharpLib.Fakes;
 
+[SuppressMessage(
+    "Design",
+    "MA0182",
+    Justification = "Used by the test project through InternalsVisibleTo.")]
 internal sealed class FakeAbstraction(IGraphics graphics, ScreenLayout layout) : IAbstraction
 {
     // A plain square screen for callers that only need one to exist; 0x0 would produce negative ranges that blow up star generation.

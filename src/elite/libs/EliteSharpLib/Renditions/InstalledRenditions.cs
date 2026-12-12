@@ -28,7 +28,8 @@ public sealed record InstalledRenditions(IRendition Chosen, string Folder, IRead
     /// <summary>
     /// Gets every installed rendition's name, in order.
     /// </summary>
-    public IReadOnlyList<string> Names => [.. Installed.Select(r => r.Name)];
+    public IReadOnlyList<string> GetNames()
+        => [.. Installed.Select(r => r.Name)];
 
     /// <summary>
     /// Finds the rendition by the name given, falling back to <see cref="Chosen"/>

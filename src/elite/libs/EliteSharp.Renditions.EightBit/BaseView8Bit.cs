@@ -1,7 +1,8 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharp.Abstractions.Assets;
 using EliteSharp.Abstractions.Views;
@@ -62,14 +63,14 @@ internal class BaseView8Bit : IBaseView
     public void DrawFps(int fps)
         => Graphics.DrawTextRight(
             new(Column(LastTextColumn + 1), Row(ChromeRow)),
-            $"FPS: {fps}",
+            string.Create(CultureInfo.InvariantCulture, $"FPS: {fps}"),
             nameof(FontType.Small),
             _colorWhite);
 
     public void DrawHyperspaceCountdown(int countdown)
         => Graphics.DrawTextRight(
             new(Column(4), Row(ChromeRow)),
-            $"{countdown}",
+            string.Create(CultureInfo.InvariantCulture, $"{countdown}"),
             nameof(FontType.Small),
             _colorWhite);
 
@@ -105,19 +106,22 @@ internal class BaseView8Bit : IBaseView
     /// screen origin, so a cell boundary is a multiple of the cell size with
     /// nothing to offset it against.
     /// </summary>
-    internal Vector2 SnapToGrid(Vector2 position) => Grid.SnapUp(position);
+    internal Vector2 SnapToGrid(Vector2 position)
+        => Grid.SnapUp(position);
 
     /// <summary>
     /// Gets the y of a character row, 0 being the topmost. The viewport is 25
     /// rows tall.
     /// </summary>
-    internal float Row(int row) => Grid.Row(row);
+    internal float Row(int row)
+        => Grid.Row(row);
 
     /// <summary>
     /// Gets the x of a character column, 0 being the leftmost. The viewport is
     /// 40 columns wide.
     /// </summary>
-    internal float Column(int column) => Grid.Column(column);
+    internal float Column(int column)
+        => Grid.Column(column);
 
     /// <summary>
     /// Draws the title screens' wordmark, in text rather than a bitmap: the

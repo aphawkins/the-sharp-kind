@@ -15,7 +15,7 @@ public static class CipherMethods
     /// <summary>
     /// The encoding the transforms expect.
     /// </summary>
-    private static readonly Encoding s_encoding = new UnicodeEncoding(false, false);
+    private static readonly Encoding Encoding = new UnicodeEncoding(bigEndian: false, byteOrderMark: false);
 
     /// <summary>
     /// Encrypts or decrypts a stream.
@@ -35,13 +35,13 @@ public static class CipherMethods
         ArgumentNullException.ThrowIfNull(output);
 
         using ICryptoTransform transformer = GetTransformer(cipher, transformMode);
-        using StreamReader reader = new(input, s_encoding, detectEncodingFromByteOrderMarks: true, leaveOpen: true);
+        using StreamReader reader = new(input, Encoding, detectEncodingFromByteOrderMarks: true, leaveOpen: true);
         using CryptoStream crypto = new(output, transformer, CryptoStreamMode.Write, leaveOpen: true);
 
         // The encoder keeps the first half of a surrogate pair that ends a read, so the pair is not split.
-        Encoder encoder = s_encoding.GetEncoder();
+        Encoder encoder = Encoding.GetEncoder();
         char[] chars = new char[BufferLength];
-        byte[] bytes = new byte[s_encoding.GetMaxByteCount(BufferLength)];
+        byte[] bytes = new byte[Encoding.GetMaxByteCount(BufferLength)];
         int read;
 
         while ((read = reader.Read(chars, 0, chars.Length)) > 0)
@@ -70,10 +70,10 @@ public static class CipherMethods
 
         using (CryptoStream crypto = new(outputStream, transformer, CryptoStreamMode.Write, leaveOpen: true))
         {
-            crypto.Write(s_encoding.GetBytes(input));
+            crypto.Write(Encoding.GetBytes(input));
         }
 
-        return s_encoding.GetString(outputStream.ToArray());
+        return Encoding.GetString(outputStream.ToArray());
     }
 
     /// <summary>

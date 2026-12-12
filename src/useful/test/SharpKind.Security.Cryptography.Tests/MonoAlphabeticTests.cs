@@ -6,7 +6,8 @@ namespace SharpKind.Security.Cryptography.Tests;
 
 public class MonoAlphabeticTests
 {
-    public static TheoryData<string, string, string, string> Data => new()
+    public static TheoryData<string, string, string, string> Data
+        => new()
     {
         { "ABC", "BAC", "ABC", "BAC" },
         { "ABCD", "BADC", "ABCD", "BADC" },
@@ -22,7 +23,7 @@ public class MonoAlphabeticTests
         const string characterSet = "ABC";
         const string substitutions = "ABC";
 
-        IMonoAlphabeticSettings settings = new MonoAlphabeticSettings() { CharacterSet = characterSet, Substitutions = substitutions };
+        IMonoAlphabeticSettings settings = new MonoAlphabeticSettings { CharacterSet = characterSet, Substitutions = substitutions };
         MonoAlphabetic cipher = new(settings);
         Assert.Equal(characterSet, cipher.Settings.CharacterSet);
         Assert.Equal(substitutions, cipher.Settings.Substitutions);
@@ -33,7 +34,7 @@ public class MonoAlphabeticTests
     [InlineData("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "BADCFEHGIJKLMNOPQRSTUVWXYZ", "GFLLOWORLC", "HeLlOwOrLd")]
     public void Decrypt(string characterSet, string substitutions, string plaintext, string ciphertext)
     {
-        IMonoAlphabeticSettings settings = new MonoAlphabeticSettings() { CharacterSet = characterSet, Substitutions = substitutions };
+        IMonoAlphabeticSettings settings = new MonoAlphabeticSettings { CharacterSet = characterSet, Substitutions = substitutions };
         MonoAlphabetic cipher = new(settings);
         Assert.Equal(plaintext, cipher.Decrypt(ciphertext));
     }
@@ -43,7 +44,7 @@ public class MonoAlphabeticTests
     [InlineData("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "BADCFEHGIJKLMNOPQRSTUVWXYZ", "HeLlOwOrLd", "GFLLOWORLC")]
     public void Encrypt(string characterSet, string substitutions, string plaintext, string ciphertext)
     {
-        IMonoAlphabeticSettings settings = new MonoAlphabeticSettings() { CharacterSet = characterSet, Substitutions = substitutions };
+        IMonoAlphabeticSettings settings = new MonoAlphabeticSettings { CharacterSet = characterSet, Substitutions = substitutions };
         MonoAlphabetic cipher = new(settings);
         Assert.Equal(ciphertext, cipher.Encrypt(plaintext));
     }
@@ -57,7 +58,7 @@ public class MonoAlphabeticTests
         for (int i = 0; i < testsCount; i++)
         {
             cipher.GenerateSettings();
-            Assert.NotEqual(cipher.Settings.CharacterSet, cipher.Settings.Substitutions);
+            Assert.NotEqual(cipher.Settings.CharacterSet, cipher.Settings.Substitutions, StringComparer.Ordinal);
 
             // The substitutions are a permutation of the character set.
             Assert.Equal(cipher.Settings.CharacterSet, new string([.. cipher.Settings.Substitutions.Order()]));

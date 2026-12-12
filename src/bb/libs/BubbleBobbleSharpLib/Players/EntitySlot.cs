@@ -34,53 +34,78 @@ internal sealed class EntitySlot
     private byte _attackTimer;
     private bool _climbNext;
 
-    internal ref byte State => ref _state;
+    internal ref byte State
+        => ref _state;
 
-    internal ref byte X => ref _x;
+    internal ref byte X
+        => ref _x;
 
-    internal ref byte Y => ref _y;
+    internal ref byte Y
+        => ref _y;
 
-    internal ref byte Frame => ref _frame;
+    internal ref byte Frame
+        => ref _frame;
 
-    internal ref byte AnimationTimer => ref _animationTimer;
+    internal ref byte AnimationTimer
+        => ref _animationTimer;
 
-    internal ref byte BubbleTimer => ref _bubbleTimer;
+    internal ref byte BubbleTimer
+        => ref _bubbleTimer;
 
-    internal ref byte RiseCounter => ref _riseCounter;
+    internal ref byte RiseCounter
+        => ref _riseCounter;
 
-    internal ref byte FallCounter => ref _fallCounter;
+    internal ref byte FallCounter
+        => ref _fallCounter;
 
-    internal ref byte LeftFlag => ref _leftFlag;
+    internal ref byte LeftFlag
+        => ref _leftFlag;
 
-    internal ref byte RightFlag => ref _rightFlag;
+    internal ref byte RightFlag
+        => ref _rightFlag;
 
-    internal ref byte GroundState => ref _groundState;
+    internal ref byte GroundState
+        => ref _groundState;
 
-    internal ref byte Colour => ref _colour;
+    internal ref byte Colour
+        => ref _colour;
 
-    internal ref byte Mode => ref _mode;
+    internal ref byte Mode
+        => ref _mode;
 
-    internal ref byte HoldTimer => ref _holdTimer;
+    internal ref byte HoldTimer
+        => ref _holdTimer;
 
-    internal ref byte FlashTimer => ref _flashTimer;
+    internal ref byte FlashTimer
+        => ref _flashTimer;
 
-    internal ref byte Heading => ref _heading;
+    internal ref byte Heading
+        => ref _heading;
 
-    internal ref byte SpriteBase => ref _spriteBase;
+    internal ref byte SpriteBase
+        => ref _spriteBase;
 
-    internal ref byte TurnTimer => ref _turnTimer;
+    internal ref byte TurnTimer
+        => ref _turnTimer;
 
-    internal ref byte TurnInterval => ref _turnInterval;
+    internal ref byte TurnInterval
+        => ref _turnInterval;
 
-    internal ref byte FrameCount => ref _frameCount;
+    internal ref byte FrameCount
+        => ref _frameCount;
 
-    internal ref byte FrameMask => ref _frameMask;
+    internal ref byte FrameMask
+        => ref _frameMask;
 
-    internal ref byte LeapFlag => ref _leapFlag;
+    internal ref byte LeapFlag
+        => ref _leapFlag;
 
-    internal ref byte ClimbFlag => ref _climbFlag;
+    internal ref byte ClimbFlag
+        => ref _climbFlag;
 
-    internal ref byte AttackTimer => ref _attackTimer;
+    internal ref byte AttackTimer
+        => ref _attackTimer;
 
-    internal ref bool ClimbNext => ref _climbNext;
+    internal ref bool ClimbNext
+        => ref _climbNext;
 }

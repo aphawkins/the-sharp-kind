@@ -150,7 +150,8 @@ internal sealed class SoundFont
         return Encoding.Latin1.GetString(end < 0 ? name : name[..end]);
     }
 
-    private static ushort Word(ReadOnlySpan<byte> data, int offset) => BinaryPrimitives.ReadUInt16LittleEndian(data[offset..]);
+    private static ushort Word(ReadOnlySpan<byte> data, int offset)
+        => BinaryPrimitives.ReadUInt16LittleEndian(data[offset..]);
 
     // The last record of each header table is a terminator that only closes the record before it.
     private static List<Instrument> ReadInstruments(ReadOnlySpan<byte> inst, ReadOnlySpan<byte> ibag, ReadOnlySpan<byte> igen)

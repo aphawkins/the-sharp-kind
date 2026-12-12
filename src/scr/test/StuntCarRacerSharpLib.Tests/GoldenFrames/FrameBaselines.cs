@@ -11,14 +11,15 @@ internal static class FrameBaselines
 {
     internal const string RegenerateEnvVar = "SCR_REGENERATE_TRACES";
 
-    private static readonly BaselineFolder s_folder =
+    private static readonly BaselineFolder Folder =
         new(RegenerateEnvVar, "StuntCarRacerSharpLib.Tests.csproj", "GoldenFrames");
 
-    internal static bool Regenerating => s_folder.Regenerating;
+    internal static bool Regenerating
+        => Folder.Regenerating;
 
     internal static string OutputPath(string scenarioName)
-        => s_folder.OutputPath(scenarioName, FrameFile.Extension);
+        => Folder.OutputPath(scenarioName, FrameFile.Extension);
 
     internal static string SourcePath(string scenarioName)
-        => s_folder.SourcePath(scenarioName, FrameFile.Extension);
+        => Folder.SourcePath(scenarioName, FrameFile.Extension);
 }

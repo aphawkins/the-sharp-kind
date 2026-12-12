@@ -20,11 +20,15 @@ public class ControlBindingsTests
             .Concat(bindings.Controllers.SelectMany(c => c.Buttons.Keys))
             .Concat(bindings.Controllers.SelectMany(c => c.Triggers.Keys));
 
-        HashSet<EliteAction> actions = [.. bound
-            .Select(name => Enum.Parse<EliteAction>(name, ignoreCase: true))];
+        HashSet<EliteAction> actions = [
+            .. bound
+                .Select(name => Enum.Parse<EliteAction>(name, ignoreCase: true)),
+        ];
 
-        List<EliteAction> unbound = [.. Enum.GetValues<EliteAction>()
-            .Where(action => action != EliteAction.None && !actions.Contains(action))];
+        List<EliteAction> unbound = [
+            .. Enum.GetValues<EliteAction>()
+                .Where(action => action != EliteAction.None && !actions.Contains(action)),
+        ];
 
         // Galactic hyperspace is Ctrl-H, a modifier not a binding, so nothing binds it.
         Assert.Equal([EliteAction.GalacticHyperspace], unbound);

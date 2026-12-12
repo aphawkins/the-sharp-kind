@@ -3,6 +3,7 @@
 // Elite (C) I.Bell & D.Braben 1984.
 
 using System.Collections.Immutable;
+using System.Diagnostics.CodeAnalysis;
 
 namespace EliteSharp.Abstractions.Missions;
 
@@ -15,7 +16,7 @@ namespace EliteSharp.Abstractions.Missions;
 /// <para>
 /// The parts are set by name, and each is checked as it is set, so a briefing
 /// that has been built is a briefing that can be drawn - including one built
-/// with <c>with</c> from another.
+/// with <c language="csharp">with</c> from another.
 /// </para>
 /// </summary>
 public sealed record MissionBriefing
@@ -104,7 +105,7 @@ public sealed record MissionBriefing
     /// </summary>
     /// <param name="other">The briefing to compare with.</param>
     /// <returns>True when both briefings would draw the same screen.</returns>
-    public bool Equals(MissionBriefing? other)
+    public bool Equals([NotNullWhen(true)] MissionBriefing? other)
         => other is not null
             && Portrait == other.Portrait
             && string.Equals(Headline, other.Headline, StringComparison.Ordinal)
@@ -115,13 +116,13 @@ public sealed record MissionBriefing
     public override int GetHashCode()
     {
         HashCode hash = default;
-        hash.Add(Headline);
+        hash.Add(Headline, StringComparer.Ordinal);
         hash.Add(Portrait);
-        hash.Add(ShipName);
+        hash.Add(ShipName, StringComparer.Ordinal);
 
         foreach (string paragraph in Paragraphs)
         {
-            hash.Add(paragraph);
+            hash.Add(paragraph, StringComparer.Ordinal);
         }
 
         return hash.ToHashCode();

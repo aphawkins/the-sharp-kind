@@ -14,7 +14,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class Reflector(IReflectorSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Reflector";
+    public string CipherName
+        => "Reflector";
 
     /// <summary>
     /// Gets settings.
@@ -54,12 +55,16 @@ public sealed class Reflector(IReflectorSettings settings) : ICipher
     /// <summary>
     /// Generate random settings.
     /// </summary>
-    public void GenerateSettings() => Settings = ReflectorSettingsGenerator.Generate();
+    public void GenerateSettings()
+        => Settings = ReflectorSettingsGenerator.Generate();
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
-    private char Decrypt(char ciphertext) => Settings.Reflect(char.ToUpperInvariant(ciphertext));
+    private char Decrypt(char ciphertext)
+        => Settings.Reflect(char.ToUpperInvariant(ciphertext));
 
-    private char Encrypt(char plaintext) => Settings.GetSubstitution(char.ToUpperInvariant(plaintext));
+    private char Encrypt(char plaintext)
+        => Settings.GetSubstitution(char.ToUpperInvariant(plaintext));
 }

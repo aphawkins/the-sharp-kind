@@ -6,7 +6,8 @@ namespace SharpKind.Security.Cryptography.Tests;
 
 public class AdfgvxTests
 {
-    public static TheoryData<string, string, string, string, string> Data => new()
+    public static TheoryData<string, string, string, string, string> Data
+        => new()
     {
         { "ABC", "XYXXXY", "XY", "ABCD", "BA" },
         { "ABC", "XYXXXY", "XY", "ABCD", "ba" },
@@ -60,7 +61,7 @@ public class AdfgvxTests
     public void SquareIsCaseSensitive()
     {
         Adfgvx cipher = new(new AdfgvxSettings("XY", "Aa B", "BA"));
-        Assert.NotEqual(cipher.Encrypt("A"), cipher.Encrypt("a"));
+        Assert.NotEqual(cipher.Encrypt("A"), cipher.Encrypt("a"), StringComparer.Ordinal);
         Assert.Equal("Aa B", cipher.Decrypt(cipher.Encrypt("Aa B")));
     }
 
@@ -82,7 +83,7 @@ public class AdfgvxTests
     public void DecryptOddLabelCount()
     {
         Adfgvx cipher = new(new AdfgvxSettings());
-        Assert.Throws<ArgumentException>("ciphertext", () => cipher.Decrypt("ADF"));
+        _ = Assert.Throws<ArgumentException>("ciphertext", () => cipher.Decrypt("ADF"));
     }
 
     [Theory]
@@ -124,7 +125,7 @@ public class AdfgvxTests
     public void RejectsNull()
     {
         Adfgvx cipher = new(new AdfgvxSettings());
-        Assert.Throws<ArgumentNullException>(() => cipher.Encrypt(null!));
-        Assert.Throws<ArgumentNullException>(() => cipher.Decrypt(null!));
+        _ = Assert.Throws<ArgumentNullException>(() => cipher.Encrypt(null!));
+        _ = Assert.Throws<ArgumentNullException>(() => cipher.Decrypt(null!));
     }
 }

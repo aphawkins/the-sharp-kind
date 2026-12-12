@@ -39,10 +39,12 @@ public sealed class SidChip
     private float _dcOutput;
 
     /// <summary>Gets the PAL CPU clock, in cycles a second.</summary>
-    public static double ClockRate => 985248.0;
+    public static double ClockRate
+        => 985248.0;
 
     /// <summary>Gets the rate <see cref="Render"/> produces frames at.</summary>
-    public static int SampleRate => 44100;
+    public static int SampleRate
+        => 44100;
 
     /// <summary>Gets the cycles the chip has been clocked.</summary>
     public long Cycles { get; private set; }
@@ -50,7 +52,8 @@ public sealed class SidChip
     /// <summary>Gets the envelope level of a voice, 0 to 255.</summary>
     /// <param name="voice">The voice, 0 to 2.</param>
     /// <returns>The level.</returns>
-    public int EnvelopeLevel(int voice) => _envelopes[voice].Level;
+    public int EnvelopeLevel(int voice)
+        => _envelopes[voice].Level;
 
     /// <summary>Writes a register. The effect is immediate.</summary>
     /// <param name="register">The register, 0 to 31; higher addresses mirror.</param>
@@ -86,12 +89,13 @@ public sealed class SidChip
     /// <summary>Reads a register. Only the third voice's waveform and envelope can be read.</summary>
     /// <param name="register">The register, 0 to 31.</param>
     /// <returns>The byte read.</returns>
-    public byte Read(int register) => (register & (RegisterCount - 1)) switch
-    {
-        Oscillator3 => (byte)(_oscillators[2].Output(_oscillators[1].Msb) >> 4),
-        Envelope3 => (byte)_envelopes[2].Level,
-        _ => 0,
-    };
+    public byte Read(int register)
+        => (register & (RegisterCount - 1)) switch
+        {
+            Oscillator3 => (byte)(_oscillators[2].Output(_oscillators[1].Msb) >> 4),
+            Envelope3 => (byte)_envelopes[2].Level,
+            _ => 0,
+        };
 
     /// <summary>Renders stereo frames at <see cref="SampleRate"/>, clocking the chip as it goes.</summary>
     /// <param name="stereo">Interleaved left and right samples to fill.</param>
@@ -129,7 +133,7 @@ public sealed class SidChip
     {
         for (int i = 0; i < cycles; i++)
         {
-            Clock();
+            _ = Clock();
         }
     }
 

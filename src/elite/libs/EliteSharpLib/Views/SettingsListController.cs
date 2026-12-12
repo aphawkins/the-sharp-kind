@@ -1,7 +1,8 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Diagnostics.CodeAnalysis;
 using EliteSharp.Abstractions.Views;
 using SharpKind.Input;
 using SharpKind.UI;
@@ -102,12 +103,19 @@ internal abstract class SettingsListController : IScreenController
     // the rows.
     internal int HighlightedItem { get; private set; }
 
-    internal IReadOnlyList<ISetting> Settings => [.. _rows.Children.Select(row => row.Setting)];
+    [SuppressMessage(
+        "Major Code Smell",
+        "S2365",
+        Justification = "Read by tests only, and the rows can change.")]
+    internal IReadOnlyList<ISetting> Settings
+        => [.. _rows.Children.Select(row => row.Setting)];
 
-    private int BackIndex => _rows.Children.Count;
+    private int BackIndex
+        => _rows.Children.Count;
 
     // The settings, plus the Back row under them.
-    private int RowCount => _rows.Children.Count + 1;
+    private int RowCount
+        => _rows.Children.Count + 1;
 
     public void Draw()
     {
@@ -154,14 +162,17 @@ internal abstract class SettingsListController : IScreenController
         _rows.Children[HighlightedItem].HandleInput(_keyboard);
     }
 
-    public void Reset() => HighlightedItem = 0;
+    public void Reset()
+        => HighlightedItem = 0;
 
     public void Update()
     {
     }
 
     // Wraps rather than stopping at the ends, as the options menu's does: Back is the last row, so one press up is the shortest way out.
-    private void SelectDown() => HighlightedItem = (HighlightedItem + 1) % RowCount;
+    private void SelectDown()
+        => HighlightedItem = (HighlightedItem + 1) % RowCount;
 
-    private void SelectUp() => HighlightedItem = (HighlightedItem + RowCount - 1) % RowCount;
+    private void SelectUp()
+        => HighlightedItem = (HighlightedItem + RowCount - 1) % RowCount;
 }

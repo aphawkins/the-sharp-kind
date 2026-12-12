@@ -3,6 +3,7 @@
 // Elite (C) I.Bell & D.Braben 1984.
 
 using System.Numerics;
+using System.Runtime.InteropServices;
 
 namespace EliteSharp.Abstractions.Views.Planets;
 
@@ -23,6 +24,7 @@ namespace EliteSharp.Abstractions.Views.Planets;
 /// threshold written in the original's terms - "no surface detail below a
 /// radius of 6" - multiplies by this rather than assuming a resolution.
 /// </param>
+[StructLayout(LayoutKind.Sequential)]
 public readonly record struct PlanetView(
     Vector2 Centre,
     float Radius,

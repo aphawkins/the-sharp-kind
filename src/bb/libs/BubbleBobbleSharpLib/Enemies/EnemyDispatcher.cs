@@ -42,7 +42,7 @@ internal sealed class EnemyDispatcher
     private const byte GridMask = 0xF8;
     private const byte GridReturn = 0x13;
 
-    private static readonly byte[] s_types = [0x10, 0x04, 0x04, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00];
+    private static readonly byte[] Types = [0x10, 0x04, 0x04, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00];
 
     private readonly ObjectTable _objects;
     private readonly EntityTable _entities;
@@ -96,7 +96,7 @@ internal sealed class EnemyDispatcher
             }
         }
 
-        byte type = s_types[index];
+        byte type = Types[index];
         byte restore = MovedType;
 
         // $0F73 as `bit`, once the last level has patched it in ($0F76-$0F8D): a bubble with $08 or $09 for its life (the
@@ -193,8 +193,8 @@ internal sealed class EnemyDispatcher
         {
             _objects.Slot(slot).Direction = Distance.Absolute(_entities.Slot(1).X, _objects.Slot(slot).X) < CatchRange
                 && Distance.Absolute(_entities.Slot(1).Y, _objects.Slot(slot).Y) < CatchRange
-                ? (byte)1
-                : (byte)0;
+                    ? (byte)1
+                    : (byte)0;
             _objects.Slot(slot).EnemyType = restore;
             type = CaughtType;
         }

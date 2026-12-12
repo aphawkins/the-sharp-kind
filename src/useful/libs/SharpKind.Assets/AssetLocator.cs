@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -19,8 +19,10 @@ public sealed class AssetLocator : IAssetLocator
     private const string PaletteCategory = "Palette";
 
     // Disallow unmapped members so a misspelled manifest section fails fast rather than as a missing asset later.
-    private static readonly JsonSerializerOptions s_manifestOptions = new()
+    private static readonly JsonSerializerOptions ManifestOptions = new()
     {
+        RespectNullableAnnotations = false,
+        RespectRequiredConstructorParameters = false,
         UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
     };
 
@@ -44,41 +46,50 @@ public sealed class AssetLocator : IAssetLocator
 
     public string Rendition { get; }
 
-    public AssetColourLimits Colours => _assetManifest.Colours;
+    public AssetColourLimits Colours
+        => _assetManifest.Colours;
 
-    public string PalettePath => CategoryPath(PaletteCategory, _assetManifest.Palette);
+    public string PalettePath
+        => CategoryPath(PaletteCategory, _assetManifest.Palette);
 
     public IDictionary<string, BitmapFontAsset> FontBitmaps
         => _assetManifest.Fonts.Bitmap.ToDictionary(
             x => x.Key,
-            x => new BitmapFontAsset(CategoryPath(FontsCategory, x.Value.File), x.Value));
+            x => new BitmapFontAsset(CategoryPath(FontsCategory, x.Value.File), x.Value),
+            StringComparer.Ordinal);
 
     public IDictionary<string, FonFontAsset> FontFons
         => _assetManifest.Fonts.Fon.ToDictionary(
             x => x.Key,
-            x => new FonFontAsset(CategoryPath(FontsCategory, x.Value.File), x.Value.PixelHeight));
+            x => new FonFontAsset(CategoryPath(FontsCategory, x.Value.File), x.Value.PixelHeight),
+            StringComparer.Ordinal);
 
     public IDictionary<string, TrueTypeFontAsset> FontTrueTypes
         => _assetManifest.Fonts.TrueType.ToDictionary(
             x => x.Key,
-            x => new TrueTypeFontAsset(CategoryPath(FontsCategory, x.Value.File), x.Value.PointSize));
+            x => new TrueTypeFontAsset(CategoryPath(FontsCategory, x.Value.File), x.Value.PointSize),
+            StringComparer.Ordinal);
 
     public IDictionary<string, string> ImagePaths
-        => _assetManifest.Images.ToDictionary(x => x.Key, x => CategoryPath(ImagesCategory, x.Value));
+        => _assetManifest.Images.ToDictionary(x => x.Key, x => CategoryPath(ImagesCategory, x.Value), StringComparer.Ordinal);
 
     public IDictionary<string, string> MusicPaths
-        => _assetManifest.Music.ToDictionary(x => x.Key, x => Path.Combine(_baseDirectory, "Music", x.Value));
+        => _assetManifest.Music.ToDictionary(x => x.Key, x => Path.Combine(_baseDirectory, "Music", x.Value), StringComparer.Ordinal);
 
     public IDictionary<string, string> SfxPaths
-        => _assetManifest.Sfx.ToDictionary(x => x.Key, x => Path.Combine(_baseDirectory, "SFX", x.Value));
+        => _assetManifest.Sfx.ToDictionary(x => x.Key, x => Path.Combine(_baseDirectory, "SFX", x.Value), StringComparer.Ordinal);
 
     public IDictionary<string, string> SoundFontPaths
-        => _assetManifest.SoundFonts.ToDictionary(x => x.Key, x => Path.Combine(_baseDirectory, "SoundFonts", x.Value));
+        => _assetManifest.SoundFonts.ToDictionary(
+            x => x.Key,
+            x => Path.Combine(_baseDirectory, "SoundFonts", x.Value),
+            StringComparer.Ordinal);
 
     public IDictionary<string, string> ModelPaths
-        => _assetManifest.Models.ToDictionary(x => x.Key, x => CategoryPath(ModelsCategory, x.Value));
+        => _assetManifest.Models.ToDictionary(x => x.Key, x => CategoryPath(ModelsCategory, x.Value), StringComparer.Ordinal);
 
-    public static AssetLocator Create() => Create(DefaultRendition);
+    public static AssetLocator Create()
+        => Create(DefaultRendition);
 
     public static AssetLocator Create(string rendition)
         => CreateFrom(Path.GetDirectoryName(AppContext.BaseDirectory) ?? string.Empty, rendition);
@@ -109,7 +120,7 @@ public sealed class AssetLocator : IAssetLocator
     {
         try
         {
-            return JsonSerializer.Deserialize<AssetManifest>(manifestStream, s_manifestOptions)
+            return JsonSerializer.Deserialize<AssetManifest>(manifestStream, ManifestOptions)
                 ?? throw new SharpKindException("Failed to read asset manifest from provided stream.");
         }
         catch (JsonException ex)
@@ -123,7 +134,7 @@ public sealed class AssetLocator : IAssetLocator
         try
         {
             using FileStream stream = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-            return JsonSerializer.Deserialize<AssetManifest>(stream, s_manifestOptions)
+            return JsonSerializer.Deserialize<AssetManifest>(stream, ManifestOptions)
                 ?? throw new SharpKindException($"Asset manifest file is empty: {path}");
         }
         catch (Exception ex) when (ex is not SharpKindException)
@@ -132,5 +143,6 @@ public sealed class AssetLocator : IAssetLocator
         }
     }
 
-    private string CategoryPath(string category, string file) => Path.Combine(_baseDirectory, category, file);
+    private string CategoryPath(string category, string file)
+        => Path.Combine(_baseDirectory, category, file);
 }

@@ -13,13 +13,18 @@ public sealed class FakeRandomSource : IRandomSource
 
     public int GaussianRandomValue { get; set; }
 
-    public int NextInt() => NextIntValue;
+    public int NextInt()
+        => NextIntValue;
 
-    public int Random(int toExclusive) => RandomValue;
+    public int Random(int toExclusive)
+        => RandomValue;
 
-    public int Random(int fromInclusive, int toExclusive) => RandomValue;
+    public int Random(int fromInclusive, int toExclusive)
+        => RandomValue;
 
-    public bool TrueOrFalse() => TrueOrFalseValue;
+    public bool TrueOrFalse()
+        => TrueOrFalseValue;
 
-    public int GaussianRandom(int min, int max) => GaussianRandomValue;
+    public int GaussianRandom(int min, int max)
+        => GaussianRandomValue;
 }

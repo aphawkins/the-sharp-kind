@@ -34,5 +34,6 @@ public class MusicPathTests
     [InlineData("tune.SID#3", true)]
     [InlineData("tune.mid", false)]
     [InlineData("tune.ogg#2", false)]
-    public void OnlyASidFileIsASid(string path, bool sid) => Assert.Equal(sid, MusicPath.IsSid(path));
+    public void OnlyASidFileIsASid(string path, bool sid)
+        => Assert.Equal(sid, MusicPath.IsSid(path));
 }

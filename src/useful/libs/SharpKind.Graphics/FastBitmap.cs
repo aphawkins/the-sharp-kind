@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Diagnostics;
 using System.Runtime.InteropServices;
@@ -8,8 +8,7 @@ namespace SharpKind.Graphics;
 public class FastBitmap : IDisposable
 {
     private readonly uint[] _pixels = []; // Must stay uint for memalloc
-    private GCHandle _bitmapHandle;
-    private bool _isPinned;
+    private PinnedPixels? _pinned;
     private bool _isDisposed;
 
     public FastBitmap(int width, int height)
@@ -25,25 +24,15 @@ public class FastBitmap : IDisposable
         _pixels = pixels;
     }
 
-    // override finalizer only if 'Dispose(bool disposing)' has code to free unmanaged resources
-    ~FastBitmap()
-    {
-        // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
-        Dispose(disposing: false);
-    }
-
     // Pinned lazily: most bitmaps never cross into native code, so only pinning ones that do avoids fragmenting the GC heap with permanently pinned short-lived arrays.
     public nint BitmapHandle
     {
         get
         {
-            if (!_isPinned)
-            {
-                _bitmapHandle = GCHandle.Alloc(_pixels, GCHandleType.Pinned);
-                _isPinned = true;
-            }
+            ObjectDisposedException.ThrowIf(_isDisposed, this);
 
-            return _bitmapHandle.AddrOfPinnedObject();
+            _pinned ??= new(_pixels);
+            return _pinned.Address;
         }
     }
 
@@ -53,9 +42,11 @@ public class FastBitmap : IDisposable
 
     public int BitsPerPixel { get; } = 32;
 
-    public void Clear() => Array.Fill(_pixels, BaseColors.Black.Argb);
+    public void Clear()
+        => Array.Fill(_pixels, BaseColors.Black.Argb);
 
-    public void Clear(in FastColor color) => Array.Fill(_pixels, color.Argb);
+    public void Clear(in FastColor color)
+        => Array.Fill(_pixels, color.Argb);
 
     public void Dispose()
     {
@@ -64,9 +55,11 @@ public class FastBitmap : IDisposable
         GC.SuppressFinalize(this);
     }
 
-    public FastColor GetPixel(int x, int y) => FastColor.FromUInt32(_pixels[x + (y * Width)]);
+    public FastColor GetPixel(int x, int y)
+        => FastColor.FromUInt32(_pixels[x + (y * Width)]);
 
-    public void SetPixel(int x, int y, in FastColor color) => _pixels[x + (y * Width)] = color.Argb;
+    public void SetPixel(int x, int y, in FastColor color)
+        => _pixels[x + (y * Width)] = color.Argb;
 
     /// <summary>
     /// A copy with some of its colours exchanged for others: a pixel whose
@@ -138,16 +131,35 @@ public class FastBitmap : IDisposable
         {
             if (disposing)
             {
-                // dispose managed state (managed objects)
+                _pinned?.Dispose();
             }
 
-            // free unmanaged resources (unmanaged objects) and override finalizer
-            // set large fields to null
             _isDisposed = true;
-            if (_isPinned)
-            {
-                _bitmapHandle.Free();
-            }
+        }
+    }
+
+    // A SafeHandle, so the pin is released even if a bitmap is never disposed.
+    private sealed class PinnedPixels : SafeHandle
+    {
+        private GCHandle _pin;
+
+        internal PinnedPixels(uint[] pixels)
+            : base(nint.Zero, ownsHandle: true)
+        {
+            _pin = GCHandle.Alloc(pixels, GCHandleType.Pinned);
+            SetHandle(_pin.AddrOfPinnedObject());
+        }
+
+        public override bool IsInvalid
+            => handle == nint.Zero;
+
+        internal nint Address
+            => handle;
+
+        protected override bool ReleaseHandle()
+        {
+            _pin.Free();
+            return true;
         }
     }
 }

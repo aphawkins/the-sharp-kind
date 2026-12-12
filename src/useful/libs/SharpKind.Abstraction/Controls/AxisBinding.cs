@@ -14,7 +14,7 @@ namespace SharpKind.Abstraction.Controls;
 public sealed class AxisBinding
 {
     /// <summary>
-    /// Gets or sets the device axis, named as <c>GamepadAxis</c> names it.
+    /// Gets or sets the device axis, named as <c language="csharp">GamepadAxis</c> names it.
     /// </summary>
     public string Axis { get; set; } = string.Empty;
 

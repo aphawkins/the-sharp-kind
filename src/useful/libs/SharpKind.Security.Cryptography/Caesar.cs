@@ -12,7 +12,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class Caesar(ICaesarSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Caesar";
+    public string CipherName
+        => "Caesar";
 
     /// <summary>
     /// Gets settings.
@@ -44,8 +45,10 @@ public sealed class Caesar(ICaesarSettings settings) : ICipher
     /// <summary>
     /// Generates random settings.
     /// </summary>
-    public void GenerateSettings() => Settings = CaesarSettingsGenerator.Generate();
+    public void GenerateSettings()
+        => Settings = CaesarSettingsGenerator.Generate();
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 }

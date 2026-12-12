@@ -12,7 +12,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class Affine(IAffineSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Affine";
+    public string CipherName
+        => "Affine";
 
     /// <summary>
     /// Gets settings.
@@ -46,13 +47,16 @@ public sealed class Affine(IAffineSettings settings) : ICipher
     /// <summary>
     /// Generates random settings.
     /// </summary>
-    public void GenerateSettings() => Settings = AffineSettingsGenerator.Generate();
+    public void GenerateSettings()
+        => Settings = AffineSettingsGenerator.Generate();
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
     /// <summary>
     /// Enciphers a zero based alphabet position.
     /// </summary>
-    private int Encipher(int index) => ((Settings.Multiplier * index) + Settings.Shift) % Alphabet.Length;
+    private int Encipher(int index)
+        => ((Settings.Multiplier * index) + Settings.Shift) % Alphabet.Length;
 }

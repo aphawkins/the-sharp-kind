@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharp.Abstractions.Views;
 using BubbleBobbleSharpLib.Bubbles;
 using BubbleBobbleSharpLib.Items;
@@ -36,7 +37,7 @@ public sealed class ScreenWipeOracleTests
     private const int ScreenColumns = 40;
     private const int SpriteEnable = 0x15;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
 
     [Theory]
     [InlineData(20)]
@@ -59,6 +60,40 @@ public sealed class ScreenWipeOracleTests
 
         machine.Poke(WaitFrame, wait);
 
+        (WorldEffects world, EntityTable entities, ObjectTable objects, WaterFlow water, FireStrips fire) =
+            Load(capture, enabled);
+
+        world.Apply(8, 0);
+
+        Run(world.Hold ?? throw new InvalidOperationException("no hold"));
+
+        string expected = RamImage.Entities(capture.After);
+        string actual = RamImage.Entities(entities);
+
+        Assert.True(string.Equals(expected, actual, StringComparison.Ordinal), RamImage.EntityDifference(expected, actual));
+        Assert.Equal(RamImage.Objects(capture.After), RamImage.Objects(objects));
+        Assert.Equal(machine.PeekVic(SpriteEnable), entities.SpriteEnable);
+        Assert.Equal(capture.After[Water], water.Mask);
+        Assert.Equal(capture.After.AsSpan(Fire, FireStrips.Capacity).ToArray(), fire.Timers.ToArray());
+        Assert.All(capture.After.AsSpan(0x47F8, 8).ToArray(), b => Assert.Equal(0xFF, b));
+        Assert.All(capture.After.AsSpan(0x4FF8, 8).ToArray(), b => Assert.Equal(0xFF, b));
+
+        AssertWiped(machine, capture, world);
+    }
+
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
+
+    private static (WorldEffects World, EntityTable Entities, ObjectTable Objects, WaterFlow Water, FireStrips Fire) Load(
+        Capture capture,
+        byte enabled)
+    {
         EntityTable entities = new();
         RamImage.Load(capture.Before, entities);
         entities.SpriteEnable = enabled;
@@ -87,9 +122,11 @@ public sealed class ScreenWipeOracleTests
             water,
             new(entities, timer));
 
-        world.Apply(8, 0);
+        return (world, entities, objects, water, fire);
+    }
 
-        IGameHold hold = world.Hold ?? throw new InvalidOperationException("no hold");
+    private static void Run(IGameHold hold)
+    {
         int frame = 0;
 
         while (hold.Frame())
@@ -100,20 +137,12 @@ public sealed class ScreenWipeOracleTests
             }
         }
 
-        hold.Finish(0);
+        _ = hold.Finish(0);
+    }
 
-        string expected = RamImage.Entities(capture.After);
-        string actual = RamImage.Entities(entities);
-
-        Assert.True(expected == actual, RamImage.EntityDifference(expected, actual));
-        Assert.Equal(RamImage.Objects(capture.After), RamImage.Objects(objects));
-        Assert.Equal(machine.PeekVic(SpriteEnable), entities.SpriteEnable);
-        Assert.Equal(capture.After[Water], water.Mask);
-        Assert.Equal(capture.After.AsSpan(Fire, FireStrips.Capacity).ToArray(), fire.Timers.ToArray());
-        Assert.All(capture.After.AsSpan(0x47F8, 8).ToArray(), b => Assert.Equal(0xFF, b));
-        Assert.All(capture.After.AsSpan(0x4FF8, 8).ToArray(), b => Assert.Equal(0xFF, b));
-
-        PlayfieldModel field = Playfield.Build(s_levels.Level(1)).Wiped(world.Wipe.Wiped);
+    private static void AssertWiped(Rebb64Machine machine, Capture capture, WorldEffects world)
+    {
+        PlayfieldModel field = Playfield.Build(Levels.Level(1)).Wiped(world.Wipe.Wiped);
         int screen = ((capture.After[ScreenPage] | 0x03) << 8) - 0x300;
 
         for (int row = 0; row < PlayfieldModel.Rows; row++)
@@ -121,7 +150,7 @@ public sealed class ScreenWipeOracleTests
             for (int column = 2; column < PlayfieldModel.Columns - 2; column++)
             {
                 int offset = (row * ScreenColumns) + column;
-                string at = $"row {row}, column {column}";
+                string at = string.Create(CultureInfo.InvariantCulture, $"row {row}, column {column}");
 
                 bool block = field.Character(column, row) == PlayfieldModel.Block;
                 byte shown = capture.After[screen + offset];
@@ -134,12 +163,4 @@ public sealed class ScreenWipeOracleTests
             }
         }
     }
-
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
 }

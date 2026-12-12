@@ -47,7 +47,7 @@ internal static class Starfield
     {
         for (int cell = column; cell < column + length; cell++)
         {
-            cells.Remove((cell, row));
+            _ = cells.Remove((cell, row));
         }
     }
 }

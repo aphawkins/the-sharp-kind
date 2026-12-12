@@ -15,19 +15,20 @@ public sealed class EffectsView8BitTests
 {
     private const int Colours = 0x69;
 
-    private static readonly byte[] s_columns = [10, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
-    private static readonly byte[] s_rows = [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8];
-    private static readonly byte[] s_none = [0, 0, 0, 0, 0];
+    private static readonly byte[] Columns = [10, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+    private static readonly byte[] Rows = [8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8];
+    private static readonly byte[] None = [0, 0, 0, 0, 0];
 
     [Fact]
-    public void DrawsNothingWithNoWaterAndNoFire() => Assert.Empty(Draw(false, s_none, s_none, s_none, s_none).ImageParts);
+    public void DrawsNothingWithNoWaterAndNoFire()
+        => Assert.Empty(Draw(water: false, None, None, None, None).ImageParts);
 
     // The tail is not drawn; the other ten cells are, head first. `$AD1E` puts row 4 at the top of the screen, so row 8 is
     // drawn on the screen's fifth row.
     [Fact]
     public void DrawsTenWaterCellsButNotTheTail()
     {
-        RecordingGraphics graphics = Draw(true, s_none, s_none, s_none, s_none);
+        RecordingGraphics graphics = Draw(water: true, None, None, None, None);
         BbViewLayout layout = new(320, 200);
 
         Assert.Equal(10, graphics.ImageParts.Count);
@@ -45,7 +46,7 @@ public sealed class EffectsView8BitTests
     {
         byte[] rows = [0x1D, 0x1D, 0x03, 0x04, 0x1C, 0x1D, 0x1D, 0x1D, 0x1D, 0x1D, 0x1D];
 
-        RecordingGraphics graphics = Draw(true, s_none, s_none, s_none, s_none, rows);
+        RecordingGraphics graphics = Draw(water: true, None, None, None, None, rows);
 
         Assert.Equal(2, graphics.ImageParts.Count);
     }
@@ -59,7 +60,7 @@ public sealed class EffectsView8BitTests
         byte[] lengths = [3, 0, 0, 0, 0];
         byte[] characters = [0x41, 0, 0, 0, 0];
 
-        RecordingGraphics graphics = Draw(false, columns, rows, lengths, characters);
+        RecordingGraphics graphics = Draw(water: false, columns, rows, lengths, characters);
         BbViewLayout layout = new(320, 200);
 
         Assert.Equal(3, graphics.ImageParts.Count);
@@ -76,7 +77,7 @@ public sealed class EffectsView8BitTests
         byte[] characters = [0x1C, 0, 0, 0, 0];
         byte[] lengths = [1, 0, 0, 0, 0];
 
-        RecordingGraphics graphics = Draw(true, s_none, s_none, lengths, characters);
+        RecordingGraphics graphics = Draw(water: true, None, None, lengths, characters);
 
         Assert.Equal(TestSurface.Colour(3), graphics.Image("EffectChars.Water.Recoloured").GetPixel(3, 0));
         Assert.Equal(TestSurface.Colour(5), graphics.Image("EffectChars.Fire.Recoloured").GetPixel(3, 0));
@@ -90,7 +91,7 @@ public sealed class EffectsView8BitTests
         BbViewLayout layout = new(320, 200);
 
         new EightBitRendition().CreateEffectsView(new TestSurface(graphics, "EffectChars", "GiantBubble"))
-            .Draw(new EffectsModel(false, s_columns, s_rows, s_none, s_none, s_none, s_none, Colours)
+            .Draw(new EffectsModel(waterRunning: false, Columns, Rows, None, None, None, None, Colours)
             {
                 ShowsGiant = true,
                 GiantColumn = 12,
@@ -107,10 +108,10 @@ public sealed class EffectsView8BitTests
 
     [Fact]
     public void DrawsNoGiantBubbleUnlessItIsSweeping()
-        => Assert.Empty(Draw(false, s_none, s_none, s_none, s_none).ImageParts);
+        => Assert.Empty(Draw(water: false, None, None, None, None).ImageParts);
 
     private static RecordingGraphics Draw(bool water, byte[] columns, byte[] rows, byte[] lengths, byte[] characters)
-        => Draw(water, columns, rows, lengths, characters, s_rows);
+        => Draw(water, columns, rows, lengths, characters, Rows);
 
     private static RecordingGraphics Draw(bool water, byte[] columns, byte[] rows, byte[] lengths, byte[] characters, byte[] waterRows)
     {
@@ -118,7 +119,7 @@ public sealed class EffectsView8BitTests
         EightBitRendition rendition = new();
 
         rendition.CreateEffectsView(new TestSurface(graphics, "EffectChars"))
-            .Draw(new EffectsModel(water, s_columns, waterRows, columns, rows, lengths, characters, Colours));
+            .Draw(new EffectsModel(water, Columns, waterRows, columns, rows, lengths, characters, Colours));
 
         return graphics;
     }

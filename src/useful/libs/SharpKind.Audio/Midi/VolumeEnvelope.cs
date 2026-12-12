@@ -11,7 +11,7 @@ internal sealed class VolumeEnvelope
     // 96 dB down: the envelope has gone silent.
     private const double SilentAttenuation = 960;
 
-    private static readonly double s_silentGain = CentibelsToGain(SilentAttenuation);
+    private static readonly double SilentGain = CentibelsToGain(SilentAttenuation);
 
     private Stage _stage = Stage.Finished;
     private int _stageSamples;
@@ -35,11 +35,14 @@ internal sealed class VolumeEnvelope
 
     internal double Gain { get; private set; }
 
-    internal bool IsFinished => _stage == Stage.Finished;
+    internal bool IsFinished
+        => _stage == Stage.Finished;
 
-    internal static double CentibelsToGain(double centibels) => Math.Pow(10, -centibels / 200);
+    internal static double CentibelsToGain(double centibels)
+        => Math.Pow(10, -centibels / 200);
 
-    internal static int TimecentsToSamples(int timecents) => (int)Math.Round(Math.Pow(2, timecents / 1200.0) * SoftwareSound.SampleRate);
+    internal static int TimecentsToSamples(int timecents)
+        => (int)Math.Round(Math.Pow(2, timecents / 1200.0) * SoftwareSound.SampleRate, MidpointRounding.ToEven);
 
     internal void Start(in VoiceParameters parameters)
     {
@@ -58,7 +61,7 @@ internal sealed class VolumeEnvelope
     {
         if (_stage != Stage.Finished)
         {
-            _stage = Gain <= s_silentGain ? Stage.Finished : Stage.Release;
+            _stage = Gain <= SilentGain ? Stage.Finished : Stage.Release;
         }
     }
 
@@ -80,7 +83,6 @@ internal sealed class VolumeEnvelope
                 }
 
                 break;
-
             case Stage.Attack:
                 Gain = Math.Min(1, Gain + _attackStep);
                 if (Gain >= 1)
@@ -89,7 +91,6 @@ internal sealed class VolumeEnvelope
                 }
 
                 break;
-
             case Stage.Hold:
                 Gain = 1;
                 if (++_stageSamples >= _stageLength)
@@ -98,20 +99,18 @@ internal sealed class VolumeEnvelope
                 }
 
                 break;
-
             case Stage.Decay:
                 Gain *= _decayFactor;
                 if (Gain <= _sustainGain)
                 {
                     Gain = _sustainGain;
-                    _stage = Gain <= s_silentGain ? Stage.Finished : Stage.Sustain;
+                    _stage = Gain <= SilentGain ? Stage.Finished : Stage.Sustain;
                 }
 
                 break;
-
             case Stage.Release:
                 Gain *= _releaseFactor;
-                if (Gain <= s_silentGain)
+                if (Gain <= SilentGain)
                 {
                     Stop();
                 }

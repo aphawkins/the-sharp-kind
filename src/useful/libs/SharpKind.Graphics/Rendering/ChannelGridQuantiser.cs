@@ -15,11 +15,13 @@ public sealed class ChannelGridQuantiser(int channelBits) : IColourQuantiser
     // Only 256 channel values, so the whole answer is a table: asked three times a pixel, a divide would be costly.
     private readonly byte[] _levels = BuildLevels(channelBits);
 
-    public int Period => 1;
+    public int Period
+        => 1;
 
     // Levels are evenly spaced, so the gap is exact. Eight bits a channel
     // leaves neighbouring values one apart.
-    public float LevelGap => _top == 0 ? 1f : 255f / _top;
+    public float LevelGap
+        => _top == 0 ? 1f : 255f / _top;
 
     public FastColor Quantise(in FastColor colour, int x, int y)
         => new(colour.A, _levels[colour.R], _levels[colour.G], _levels[colour.B]);

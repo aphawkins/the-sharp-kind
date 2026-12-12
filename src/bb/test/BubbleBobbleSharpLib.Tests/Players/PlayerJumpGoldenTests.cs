@@ -34,14 +34,14 @@ public sealed class PlayerJumpGoldenTests
     // $C2 after each store, in order. The first fifteen are the rise, the next three the fall, and
     // the last is the landing - which is two stores in one frame, $243A putting the player at $B6
     // and $247E snapping them back to $B5.
-    private static readonly byte[] s_y =
+    private static readonly byte[] Y =
     [
         0xD9, 0xD5, 0xD1, 0xCD, 0xC9, 0xC6, 0xC3, 0xC0,
         0xBD, 0xBA, 0xB8, 0xB6, 0xB4, 0xB3, 0xB2,
         0xB2, 0xB3, 0xB4, 0xB5,
     ];
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -58,7 +58,7 @@ public sealed class PlayerJumpGoldenTests
         PlayerDescent descent = new(entities);
         PlayerLanding landing = new(entities, descent);
         PlayerJump jump = new(entities, drift, landing);
-        SolidMap map = SolidMap.Build(s_levels.Level(1), []);
+        SolidMap map = SolidMap.Build(Levels.Level(1), []);
 
         entities.Slot(0).X = StartX;
         entities.Slot(0).Y = StartY;
@@ -66,9 +66,9 @@ public sealed class PlayerJumpGoldenTests
         entities.Slot(0).RiseCounter = JumpRise;
         entities.Slot(0).FallCounter = Idle;
 
-        byte[] y = new byte[s_y.Length];
+        byte[] y = new byte[Y.Length];
 
-        for (int tick = 0; tick < s_y.Length; tick++)
+        for (int tick = 0; tick < Y.Length; tick++)
         {
             // $E9B8 runs at the top of the frame, so the cell a step reasons about is the one the
             // player was in before it moved.
@@ -78,7 +78,7 @@ public sealed class PlayerJumpGoldenTests
             y[tick] = entities.Slot(0).Y;
         }
 
-        Assert.Equal(s_y, y);
+        Assert.Equal(Y, y);
     }
 
     // The counters the arc is indexed by, which the capture also read out. The rise counts down from
@@ -92,7 +92,7 @@ public sealed class PlayerJumpGoldenTests
         PlayerDescent descent = new(entities);
         PlayerLanding landing = new(entities, descent);
         PlayerJump jump = new(entities, drift, landing);
-        SolidMap map = SolidMap.Build(s_levels.Level(1), []);
+        SolidMap map = SolidMap.Build(Levels.Level(1), []);
 
         entities.Slot(0).X = StartX;
         entities.Slot(0).Y = StartY;
@@ -133,7 +133,7 @@ public sealed class PlayerJumpGoldenTests
         PlayerDescent descent = new(entities);
         PlayerLanding landing = new(entities, descent);
         PlayerJump jump = new(entities, drift, landing);
-        SolidMap map = SolidMap.Build(s_levels.Level(1), []);
+        SolidMap map = SolidMap.Build(Levels.Level(1), []);
 
         entities.Slot(0).X = 0x53;
         entities.Slot(0).Y = 0xB4;
@@ -165,14 +165,14 @@ public sealed class PlayerJumpGoldenTests
         PlayerDescent descent = new(entities);
         PlayerLanding landing = new(entities, descent);
         PlayerJump jump = new(entities, drift, landing);
-        SolidMap map = SolidMap.Build(s_levels.Level(1), []);
+        SolidMap map = SolidMap.Build(Levels.Level(1), []);
 
         entities.Slot(0).X = StartX;
         entities.Slot(0).Y = StartY;
         entities.Slot(0).RiseCounter = JumpRise;
         entities.Slot(0).FallCounter = Idle;
 
-        for (int tick = 0; tick < s_y.Length; tick++)
+        for (int tick = 0; tick < Y.Length; tick++)
         {
             jump.Step(0, NoDirection, PlayerCell.Of(entities.Slot(0).X, entities.Slot(0).Y), map);
         }

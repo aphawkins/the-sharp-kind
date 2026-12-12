@@ -1,6 +1,7 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Collections;
+using System.Globalization;
 using System.Numerics;
 using System.Reflection;
 using Moq;
@@ -19,7 +20,7 @@ public class SoftwareGraphicsTests
         AssetSet assets = AssetSet.Load(moqAssetLocator.Object);
 
         // Act & Assert
-        Assert.Throws<ArgumentNullException>(
+        _ = Assert.Throws<ArgumentNullException>(
             () => SoftwareGraphics.Create(5, 5, _ => { }, assets, null!));
     }
 
@@ -901,7 +902,7 @@ public class SoftwareGraphicsTests
         // Act: draw more distinct strings than the cache holds, then redraw the first (now the LRU entry).
         for (int i = 0; i < capacity + 10; i++)
         {
-            graphics.DrawTextLeft(new(0, 0), $"Text{i}", "TestFont", BaseColors.White);
+            graphics.DrawTextLeft(new(0, 0), string.Create(CultureInfo.InvariantCulture, $"Text{i}"), "TestFont", BaseColors.White);
         }
 
         graphics.DrawTextLeft(new(0, 0), "Text0", "TestFont", BaseColors.White);
@@ -925,25 +926,20 @@ public class SoftwareGraphicsTests
     private static Mock<IAssetLocator> ArrangeAssets(string filename = "")
     {
         Mock<IAssetLocator> moqAssetLocator = new();
-        moqAssetLocator.SetupGet(x => x.Rendition).Returns("Test");
-        moqAssetLocator.SetupGet(x => x.Colours).Returns(new AssetColourLimits());
+        _ = moqAssetLocator.SetupGet(x => x.Rendition).Returns("Test");
+        _ = moqAssetLocator.SetupGet(x => x.Colours).Returns(new AssetColourLimits());
 
-        if (string.IsNullOrEmpty(filename))
-        {
-            moqAssetLocator.Setup(x => x.ImagePaths)
-                .Returns(new Dictionary<string, string>());
-        }
-        else
-        {
-            moqAssetLocator.Setup(x => x.ImagePaths)
-                .Returns(new Dictionary<string, string>() { { "TestImage", GraphicsFilename(filename) } });
-        }
+        _ = string.IsNullOrEmpty(filename)
+            ? moqAssetLocator.Setup(x => x.ImagePaths)
+                .Returns(new Dictionary<string, string>(StringComparer.Ordinal))
+            : moqAssetLocator.Setup(x => x.ImagePaths)
+                .Returns(new Dictionary<string, string>(StringComparer.Ordinal) { { "TestImage", GraphicsFilename(filename) } });
 
-        moqAssetLocator.Setup(x => x.FontBitmaps)
-            .Returns(new Dictionary<string, BitmapFontAsset>());
+        _ = moqAssetLocator.Setup(x => x.FontBitmaps)
+            .Returns(new Dictionary<string, BitmapFontAsset>(StringComparer.Ordinal));
 
-        moqAssetLocator.Setup(x => x.FontFons)
-            .Returns(new Dictionary<string, FonFontAsset>());
+        _ = moqAssetLocator.Setup(x => x.FontFons)
+            .Returns(new Dictionary<string, FonFontAsset>(StringComparer.Ordinal));
 
         return moqAssetLocator;
     }
@@ -952,21 +948,25 @@ public class SoftwareGraphicsTests
     {
         Mock<IAssetLocator> moqAssetLocator = ArrangeAssets();
 
-        moqAssetLocator.Setup(x => x.FontBitmaps).Returns(
-            new Dictionary<string, BitmapFontAsset> { { "TestFont", SixteenBitFont(GraphicsFilename("font1.bmp")) } });
+        _ = moqAssetLocator.Setup(x => x.FontBitmaps).Returns(
+            new Dictionary<string, BitmapFontAsset>(StringComparer.Ordinal)
+            {
+                { "TestFont", SixteenBitFont(GraphicsFilename("font1.bmp")) },
+            });
 
         return moqAssetLocator;
     }
 
     // The committed 16-bit small sheet: 18x17 cells, 16 columns filling it exactly, magenta-delimited variable widths.
-    private static BitmapFontAsset SixteenBitFont(string path) => new(
-        path,
-        new BitmapFontEntry
-        {
-            File = path,
-            CellWidth = 18,
-            CellHeight = 17,
-            Columns = 16,
-            IsProportional = true,
-        });
+    private static BitmapFontAsset SixteenBitFont(string path)
+        => new(
+            path,
+            new BitmapFontEntry
+            {
+                File = path,
+                CellWidth = 18,
+                CellHeight = 17,
+                Columns = 16,
+                IsProportional = true,
+            });
 }

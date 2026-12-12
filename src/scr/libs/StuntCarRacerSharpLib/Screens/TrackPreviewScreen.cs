@@ -1,4 +1,4 @@
-﻿// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
+// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
@@ -87,7 +87,8 @@ internal sealed class TrackPreviewScreen : IGameScreen, ILayerDrawer
         _race.Camera.LookAt(viewX, viewY, viewZ, _race.Opponent.X, _race.Opponent.Y, _race.Opponent.Z);
     }
 
-    public void Draw() => _layers.Draw();
+    public void Draw()
+        => _layers.Draw();
 
     // Explicit so it can't be mistaken for Draw() above, which draws the whole frame not just the preview overlay.
     void ILayerDrawer.Draw()

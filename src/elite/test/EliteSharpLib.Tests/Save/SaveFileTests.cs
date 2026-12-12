@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -86,7 +86,7 @@ public class SaveFileTests
         SaveFile saveFile = CreateSaveFile(out _);
 
         // Act
-        saveFile.SaveCommander("Named");
+        _ = saveFile.SaveCommander("Named");
         JsonObject save = ReadSave(saveFile, "Named");
 
         // Assert
@@ -109,7 +109,7 @@ public class SaveFileTests
         // Arrange: cargo is keyed by name, so it has to land on the named good and not
         // on whichever one happens to sit at that position.
         SaveFile saveFile = CreateSaveFile(out _, out Trade trade);
-        saveFile.SaveCommander("Cargo");
+        _ = saveFile.SaveCommander("Cargo");
         Edit(saveFile, "Cargo", save => save["cargo"]!["Furs"] = 3);
 
         // Act
@@ -141,7 +141,7 @@ public class SaveFileTests
     {
         // Arrange
         SaveFile saveFile = CreateSaveFile(out _);
-        saveFile.SaveCommander("Edited");
+        _ = saveFile.SaveCommander("Edited");
         Edit(saveFile, "Edited", save => save[property] = JsonValue.Create(value));
 
         // Act
@@ -164,7 +164,7 @@ public class SaveFileTests
         // Arrange: each mission declares its own stages, so one mission's stages are not
         // another's - the single mission number this replaced could not tell them apart.
         SaveFile saveFile = CreateSaveFile(out _);
-        saveFile.SaveCommander("WrongStage");
+        _ = saveFile.SaveCommander("WrongStage");
         Edit(
             saveFile,
             "WrongStage",
@@ -183,7 +183,7 @@ public class SaveFileTests
         // Arrange: a mission from a later version of the game, or a typo'd name. Either
         // way the file holds something this build cannot act on.
         SaveFile saveFile = CreateSaveFile(out _);
-        saveFile.SaveCommander("Unknown");
+        _ = saveFile.SaveCommander("Unknown");
         Edit(
             saveFile,
             "Unknown",
@@ -202,7 +202,7 @@ public class SaveFileTests
         // Arrange: the point of a mission each - the Constrictor being finished and the
         // Thargoid run being under way is one state, not two readings of one number.
         SaveFile saveFile = CreateSaveFile(out _, out _, out GameState gameState);
-        saveFile.SaveCommander("MidRun");
+        _ = saveFile.SaveCommander("MidRun");
         Edit(
             saveFile,
             "MidRun",
@@ -227,12 +227,12 @@ public class SaveFileTests
     {
         // A commander saved before a mission existed, or who never met it: absence is the answer, not a refusal.
         SaveFile saveFile = CreateSaveFile(out _, out _, out GameState gameState);
-        saveFile.SaveCommander("PartWay");
+        _ = saveFile.SaveCommander("PartWay");
         Edit(
             saveFile,
             "PartWay",
-            save => save["missions"]!.AsObject()[ConstrictorMission.Id]
-                = new JsonObject { ["stage"] = ConstrictorMission.Briefed });
+            save => save["missions"]!.AsObject()[ConstrictorMission.Id] =
+                new JsonObject { ["stage"] = ConstrictorMission.Briefed });
 
         // Act
         bool loaded = saveFile.LoadCommander("PartWay");
@@ -249,14 +249,14 @@ public class SaveFileTests
         // Arrange: a typo'd name would have been read as a missing one, and the array
         // format could not have caught it at all.
         SaveFile saveFile = CreateSaveFile(out _);
-        saveFile.SaveCommander("Typo");
+        _ = saveFile.SaveCommander("Typo");
         Edit(
             saveFile,
             "Typo",
             save =>
             {
                 JsonObject cargo = save["cargo"]!.AsObject();
-                cargo.Remove("Furs");
+                _ = cargo.Remove("Furs");
                 cargo["Pelts"] = 0;
             });
 
@@ -272,7 +272,7 @@ public class SaveFileTests
     {
         // Arrange
         SaveFile saveFile = CreateSaveFile(out _);
-        saveFile.SaveCommander("Overstocked");
+        _ = saveFile.SaveCommander("Overstocked");
         Edit(saveFile, "Overstocked", save => save["stationStock"]!["Food"] = 64);
 
         // Act
@@ -288,7 +288,7 @@ public class SaveFileTests
         // Arrange: gold, platinum and gem stones are not weighed in tonnes, so it is the
         // tonnage and not the number of goods that has to fit.
         SaveFile saveFile = CreateSaveFile(out _);
-        saveFile.SaveCommander("Overloaded");
+        _ = saveFile.SaveCommander("Overloaded");
         Edit(saveFile, "Overloaded", save => save["cargo"]!["Food"] = 21);
 
         // Act
@@ -304,7 +304,7 @@ public class SaveFileTests
         // Arrange: the bounty is what the game works in, so a file naming a band its
         // bounty does not fall in has been edited wrongly rather than usefully.
         SaveFile saveFile = CreateSaveFile(out _);
-        saveFile.SaveCommander("Liar");
+        _ = saveFile.SaveCommander("Liar");
         Edit(saveFile, "Liar", save => save["legalStatus"]!["bounty"] = 64);
 
         // Act
@@ -319,7 +319,7 @@ public class SaveFileTests
     {
         // Arrange
         SaveFile saveFile = CreateSaveFile(out _, out _, out GameState gameState);
-        saveFile.SaveCommander("Fugitive");
+        _ = saveFile.SaveCommander("Fugitive");
         Edit(
             saveFile,
             "Fugitive",
@@ -349,7 +349,7 @@ public class SaveFileTests
 
         // Assert
         Assert.True(saved);
-        Assert.Single(Directory.GetFiles(directory));
+        _ = Assert.Single(Directory.GetFiles(directory));
     }
 
     // The load/save screens can only make upper-case names (a letter arrives as a ConsoleKey), so a
@@ -377,7 +377,7 @@ public class SaveFileTests
         Assert.True(saveFile.SaveCommander("Twice"));
         Assert.True(saveFile.SaveCommander("TWICE"));
 
-        Assert.Single(Directory.GetFiles(directory));
+        _ = Assert.Single(Directory.GetFiles(directory));
     }
 
     // Both helpers ask the save file where a commander lives, rather than rebuilding the path here and risking a case mismatch.
@@ -402,7 +402,7 @@ public class SaveFileTests
     {
         // Written against Commander Jameson, so the debug commander is cleared rather than left to the machine's setting.
         using EnvironmentVariableScope commander =
-            EnvironmentVariableScope.Set(SaveFile.DebugCommanderEnvVar, null);
+            EnvironmentVariableScope.Set(SaveFile.DebugCommanderEnvVar, value: null);
 
         ScreenManager<Screen, IScreenController> views = new(new FakeKeyboard());
         gameState = new(views, TestMissions.Registry());

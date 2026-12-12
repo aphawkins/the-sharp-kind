@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharp.Abstractions.Views;
 using BubbleBobbleSharpLib.Items;
 using BubbleBobbleSharpLib.Levels;
@@ -27,10 +28,10 @@ public sealed class ItemRoomOracleTests
     private const int Ys = 0x4700;
     private const int Loop = 0x31A2;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Asset("zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Asset("zones.json"));
 
-    private static readonly HashSet<int> s_left = [43];
+    private static readonly HashSet<int> Left = [43];
 
     [Fact]
     public void PlacesTheItemsOfEveryLevelWhereTheGameDoes()
@@ -53,7 +54,7 @@ public sealed class ItemRoomOracleTests
                 machine.EnterLevel(level);
             }
 
-            if (s_left.Contains(level))
+            if (Left.Contains(level))
             {
                 continue;
             }
@@ -62,12 +63,15 @@ public sealed class ItemRoomOracleTests
 
             List<(int, int)> expected =
                 [.. Enumerable.Range(0, machine.Peek(Count)).Select(i => (machine.Peek(Xs + i) + 0, machine.Peek(Ys + i) + 0))];
-            SolidMap map = SolidMap.Build(s_levels.Level(level), s_zones.Zones(level));
+            SolidMap map = SolidMap.Build(Levels.Level(level), Zones.Zones(level));
             List<(int, int)> placed = [.. ItemRoom.Place(map, (byte)(level - 1)).Select(item => (item.X + 0, item.Y + 0))];
 
             if (expected.Count == 0 || !expected.SequenceEqual(placed))
             {
-                wrong.Add($"level {level}: the game placed {expected.Count}, the port {placed.Count}");
+                wrong.Add(
+                    string.Create(
+                        CultureInfo.InvariantCulture,
+                        $"level {level}: the game placed {expected.Count}, the port {placed.Count}"));
             }
         }
 
@@ -95,7 +99,7 @@ public sealed class ItemRoomOracleTests
 
         EnterRoom(machine, 0x2F7D);
 
-        SolidMap map = SolidMap.Build(s_levels.Level(level), s_zones.Zones(level));
+        SolidMap map = SolidMap.Build(Levels.Level(level), Zones.Zones(level));
         int taken = 0;
 
         (int X, int Y)[] offsets = [(0, 0), (9, 0), (0, -9), (15, 15), (16, 0), (0, 16), (-15, 12), (40, 40)];
@@ -136,7 +140,7 @@ public sealed class ItemRoomOracleTests
             taken += capture.Before[Count] - capture.After[Count];
         }
 
-        Assert.True(taken > 3, $"only {taken} items were taken");
+        Assert.True(taken > 3, string.Create(CultureInfo.InvariantCulture, $"only {taken} items were taken"));
     }
 
     // The results. Player 1 is put on each item in turn until none is left, and the game runs to where it starts its wait
@@ -160,9 +164,24 @@ public sealed class ItemRoomOracleTests
 
         EnterRoom(machine, 0x2F7D);
 
-        SolidMap map = SolidMap.Build(s_levels.Level(level), s_zones.Zones(level));
+        SolidMap map = SolidMap.Build(Levels.Level(level), Zones.Zones(level));
         byte[] before = [.. machine.Ram];
 
+        (ItemRoom room, EntityTable entities, Scores scores, LevelTimer timer) = Enter(before, map, level);
+
+        CollectInGame(machine, entities, takeAll);
+
+        machine.RunTo(0x3107, 20_000_000);
+
+        Assert.Equal(0x3107, machine.Cpu.PC);
+
+        PlayResults(room, entities, timer, takeAll);
+
+        AssertResults(machine, room, scores);
+    }
+
+    private static (ItemRoom Room, EntityTable Entities, Scores Scores, LevelTimer Timer) Enter(byte[] before, SolidMap map, int level)
+    {
         EntityTable entities = new();
         RamImage.Load(before, entities);
         Scores scores = new();
@@ -178,6 +197,11 @@ public sealed class ItemRoomOracleTests
         room.Begin(ItemRoom.FirstEffect, (byte)(level - 1), map);
         room.Restore(before.AsSpan(Xs, 0x60), before.AsSpan(Ys, 0x60), before[Count], 0, 0);
 
+        return (room, entities, scores, timer);
+    }
+
+    private static void CollectInGame(Rebb64Machine machine, EntityTable entities, bool takeAll)
+    {
         for (int frame = 0; frame < 4000 && machine.Peek(Count) != 0; frame++)
         {
             if (!takeAll)
@@ -193,11 +217,10 @@ public sealed class ItemRoomOracleTests
             entities.Slot(0).Y = machine.Peek(Ys + index);
             machine.RunFrames(1);
         }
+    }
 
-        machine.RunTo(0x3107, 20_000_000);
-
-        Assert.Equal(0x3107, machine.Cpu.PC);
-
+    private static void PlayResults(ItemRoom room, EntityTable entities, LevelTimer timer, bool takeAll)
+    {
         // The port takes as many frames as the game did items' worth: one for each.
         while (room.Phase == ItemRoom.Stage.Playing)
         {
@@ -214,7 +237,10 @@ public sealed class ItemRoomOracleTests
 
             room.Frame();
         }
+    }
 
+    private static void AssertResults(Rebb64Machine machine, ItemRoom room, Scores scores)
+    {
         Assert.Equal(ItemRoom.Stage.Results, room.Phase);
 
         for (int i = 0; i < 6; i++)
@@ -227,7 +253,7 @@ public sealed class ItemRoomOracleTests
 
         foreach (RoomText line in room.Lines)
         {
-            Assert.Contains(line.Text, Screen(machine, line.Row, line.Column, line.Text.Length));
+            Assert.Contains(line.Text, Screen(machine, line.Row, line.Column, line.Text.Length), StringComparer.Ordinal);
         }
     }
 
@@ -285,11 +311,12 @@ public sealed class ItemRoomOracleTests
         machine.RunTo(Loop, 5_000_000);
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

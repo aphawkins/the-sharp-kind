@@ -50,12 +50,12 @@ internal sealed class FoodDrop
 
     private const int ScoreTable = 0x0A;
 
-    private static readonly byte[] s_flightFrames = [0x07, 0x05, 0x07, 0x07, 0x07, 0x03, 0x07, 0x03, 0x03, 0x01];
+    private static readonly byte[] FlightFrames = [0x07, 0x05, 0x07, 0x07, 0x07, 0x03, 0x07, 0x03, 0x03, 0x01];
 
     // $A790-$A812: the food and score tables and the bytes after them. AttackTimer is a food's index, and
     // a boomerang's return ($64) or a shot's reload ($96 is past this) can leave it in a slot a bubble
     // already burst, so the lookups run on into the next table as the 6502's do.
-    private static readonly byte[] s_image =
+    private static readonly byte[] Image =
     [
         0x7E, 0x08, 0x11, 0x02, 0x18, 0x0A, 0x1D, 0x29, 0x2B, 0x2C,
         0x22, 0x50, 0x01, 0x02, 0x03, 0x04, 0x05, 0x08, 0x09,
@@ -79,7 +79,7 @@ internal sealed class FoodDrop
         0x4A, 0x4E, 0x52, 0x4A, 0x56, 0x5A,
     ];
 
-    private static readonly byte[] s_colours =
+    private static readonly byte[] Colours =
     [
         0x0C, 0x09, 0x09, 0x09, 0x0F, 0x0A, 0x0A, 0x0E, 0x0F, 0x0F, 0x0A, 0x0A, 0x0A, 0x0A, 0x0A, 0x0F,
         0x0B, 0x0F, 0x0A, 0x0C, 0x0D, 0x0F, 0x0F, 0x0A, 0x0D, 0x09, 0x0A, 0x0A, 0x0F, 0x0F, 0x0F, 0x09,
@@ -103,7 +103,8 @@ internal sealed class FoodDrop
         _random = random;
     }
 
-    internal void BeginFrame() => _placed = false;
+    internal void BeginFrame()
+        => _placed = false;
 
     internal void Kill(int enemy)
     {
@@ -176,7 +177,8 @@ internal sealed class FoodDrop
 
     // $273D-$277E: two pixels down, and a landing on the row a platform lines up with. The bonus round's tumble ($272F)
     // calls this without the animation.
-    internal void Drop(int slot, in PlayerCell cell, SolidMap map) => Drop(slot, cell, map, LandedState);
+    internal void Drop(int slot, in PlayerCell cell, SolidMap map)
+        => Drop(slot, cell, map, LandedState);
 
     // $277F is the state a landing stores, which $2808 patches to the class of an enemy out of its bubble.
     internal void Drop(int slot, in PlayerCell cell, SolidMap map, byte landed)
@@ -203,7 +205,8 @@ internal sealed class FoodDrop
 
     // $2928-$292E: which food a slot in state $12 is, from $A790 by AttackTimer. The game then reads its art from $A892 and
     // its colour from $A8E4, both of which end at food $2E.
-    internal byte Number(int slot) => s_image[_entities.Slot(slot).AttackTimer];
+    internal byte Number(int slot)
+        => Image[_entities.Slot(slot).AttackTimer];
 
     internal void Land(int slot)
     {
@@ -214,13 +217,13 @@ internal sealed class FoodDrop
 
         _placed = true;
 
-        byte food = s_image[_entities.Slot(slot).AttackTimer];
+        byte food = Image[_entities.Slot(slot).AttackTimer];
 
         _entities.Slot(slot).State++;
         _entities.Slot(slot).RiseCounter = FoodLife;
         _entities.Slot(slot).Frame = (byte)slot;
         _entities.Slot(slot).SpriteBase = FoodSpriteBase;
-        _entities.Slot(slot).Colour = (byte)(s_colours[food] & 0x07);
+        _entities.Slot(slot).Colour = (byte)(Colours[food] & 0x07);
         _entities.Slot(slot).FlashTimer = 0;
     }
 
@@ -245,7 +248,7 @@ internal sealed class FoodDrop
                 continue;
             }
 
-            byte score = s_image[ScoreTable + _entities.Slot(slot).AttackTimer];
+            byte score = Image[ScoreTable + _entities.Slot(slot).AttackTimer];
             int index = Scores.Last(player);
 
             if (score != LowScore)
@@ -316,7 +319,7 @@ internal sealed class FoodDrop
 
         if (step != 0)
         {
-            step += s_flightFrames[_entities.Slot(slot).LeftFlag];
+            step += FlightFrames[_entities.Slot(slot).LeftFlag];
         }
 
         _entities.Slot(slot).Frame = (byte)step;

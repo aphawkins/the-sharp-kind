@@ -14,14 +14,14 @@ public sealed class BonusRoundTests
 {
     private const byte Idle = 0xFF;
 
-    private static readonly string s_assets = Path.Combine(
+    private static readonly string Assets = Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
         "Assets");
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(s_assets, "Levels", "levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(s_assets, "Levels", "zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(Assets, "Levels", "levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(Assets, "Levels", "zones.json"));
 
     [Fact]
     public void TheEnemiesTumbleAndThePlayersFlash()
@@ -60,7 +60,7 @@ public sealed class BonusRoundTests
         GameLoop loop = Start(1);
         loop.Bonus.Start();
 
-        loop.Start(s_levels.Level(2), s_zones.Zones(2), 2, next: true);
+        loop.Start(Levels.Level(2), Zones.Zones(2), 2, next: true);
 
         Assert.Equal(RoundState.RestState, loop.Round.Respawn);
         Assert.Equal(RoundState.ReleasedState, loop.Round.Release);
@@ -90,7 +90,7 @@ public sealed class BonusRoundTests
     private static GameLoop Start(int number)
     {
         GameLoop loop = new(new(new RandomSource(new Random(number))), 1);
-        loop.Start(s_levels.Level(number), s_zones.Zones(number), number);
+        loop.Start(Levels.Level(number), Zones.Zones(number), number);
         return loop;
     }
 }

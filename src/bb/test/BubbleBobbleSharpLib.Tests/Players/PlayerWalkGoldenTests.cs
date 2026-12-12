@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Levels;
 using BubbleBobbleSharpLib.Players;
 using Xunit;
@@ -26,7 +27,7 @@ public sealed class PlayerWalkGoldenTests
     private const byte PushRight = 0xFF & unchecked((byte)~0x08);
 
     // $BA after each of the first twenty-four stores.
-    private static readonly byte[] s_x =
+    private static readonly byte[] X =
     [
         0x2E, 0x30, 0x32, 0x34, 0x36, 0x38, 0x3A, 0x3C,
         0x3E, 0x40, 0x42, 0x44, 0x46, 0x48, 0x4A, 0x4C,
@@ -35,14 +36,14 @@ public sealed class PlayerWalkGoldenTests
 
     // $8520 alongside each of them. The walk cycle is the low bit, and it turns over every fourth
     // store - which is why the first run of the same frame is three long and the rest are four.
-    private static readonly byte[] s_frame =
+    private static readonly byte[] Frame =
     [
         0, 0, 0, 1, 1, 1, 1, 0,
         0, 0, 0, 1, 1, 1, 1, 0,
         0, 0, 0, 1, 1, 1, 1, 0,
     ];
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -55,25 +56,25 @@ public sealed class PlayerWalkGoldenTests
     {
         EntityTable entities = new();
         PlayerMovement movement = new(entities, TestBlow.Of(entities), TestBlow.NoRings());
-        SolidMap map = SolidMap.Build(s_levels.Level(1), []);
+        SolidMap map = SolidMap.Build(Levels.Level(1), []);
 
         entities.Slot(0).X = StartX;
         entities.Slot(0).Y = StartY;
         entities.Slot(0).Frame = 0x00;
         entities.Slot(0).BubbleTimer = 0xFF;
 
-        byte[] x = new byte[s_x.Length];
-        byte[] frame = new byte[s_frame.Length];
+        byte[] x = new byte[X.Length];
+        byte[] frame = new byte[Frame.Length];
 
-        for (int tick = 0; tick < s_x.Length; tick++)
+        for (int tick = 0; tick < X.Length; tick++)
         {
             movement.Step(0, PushRight, map);
             x[tick] = entities.Slot(0).X;
             frame[tick] = entities.Slot(0).Frame;
         }
 
-        Assert.Equal(s_x, x);
-        Assert.Equal(s_frame, frame);
+        Assert.Equal(X, x);
+        Assert.Equal(Frame, frame);
     }
 
     // The other half of the verify step: a player may not walk through the level. Every one of the
@@ -83,7 +84,7 @@ public sealed class PlayerWalkGoldenTests
     {
         for (int number = 1; number <= LevelStore.Count; number++)
         {
-            SolidMap map = SolidMap.Build(s_levels.Level(number), []);
+            SolidMap map = SolidMap.Build(Levels.Level(number), []);
 
             for (byte y = 0x2D; y < 0xF4; y += 8)
             {
@@ -116,6 +117,6 @@ public sealed class PlayerWalkGoldenTests
 
         Assert.False(
             blocked && moved,
-            $"Level {number}: walked out of X {startX:X2}, Y {y:X2} into a solid cell.");
+            string.Create(CultureInfo.InvariantCulture, $"Level {number}: walked out of X {startX:X2}, Y {y:X2} into a solid cell."));
     }
 }

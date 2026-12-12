@@ -6,7 +6,8 @@ namespace SharpKind.Security.Cryptography.Tests;
 
 public class PlayfairTests
 {
-    public static TheoryData<string, string, string> Data => new()
+    public static TheoryData<string, string, string> Data
+        => new()
     {
         { "HIDETHEGOLDINTHETREXESTUMP", "BMODZBXDNABEKUDMUIXMMOUVIF", "PLAYFAIREXAMPLE" },
     };
@@ -14,7 +15,7 @@ public class PlayfairTests
     [Fact]
     public void CtorSettings()
     {
-        Playfair cipher = new(new PlayfairSettings() { Keyword = "Hello" });
+        Playfair cipher = new(new PlayfairSettings { Keyword = "Hello" });
         Assert.Equal("HELLO", cipher.Settings.Keyword);
         Assert.Equal("HELOABCDFGIKMNPQRSTUVWXYZ", cipher.Settings.Grid);
     }
@@ -23,7 +24,7 @@ public class PlayfairTests
     [MemberData(nameof(Data))]
     public void Decrypt(string plaintext, string ciphertext, string keyword)
     {
-        Playfair cipher = new(new PlayfairSettings() { Keyword = keyword });
+        Playfair cipher = new(new PlayfairSettings { Keyword = keyword });
         Assert.Equal(plaintext, cipher.Decrypt(ciphertext));
     }
 
@@ -31,7 +32,7 @@ public class PlayfairTests
     [MemberData(nameof(Data))]
     public void Encrypt(string plaintext, string ciphertext, string keyword)
     {
-        Playfair cipher = new(new PlayfairSettings() { Keyword = keyword });
+        Playfair cipher = new(new PlayfairSettings { Keyword = keyword });
         Assert.Equal(ciphertext, cipher.Encrypt(plaintext));
     }
 
@@ -52,7 +53,7 @@ public class PlayfairTests
     [Fact]
     public void EncryptMergesJWithI()
     {
-        Playfair cipher = new(new PlayfairSettings() { Keyword = "KEY" });
+        Playfair cipher = new(new PlayfairSettings { Keyword = "KEY" });
         Assert.Equal(cipher.Encrypt("IN"), cipher.Encrypt("JN"));
     }
 
@@ -67,14 +68,14 @@ public class PlayfairTests
     public void DecryptOddLetterCount()
     {
         Playfair cipher = new(new PlayfairSettings());
-        Assert.Throws<ArgumentException>("ciphertext", () => cipher.Decrypt("ABC"));
+        _ = Assert.Throws<ArgumentException>("ciphertext", () => cipher.Decrypt("ABC"));
     }
 
     [Theory]
     [InlineData("KE Y")]
     [InlineData("KEY1")]
     public void KeywordInvalidCharacters(string keyword)
-        => Assert.Throws<ArgumentException>("Keyword", () => new PlayfairSettings() { Keyword = keyword });
+        => Assert.Throws<ArgumentException>("Keyword", () => new PlayfairSettings { Keyword = keyword });
 
     [Fact]
     public void GenerateSettings()
@@ -98,7 +99,7 @@ public class PlayfairTests
     public void RejectsNull()
     {
         Playfair cipher = new(new PlayfairSettings());
-        Assert.Throws<ArgumentNullException>(() => cipher.Encrypt(null!));
-        Assert.Throws<ArgumentNullException>(() => cipher.Decrypt(null!));
+        _ = Assert.Throws<ArgumentNullException>(() => cipher.Encrypt(null!));
+        _ = Assert.Throws<ArgumentNullException>(() => cipher.Decrypt(null!));
     }
 }

@@ -8,13 +8,14 @@ namespace EliteSharpLib.Lasers;
 
 internal static class LaserFactory
 {
-    internal static ILaser GetLaser(LaserType type) => type switch
-    {
-        LaserType.Military => new MilitaryLaser(),
-        LaserType.Mining => new MiningLaser(),
-        LaserType.Pulse => new PulseLaser(),
-        LaserType.Beam => new BeamLaser(),
-        LaserType.None => new LaserNone(),
-        _ => new LaserNone(),
-    };
+    internal static ILaser GetLaser(LaserType type)
+        => type switch
+        {
+            LaserType.Military => new MilitaryLaser(),
+            LaserType.Mining => new MiningLaser(),
+            LaserType.Pulse => new PulseLaser(),
+            LaserType.Beam => new BeamLaser(),
+            LaserType.None => new LaserNone(),
+            _ => new LaserNone(),
+        };
 }

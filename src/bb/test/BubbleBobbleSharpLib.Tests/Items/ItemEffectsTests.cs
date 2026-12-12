@@ -110,7 +110,9 @@ public sealed class ItemEffectsTests
         return (players, new(players, new()));
     }
 
-    private static byte[] Blow(PlayerTable p, int i) => [p.BlowReload[i], p.BlowState[i], p.BlowVariant[i], p.BlowType[i]];
+    private static byte[] Blow(PlayerTable p, int i)
+        => [p.BlowReload[i], p.BlowState[i], p.BlowVariant[i], p.BlowType[i]];
 
-    private static byte[] Rings(PlayerTable p, int i) => [p.DriftRing[i], p.WalkRing[i], p.BlowRing[i]];
+    private static byte[] Rings(PlayerTable p, int i)
+        => [p.DriftRing[i], p.WalkRing[i], p.BlowRing[i]];
 }

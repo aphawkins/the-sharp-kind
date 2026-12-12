@@ -22,7 +22,7 @@ public class TrackMenuScreenTests
 
         // the world (track) draws first, then the menu.png overlay on top
         Assert.NotEmpty(graphics.FilledPolygons);
-        Assert.Contains(graphics.ImageParts, p => p.ImageType == "Menu");
+        Assert.Contains(graphics.ImageParts, p => string.Equals(p.ImageType, "Menu", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -35,7 +35,7 @@ public class TrackMenuScreenTests
         game.Draw();
 
         (_, System.Numerics.Vector2 position, System.Numerics.Vector2 size, _, _) =
-            graphics.ImageParts.Single(p => p.ImageType == "Menu");
+            graphics.ImageParts.Single(p => string.Equals(p.ImageType, "Menu", StringComparison.Ordinal));
         Assert.Equal(System.Numerics.Vector2.Zero, position);
         Assert.Equal(new System.Numerics.Vector2(640, 400), size);
     }

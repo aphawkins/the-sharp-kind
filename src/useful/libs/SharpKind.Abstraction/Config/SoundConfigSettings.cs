@@ -4,7 +4,7 @@ namespace SharpKind.Abstraction.Config;
 
 /// <summary>
 /// The engine's sound settings, stored under the config file's
-/// <c>engine.sound</c> element.
+/// <c language="csharp">engine.sound</c> element.
 /// </summary>
 public sealed class SoundConfigSettings
 {

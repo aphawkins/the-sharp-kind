@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharp.Abstractions.Views;
 using EliteSharpLib.Controls;
@@ -59,9 +60,11 @@ internal sealed class GalacticChartController : IScreenController
     }
 
     // Exposed for tests: the cross-hair's galaxy-space position.
-    internal Vector2 Cross => _cross;
+    internal Vector2 Cross
+        => _cross;
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
@@ -153,7 +156,7 @@ internal sealed class GalacticChartController : IScreenController
         (string caption, string detail) = CurrentLabel();
 
         return new(
-            $"GALACTIC CHART {_gameState.Cmdr.GalaxyNumber + 1}",
+            string.Create(CultureInfo.InvariantCulture, $"GALACTIC CHART {_gameState.Cmdr.GalaxyNumber + 1}"),
             _stars,
             new(_gameState.DockedPlanet.D, _gameState.DockedPlanet.B),
             _ship.Fuel,
@@ -178,15 +181,17 @@ internal sealed class GalacticChartController : IScreenController
         return (
             _gameState.PlanetName,
             _gameState.DistanceToPlanet > 0
-                ? $"Distance: {_gameState.DistanceToPlanet:N1} Light Years "
+                ? string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"Distance: {_gameState.DistanceToPlanet:N1} Light Years ")
                 : string.Empty);
     }
 
     // Typing a planet name into the find prompt.
     private void HandleFindInput()
     {
-        if (_keyboard.IsPressed(ConsoleKey.Backspace) &&
-            !string.IsNullOrEmpty(_findName))
+        if (_keyboard.IsPressed(ConsoleKey.Backspace)
+            && !string.IsNullOrEmpty(_findName))
         {
             _findName = _findName[..^1];
         }

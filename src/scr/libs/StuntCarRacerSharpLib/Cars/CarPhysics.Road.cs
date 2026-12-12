@@ -77,6 +77,86 @@ public sealed partial class CarPhysics
         }
     }
 
+    // The point's offsets from the circle centre of a curved piece: opposite and adjacent to the straight edge.
+    private static bool TryGetCircleOffsets(IList<Coord3D> coords, int last, int x, int z, int radius, out int o, out int a)
+    {
+        o = 0;
+        a = 0;
+
+        const int first = 0;
+        int xf = coords[first].X;
+        int zf = coords[first].Z;
+        int xl = coords[last].X;
+        int zl = coords[last].Z;
+
+        // a horizontal or vertical edge is needed to calculate the circle centre so
+        // check first edge is horizontal/vertical, if not then use last edge
+        int xo = coords[first + 1].X;
+        int zo = coords[first + 1].Z;
+        if (xo != xf && zo != zf)
+        {
+            // use last edge (variable names now have the opposite meaning)
+            xf = coords[last].X;
+            zf = coords[last].Z;
+            xl = coords[first].X;
+            zl = coords[first].Z;
+
+            xo = coords[last + 1].X;
+            zo = coords[last + 1].Z;
+        }
+
+        // check resulting edge is horizontal/vertical
+        if (xo != xf && zo != zf)
+        {
+            return false; // piece has no horizontal or vertical edge
+        }
+
+        // calculate coordinate of circle centre, using first coordinate
+        // from the other edge for comparison
+        if (xo != xf)
+        {
+            // piece edge is horizontal
+            int xc = xf < xl ? xf + radius : xf - radius;
+            int zc = zf;
+
+            o = z - zc;
+            a = x - xc;
+        }
+        else if (zo != zf)
+        {
+            // piece edge is vertical
+            int xc = xf;
+            int zc = zf < zl ? zf + radius : zf - radius;
+
+            o = x - xc;
+            a = z - zc;
+        }
+        else
+        {
+            return false; // piece edge is invalid (both ends are same)
+        }
+
+        return true;
+    }
+
+    private static int GetStartYAngle(TrackPiece trackPiece)
+    {
+        int angle = trackPiece.RoughPieceAngle;
+
+        if (trackPiece.OppositeDirection)
+        {
+            angle += Track.MaxAngle / 2; // plus 180 degrees
+        }
+
+        // diagonal straights are always 45 degrees on
+        if (trackPiece.Type == 0x40)
+        {
+            angle += Track.MaxAngle / 8;
+        }
+
+        return angle & (Track.MaxAngle - 1);
+    }
+
     private bool GetPieceUsingMap(int x, int z, ref int piece)
     {
         int mapX = x >> Track.CubeSizeLog2;
@@ -223,34 +303,7 @@ public sealed partial class CarPhysics
 
     private void CalculateWorldRoadHeight(WheelPosition wheel, int x, int z, out int heightOut)
     {
-        // starts with the piece/surface that was used last time; this avoids
-        // locating the wrong map square (e.g. diagonal pieces run into
-        // adjacent squares)
-
-        // handle the case when the point has been off the road and returned
-        // to an entirely different area of the road
-        int thisPiece = 0;
-        if (!GetPieceUsingMap(x, z, ref thisPiece))
-        {
-            if (_surfaceFirstTime)
-            {
-                _surfacePiece = 0;
-                _surfaceSegment = 0;
-                GetSurfaceCoords(_surfacePiece, _surfaceSegment);
-            }
-        }
-        else if ((_surfaceFirstTime || Math.Abs(thisPiece - _surfacePiece) > 1) &&
-            !(thisPiece == _track.NumPieces - 1 && _surfacePiece == 0) &&
-            !(thisPiece == 0 && _surfacePiece == _track.NumPieces - 1))
-        {
-            // moved by more than one piece, and the move is not from the
-            // last to first piece, or vice versa
-            _surfacePiece = thisPiece;
-            _surfaceSegment = 0;
-            GetSurfaceCoords(_surfacePiece, _surfaceSegment);
-        }
-
-        _surfaceFirstTime = false;
+        LocateSurfacePiece(x, z);
 
         // find the surface that the point is located within:
         // first check point is not before or after surface (z direction)
@@ -267,10 +320,47 @@ public sealed partial class CarPhysics
             CalculateWheelOffRoad(ref rx, ref rz);
         }
 
+        CalculateSurfaceOffset(wheel, rx, rz, out int sx, out int sz);
+        heightOut = InterpolateSurfaceHeight(sx, sz);
+    }
+
+    private void LocateSurfacePiece(int x, int z)
+    {
+        // starts with the piece/surface that was used last time; this avoids
+        // locating the wrong map square (e.g. diagonal pieces run into
+        // adjacent squares)
+
+        // handle the case when the point has been off the road and returned
+        // to an entirely different area of the road
+        int thisPiece = 0;
+        if (!GetPieceUsingMap(x, z, ref thisPiece))
+        {
+            if (_surfaceFirstTime)
+            {
+                _surfacePiece = 0;
+                _surfaceSegment = 0;
+                GetSurfaceCoords(_surfacePiece, _surfaceSegment);
+            }
+        }
+        else if ((_surfaceFirstTime || Math.Abs(thisPiece - _surfacePiece) > 1)
+            && !(thisPiece == _track.NumPieces - 1 && _surfacePiece == 0)
+            && !(thisPiece == 0 && _surfacePiece == _track.NumPieces - 1))
+        {
+            // moved by more than one piece, and the move is not from the
+            // last to first piece, or vice versa
+            _surfacePiece = thisPiece;
+            _surfaceSegment = 0;
+            GetSurfaceCoords(_surfacePiece, _surfaceSegment);
+        }
+
+        _surfaceFirstTime = false;
+    }
+
+    // Where the point lies within the surface, moving to the next segment when a curve says so.
+    private void CalculateSurfaceOffset(WheelPosition wheel, int rx, int rz, out int sx, out int sz)
+    {
         // calculate height of surface at x,z position using linear interpolation
         int calculatedSegment = _surfaceSegment;
-        int sx;
-        int sz;
 
         if (wheel != WheelPosition.Centre)
         {
@@ -287,7 +377,7 @@ public sealed partial class CarPhysics
                 out sx,
                 out sz,
                 out _,
-                false,
+                wantRoadX: false,
                 ref calculatedSegment);
 
             if (wheel == WheelPosition.Rear)
@@ -313,7 +403,7 @@ public sealed partial class CarPhysics
                 out sx,
                 out sz,
                 out int roadX,
-                true,
+                wantRoadX: true,
                 ref calculatedSegment);
 
             CurrentPiece = _surfacePiece;
@@ -322,14 +412,22 @@ public sealed partial class CarPhysics
             RoadXPosition = roadX;
         }
 
-        // if the curve calculation output a different segment then the
-        // coordinates must be retrieved for the calculated segment
-        if (calculatedSegment != _surfaceSegment)
+        MoveToSegment(calculatedSegment);
+    }
+
+    // If the curve calculation output a different segment then the coordinates
+    // must be retrieved for the calculated segment.
+    private void MoveToSegment(int segment)
+    {
+        if (segment != _surfaceSegment)
         {
-            _surfaceSegment = calculatedSegment;
+            _surfaceSegment = segment;
             GetSurfaceCoords(_surfacePiece, _surfaceSegment);
         }
+    }
 
+    private int InterpolateSurfaceHeight(int sx, int sz)
+    {
         // first do x interpolation
         int sya = _sy1 + ((sx * (_sy4 - _sy1)) >> LogSurfaceSize);
         int syb = _sy2 + ((sx * (_sy3 - _sy2)) >> LogSurfaceSize);
@@ -337,7 +435,7 @@ public sealed partial class CarPhysics
         // now do z interpolation
         int y = (syb << LogSurfaceSize) + (sz * (sya - syb));
 
-        heightOut = y << (Track.LogPrecision - LogSurfaceSize);
+        return y << (Track.LogPrecision - LogSurfaceSize);
     }
 
     /// <summary>
@@ -580,7 +678,7 @@ public sealed partial class CarPhysics
         // find the piece that the point is located within;
         // defaults to the input piece if no piece could be found using the map
         int piece = pieceInOut;
-        GetPieceUsingMap(x, z, ref piece);
+        _ = GetPieceUsingMap(x, z, ref piece);
 
         GetPieceCoords(piece);
 
@@ -730,67 +828,16 @@ public sealed partial class CarPhysics
         distanceFromCentre = 0;
 
         IList<Coord3D> coords = _track.Pieces[piece].Coords;
-        int numSegments = _track.Pieces[piece].NumSegments;
 
         // get first and last coordinates from inner or outer edge
-        const int first = 0;
-        int last = numSegments * 4;
-
-        int xf = coords[first].X;
-        int zf = coords[first].Z;
-        int xl = coords[last].X;
-        int zl = coords[last].Z;
+        int last = _track.Pieces[piece].NumSegments * 4;
 
         // assumes all curved pieces are 45 degree circular arcs
-        radius = Math.Abs(xl - xf) + Math.Abs(zl - zf);
+        radius = Math.Abs(coords[last].X - coords[0].X) + Math.Abs(coords[last].Z - coords[0].Z);
 
-        // a horizontal or vertical edge is needed to calculate the circle centre so
-        // check first edge is horizontal/vertical, if not then use last edge
-        int xo = coords[first + 1].X;
-        int zo = coords[first + 1].Z;
-        if (xo != xf && zo != zf)
+        if (!TryGetCircleOffsets(coords, last, x, z, radius, out int o, out int a))
         {
-            // use last edge (variable names now have the opposite meaning)
-            xf = coords[last].X;
-            zf = coords[last].Z;
-            xl = coords[first].X;
-            zl = coords[first].Z;
-
-            xo = coords[last + 1].X;
-            zo = coords[last + 1].Z;
-        }
-
-        // check resulting edge is horizontal/vertical
-        if (xo != xf && zo != zf)
-        {
-            return; // piece has no horizontal or vertical edge
-        }
-
-        // calculate coordinate of circle centre, using first coordinate
-        // from the other edge for comparison
-        int o;
-        int a;
-        if (xo != xf)
-        {
-            // piece edge is horizontal
-            int xc = xf < xl ? xf + radius : xf - radius;
-            int zc = zf;
-
-            o = z - zc;
-            a = x - xc;
-        }
-        else if (zo != zf)
-        {
-            // piece edge is vertical
-            int xc = xf;
-            int zc = zf < zl ? zf + radius : zf - radius;
-
-            o = x - xc;
-            a = z - zc;
-        }
-        else
-        {
-            return; // piece edge is invalid (both ends are same)
+            return;
         }
 
         // use inverse tan to calculate basic angle in radians
@@ -807,24 +854,7 @@ public sealed partial class CarPhysics
     // Position car above middle of piece, facing correct direction.
     private void PositionCarAbovePiece(int piece)
     {
-        // find a section that the car can be lowered onto
-        while (true)
-        {
-            int template = _track.Pieces[piece].AngleAndTemplate & 0xf;
-            if ((Track.SectionCarCanBePutOn(template) & 0x80) != 0)
-            {
-                // go to previous piece
-                piece--;
-                if (piece < 0)
-                {
-                    piece = _track.NumPieces - 1;
-                }
-            }
-            else
-            {
-                break;
-            }
-        }
+        piece = FindLowerablePiece(piece);
 
         TrackPiece trackPiece = _track.Pieces[piece];
 
@@ -845,21 +875,7 @@ public sealed partial class CarPhysics
         PlayerXAngle = 0;
         PlayerZAngle = 0;
 
-        // set car y angle
-        PlayerYAngle = trackPiece.RoughPieceAngle;
-
-        if (trackPiece.OppositeDirection)
-        {
-            PlayerYAngle += Track.MaxAngle / 2; // plus 180 degrees
-        }
-
-        // diagonal straights are always 45 degrees on
-        if (trackPiece.Type == 0x40)
-        {
-            PlayerYAngle += Track.MaxAngle / 8;
-        }
-
-        PlayerYAngle &= Track.MaxAngle - 1;
+        PlayerYAngle = GetStartYAngle(trackPiece);
 
         // player to side of road: shift player by (x = 160, z = 0) rotated
         // about the y axis
@@ -870,5 +886,29 @@ public sealed partial class CarPhysics
 
         CurrentPiece = piece;
         CurrentSegment = 0;
+    }
+
+    private int FindLowerablePiece(int piece)
+    {
+        // find a section that the car can be lowered onto
+        while (true)
+        {
+            int template = _track.Pieces[piece].AngleAndTemplate & 0xf;
+            if ((Track.SectionCarCanBePutOn(template) & 0x80) != 0)
+            {
+                // go to previous piece
+                piece--;
+                if (piece < 0)
+                {
+                    piece = _track.NumPieces - 1;
+                }
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        return piece;
     }
 }

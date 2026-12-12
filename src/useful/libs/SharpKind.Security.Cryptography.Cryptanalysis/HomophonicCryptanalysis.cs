@@ -76,7 +76,7 @@ public static class HomophonicCryptanalysis
         }
 
         // Letters such as L, S and T often double, but a word break almost never does.
-        return doubles * MaxDoublingRate < common.Count() ? common.Key : null;
+        return doubles * MaxDoublingRate < common.Take((doubles * MaxDoublingRate) + 1).Count() ? common.Key : null;
     }
 
     private static int[] BestKey(int symbolCount, int[] cipherSymbols, Quadgrams quadgrams)

@@ -15,7 +15,7 @@ public class GameLoopTests
         int updates = 0;
 
         // 100 updates per second, one update per 10 fake ticks
-        GameLoop loop = new(100, () => updates++, null, () => updates < 10, 0, time, d => time.Wait(d));
+        GameLoop loop = new(100, () => updates++, render: null, () => updates < 10, 0, time, d => time.Wait(d));
 
         // Act
         loop.Run();
@@ -82,7 +82,7 @@ public class GameLoopTests
             }
         }
 
-        GameLoop loop = new(100, () => updateTimes.Add(time.Timestamp), null, () => updateTimes.Count < 20, 0, time, Wait);
+        GameLoop loop = new(100, () => updateTimes.Add(time.Timestamp), render: null, () => updateTimes.Count < 20, 0, time, Wait);
 
         // Act
         loop.Run();
@@ -113,10 +113,13 @@ public class GameLoopTests
     {
         public long Timestamp { get; set; }
 
-        public override long TimestampFrequency => 1000;
+        public override long TimestampFrequency
+            => 1000;
 
-        public override long GetTimestamp() => Timestamp;
+        public override long GetTimestamp()
+            => Timestamp;
 
-        public void Wait(in TimeSpan duration) => Timestamp += (long)(duration.TotalSeconds * TimestampFrequency);
+        public void Wait(in TimeSpan duration)
+            => Timestamp += (long)(duration.TotalSeconds * TimestampFrequency);
     }
 }

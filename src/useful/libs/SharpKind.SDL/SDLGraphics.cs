@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Diagnostics;
 using System.Numerics;
@@ -19,9 +19,11 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
     private readonly Dictionary<(string FontType, string Text, uint Color), TextTextureEntry> _textTextures = [];
 
     // Shared with the software backend so text reads the same on both.
-    private FontRasteriserSet _fontRasterisers = FontRasteriserSet.Only(new BitmapFontRasteriser([]));
-    private Dictionary<string, FastBitmap> _images = [];
-    private Dictionary<string, nint> _imageTextures = [];
+    private FontRasteriserSet _fontRasterisers =
+        FontRasteriserSet.Only(new BitmapFontRasteriser(new Dictionary<string, BitmapFont>(StringComparer.Ordinal)));
+
+    private IDictionary<string, FastBitmap> _images = new Dictionary<string, FastBitmap>(StringComparer.Ordinal);
+    private Dictionary<string, nint> _imageTextures = [with(StringComparer.Ordinal)];
     private bool _isDisposed;
 
     // Added to every position drawn at; see IGraphics.SetTranslation.
@@ -70,20 +72,14 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         ScreenHeight = screenHeight;
     }
 
-    // override finalizer only if 'Dispose(bool disposing)' has code to free unmanaged resources
-    ~SDLGraphics()
-    {
-        // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
-        Dispose(disposing: false);
-    }
-
     public float ScreenHeight { get; }
 
     public float ScreenWidth { get; }
 
     public FontKind FontKind
     {
-        get => _fontRasterisers.Kind;
+        get
+            => _fontRasterisers.Kind;
 
         set
         {
@@ -102,10 +98,11 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         }
     }
 
-    private SDL_Renderer* NativeRenderer => (SDL_Renderer*)(nint)_renderer;
+    private SDL_Renderer* NativeRenderer
+        => (SDL_Renderer*)(nint)_renderer;
 
     public static SDLGraphics Create(SDLRenderer renderer, float screenWidth, float screenHeight, IAssetLocator assetLocator)
-        => Create(renderer, screenWidth, screenHeight, assetLocator, FontKind.Bitmap, null);
+        => Create(renderer, screenWidth, screenHeight, assetLocator, FontKind.Bitmap, logger: null);
 
     public static SDLGraphics Create(
         SDLRenderer renderer,
@@ -130,7 +127,8 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         // Created once, not per-draw: a texture upload is synchronous and images are static.
         graphics._imageTextures = graphics._images.ToDictionary(
             x => x.Key,
-            x => CreateImageTexture(graphics.NativeRenderer, x.Value));
+            x => CreateImageTexture(graphics.NativeRenderer, x.Value),
+            StringComparer.Ordinal);
 
         graphics._frameTarget = SDLGuard.Execute(() => (nint)SDL_CreateTexture(
             graphics.NativeRenderer,
@@ -140,17 +138,17 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
             (int)screenHeight));
 
         // Nearest, not SDL's default linear, so magnifying duplicates pixels rather than filtering them.
-        SDLGuard.Execute(() => SDL_SetTextureScaleMode(
+        _ = SDLGuard.Execute(() => SDL_SetTextureScaleMode(
             (SDL_Texture*)graphics._frameTarget,
             SDL_ScaleMode.SDL_SCALEMODE_NEAREST));
 
         // SDL's default blend mode is NONE, which ignores alpha entirely.
-        SDLGuard.Execute(() => SDL_SetRenderDrawBlendMode(
+        _ = SDLGuard.Execute(() => SDL_SetRenderDrawBlendMode(
             graphics.NativeRenderer,
             SDL_BlendMode.SDL_BLENDMODE_BLEND));
 
         // Drawing targets _frameTarget from here on; ScreenUpdate() switches to the window briefly to blit it.
-        SDLGuard.Execute(() => SDL_SetRenderTarget(graphics.NativeRenderer, (SDL_Texture*)graphics._frameTarget));
+        _ = SDLGuard.Execute(() => SDL_SetRenderTarget(graphics.NativeRenderer, (SDL_Texture*)graphics._frameTarget));
 
         return graphics;
     }
@@ -167,7 +165,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
 
         SetRenderDrawColor(BaseColors.Black);
 
-        SDLGuard.Execute(() => SDL_RenderClear(NativeRenderer));
+        _ = SDLGuard.Execute(() => SDL_RenderClear(NativeRenderer));
     }
 
     public void ClearDepth()
@@ -190,7 +188,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
                 _depthLayer.Width,
                 _depthLayer.Height));
 
-            SDLGuard.Execute(() => SDL_SetTextureBlendMode((SDL_Texture*)_depthTexture, SDL_BlendMode.SDL_BLENDMODE_BLEND));
+            _ = SDLGuard.Execute(() => SDL_SetTextureBlendMode((SDL_Texture*)_depthTexture, SDL_BlendMode.SDL_BLENDMODE_BLEND));
         }
 
         _depthLayer.Clear(BaseColors.TransparentBlack);
@@ -201,13 +199,45 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
     }
 
     // Callers changing the clip region must flush first: an unflushed depth layer blits under the new clip, not the one it was rasterised under.
-    public void FlushDepth() => FlushDepthLayer();
+    public void FlushDepth()
+        => FlushDepthLayer();
 
     public void Dispose()
     {
-        // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
-        Dispose(disposing: true);
-        GC.SuppressFinalize(this);
+        if (!_isDisposed)
+        {
+            _isDisposed = true;
+
+            _depthLayer?.Dispose();
+
+            // Fonts
+            _fontRasterisers.Dispose();
+
+            // Images
+            foreach (KeyValuePair<string, FastBitmap> image in _images)
+            {
+                image.Value.Dispose();
+            }
+
+            foreach (KeyValuePair<string, nint> texture in _imageTextures)
+            {
+                SDL_DestroyTexture((SDL_Texture*)texture.Value);
+            }
+
+            // Cleared as well as destroyed: a handle left in the dictionary is
+            // one a later pass over it would free a second time.
+            ClearTextTextures();
+
+            if (_depthTexture != nint.Zero)
+            {
+                SDL_DestroyTexture((SDL_Texture*)_depthTexture);
+            }
+
+            if (_frameTarget != nint.Zero)
+            {
+                SDL_DestroyTexture((SDL_Texture*)_frameTarget);
+            }
+        }
     }
 
     public void DrawCircle(Vector2 centre, float radius, FastColor color)
@@ -260,7 +290,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         nint texturePtr = _imageTextures[imageType];
         position += _translation;
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_FRect dest = new()
             {
@@ -270,7 +300,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
                 h = image.Height,
             };
 
-            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)texturePtr, null, &dest);
+            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)texturePtr, srcrect: null, &dest);
         });
     }
 
@@ -291,7 +321,8 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         return new(image.Width, image.Height);
     }
 
-    public FastBitmap Image(string imageType) => _images[imageType];
+    public FastBitmap Image(string imageType)
+        => _images[imageType];
 
     // Takes the image on, texture and all. Whatever was under the name goes -
     // its bitmap disposed and its texture destroyed - since the dictionaries
@@ -329,7 +360,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
 
         SDL_FlipMode flip = sourceSize.X < 0 ? SDL_FlipMode.SDL_FLIP_HORIZONTAL : SDL_FlipMode.SDL_FLIP_NONE;
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_FRect source = new()
             {
@@ -347,7 +378,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
                 h = size.Y,
             };
 
-            return SDL_RenderTextureRotated(NativeRenderer, (SDL_Texture*)texturePtr, &source, &dest, 0, null, flip);
+            return SDL_RenderTextureRotated(NativeRenderer, (SDL_Texture*)texturePtr, &source, &dest, 0, center: null, flip);
         });
     }
 
@@ -361,7 +392,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         lineStart += _translation;
         lineEnd += _translation;
 
-        if (_depthPassOpen && _depthLayer != null)
+        if (_depthPassOpen && _depthLayer is not null)
         {
             DrawLineToDepthLayer(lineStart, lineEnd, color);
             _depthLayerDirty = true;
@@ -371,12 +402,12 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         FlushDepthLayer();
         SetRenderDrawColor(color);
 
-        SDLGuard.Execute(() => SDL_RenderLine(NativeRenderer, lineStart.X, lineStart.Y, lineEnd.X, lineEnd.Y));
+        _ = SDLGuard.Execute(() => SDL_RenderLine(NativeRenderer, lineStart.X, lineStart.Y, lineEnd.X, lineEnd.Y));
     }
 
     public void DrawLineDepth(Vector2 lineStart, Vector2 lineEnd, float depthStart, float depthEnd, FastColor color, int surfaceId)
     {
-        if (_isDisposed || _depthLayer == null)
+        if (_isDisposed || _depthLayer is null)
         {
             return;
         }
@@ -397,12 +428,12 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
 
         Vector2 point = position + _translation;
 
-        SDLGuard.Execute(() => SDL_RenderPoint(NativeRenderer, point.X, point.Y));
+        _ = SDLGuard.Execute(() => SDL_RenderPoint(NativeRenderer, point.X, point.Y));
     }
 
     public void DrawPolygon(Vector2[] points, FastColor lineColor)
     {
-        if (points == null)
+        if (points is null)
         {
             return;
         }
@@ -422,7 +453,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
     // hook to ask it at. Dithering is a Software-backend feature.
     public void DrawPolygonFilled(Vector2[] points, FastColor faceColor, IColourQuantiser? dither)
     {
-        if (points == null)
+        if (points is null)
         {
             return;
         }
@@ -447,7 +478,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
 
     public void DrawPolygonTextured(Vector2[] points, Vector2[] textureCoords, FastBitmap texture)
     {
-        if (points == null || textureCoords == null || texture == null || textureCoords.Length < points.Length)
+        if (points is null || textureCoords is null || texture is null || textureCoords.Length < points.Length)
         {
             return;
         }
@@ -468,14 +499,14 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
 
     public void DrawPolygonTexturedDepth(Vector2[] points, float[] depths, Vector2[] textureCoords, FastBitmap texture)
     {
-        if (_isDisposed ||
-            points == null ||
-            depths == null ||
-            textureCoords == null ||
-            texture == null ||
-            depths.Length < points.Length ||
-            textureCoords.Length < points.Length ||
-            _depthLayer == null)
+        if (_isDisposed
+            || points is null
+            || depths is null
+            || textureCoords is null
+            || texture is null
+            || depths.Length < points.Length
+            || textureCoords.Length < points.Length
+            || _depthLayer is null)
         {
             return;
         }
@@ -516,7 +547,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         x += _translation.X;
         y += _translation.Y;
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_FRect rectangle = new()
             {
@@ -549,7 +580,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         x += _translation.X;
         y += _translation.Y;
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_FRect rectangle = new()
             {
@@ -580,10 +611,10 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         float destX = (ScreenWidth / 2) - (entry.Width / 2) + _translation.X;
         float destY = y + _translation.Y;
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_FRect dest = new() { x = destX, y = destY, w = entry.Width, h = entry.Height };
-            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)entry.Texture, null, &dest);
+            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)entry.Texture, srcrect: null, &dest);
         });
     }
 
@@ -599,10 +630,10 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         float destX = position.X + _translation.X;
         float destY = position.Y + _translation.Y;
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_FRect dest = new() { x = destX, y = destY, w = entry.Width, h = entry.Height };
-            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)entry.Texture, null, &dest);
+            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)entry.Texture, srcrect: null, &dest);
         });
     }
 
@@ -618,10 +649,10 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         float destX = position.X - entry.Width + _translation.X;
         float destY = position.Y + _translation.Y;
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_FRect dest = new() { x = destX, y = destY, w = entry.Width, h = entry.Height };
-            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)entry.Texture, null, &dest);
+            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)entry.Texture, srcrect: null, &dest);
         });
     }
 
@@ -641,14 +672,14 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
 
         FlushDepthLayer();
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_Vertex* vertices = stackalloc SDL_Vertex[3];
             vertices[0] = ConvertVertex(a + _translation, color);
             vertices[1] = ConvertVertex(b + _translation, color);
             vertices[2] = ConvertVertex(c + _translation, color);
 
-            return SDL_RenderGeometry(NativeRenderer, null, vertices, 3, null, 0);
+            return SDL_RenderGeometry(NativeRenderer, texture: null, vertices, 3, indices: null, 0);
         });
     }
 
@@ -662,14 +693,14 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         FlushDepthLayer();
 
         // Blit the persistent frame texture onto whichever swap-chain buffer is current; see _frameTarget's field comment.
-        SDLGuard.Execute(() => SDL_SetRenderTarget(NativeRenderer, null));
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() => SDL_SetRenderTarget(NativeRenderer, texture: null));
+        _ = SDLGuard.Execute(() =>
         {
             SDL_FRect dest = new() { x = 0, y = 0, w = ScreenWidth, h = ScreenHeight };
-            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)_frameTarget, null, &dest);
+            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)_frameTarget, srcrect: null, &dest);
         });
-        SDLGuard.Execute(() => SDL_RenderPresent(NativeRenderer));
-        SDLGuard.Execute(() => SDL_SetRenderTarget(NativeRenderer, (SDL_Texture*)_frameTarget));
+        _ = SDLGuard.Execute(() => SDL_RenderPresent(NativeRenderer));
+        _ = SDLGuard.Execute(() => SDL_SetRenderTarget(NativeRenderer, (SDL_Texture*)_frameTarget));
     }
 
     public void SaveScreen(string path)
@@ -721,14 +752,15 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         int w = (int)width;
         int h = (int)height;
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_Rect rectangle = new() { x = x, y = y, w = w, h = h };
             return SDL_SetRenderClipRect(NativeRenderer, &rectangle);
         });
     }
 
-    public void SetTranslation(Vector2 offset) => _translation = offset;
+    public void SetTranslation(Vector2 offset)
+        => _translation = offset;
 
     // Uploads a decoded bitmap as a static texture. Blend mode is set explicitly since SDL_CreateTexture, unlike SDL_CreateTextureFromSurface, does not infer it from pixel alpha.
     private static nint CreateImageTexture(SDL_Renderer* renderer, FastBitmap image)
@@ -740,27 +772,29 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
             image.Width,
             image.Height));
 
-        SDLGuard.Execute(() => SDL_UpdateTexture((SDL_Texture*)texture, null, image.BitmapHandle, image.Width * 4));
-        SDLGuard.Execute(() => SDL_SetTextureBlendMode((SDL_Texture*)texture, SDL_BlendMode.SDL_BLENDMODE_BLEND));
+        _ = SDLGuard.Execute(() => SDL_UpdateTexture((SDL_Texture*)texture, rect: null, image.BitmapHandle, image.Width * 4));
+        _ = SDLGuard.Execute(() => SDL_SetTextureBlendMode((SDL_Texture*)texture, SDL_BlendMode.SDL_BLENDMODE_BLEND));
 
         return texture;
     }
 
-    private static SDL_Vertex ConvertVertex(Vector2 point, in FastColor color) => new()
-    {
-        position = new() { x = point.X, y = point.Y },
-        tex_coord = new() { x = 0.0f, y = 0.0f },
-        color = ToSDLFColor(color),
-    };
+    private static SDL_Vertex ConvertVertex(Vector2 point, in FastColor color)
+        => new()
+        {
+            position = new() { x = point.X, y = point.Y },
+            tex_coord = new() { x = 0.0f, y = 0.0f },
+            color = ToSDLFColor(color),
+        };
 
     // SDL_Vertex colours are normalised floats (0..1), not bytes.
-    private static SDL_FColor ToSDLFColor(in FastColor color) => new()
-    {
-        r = color.R / 255f,
-        g = color.G / 255f,
-        b = color.B / 255f,
-        a = color.A / 255f,
-    };
+    private static SDL_FColor ToSDLFColor(in FastColor color)
+        => new()
+        {
+            r = color.R / 255f,
+            g = color.G / 255f,
+            b = color.B / 255f,
+            a = color.A / 255f,
+        };
 
     // Interpolation parameter of edge p0-p1 at scanline y (p0.Y <= p1.Y); 0 for a horizontal/degenerate edge. Mirrors SoftwareGraphics's EdgeT.
     private static float EdgeT(Vector2 p0, Vector2 p1, float y)
@@ -832,7 +866,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
 
         foreach ((string, string, uint) key in stale)
         {
-            _textTextures.Remove(key);
+            _ = _textTextures.Remove(key);
         }
     }
 
@@ -841,7 +875,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
     // whatever was drawn before and after it.
     private void FlushDepthLayer()
     {
-        if (!_depthLayerDirty || _depthLayer == null || _depthTexture == nint.Zero)
+        if (!_depthLayerDirty || _depthLayer is null || _depthTexture == nint.Zero)
         {
             return;
         }
@@ -849,16 +883,16 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         _depthLayerDirty = false;
         _depthPassOpen = false;
 
-        SDLGuard.Execute(() => SDL_UpdateTexture(
+        _ = SDLGuard.Execute(() => SDL_UpdateTexture(
             (SDL_Texture*)_depthTexture,
-            null,
+            rect: null,
             _depthLayer.BitmapHandle,
             _depthLayer.Width * 4));
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_FRect dest = new() { x = 0, y = 0, w = ScreenWidth, h = ScreenHeight };
-            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)_depthTexture, null, &dest);
+            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)_depthTexture, srcrect: null, &dest);
         });
 
         // Cheap insurance against a double flush within one pass repainting already-on-screen pixels.
@@ -970,7 +1004,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
     // The points moved by the translation: the same array when there is none, so an untranslated draw allocates nothing.
     private Vector2[] Translate(Vector2[] points)
     {
-        if (points == null || _translation == Vector2.Zero)
+        if (points is null || _translation == Vector2.Zero)
         {
             return points!;
         }
@@ -987,7 +1021,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
 
     private void FillPolygonDepth(Vector2[] points, float[] depths, in FastColor faceColor, bool writeColor, int surfaceId)
     {
-        if (_isDisposed || points == null || depths == null || depths.Length < points.Length || _depthLayer == null)
+        if (_isDisposed || points is null || depths is null || depths.Length < points.Length || _depthLayer is null)
         {
             return;
         }
@@ -1030,20 +1064,8 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
             return;
         }
 
-        if (b.Y < a.Y)
-        {
-            (a, b, za, zb) = (b, a, zb, za);
-        }
-
-        if (c.Y < a.Y)
-        {
-            (a, c, za, zc) = (c, a, zc, za);
-        }
-
-        if (c.Y < b.Y)
-        {
-            (b, c, zb, zc) = (c, b, zc, zb);
-        }
+        // Sort the corners so that a.Y <= b.Y <= c.Y.
+        ((a, za), (b, zb), (c, zc)) = TriangleSort.ByY((a, za), (b, zb), (c, zc));
 
         float ia = 1f / za;
         float ib = 1f / zb;
@@ -1128,20 +1150,8 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
             return;
         }
 
-        if (b.Y < a.Y)
-        {
-            (a, b, za, zb, ta, tb) = (b, a, zb, za, tb, ta);
-        }
-
-        if (c.Y < a.Y)
-        {
-            (a, c, za, zc, ta, tc) = (c, a, zc, za, tc, ta);
-        }
-
-        if (c.Y < b.Y)
-        {
-            (b, c, zb, zc, tb, tc) = (c, b, zc, zb, tc, tb);
-        }
+        // Sort the corners so that a.Y <= b.Y <= c.Y.
+        ((a, (za, ta)), (b, (zb, tb)), (c, (zc, tc))) = TriangleSort.ByY((a, (za, ta)), (b, (zb, tb)), (c, (zc, tc)));
 
         float ia = 1f / za;
         float ib = 1f / zb;
@@ -1240,56 +1250,11 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         return true;
     }
 
-    private void Dispose(bool disposing)
-    {
-        if (!_isDisposed)
-        {
-            _isDisposed = true;
-
-            if (disposing)
-            {
-                // dispose managed state (managed objects)
-                _depthLayer?.Dispose();
-            }
-
-            // free unmanaged resources (unmanaged objects) and override finalizer
-            // set large fields to null
-
-            // Fonts
-            _fontRasterisers.Dispose();
-
-            // Images
-            foreach (KeyValuePair<string, FastBitmap> image in _images)
-            {
-                image.Value.Dispose();
-            }
-
-            foreach (KeyValuePair<string, nint> texture in _imageTextures)
-            {
-                SDL_DestroyTexture((SDL_Texture*)texture.Value);
-            }
-
-            // Cleared as well as destroyed: a handle left in the dictionary is
-            // one a later pass over it would free a second time.
-            ClearTextTextures();
-
-            if (_depthTexture != nint.Zero)
-            {
-                SDL_DestroyTexture((SDL_Texture*)_depthTexture);
-            }
-
-            if (_frameTarget != nint.Zero)
-            {
-                SDL_DestroyTexture((SDL_Texture*)_frameTarget);
-            }
-        }
-    }
-
     private void SetRenderDrawColor(in FastColor color)
     {
         // Copied out of the 'in' parameter: a lambda cannot capture a by-reference one.
         FastColor drawColor = color;
-        SDLGuard.Execute(() => SDL_SetRenderDrawColor(NativeRenderer, drawColor.R, drawColor.G, drawColor.B, drawColor.A));
+        _ = SDLGuard.Execute(() => SDL_SetRenderDrawColor(NativeRenderer, drawColor.R, drawColor.G, drawColor.B, drawColor.A));
     }
 
     private sealed class TextTextureEntry

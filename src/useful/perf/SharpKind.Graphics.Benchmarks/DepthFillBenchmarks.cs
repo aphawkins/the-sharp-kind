@@ -15,7 +15,7 @@ public class DepthFillBenchmarks : IDisposable
 
     // A quad covering the whole screen exactly, so every variant rasterises
     // the same 512x512 pixels.
-    private static readonly Vector2[] s_fullScreen =
+    private static readonly Vector2[] FullScreen =
     [
         new(0, 0),
         new(ScreenWidthPixels, 0),
@@ -23,9 +23,9 @@ public class DepthFillBenchmarks : IDisposable
         new(0, ScreenHeightPixels),
     ];
 
-    private static readonly float[] s_depths = [1000f, 1000f, 1000f, 1000f];
+    private static readonly float[] Depths = [1000f, 1000f, 1000f, 1000f];
 
-    private static readonly FastColor[] s_vertexColors =
+    private static readonly FastColor[] VertexColors =
     [
         BaseColors.White,
         BaseColors.Red,
@@ -45,8 +45,8 @@ public class DepthFillBenchmarks : IDisposable
             ScreenWidthPixels,
             ScreenHeightPixels,
             (_) => { },
-            [],
-            FontRasteriserSet.Only(new BitmapFontRasteriser([])));
+            new Dictionary<string, FastBitmap>(StringComparer.Ordinal),
+            FontRasteriserSet.Only(new BitmapFontRasteriser(new Dictionary<string, BitmapFont>(StringComparer.Ordinal))));
         _dither = new OrderedDitherQuantiser(_nearest);
 
         // A nearest-entry search over the whole palette, per pixel; sixteen entries is the 8-bit tier's set.
@@ -58,7 +58,8 @@ public class DepthFillBenchmarks : IDisposable
     // What RenderStart costs before a single pixel is drawn: two full-screen
     // arrays zeroed.
     [Benchmark]
-    public void ClearDepth() => _graphics.ClearDepth();
+    public void ClearDepth()
+        => _graphics.ClearDepth();
 
     // The rasteriser's floor: same pixels, no depth buffer, no quantiser.
     [Benchmark(Baseline = true)]
@@ -66,27 +67,30 @@ public class DepthFillBenchmarks : IDisposable
         => _graphics.DrawTriangleFilled(new(0, 0), new(1024, 0), new(0, 1024), BaseColors.White);
 
     [Benchmark]
-    public void Flat() => _graphics.DrawPolygonFilledDepth(s_fullScreen, s_depths, BaseColors.White);
+    public void Flat()
+        => _graphics.DrawPolygonFilledDepth(FullScreen, Depths, BaseColors.White);
 
     // Clip narrowed off full screen, as Elite's viewport does every frame; a result above Flat scaled by area means a per-pixel test has crept in.
     [Benchmark]
     public void FlatClipped()
     {
         _graphics.SetClipRegion(new(0, 0), ScreenWidthPixels, ScreenHeightPixels - 56);
-        _graphics.DrawPolygonFilledDepth(s_fullScreen, s_depths, BaseColors.White);
+        _graphics.DrawPolygonFilledDepth(FullScreen, Depths, BaseColors.White);
         _graphics.SetClipRegion(new(0, 0), ScreenWidthPixels, ScreenHeightPixels);
     }
 
     [Benchmark]
-    public void Dithered() => _graphics.DrawPolygonFilledDepth(s_fullScreen, s_depths, BaseColors.White, _dither);
+    public void Dithered()
+        => _graphics.DrawPolygonFilledDepth(FullScreen, Depths, BaseColors.White, _dither);
 
     // The indexed path: searches sixteen palette entries per pixel rather than rounding to a grid.
     [Benchmark]
     public void DitheredPalette()
-        => _graphics.DrawPolygonFilledDepth(s_fullScreen, s_depths, BaseColors.White, _paletteDither);
+        => _graphics.DrawPolygonFilledDepth(FullScreen, Depths, BaseColors.White, _paletteDither);
 
     [Benchmark]
-    public void Gouraud() => _graphics.DrawPolygonFilledDepth(s_fullScreen, s_depths, s_vertexColors, _nearest);
+    public void Gouraud()
+        => _graphics.DrawPolygonFilledDepth(FullScreen, Depths, VertexColors, _nearest);
 
     public void Dispose()
     {

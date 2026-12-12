@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -21,16 +21,20 @@ public class LaserDrawTests
     // The crosshair sprites are two-colour: transparent plus the laser's
     // own colour, so counting that colour proves the right one was drawn.
     [Fact]
-    public void DrawLaserSightsDrawsThePulseCrosshair() => AssertCrosshairColor(LaserType.Pulse, FastColor.FromUInt32(0xFFFFFF55));
+    public void DrawLaserSightsDrawsThePulseCrosshair()
+        => AssertCrosshairColor(LaserType.Pulse, FastColor.FromUInt32(0xFFFFFF55));
 
     [Fact]
-    public void DrawLaserSightsDrawsTheBeamCrosshair() => AssertCrosshairColor(LaserType.Beam, FastColor.FromUInt32(0xFFFFFF55));
+    public void DrawLaserSightsDrawsTheBeamCrosshair()
+        => AssertCrosshairColor(LaserType.Beam, FastColor.FromUInt32(0xFFFFFF55));
 
     [Fact]
-    public void DrawLaserSightsDrawsTheMilitaryCrosshair() => AssertCrosshairColor(LaserType.Military, FastColor.FromUInt32(0xFFBBFF99));
+    public void DrawLaserSightsDrawsTheMilitaryCrosshair()
+        => AssertCrosshairColor(LaserType.Military, FastColor.FromUInt32(0xFFBBFF99));
 
     [Fact]
-    public void DrawLaserSightsDrawsTheMiningCrosshair() => AssertCrosshairColor(LaserType.Mining, FastColor.FromUInt32(0xFFBB55EE));
+    public void DrawLaserSightsDrawsTheMiningCrosshair()
+        => AssertCrosshairColor(LaserType.Mining, FastColor.FromUInt32(0xFFBB55EE));
 
     [Fact]
     public void DrawLaserSightsDrawsNothingWithoutALaser()

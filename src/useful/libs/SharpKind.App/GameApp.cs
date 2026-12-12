@@ -15,12 +15,12 @@ using SharpKind.Abstraction.Config;
 namespace SharpKind.App;
 
 /// <summary>
-/// The shared half of a game executable's <c>Program.Main</c>: resolve the
+/// The shared half of a game executable's <c language="csharp">Program.Main</c>: resolve the
 /// user-data directory, stand up logging, build the container, run the game,
 /// and report a failure in a way a player can act on.
 /// </summary>
 /// <remarks>
-/// This is app-layer policy, not library code - it is why <c>SharpKind.App</c>
+/// This is app-layer policy, not library code - it is why <c language="csharp">SharpKind.App</c>
 /// exists as an assembly no game library references. Each executable supplies
 /// only what actually differs between the games: its title, its log file, its
 /// log-level environment variable, and its own service registrations.
@@ -31,14 +31,14 @@ public static class GameApp
     /// Runs a game to completion and returns the process exit code: zero for a
     /// normal exit, non-zero if the user-data directory could not be resolved
     /// or the game terminated unexpectedly. Returning the code rather than
-    /// calling <see cref="Environment.Exit(int)"/> lets <c>Main</c> unwind, so
+    /// calling <see cref="Environment.Exit(int)"/> lets <c language="csharp">Main</c> unwind, so
     /// the container disposes its singletons on the way out.
     /// </summary>
     /// <param name="title">The window/log title, as logged at startup.</param>
     /// <param name="logFileName">
-    /// The rolling log file's name within the user-data <c>logs</c> directory;
+    /// The rolling log file's name within the user-data <c language="csharp">logs</c> directory;
     /// Serilog inserts the date before the extension, so this is a template
-    /// like <c>elite-.log</c> rather than a literal filename.
+    /// like <c language="csharp">elite-.log</c> rather than a literal filename.
     /// </param>
     /// <param name="logLevelEnvironmentVariable">
     /// Names the environment variable that raises or lowers the minimum log
@@ -91,7 +91,7 @@ public static class GameApp
 
         using Logger seriLogger = CreateSeriLogger(userDataPath, logFileName, minimumLevel, engine.Logging.RetainedFileCount);
         using LoggerFactory loggerFactory = new();
-        loggerFactory.AddSerilog(seriLogger);
+        _ = loggerFactory.AddSerilog(seriLogger);
 
         Microsoft.Extensions.Logging.ILogger logger = loggerFactory.CreateLogger(nameof(GameApp));
 
@@ -163,8 +163,8 @@ public static class GameApp
             Environment.GetEnvironmentVariable(logLevelEnvironmentVariable),
             ignoreCase: true,
             out LogEventLevel envLevel)
-            ? envLevel
-            : null;
+                ? envLevel
+                : null;
 
     // Reading the config needs a logger, which can't yet know the config's own retention setting.
     // A console-only bootstrap logger breaks the cycle: it needs no retention setting and its level is already known.
@@ -175,7 +175,7 @@ public static class GameApp
     {
         using Logger bootstrapLogger = CreateBootstrapLogger(environmentLevel ?? LogEventLevel.Information);
         using LoggerFactory bootstrapLoggerFactory = new();
-        bootstrapLoggerFactory.AddSerilog(bootstrapLogger);
+        _ = bootstrapLoggerFactory.AddSerilog(bootstrapLogger);
 
         return readEngineSettings(userDataPath, bootstrapLoggerFactory);
     }

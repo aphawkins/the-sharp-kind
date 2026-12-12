@@ -22,15 +22,15 @@ namespace BubbleBobbleSharpLib.Tests.Screens;
 // $F005-$F0E3: the choice of players, and $08E4-$091B: the story before the first level.
 public sealed class SelectScreenTests
 {
-    private static readonly string s_assets = Path.Combine(
+    private static readonly string Assets = Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
         "Assets",
         "Levels");
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(s_assets, "levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(s_assets, "zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(Assets, "levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(Assets, "zones.json"));
 
     [Fact]
     public void WaitsForOneOrTwo()
@@ -102,12 +102,12 @@ public sealed class SelectScreenTests
 
         game.Draw();
 
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "! PRESS 1 OR 2 TO PLAY !");
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "01");
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "05");
-        Assert.Equal(2, graphics.LeftTexts.Count(x => x.Text == "     00"));
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "  20000");
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "20");
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "! PRESS 1 OR 2 TO PLAY !", StringComparison.Ordinal));
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "01", StringComparison.Ordinal));
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "05", StringComparison.Ordinal));
+        Assert.Equal(2, graphics.LeftTexts.Count(x => string.Equals(x.Text, "     00", StringComparison.Ordinal)));
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "  20000", StringComparison.Ordinal));
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "20", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -121,8 +121,8 @@ public sealed class SelectScreenTests
 
         game.Draw();
 
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "NOW, IT IS THE BEGINNING OF A");
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "! GOOD  LUCK !");
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "NOW, IT IS THE BEGINNING OF A", StringComparison.Ordinal));
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "! GOOD  LUCK !", StringComparison.Ordinal));
     }
 
     // $08B1-$08DA: up to 200 stars, none where a rule or the text, its spaces too, has been written over them.
@@ -196,7 +196,7 @@ public sealed class SelectScreenTests
     private static BubbleBobbleMain Selecting(FakeAbstraction abstraction)
     {
         BubbleBobbleMain game = new(
-            abstraction, new FakeAssetLocator(), new EightBitRendition(), s_levels, s_zones, new AudioOptions { MusicOn = true });
+            abstraction, new FakeAssetLocator(), new EightBitRendition(), Levels, Zones, new AudioOptions { MusicOn = true });
         game.Select();
 
         return game;

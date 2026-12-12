@@ -21,7 +21,7 @@ internal sealed class TitleView8Bit : IView<TitleModel>
     private const int BlueColour = 6;
     private const int CyanColour = 3;
 
-    private static readonly int[] s_ruleLines = [2, 5];
+    private static readonly int[] RuleLines = [2, 5];
 
     private readonly IViewSurface _surface;
     private readonly FastColor _blue;
@@ -47,7 +47,7 @@ internal sealed class TitleView8Bit : IView<TitleModel>
 
         foreach (TitleRule rule in model.Rules)
         {
-            foreach (int line in s_ruleLines)
+            foreach (int line in RuleLines)
             {
                 Pixels(rule.Column, rule.Row, 0, line, rule.Length * (int)_surface.Layout.CellWidth, 1, _blue);
             }
@@ -70,5 +70,6 @@ internal sealed class TitleView8Bit : IView<TitleModel>
             height,
             colour);
 
-    private FastColor Colour(int index) => _surface.Palette[index.ToString(CultureInfo.InvariantCulture)];
+    private FastColor Colour(int index)
+        => _surface.Palette[index.ToString(CultureInfo.InvariantCulture)];
 }

@@ -9,14 +9,15 @@ namespace SharpKind.Security.Cryptography;
 /// </summary>
 public sealed class PlayfairSymmetric : ClassicalSymmetricAlgorithm
 {
-    private static readonly Encoding s_encoding = new UnicodeEncoding(false, false);
+    private static readonly Encoding Encoding = new UnicodeEncoding(bigEndian: false, byteOrderMark: false);
 
     private Playfair _algorithm = new(new PlayfairSettings());
 
     /// <inheritdoc />
     public override byte[] Key
     {
-        get => s_encoding.GetBytes(_algorithm.Settings.Keyword);
+        get
+            => Encoding.GetBytes(_algorithm.Settings.Keyword);
 
         set
         {
@@ -24,7 +25,7 @@ public sealed class PlayfairSymmetric : ClassicalSymmetricAlgorithm
 
             try
             {
-                _algorithm = new Playfair(new PlayfairSettings() { Keyword = s_encoding.GetString(value) });
+                _algorithm = new Playfair(new PlayfairSettings { Keyword = Encoding.GetString(value) });
             }
             catch (ArgumentException ex)
             {
@@ -36,10 +37,12 @@ public sealed class PlayfairSymmetric : ClassicalSymmetricAlgorithm
     }
 
     /// <inheritdoc />
-    private protected override ICipher Cipher => _algorithm;
+    private protected override ICipher Cipher
+        => _algorithm;
 
     /// <inheritdoc />
-    private protected override bool NeedsWholeMessage => true;
+    private protected override bool NeedsWholeMessage
+        => true;
 
     /// <inheritdoc />
     /// <remarks>The keyword is the grid letters in a random order.</remarks>

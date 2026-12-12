@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using SharpKind.Graphics;
 
@@ -52,7 +52,8 @@ public sealed class ListView<TControl>(IGraphics graphics, ControlStyle style)
     /// <summary>
     /// Gets the rows, in the order they are stacked.
     /// </summary>
-    public IReadOnlyList<TControl> Rows => _rows;
+    public IReadOnlyList<TControl> Rows
+        => _rows;
 
     /// <summary>
     /// Gets or sets which row the cursor is on. Clamped to the rows that
@@ -74,20 +75,24 @@ public sealed class ListView<TControl>(IGraphics graphics, ControlStyle style)
     /// <summary>
     /// Gets a value indicating whether there are rows above the window.
     /// </summary>
-    public bool HasRowsAbove => FirstVisible > 0;
+    public bool HasRowsAbove
+        => FirstVisible > 0;
 
     /// <summary>
     /// Gets a value indicating whether there are rows below the window.
     /// </summary>
-    public bool HasRowsBelow => FirstVisible + Window < _rows.Count;
+    public bool HasRowsBelow
+        => FirstVisible + Window < _rows.Count;
 
-    private int Window => VisibleCount > 0 ? Math.Min(VisibleCount, _rows.Count) : _rows.Count;
+    private int Window
+        => VisibleCount > 0 ? Math.Min(VisibleCount, _rows.Count) : _rows.Count;
 
     /// <summary>
     /// Adds a row to the bottom of the stack.
     /// </summary>
     /// <param name="row">The control to add.</param>
-    public void Add(TControl row) => _rows.Add(row);
+    public void Add(TControl row)
+        => _rows.Add(row);
 
     /// <summary>
     /// Removes every row and puts the cursor back at the top.
@@ -122,7 +127,8 @@ public sealed class ListView<TControl>(IGraphics graphics, ControlStyle style)
     /// commander walked to, and jumping back to the top would lose their place.
     /// </summary>
     /// <param name="delta">How far to move, in rows.</param>
-    public void Move(int delta) => SelectedIndex = _selectedIndex + delta;
+    public void Move(int delta)
+        => SelectedIndex = _selectedIndex + delta;
 
     /// <summary>
     /// Positions the rows the window shows, marks the selected one, and draws

@@ -9,7 +9,8 @@ public sealed class SoundFontTests : IDisposable
 {
     private readonly string _directory = Path.Combine(Path.GetTempPath(), "SoundFontTests_" + Guid.NewGuid().ToString("N"));
 
-    public SoundFontTests() => Directory.CreateDirectory(_directory);
+    public SoundFontTests()
+        => Directory.CreateDirectory(_directory);
 
     [Fact]
     public void TheMinimalFontHasOnePresetInstrumentAndSample()
@@ -19,8 +20,8 @@ public sealed class SoundFontTests : IDisposable
         Preset preset = Assert.Single(font.Presets);
         Assert.Equal(0, preset.Bank);
         Assert.Equal(0, preset.Patch);
-        Assert.Single(preset.Zones);
-        Assert.Single(Assert.Single(font.Instruments).Zones);
+        _ = Assert.Single(preset.Zones);
+        _ = Assert.Single(Assert.Single(font.Instruments).Zones);
 
         SoundFontSample sample = Assert.Single(font.Samples);
         Assert.Equal(new SoundFontSample(0, 44100, 0, 44100, 44100, OriginalPitch: 60, PitchCorrection: 0), sample);
@@ -72,7 +73,7 @@ public sealed class SoundFontTests : IDisposable
         SoundFont font = SoundFont.Read(WriteFile(file));
 
         Assert.Empty(font.FindVoices(0, 0, key: 40, velocity: 100));
-        Assert.Single(font.FindVoices(0, 0, key: 64, velocity: 100));
+        _ = Assert.Single(font.FindVoices(0, 0, key: 64, velocity: 100));
     }
 
     [Theory]

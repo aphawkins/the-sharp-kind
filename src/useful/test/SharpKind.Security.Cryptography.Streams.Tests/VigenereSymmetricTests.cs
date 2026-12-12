@@ -35,7 +35,7 @@ public class VigenereSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(keyString);
         using SymmetricAlgorithm cipher = new VigenereSymmetric();
-        Assert.Throws<ArgumentException>("value", () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentException>("value", () => cipher.Key = key);
     }
 
     [Fact]

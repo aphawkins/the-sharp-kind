@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -31,7 +31,7 @@ public class SunBenchmarks : IDisposable
     public SunBenchmarks()
     {
         IAssetLocator assetLocator = BenchmarkAssets.Locator();
-        _input = new(null);
+        _input = new(logger: null);
         SoftwareKeyboard keyboard = new(_input);
         SharpKind.Abstraction.ScreenManager<Views.Screen, Views.IScreenController> views = new(keyboard);
 
@@ -62,10 +62,12 @@ public class SunBenchmarks : IDisposable
     }
 
     [Benchmark]
-    public void SolidSun() => _solidSun.Draw();
+    public void SolidSun()
+        => _solidSun.Draw();
 
     [Benchmark]
-    public void GradientSun() => _gradientSun.Draw();
+    public void GradientSun()
+        => _gradientSun.Draw();
 
     protected virtual void Dispose(bool disposing)
     {

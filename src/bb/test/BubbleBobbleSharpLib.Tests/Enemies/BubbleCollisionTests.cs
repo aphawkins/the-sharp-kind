@@ -191,7 +191,7 @@ public sealed class BubbleCollisionTests
         (ObjectTable objects, EntityTable entities, BubbleCollision collision) = Thing();
         Enemy(entities, LastEnemy, state);
 
-        collision.Check(Slot);
+        _ = collision.Check(Slot);
 
         Assert.Equal(frame, objects.Slot(Slot).EnemyType);
     }

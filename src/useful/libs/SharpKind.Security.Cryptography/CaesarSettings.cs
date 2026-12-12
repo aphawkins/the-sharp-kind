@@ -15,7 +15,8 @@ public sealed record CaesarSettings : ICaesarSettings
     /// <summary>
     /// Initializes a new instance of the <see cref="CaesarSettings"/> class.
     /// </summary>
-    public CaesarSettings() => _rightShift = 1;
+    public CaesarSettings()
+        => _rightShift = 1;
 
     /// <summary>
     /// Gets or sets the right shift of the cipher.
@@ -23,7 +24,8 @@ public sealed record CaesarSettings : ICaesarSettings
     /// <exception cref="ArgumentOutOfRangeException">Value must be between 0 and 25.</exception>
     public int RightShift
     {
-        get => _rightShift;
+        get
+            => _rightShift;
 
         set
         {

@@ -41,7 +41,7 @@ public sealed class FoodDropGoldenTests
     private const int Counter = 29;
     private const int Freeze = 30;
 
-    private static readonly LevelStore s_store = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Store = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -49,7 +49,7 @@ public sealed class FoodDropGoldenTests
         "Levels",
         "levels.json"));
 
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -94,7 +94,7 @@ public sealed class FoodDropGoldenTests
         };
 
         EnemyFrame enemies = TestEnemies.Frame(entities, new(), random, scores);
-        SolidMap map = SolidMap.Build(s_store.Level(1), s_zones.Zones(1), entities);
+        SolidMap map = SolidMap.Build(Store.Level(1), Zones.Zones(1), entities);
 
         enemies.Step(Slot, before[Counter], map);
 
@@ -167,7 +167,8 @@ public sealed class FoodDropGoldenTests
         entities.Slot(Slot).Mode = 0xFF;
     }
 
-    private static byte[] Save(EntityTable entities, BbRandom random, Scores scores) => [
+    private static byte[] Save(EntityTable entities, BbRandom random, Scores scores)
+        => [
         entities.Slot(0).State, entities.Slot(1).State, entities.Slot(0).X, entities.Slot(1).X, entities.Slot(0).Y, entities.Slot(1).Y,
         entities.Slot(Slot).State, entities.Slot(Slot).X, entities.Slot(Slot).Y,
         entities.Slot(Slot).Frame, entities.Slot(Slot).Colour, entities.Slot(Slot).SpriteBase, entities.Slot(Slot).Heading,
@@ -176,7 +177,7 @@ public sealed class FoodDropGoldenTests
         entities.Slot(Slot).RightFlag, entities.Slot(Slot).AttackTimer,
         random.Low, random.High,
         .. scores.Bytes,
-    ];
+        ];
 
     private static List<(byte[] Before, byte[] After)> Capture()
     {

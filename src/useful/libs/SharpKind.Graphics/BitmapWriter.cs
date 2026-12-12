@@ -17,20 +17,27 @@ public static class BitmapWriter
     {
         ArgumentNullException.ThrowIfNull(bitmap);
 
-        int width = bitmap.Width;
-        int height = bitmap.Height;
-        int dataSize = width * height * 4;
-        const int pixelOffset = PixelDataOffset;
+        int dataSize = bitmap.Width * bitmap.Height * 4;
 
         using BinaryWriter writer = new(File.Create(path));
 
+        WriteFileHeader(writer, dataSize);
+        WriteInfoHeader(writer, bitmap.Width, bitmap.Height, dataSize);
+        WritePixels(writer, bitmap);
+    }
+
+    private static void WriteFileHeader(BinaryWriter writer, int dataSize)
+    {
         // BITMAPFILEHEADER
         writer.Write((byte)'B');
         writer.Write((byte)'M');
-        writer.Write(pixelOffset + dataSize);
+        writer.Write(PixelDataOffset + dataSize);
         writer.Write(0);
-        writer.Write(pixelOffset);
+        writer.Write(PixelDataOffset);
+    }
 
+    private static void WriteInfoHeader(BinaryWriter writer, int width, int height, int dataSize)
+    {
         // BITMAPV5HEADER
         writer.Write(DibHeaderSize);
         writer.Write(width);
@@ -58,12 +65,15 @@ public static class BitmapWriter
         writer.Write(0); // reserved
 
         // pad up to BitmapReader's fixed pixel-data offset
-        writer.Write(new byte[pixelOffset - FileHeaderSize - DibHeaderSize]);
+        writer.Write(new byte[PixelDataOffset - FileHeaderSize - DibHeaderSize]);
+    }
 
+    private static void WritePixels(BinaryWriter writer, FastBitmap bitmap)
+    {
         // pixel data: bottom-up rows of BGRA
-        for (int y = height - 1; y >= 0; y--)
+        for (int y = bitmap.Height - 1; y >= 0; y--)
         {
-            for (int x = 0; x < width; x++)
+            for (int x = 0; x < bitmap.Width; x++)
             {
                 FastColor colour = bitmap.GetPixel(x, y);
                 writer.Write(colour.B);

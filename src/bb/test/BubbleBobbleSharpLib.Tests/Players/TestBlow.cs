@@ -20,8 +20,10 @@ internal static class TestBlow
         => new(new PlayerTable(), entities, new ObjectTable(), NoRings());
 
     // Rings on a table of their own, so none is ever set and nothing scores.
-    internal static Rings NoRings() => new(new PlayerTable(), new Scores());
+    internal static Rings NoRings()
+        => new(new PlayerTable(), new Scores());
 
     // Water that is never started.
-    internal static WaterFlow NoWater(EntityTable entities) => new(entities, new(new FakeRandomSource()));
+    internal static WaterFlow NoWater(EntityTable entities)
+        => new(entities, new(new FakeRandomSource()));
 }

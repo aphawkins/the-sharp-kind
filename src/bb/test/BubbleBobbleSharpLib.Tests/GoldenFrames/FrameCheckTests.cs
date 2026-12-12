@@ -47,7 +47,7 @@ public class FrameCheckTests
     [MemberData(nameof(ScenarioNames))]
     public void LevelFramesMatchTheirSignatures(string scenarioName)
     {
-        FrameScenario scenario = FrameScenarios.All.Single(s => s.Name == scenarioName);
+        FrameScenario scenario = FrameScenarios.All.Single(s => string.Equals(s.Name, scenarioName, StringComparison.Ordinal));
         Assert.NotEmpty(scenario.FrameTicks);
 
         string text = FrameFile.Write(scenario.Name, FrameRecorder.Record(scenario));

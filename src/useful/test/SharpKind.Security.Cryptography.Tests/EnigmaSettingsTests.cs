@@ -29,7 +29,7 @@ public class EnigmaSettingsTests
     {
         EnigmaSettings settings = new()
         {
-            Reflector = new EnigmaReflector() { ReflectorNumber = EnigmaReflectorNumber.C },
+            Reflector = new EnigmaReflector { ReflectorNumber = EnigmaReflectorNumber.C },
         };
 
         Assert.Equal(EnigmaReflectorNumber.C, settings.Reflector.ReflectorNumber);
@@ -40,11 +40,11 @@ public class EnigmaSettingsTests
     {
         EnigmaRotors rotors = new()
         {
-            Rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>()
+            Rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>
             {
                 {
                     EnigmaRotorPosition.Fastest,
-                    new EnigmaRotor()
+                    new EnigmaRotor
                         {
                             RotorNumber = EnigmaRotorNumber.VI,
                             RingPosition = 2,
@@ -53,7 +53,7 @@ public class EnigmaSettingsTests
                 },
                 {
                     EnigmaRotorPosition.Second,
-                    new EnigmaRotor()
+                    new EnigmaRotor
                         {
                             RotorNumber = EnigmaRotorNumber.VII,
                             RingPosition = 3,
@@ -62,7 +62,7 @@ public class EnigmaSettingsTests
                 },
                 {
                     EnigmaRotorPosition.Third,
-                    new EnigmaRotor()
+                    new EnigmaRotor
                         {
                             RotorNumber = EnigmaRotorNumber.VIII,
                             RingPosition = 4,
@@ -77,29 +77,12 @@ public class EnigmaSettingsTests
             Rotors = rotors,
         };
 
-        Assert.Equal(rotors.Rotors[EnigmaRotorPosition.Fastest].RotorNumber, settings.Rotors[EnigmaRotorPosition.Fastest].RotorNumber);
-        Assert.Equal(rotors.Rotors[EnigmaRotorPosition.Second].RotorNumber, settings.Rotors[EnigmaRotorPosition.Second].RotorNumber);
-        Assert.Equal(rotors.Rotors[EnigmaRotorPosition.Third].RotorNumber, settings.Rotors[EnigmaRotorPosition.Third].RotorNumber);
-
-        Assert.Equal(
-            rotors.Rotors[EnigmaRotorPosition.Fastest].RingPosition,
-            settings.Rotors[EnigmaRotorPosition.Fastest].RingPosition);
-        Assert.Equal(
-            rotors.Rotors[EnigmaRotorPosition.Second].RingPosition,
-            settings.Rotors[EnigmaRotorPosition.Second].RingPosition);
-        Assert.Equal(
-            rotors.Rotors[EnigmaRotorPosition.Third].RingPosition,
-            settings.Rotors[EnigmaRotorPosition.Third].RingPosition);
-
-        Assert.Equal(
-            rotors.Rotors[EnigmaRotorPosition.Fastest].CurrentSetting,
-            settings.Rotors[EnigmaRotorPosition.Fastest].CurrentSetting);
-        Assert.Equal(
-            rotors.Rotors[EnigmaRotorPosition.Second].CurrentSetting,
-            settings.Rotors[EnigmaRotorPosition.Second].CurrentSetting);
-        Assert.Equal(
-            rotors.Rotors[EnigmaRotorPosition.Third].CurrentSetting,
-            settings.Rotors[EnigmaRotorPosition.Third].CurrentSetting);
+        foreach (EnigmaRotorPosition position in rotors.Rotors.Keys)
+        {
+            Assert.Equal(rotors.Rotors[position].RotorNumber, settings.Rotors[position].RotorNumber);
+            Assert.Equal(rotors.Rotors[position].RingPosition, settings.Rotors[position].RingPosition);
+            Assert.Equal(rotors.Rotors[position].CurrentSetting, settings.Rotors[position].CurrentSetting);
+        }
     }
 
     [Fact]
@@ -107,9 +90,9 @@ public class EnigmaSettingsTests
     {
         EnigmaSettings settings = new()
         {
-            Plugboard = new EnigmaPlugboard(new List<EnigmaPlugboardPair>()
+            Plugboard = new EnigmaPlugboard(new List<EnigmaPlugboardPair>
                 {
-                    { new EnigmaPlugboardPair() { From = 'A', To = 'B' } },
+                    { new EnigmaPlugboardPair { From = 'A', To = 'B' } },
                 }),
         };
 

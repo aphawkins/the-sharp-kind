@@ -12,7 +12,7 @@ namespace SharpKind.SDL;
 /// never appears.
 /// <para>
 /// SDL's simple message box is deliberately the whole implementation. It works
-/// before <c>SDL_Init</c> and without a window, which is exactly the ground
+/// before <c language="csharp">SDL_Init</c> and without a window, which is exactly the ground
 /// this has to cover: the failures worth reporting are the ones that happen
 /// before there is anything to show them in.
 /// </para>
@@ -32,7 +32,7 @@ public static unsafe class SDLMessageBox
     {
         try
         {
-            _ = SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags.SDL_MESSAGEBOX_ERROR, title, message, null);
+            _ = SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags.SDL_MESSAGEBOX_ERROR, title, message, window: null);
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
         {

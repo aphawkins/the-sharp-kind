@@ -46,13 +46,17 @@ public sealed class AssetColourBudget
     // Per asset (plus "Palette" itself), opaque colours the rendition's DAC couldn't produce. Empty when channels are already 8-bit.
     public IReadOnlyDictionary<string, uint[]> OffGrid { get; }
 
-    public int Cap => Limits.MaxColours;
+    public int Cap
+        => Limits.MaxColours;
 
-    public bool IsWithinBudget => ColourCount <= Cap;
+    public bool IsWithinBudget
+        => ColourCount <= Cap;
 
-    public bool IsWithinPalette => !Limits.PaletteNamesEveryColour || OutsidePalette.Count == 0;
+    public bool IsWithinPalette
+        => !Limits.PaletteNamesEveryColour || OutsidePalette.Count == 0;
 
-    public bool IsOnColourGrid => OffGrid.Count == 0;
+    public bool IsOnColourGrid
+        => OffGrid.Count == 0;
 
     // An n-bit channel widens to 8 by replication (4 bits: 0x00, 0x11...0xFF, reaching true white unlike a left
     // shift's 0xF0 ceiling). Alpha isn't a DAC channel; checked separately as PartialAlphaCount.

@@ -23,7 +23,7 @@ public partial class EnigmaSymmetricTests
     public void ReflectorInvalid(string key)
     {
         using SymmetricAlgorithm cipher = new EnigmaSymmetric();
-        Assert.Throws<ArgumentException>(nameof(cipher.Key), () => cipher.Key = Encoding.Unicode.GetBytes(key));
+        _ = Assert.Throws<ArgumentException>(nameof(cipher.Key), () => cipher.Key = Encoding.Unicode.GetBytes(key));
     }
 
     [Theory]

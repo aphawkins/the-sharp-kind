@@ -14,7 +14,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class MonoAlphabetic(IMonoAlphabeticSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "MonoAlphabetic";
+    public string CipherName
+        => "MonoAlphabetic";
 
     /// <summary>
     /// Gets settings.
@@ -54,12 +55,16 @@ public sealed class MonoAlphabetic(IMonoAlphabeticSettings settings) : ICipher
     /// <summary>
     /// Generate random settings.
     /// </summary>
-    public void GenerateSettings() => Settings = MonoAlphabeticSettingsGenerator.Generate();
+    public void GenerateSettings()
+        => Settings = MonoAlphabeticSettingsGenerator.Generate();
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
-    private char Decrypt(char ciphertext) => Settings.Reverse(char.ToUpperInvariant(ciphertext));
+    private char Decrypt(char ciphertext)
+        => Settings.Reverse(char.ToUpperInvariant(ciphertext));
 
-    private char Encrypt(char plaintext) => Settings.GetSubstitution(char.ToUpperInvariant(plaintext));
+    private char Encrypt(char plaintext)
+        => Settings.GetSubstitution(char.ToUpperInvariant(plaintext));
 }

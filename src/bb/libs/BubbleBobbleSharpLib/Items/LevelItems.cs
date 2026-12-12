@@ -54,42 +54,42 @@ internal sealed class LevelItems
     private const byte FlashingItem = 0x18;
     private const byte FlashBits = 0x05;
 
-    private static readonly byte[] s_foodScores =
+    private static readonly byte[] FoodScores =
     [
         0x01, 0x04, 0x05, 0x05, 0x07, 0x07, 0x20, 0x35, 0x50, 0x50, 0x50, 0x70, 0x70, 0x75, 0x85, 0x01,
         0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x02, 0x02, 0x02, 0x02, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03,
         0x04, 0x04, 0x05, 0x05, 0x06, 0x06, 0x07, 0x07, 0x08, 0x08, 0x09, 0x09, 0x10, 0x10, 0x12,
     ];
 
-    private static readonly byte[] s_specialScores =
+    private static readonly byte[] SpecialScores =
     [
         0x10, 0x50, 0x50, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x20,
         0x20, 0x20, 0x20, 0x20, 0x01, 0x50, 0x01, 0x50, 0x01, 0x01, 0x01, 0x01, 0x03, 0x04, 0x05, 0x08,
         0x02, 0x02, 0x05,
     ];
 
-    private static readonly byte[] s_foodArt =
+    private static readonly byte[] FoodArtTable =
     [
         0x2C, 0x34, 0x2D, 0x1E, 0x2E, 0x29, 0x2B, 0x0B, 0x00, 0x1B, 0x31, 0x30, 0x02, 0x1C, 0x0B, 0x0E,
         0x26, 0x01, 0x11, 0x19, 0x20, 0x22, 0x21, 0x05, 0x24, 0x26, 0x0C, 0x08, 0x17, 0x25, 0x26, 0x36,
         0x0F, 0x23, 0x06, 0x15, 0x27, 0x2F, 0x04, 0x28, 0x04, 0x07, 0x04, 0x07, 0x07, 0x38, 0x32,
     ];
 
-    private static readonly byte[] s_specialArt =
+    private static readonly byte[] SpecialArt =
     [
         0x09, 0x1D, 0x1D, 0x0D, 0x0D, 0x0D, 0x13, 0x13, 0x13, 0x14, 0x14, 0x14, 0x1F, 0x1F, 0x1F, 0x12,
         0x16, 0x16, 0x16, 0x1A, 0x0A, 0x1D, 0x0A, 0x1D, 0x37, 0x35, 0x35, 0x35, 0x14, 0x18, 0x1A, 0x33,
         0x39, 0x39, 0x2A,
     ];
 
-    private static readonly byte[] s_foodColours =
+    private static readonly byte[] FoodColours =
     [
         0x0C, 0x09, 0x09, 0x09, 0x0F, 0x0A, 0x0A, 0x0E, 0x0F, 0x0F, 0x0A, 0x0A, 0x0A, 0x0A, 0x0A, 0x0F,
         0x0B, 0x0F, 0x0A, 0x0C, 0x0D, 0x0F, 0x0F, 0x0A, 0x0D, 0x09, 0x0A, 0x0A, 0x0F, 0x0F, 0x0F, 0x09,
         0x0F, 0x0A, 0x0C, 0x0B, 0x0F, 0x0A, 0x0F, 0x0F, 0x0A, 0x0F, 0x0D, 0x0D, 0x0C, 0x0F, 0x0F,
     ];
 
-    private static readonly byte[] s_specialColours =
+    private static readonly byte[] SpecialColours =
     [
         0x0A, 0x09, 0x0A, 0x0F, 0x0C, 0x0E, 0x0A, 0x0F, 0x0B, 0x0A, 0x0F, 0x0C, 0x0C, 0x0A, 0x0E, 0x0D,
         0x0D, 0x0C, 0x0F, 0x0D, 0x0E, 0x0F, 0x0C, 0x0B, 0x0A, 0x0F, 0x0E, 0x09, 0x0D, 0x0C, 0x0C, 0x0A,
@@ -123,21 +123,29 @@ internal sealed class LevelItems
         _random = random;
     }
 
-    internal Span<byte> Type => _type;
+    internal Span<byte> Type
+        => _type;
 
-    internal Span<byte> X => _x;
+    internal Span<byte> X
+        => _x;
 
-    internal Span<byte> Y => _y;
+    internal Span<byte> Y
+        => _y;
 
-    internal ReadOnlySpan<byte> Art => _art;
+    internal ReadOnlySpan<byte> Art
+        => _art;
 
-    internal ReadOnlySpan<byte> Column => _column;
+    internal ReadOnlySpan<byte> Column
+        => _column;
 
-    internal ReadOnlySpan<byte> Row => _row;
+    internal ReadOnlySpan<byte> Row
+        => _row;
 
-    internal ReadOnlySpan<byte> Colour => _colour;
+    internal ReadOnlySpan<byte> Colour
+        => _colour;
 
-    internal Span<byte> Timer => _timer;
+    internal Span<byte> Timer
+        => _timer;
 
     internal byte FoodBase { get; set; }
 
@@ -146,10 +154,12 @@ internal sealed class LevelItems
     internal byte Milestone { get; set; } = 0x12;
 
     // $A8E4.
-    internal static byte FoodColour(int food) => s_foodColours[food];
+    internal static byte FoodColour(int food)
+        => FoodColours[food];
 
     // $A892: the block of item art a food is drawn from.
-    internal static byte FoodArt(int food) => s_foodArt[food];
+    internal static byte FoodArt(int food)
+        => FoodArtTable[food];
 
     // $16FB-$170B: a level cleared calls its special item off. One showing has its timer run out; one not yet
     // shown is never shown.
@@ -187,14 +197,14 @@ internal sealed class LevelItems
             int food = (_random.Next() & 0x03) + FoodBase + (_random.Carry ? 1 : 0);
             food = Math.Min(food, BestFood);
             _type[0] = (byte)(food | 0x80);
-            _art[0] = s_foodArt[food];
-            _colour[0] = s_foodColours[food];
+            _art[0] = FoodArtTable[food];
+            _colour[0] = FoodColours[food];
             FoodBase = 0;
 
             int special = Special(number);
             _type[1] = (byte)(special | 0x80);
-            _art[1] = s_specialArt[special];
-            _colour[1] = s_specialColours[special];
+            _art[1] = SpecialArt[special];
+            _colour[1] = SpecialColours[special];
 
             Timers();
         }
@@ -326,9 +336,7 @@ internal sealed class LevelItems
 
         int roll = _random.Next() & 0x0F;
 
-        return roll == 0 ? (_random.Next() & 0x01) | RareItem
-            : roll >= OwnItemFrom ? own
-            : _random.Next() & 0x1F;
+        return roll == 0 ? (_random.Next() & 0x01) | RareItem : roll >= OwnItemFrom ? own : _random.Next() & 0x1F;
     }
 
     private void Take(int player, int item, byte number)
@@ -341,7 +349,7 @@ internal sealed class LevelItems
 
         if (item == 0)
         {
-            score = type == BossFood ? BossScore : s_foodScores[type];
+            score = type == BossFood ? BossScore : FoodScores[type];
 
             if (type >= FoodHighFrom)
             {
@@ -350,7 +358,7 @@ internal sealed class LevelItems
         }
         else
         {
-            score = s_specialScores[type];
+            score = SpecialScores[type];
 
             if (type >= SpecialHighFrom)
             {

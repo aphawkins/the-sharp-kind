@@ -34,7 +34,7 @@ public class BookCipherTests
     public void EncryptLetterNotInKeyText()
     {
         BookCipher cipher = new(new BookCipherSettings(KeyText));
-        Assert.Throws<ArgumentException>("plaintext", () => cipher.Encrypt("QUIZ"));
+        _ = Assert.Throws<ArgumentException>("plaintext", () => cipher.Encrypt("QUIZ"));
     }
 
     [Theory]
@@ -46,7 +46,7 @@ public class BookCipherTests
     public void DecryptInvalidPosition(string ciphertext)
     {
         BookCipher cipher = new(new BookCipherSettings(KeyText));
-        Assert.Throws<ArgumentException>(nameof(ciphertext), () => cipher.Decrypt(ciphertext));
+        _ = Assert.Throws<ArgumentException>(nameof(ciphertext), () => cipher.Decrypt(ciphertext));
     }
 
     [Theory]
@@ -80,7 +80,7 @@ public class BookCipherTests
     public void RejectsNull()
     {
         BookCipher cipher = new(new BookCipherSettings(KeyText));
-        Assert.Throws<ArgumentNullException>(() => cipher.Encrypt(null!));
-        Assert.Throws<ArgumentNullException>(() => cipher.Decrypt(null!));
+        _ = Assert.Throws<ArgumentNullException>(() => cipher.Encrypt(null!));
+        _ = Assert.Throws<ArgumentNullException>(() => cipher.Decrypt(null!));
     }
 }

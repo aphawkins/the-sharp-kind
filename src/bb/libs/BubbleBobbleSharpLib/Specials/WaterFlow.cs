@@ -70,10 +70,12 @@ internal sealed class WaterFlow
     internal byte Mask { get; set; }
 
     // $A74B-$A755.
-    internal Span<byte> Columns => _columns;
+    internal Span<byte> Columns
+        => _columns;
 
     // $A756-$A760.
-    internal Span<byte> Rows => _rows;
+    internal Span<byte> Rows
+        => _rows;
 
     // $3E0A-$3E27, for a bubble at object column and row. The columns are filled before the row is looked at, so a
     // refusal (the row is too low) leaves them changed. Returns whether the water started.
@@ -139,9 +141,11 @@ internal sealed class WaterFlow
     }
 
     // $287C-$2886: a player let go at the bottom stands at one of two columns.
-    internal void Release(int player) => _entities.Slot(player).X = _entities.Slot(player).X < RightThreshold ? LeftEdge : RightEdge;
+    internal void Release(int player)
+        => _entities.Slot(player).X = _entities.Slot(player).X < RightThreshold ? LeftEdge : RightEdge;
 
-    private static int Distance(int a, int b) => Math.Abs(a - b);
+    private static int Distance(int a, int b)
+        => Math.Abs(a - b);
 
     // $1B40's collision, with the cell before the head: `$1BD2`-`$1C0A`.
     private void Take()

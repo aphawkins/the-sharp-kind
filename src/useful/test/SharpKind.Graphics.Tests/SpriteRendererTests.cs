@@ -7,16 +7,16 @@ namespace SharpKind.Graphics.Tests;
 
 public class SpriteRendererTests
 {
-    private static readonly SpriteSheet s_sheet = new(
+    private static readonly SpriteSheet Sheet = new(
         "Atlas",
-        new(new Dictionary<string, SpriteRect> { ["bubble"] = new(16, 32, 8, 12) }),
+        new(new Dictionary<string, SpriteRect>(StringComparer.Ordinal) { ["bubble"] = new(16, 32, 8, 12) }),
         new(64, 64));
 
     [Fact]
     public void DrawsTheNamedSpriteAtItsOwnSize()
     {
         RecordingGraphics graphics = new();
-        SpriteRenderer renderer = new(graphics, s_sheet);
+        SpriteRenderer renderer = new(graphics, Sheet);
 
         renderer.Draw("bubble", new(100, 50));
 
@@ -34,9 +34,9 @@ public class SpriteRendererTests
     public void MirrorsWithANegativeSourceWidth()
     {
         RecordingGraphics graphics = new();
-        SpriteRenderer renderer = new(graphics, s_sheet);
+        SpriteRenderer renderer = new(graphics, Sheet);
 
-        renderer.Draw("bubble", new(100, 50), true);
+        renderer.Draw("bubble", new(100, 50), mirrored: true);
 
         Assert.Equal(new Vector2(-8, 12), Assert.Single(graphics.ImageParts).SourceSize);
     }
@@ -45,9 +45,9 @@ public class SpriteRendererTests
     public void FaultsOnASpriteTheSheetDoesNotHave()
     {
         RecordingGraphics graphics = new();
-        SpriteRenderer renderer = new(graphics, s_sheet);
+        SpriteRenderer renderer = new(graphics, Sheet);
 
-        Assert.Throws<SharpKindException>(() => renderer.Draw("missing", Vector2.Zero));
+        _ = Assert.Throws<SharpKindException>(() => renderer.Draw("missing", Vector2.Zero));
         Assert.Empty(graphics.ImageParts);
     }
 }

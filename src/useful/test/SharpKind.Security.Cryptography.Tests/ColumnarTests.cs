@@ -13,26 +13,26 @@ public class ColumnarTests
     [InlineData("HELLO", "HELLO", "A")] // One column reads straight back
     public void EncryptDecrypt(string plaintext, string ciphertext, string keyword)
     {
-        Columnar cipher = new(new ColumnarSettings() { Keyword = keyword });
+        Columnar cipher = new(new ColumnarSettings { Keyword = keyword });
         Assert.Equal(ciphertext, cipher.Encrypt(plaintext));
         Assert.Equal(plaintext, cipher.Decrypt(ciphertext));
     }
 
     [Fact]
     public void KeywordUpperCased()
-        => Assert.Equal("ZEBRAS", new ColumnarSettings() { Keyword = "zebras" }.Keyword);
+        => Assert.Equal("ZEBRAS", new ColumnarSettings { Keyword = "zebras" }.Keyword);
 
     [Theory]
     [InlineData("ZEB4AS")]
     [InlineData("ZEB AS")]
     public void KeywordInvalidCharacters(string keyword)
-        => Assert.Throws<ArgumentException>("Keyword", () => new ColumnarSettings() { Keyword = keyword });
+        => Assert.Throws<ArgumentException>("Keyword", () => new ColumnarSettings { Keyword = keyword });
 
     [Theory]
     [InlineData("")]
     [InlineData("ABCDEFGHIJKLMNOPQRSTUVWXYZ")]
     public void KeywordLengthOutOfRange(string keyword)
-        => Assert.Throws<ArgumentOutOfRangeException>("Keyword", () => new ColumnarSettings() { Keyword = keyword });
+        => Assert.Throws<ArgumentOutOfRangeException>("Keyword", () => new ColumnarSettings { Keyword = keyword });
 
     [Fact]
     public void GenerateSettings()
@@ -47,7 +47,7 @@ public class ColumnarTests
             keywords[i] = cipher.Settings.Keyword;
         }
 
-        Assert.True(keywords.Distinct().Count() > 1);
+        Assert.True(keywords.Distinct(StringComparer.Ordinal).Skip(1).Any());
         Assert.All(keywords, keyword => Assert.Matches("^[A-Z]{2,25}$", keyword));
     }
 

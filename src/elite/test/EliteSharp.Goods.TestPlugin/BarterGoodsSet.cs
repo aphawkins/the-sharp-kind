@@ -21,15 +21,76 @@ namespace EliteSharp.Goods.TestPlugin;
 public sealed class BarterGoodsSet : IGoodsSet
 {
     /// <inheritdoc/>
-    public string Name => "Barter";
+    public string Name
+        => "Barter";
 
     /// <inheritdoc/>
     public IReadOnlyList<Good> Goods { get; } =
     [
-        new("Grain",      "Grain",        2.0f, -3,  10,  7, "t", true,  0x12, true,  0, true),
-        new("Slaves",     "Slaves",       4.0f, -5, 200, 31, "t", true,  0x00, true,  2, true),
-        new("Minerals",   "Minerals",     3.0f, -1,  50,  3, "t", true,  0x20, true,  0, false),
-        new("Alloys",     "Alloys",       8.0f,  1,  20, 31, "t", true,  0x08, true,  0, false),
-        new("AlienItems", "Alien Items",  5.0f, 15, 100,  7, "t", true,  0x00, false, 0, false),
+        new(
+            "Grain",
+            "Grain",
+            2.0f,
+            -3,
+            10,
+            7,
+            "t",
+            FillsHold: true,
+            0x12,
+            IsSoldByStations: true,
+            0,
+            IsDroppedByShips: true),
+        new(
+            "Slaves",
+            "Slaves",
+            4.0f,
+            -5,
+            200,
+            31,
+            "t",
+            FillsHold: true,
+            0x00,
+            IsSoldByStations: true,
+            2,
+            IsDroppedByShips: true),
+        new(
+            "Minerals",
+            "Minerals",
+            3.0f,
+            -1,
+            50,
+            3,
+            "t",
+            FillsHold: true,
+            0x20,
+            IsSoldByStations: true,
+            0,
+            IsDroppedByShips: false),
+        new(
+            "Alloys",
+            "Alloys",
+            8.0f,
+            1,
+            20,
+            31,
+            "t",
+            FillsHold: true,
+            0x08,
+            IsSoldByStations: true,
+            0,
+            IsDroppedByShips: false),
+        new(
+            "AlienItems",
+            "Alien Items",
+            5.0f,
+            15,
+            100,
+            7,
+            "t",
+            FillsHold: true,
+            0x00,
+            IsSoldByStations: false,
+            0,
+            IsDroppedByShips: false),
     ];
 }

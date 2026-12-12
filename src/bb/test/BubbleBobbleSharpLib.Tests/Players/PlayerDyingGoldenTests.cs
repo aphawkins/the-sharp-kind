@@ -32,7 +32,7 @@ public sealed class PlayerDyingGoldenTests
     private const int Arrays = Ys + EntityTable.Capacity;
     private const int Length = Arrays + (7 * EntityTable.Capacity);
 
-    private static readonly SolidMap s_map = SolidMap.Build(
+    private static readonly SolidMap Map = SolidMap.Build(
         new() { Number = 1, Bitmap = [.. Enumerable.Repeat(new string('.', 32), 23)] },
         []);
 
@@ -58,7 +58,7 @@ public sealed class PlayerDyingGoldenTests
         EntityTable entities = new();
         Load(before, entities);
 
-        Frame(entities).Slot(before[Slot], Input.Idle, before[Counter], s_map);
+        Frame(entities).Slot(before[Slot], Input.Idle, before[Counter], Map);
 
         byte[] expected = after[States..];
         byte[] actual = Save(entities)[States..];
@@ -74,7 +74,8 @@ public sealed class PlayerDyingGoldenTests
         Assert.Equal(4, capture.Count(c => c.After[States + c.Before[Slot]] == PlayerFrame.DeadState));
     }
 
-    private static Span<byte> Array(byte[] b, int index) => b.AsSpan(Arrays + (index * EntityTable.Capacity), EntityTable.Capacity);
+    private static Span<byte> Array(byte[] b, int index)
+        => b.AsSpan(Arrays + (index * EntityTable.Capacity), EntityTable.Capacity);
 
     private static void Load(byte[] b, EntityTable entities)
     {
@@ -126,10 +127,12 @@ public sealed class PlayerDyingGoldenTests
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Players", "Captures", "dying-level-1.txt");
 
-        return [.. File.ReadAllLines(path).Select(line =>
-        {
-            string[] parts = line.Split(' ');
-            return (Convert.FromHexString(parts[0]), Convert.FromHexString(parts[1]));
-        })];
+        return [
+            .. File.ReadAllLines(path).Select(line =>
+            {
+                string[] parts = line.Split(' ');
+                return (Convert.FromHexString(parts[0]), Convert.FromHexString(parts[1]));
+            }),
+        ];
     }
 }

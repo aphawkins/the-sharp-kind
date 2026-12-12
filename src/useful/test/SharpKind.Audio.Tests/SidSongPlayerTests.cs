@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using SharpKind.Emulation.Sid;
 
 namespace SharpKind.Audio.Tests;
@@ -59,7 +60,7 @@ public sealed class SidSongPlayerTests
 
         Assert.False(player.Finished);
         Assert.True(_machine.IsPlaying);
-        Assert.True(bursts >= 2, $"the song sounded {bursts} time(s) in six seconds");
+        Assert.True(bursts >= 2, string.Create(CultureInfo.InvariantCulture, $"the song sounded {bursts} time(s) in six seconds"));
     }
 
     private static int LastLoud(float[] samples, int before)

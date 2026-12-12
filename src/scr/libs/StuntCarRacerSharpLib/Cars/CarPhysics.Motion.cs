@@ -171,35 +171,7 @@ public sealed partial class CarPhysics
         _damageValue = 0;
         Damaged = false;
 
-        int frontLeftDamage = FrontLeftDamage;
-        CalculateWheelCollision(
-            _frontLeftRoadHeight,
-            _frontLeftActualHeight,
-            out _frontLeftHeightDifference,
-            ref _oldFrontLeftDifference,
-            ref _frontLeftAmountBelowRoad,
-            ref frontLeftDamage);
-        FrontLeftDamage = frontLeftDamage;
-
-        int frontRightDamage = FrontRightDamage;
-        CalculateWheelCollision(
-            _frontRightRoadHeight,
-            _frontRightActualHeight,
-            out _frontRightHeightDifference,
-            ref _oldFrontRightDifference,
-            ref _frontRightAmountBelowRoad,
-            ref frontRightDamage);
-        FrontRightDamage = frontRightDamage;
-
-        int rearDamage = RearDamage;
-        CalculateWheelCollision(
-            _rearRoadHeight,
-            _rearActualHeight,
-            out _rearHeightDifference,
-            ref _oldRearDifference,
-            ref _rearAmountBelowRoad,
-            ref rearDamage);
-        RearDamage = rearDamage;
+        CalculateWheelCollisions();
 
         int averageFrontAmountBelowRoad = (_frontLeftAmountBelowRoad + _frontRightAmountBelowRoad) >> 1;
         int averageAmountBelowRoad = (averageFrontAmountBelowRoad + _rearAmountBelowRoad) >> 1;
@@ -230,6 +202,44 @@ public sealed partial class CarPhysics
 
         CarToCarCollision?.Invoke();
 
+        TriggerGroundedSound();
+    }
+
+    private void CalculateWheelCollisions()
+    {
+        int frontLeftDamage = FrontLeftDamage;
+        CalculateWheelCollision(
+            _frontLeftRoadHeight,
+            _frontLeftActualHeight,
+            out _frontLeftHeightDifference,
+            ref _oldFrontLeftDifference,
+            ref _frontLeftAmountBelowRoad,
+            ref frontLeftDamage);
+        FrontLeftDamage = frontLeftDamage;
+
+        int frontRightDamage = FrontRightDamage;
+        CalculateWheelCollision(
+            _frontRightRoadHeight,
+            _frontRightActualHeight,
+            out _frontRightHeightDifference,
+            ref _oldFrontRightDifference,
+            ref _frontRightAmountBelowRoad,
+            ref frontRightDamage);
+        FrontRightDamage = frontRightDamage;
+
+        int rearDamage = RearDamage;
+        CalculateWheelCollision(
+            _rearRoadHeight,
+            _rearActualHeight,
+            out _rearHeightDifference,
+            ref _oldRearDifference,
+            ref _rearAmountBelowRoad,
+            ref rearDamage);
+        RearDamage = rearDamage;
+    }
+
+    private void TriggerGroundedSound()
+    {
         // Grounded sound, volume scaled by damage (see CalculateDamageVolume).
         if (_groundedDelay > 0)
         {

@@ -26,7 +26,7 @@ public sealed unsafe class SoftwareSoundOutput : IDisposable
 
         _sound = sound;
 
-        SDLGuard.Execute(() => SDL_Init(SDL_InitFlags.SDL_INIT_AUDIO));
+        _ = SDLGuard.Execute(() => SDL_Init(SDL_InitFlags.SDL_INIT_AUDIO));
 
         // A stable handle so the static [UnmanagedCallersOnly] fill callback can find its way back via userdata.
         _selfHandle = GCHandle.Alloc(this);
@@ -37,21 +37,22 @@ public sealed unsafe class SoftwareSoundOutput : IDisposable
             SoftwareSound.SampleRate,
             GCHandle.ToIntPtr(_selfHandle)));
 
-        SDLGuard.Execute(() => ResumeStreamDevice(_stream));
-    }
-
-    // override finalizer only if 'Dispose(bool disposing)' has code to free unmanaged resources
-    ~SoftwareSoundOutput()
-    {
-        // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
-        Dispose(disposing: false);
+        _ = SDLGuard.Execute(() => ResumeStreamDevice(_stream));
     }
 
     public void Dispose()
     {
-        // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
-        Dispose(disposing: true);
-        GC.SuppressFinalize(this);
+        if (!_isDisposed)
+        {
+            _isDisposed = true;
+
+            DestroyStream(_stream);
+
+            if (_selfHandle.IsAllocated)
+            {
+                _selfHandle.Free();
+            }
+        }
     }
 
     // Called on SDL's own audio thread. No locking (Render is documented safe from any thread) and
@@ -77,10 +78,12 @@ public sealed unsafe class SoftwareSoundOutput : IDisposable
 
     // SDL3 opens new audio devices in a paused state; this resumes it so the
     // fill callback above actually starts being invoked.
-    private static bool ResumeStreamDevice(in nint stream) => SDL_ResumeAudioStreamDevice((SDL_AudioStream*)stream);
+    private static bool ResumeStreamDevice(in nint stream)
+        => SDL_ResumeAudioStreamDevice((SDL_AudioStream*)stream);
 
     // Destroying the stream also closes the audio device it implicitly opened; no separate handle to close.
-    private static void DestroyStream(in nint stream) => SDL_DestroyAudioStream((SDL_AudioStream*)stream);
+    private static void DestroyStream(in nint stream)
+        => SDL_DestroyAudioStream((SDL_AudioStream*)stream);
 
     private void Fill(SDL_AudioStream* stream, int additionalAmount)
     {
@@ -96,28 +99,6 @@ public sealed unsafe class SoftwareSoundOutput : IDisposable
         fixed (float* ptr = buffer)
         {
             _ = SDL_PutAudioStreamData(stream, (nint)ptr, additionalAmount);
-        }
-    }
-
-    private void Dispose(bool disposing)
-    {
-        if (!_isDisposed)
-        {
-            _isDisposed = true;
-
-            if (disposing)
-            {
-                // dispose managed state (managed objects)
-            }
-
-            // free unmanaged resources (unmanaged objects) and override finalizer
-            // set large fields to null
-            DestroyStream(_stream);
-
-            if (_selfHandle.IsAllocated)
-            {
-                _selfHandle.Free();
-            }
         }
     }
 }

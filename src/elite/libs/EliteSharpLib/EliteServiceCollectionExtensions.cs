@@ -1,10 +1,9 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
 using EliteSharp.Abstractions.Renditions;
 using EliteSharp.Abstractions.Views;
-using EliteSharpLib.Audio;
 using EliteSharpLib.Config;
 using EliteSharpLib.Conflict;
 using EliteSharpLib.Controls;
@@ -48,15 +47,15 @@ public static class EliteServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(renditions);
 
         // Loaded before the container exists: the window is made at the size the rendition draws at.
-        services.AddSingleton(renditions);
-        services.AddSingleton(renditions.Chosen);
+        _ = services.AddSingleton(renditions);
+        _ = services.AddSingleton(renditions.Chosen);
         services.AddEliteCore();
         services.AddEliteRendering();
         services.AddEliteSimulation();
         services.AddEliteViews();
 
         // Needs every view registered above; EliteMain no longer news up (or sees) any view.
-        services.AddSingleton(sp =>
+        _ = services.AddSingleton(sp =>
         {
             PopulateScreens(sp);
 
@@ -77,8 +76,8 @@ public static class EliteServiceCollectionExtensions
                 sp.GetRequiredService<AudioController>(),
                 sp.GetRequiredService<PlanetController>());
         });
-        services.AddSingleton<IGame>(sp => sp.GetRequiredService<EliteMain>());
-        services.AddSingleton<IGameApp>(sp => sp.GetRequiredService<EliteMain>());
+        _ = services.AddSingleton<IGame>(sp => sp.GetRequiredService<EliteMain>());
+        _ = services.AddSingleton<IGameApp>(sp => sp.GetRequiredService<EliteMain>());
         return services;
     }
 
@@ -95,16 +94,17 @@ public static class EliteServiceCollectionExtensions
 
     // Both the engine and the game halves repair themselves; this is the
     // hook ConfigFile calls to do it.
-    internal static bool RepairConfig(EliteConfig config) => config.Repair();
+    internal static bool RepairConfig(EliteConfig config)
+        => config.Repair();
 
     private static void AddEliteCore(this IServiceCollection services)
     {
         // The single shared source of entropy: unseeded in production, replaceable via RNG's constructor seam in tests.
-        services.AddSingleton(_ => Random.Shared);
-        services.AddSingleton(sp => new RNG(sp.GetRequiredService<Random>()));
+        _ = services.AddSingleton(_ => Random.Shared);
+        _ = services.AddSingleton(sp => new RNG(sp.GetRequiredService<Random>()));
 
-        services.AddSingleton(sp => new ScreenManager<Screen, IScreenController>(sp.GetRequiredService<IKeyboard>()));
-        services.AddSingleton(sp =>
+        _ = services.AddSingleton(sp => new ScreenManager<Screen, IScreenController>(sp.GetRequiredService<IKeyboard>()));
+        _ = services.AddSingleton(sp =>
         {
             EliteConfig config = sp.GetRequiredService<ConfigFile<EliteConfig>>().ReadConfig();
 
@@ -120,100 +120,34 @@ public static class EliteServiceCollectionExtensions
                 Config = config,
             };
         });
-        services.AddSingleton(sp => new PlayerShip(sp.GetRequiredService<GameState>()));
+        _ = services.AddSingleton(sp => new PlayerShip(sp.GetRequiredService<GameState>()));
 
         // A plugin like missions/renditions, but unlike a mission a missing goods set is fatal - no market without one.
-        services.AddSingleton(sp => new GoodsRegistry(
+        _ = services.AddSingleton(sp => new GoodsRegistry(
             GoodsLoader.LoadFrom(
                 AppContext.BaseDirectory,
                 sp.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(GoodsLoader))),
             sp.GetRequiredService<ILoggerFactory>().CreateLogger<GoodsRegistry>()));
-        services.AddSingleton(sp => new Trade(
+        _ = services.AddSingleton(sp => new Trade(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<PlayerShip>(),
             sp.GetRequiredService<GoodsRegistry>()));
-        services.AddSingleton(sp => new PlanetController(sp.GetRequiredService<GameState>()));
+        _ = services.AddSingleton(sp => new PlanetController(sp.GetRequiredService<GameState>()));
 
         // Every mission is a plugin, including the two the game has always had; MEF finds them in the Missions folder.
-        services.AddSingleton(sp => new MissionRegistry(
+        _ = services.AddSingleton(sp => new MissionRegistry(
             MissionLoader.LoadFrom(
                 AppContext.BaseDirectory,
                 sp.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(MissionLoader))),
             sp.GetRequiredService<ILoggerFactory>().CreateLogger<MissionRegistry>()));
 
         // The one place the game and its missions talk to each other.
-        services.AddSingleton(sp => new MissionRunner(
+        _ = services.AddSingleton(sp => new MissionRunner(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<PlayerShip>(),
             sp.GetRequiredService<Trade>(),
             sp.GetRequiredService<MissionRegistry>(),
             sp.GetRequiredService<PlanetController>()));
-    }
-
-    private static void AddEliteSimulation(this IServiceCollection services)
-    {
-        services.AddSingleton(sp => new Universe(sp.GetRequiredService<IShipFactory>(), sp.GetRequiredService<RNG>()));
-        services.AddSingleton(sp => new Stars(
-            sp.GetRequiredService<GameState>(),
-            sp.GetRequiredService<IEliteDraw>(),
-            sp.GetRequiredService<PlayerShip>(),
-            sp.GetRequiredService<RenditionRegistry>().Starfield));
-        services.AddSingleton(sp =>
-        {
-            SoundConfigSettings config = sp.GetRequiredService<GameState>().Config.Engine.Sound;
-            return new AudioController(
-                sp.GetRequiredService<ISound>(),
-                BuildEliteSfx(),
-                new() { MusicOn = config.Music, EffectsOn = config.Effects },
-                sp.GetRequiredService<ILoggerFactory>().CreateLogger<AudioController>());
-        });
-        services.AddSingleton(sp => new Pilot(
-            sp.GetRequiredService<IEliteDraw>(),
-            sp.GetRequiredService<AudioController>(),
-            sp.GetRequiredService<Universe>(),
-            sp.GetRequiredService<PlayerShip>(),
-            sp.GetRequiredService<GameState>()));
-        services.AddSingleton(sp => new Combat(
-            sp.GetRequiredService<GameState>(),
-            sp.GetRequiredService<AudioController>(),
-            sp.GetRequiredService<PlayerShip>(),
-            sp.GetRequiredService<Trade>(),
-            sp.GetRequiredService<Pilot>(),
-            sp.GetRequiredService<Universe>(),
-            sp.GetRequiredService<IEliteDraw>(),
-            sp.GetRequiredService<IRendition>(),
-            sp.GetRequiredService<IShipFactory>(),
-            sp.GetRequiredService<RNG>(),
-            sp.GetRequiredService<MissionRunner>(),
-            sp.GetRequiredService<ILoggerFactory>().CreateLogger<Combat>()));
-        services.AddSingleton(sp => new SaveFile(
-            sp.GetRequiredService<GameState>(),
-            sp.GetRequiredService<PlayerShip>(),
-            sp.GetRequiredService<Trade>(),
-            sp.GetRequiredService<PlanetController>(),
-            sp.GetRequiredService<MissionRegistry>(),
-            sp.GetRequiredService<ConfigFile<EliteConfig>>().BaseDirectory,
-            sp.GetRequiredService<ILoggerFactory>().CreateLogger<SaveFile>()));
-        services.AddSingleton(sp => new Space(
-            sp.GetRequiredService<GameState>(),
-            sp.GetRequiredService<AudioController>(),
-            sp.GetRequiredService<Pilot>(),
-            sp.GetRequiredService<Combat>(),
-            sp.GetRequiredService<Trade>(),
-            sp.GetRequiredService<PlayerShip>(),
-            sp.GetRequiredService<PlanetController>(),
-            sp.GetRequiredService<Stars>(),
-            sp.GetRequiredService<Universe>(),
-            sp.GetRequiredService<IEliteDraw>(),
-            sp.GetRequiredService<IRendition>(),
-            sp.GetRequiredService<RNG>(),
-            sp.GetRequiredService<ILoggerFactory>().CreateLogger<Space>()));
-        services.AddSingleton(sp => new ScannerController(
-            sp.GetRequiredService<GameState>(),
-            sp.GetRequiredService<PlayerShip>(),
-            sp.GetRequiredService<Universe>(),
-            sp.GetRequiredService<Combat>(),
-            sp.GetRequiredService<IView<ScannerModel>>()));
     }
 
     private static void PopulateScreens(IServiceProvider sp)
@@ -259,21 +193,21 @@ public static class EliteServiceCollectionExtensions
 
     private static void AddEliteFlightViews(this IServiceCollection services)
     {
-        services.AddSingleton(sp => new DockingView(
+        _ = services.AddSingleton(sp => new DockingView(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<AudioController>(),
             sp.GetRequiredService<Space>(),
             sp.GetRequiredService<Combat>(),
             sp.GetRequiredService<Universe>(),
             sp.GetRequiredService<IEliteDraw>()));
-        services.AddSingleton(sp => new LaunchView(
+        _ = services.AddSingleton(sp => new LaunchView(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<AudioController>(),
             sp.GetRequiredService<Space>(),
             sp.GetRequiredService<Combat>(),
             sp.GetRequiredService<Universe>(),
             sp.GetRequiredService<IEliteDraw>()));
-        services.AddSingleton(sp => new HyperspaceView(
+        _ = services.AddSingleton(sp => new HyperspaceView(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<AudioController>(),
             sp.GetRequiredService<IEliteDraw>()));
@@ -282,10 +216,10 @@ public static class EliteServiceCollectionExtensions
     // The tier's shared chrome: frame rate, info message, hyperspace countdown and tier-split screen headers.
     private static void AddBaseView(this IServiceCollection services)
     {
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().BaseView);
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().BaseView);
 
         // Registered with the simulation, not the screens: EliteMain and equip-ship both refresh it directly.
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<ScannerModel>());
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<ScannerModel>());
     }
 
     // What the configured rendition drew, checked against the game's screens, narrowed to IViewSurface's three members.
@@ -293,23 +227,4 @@ public static class EliteServiceCollectionExtensions
         => services.AddSingleton(sp => new RenditionRegistry(
             sp.GetRequiredService<IRendition>(),
             sp.GetRequiredService<IEliteDraw>()));
-
-    // TODO: improve this (moved from EliteMain, see backlog)
-    private static Dictionary<string, SfxSample> BuildEliteSfx() => new()
-    {
-        { nameof(SoundEffect.Launch), new(32) },
-        { nameof(SoundEffect.Crash), new(7) },
-        { nameof(SoundEffect.Dock), new(36) },
-        { nameof(SoundEffect.Gameover), new(24) },
-        { nameof(SoundEffect.Pulse), new(4) },
-        { nameof(SoundEffect.HitEnemy), new(4) },
-        { nameof(SoundEffect.Explode), new(23) },
-        { nameof(SoundEffect.Ecm), new(23) },
-        { nameof(SoundEffect.Missile), new(25) },
-        { nameof(SoundEffect.Hyperspace), new(37) },
-        { nameof(SoundEffect.IncomingFire1), new(4) },
-        { nameof(SoundEffect.IncomingFire2), new(5) },
-        { nameof(SoundEffect.Beep), new(2) },
-        { nameof(SoundEffect.Boop), new(7) },
-    };
 }

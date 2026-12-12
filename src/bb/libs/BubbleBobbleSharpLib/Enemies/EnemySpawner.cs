@@ -21,7 +21,7 @@ internal sealed class EnemySpawner
     private const int TurnTable = 0x10;
     private const int FrameTable = 0x18;
 
-    private static readonly byte[] s_spawnTables =
+    private static readonly byte[] SpawnTables =
     [
         0x80, 0xA0, 0x0C, 0x0F, 0x05, 0x0D, 0x04, 0x05,
         0x03, 0x0F, 0x73, 0x7F, 0x8B, 0x97, 0x9F, 0xAB,
@@ -82,16 +82,16 @@ internal sealed class EnemySpawner
 
         _entities.Slot(slot).Heading = (byte)((enemy.Byte1Low << 1) | (enemy.MoveLeft ? 1 : 0));
 
-        _entities.Slot(slot).Frame = enemy.FaceLeft ? s_spawnTables[FrameTable + state] : (byte)0;
+        _entities.Slot(slot).Frame = enemy.FaceLeft ? SpawnTables[FrameTable + state] : (byte)0;
 
-        byte turn = (byte)((_random.Next() & 0x1F) + s_spawnTables[TurnTable + state]);
+        byte turn = (byte)((_random.Next() & 0x1F) + SpawnTables[TurnTable + state]);
 
-        byte frames = s_spawnTables[FrameTable + state];
+        byte frames = SpawnTables[FrameTable + state];
         _entities.Slot(slot).FrameCount = frames;
         _entities.Slot(slot).FrameMask = (byte)(frames - 1);
         _entities.Slot(slot).TurnInterval = turn;
         _entities.Slot(slot).TurnTimer = turn;
-        _entities.Slot(slot).SpriteBase = s_spawnTables[SpriteBaseTable + state];
-        _entities.Slot(slot).Colour = s_spawnTables[ColourTable + state];
+        _entities.Slot(slot).SpriteBase = SpawnTables[SpriteBaseTable + state];
+        _entities.Slot(slot).Colour = SpawnTables[ColourTable + state];
     }
 }

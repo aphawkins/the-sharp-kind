@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -35,31 +35,32 @@ internal static class EliteSplitScreensServiceCollectionExtensions
     }
 
     // The four cockpit windows share one PilotController, differing only in facing, so PopulateScreens calls this for each directly.
-    internal static PilotController CreatePilotController(IServiceProvider sp, PilotDirection direction) => new(
-        sp.GetRequiredService<GameState>(),
-        sp.GetRequiredService<EliteControlMap>(),
-        sp.GetRequiredService<HyperspaceCommand>(),
-        sp.GetRequiredService<Pilot>(),
-        sp.GetRequiredService<PlayerShip>(),
-        sp.GetRequiredService<Stars>(),
-        sp.GetRequiredService<Space>(),
-        sp.GetRequiredService<Combat>(),
-        direction,
-        sp.GetRequiredService<IEliteDraw>(),
-        sp.GetRequiredService<IView<PilotModel>>());
+    internal static PilotController CreatePilotController(IServiceProvider sp, PilotDirection direction)
+        => new(
+            sp.GetRequiredService<GameState>(),
+            sp.GetRequiredService<EliteControlMap>(),
+            sp.GetRequiredService<HyperspaceCommand>(),
+            sp.GetRequiredService<Pilot>(),
+            sp.GetRequiredService<PlayerShip>(),
+            sp.GetRequiredService<Stars>(),
+            sp.GetRequiredService<Space>(),
+            sp.GetRequiredService<Combat>(),
+            direction,
+            sp.GetRequiredService<IEliteDraw>(),
+            sp.GetRequiredService<IView<PilotModel>>());
 
     // The screens the commander drives: charts, status, and the menus.
     private static void AddSplitConsoleScreens(this IServiceCollection services)
     {
         // Shared by the cockpit windows and both charts: each reads the hyperspace key.
-        services.AddSingleton(sp => new HyperspaceCommand(
+        _ = services.AddSingleton(sp => new HyperspaceCommand(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<EliteControlMap>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<Space>()));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<GalacticChartModel>());
-        services.AddSingleton(sp => new GalacticChartController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<GalacticChartModel>());
+        _ = services.AddSingleton(sp => new GalacticChartController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<EliteControlMap>(),
@@ -68,8 +69,8 @@ internal static class EliteSplitScreensServiceCollectionExtensions
             sp.GetRequiredService<PlayerShip>(),
             sp.GetRequiredService<IView<GalacticChartModel>>()));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<ShortRangeChartModel>());
-        services.AddSingleton(sp => new ShortRangeChartController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<ShortRangeChartModel>());
+        _ = services.AddSingleton(sp => new ShortRangeChartController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IEliteDraw>(),
             sp.GetRequiredService<IKeyboard>(),
@@ -79,14 +80,14 @@ internal static class EliteSplitScreensServiceCollectionExtensions
             sp.GetRequiredService<PlayerShip>(),
             sp.GetRequiredService<IView<ShortRangeChartModel>>()));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<QuitModel>());
-        services.AddSingleton(sp => new QuitController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<QuitModel>());
+        _ = services.AddSingleton(sp => new QuitController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<IView<QuitModel>>()));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<Intro1Model>());
-        services.AddSingleton(sp => new Intro1Controller(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<Intro1Model>());
+        _ = services.AddSingleton(sp => new Intro1Controller(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<AudioController>(),
             sp.GetRequiredService<IKeyboard>(),
@@ -101,8 +102,8 @@ internal static class EliteSplitScreensServiceCollectionExtensions
     // Split from AddSplitConsoleScreens: their 8-bit views pushed it over CA1506's per-method limit.
     private static void AddSplitStatusScreens(this IServiceCollection services)
     {
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<CommanderStatusModel>());
-        services.AddSingleton(sp => new CommanderStatusController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<CommanderStatusModel>());
+        _ = services.AddSingleton(sp => new CommanderStatusController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<PlayerShip>(),
             sp.GetRequiredService<Trade>(),
@@ -111,7 +112,7 @@ internal static class EliteSplitScreensServiceCollectionExtensions
             sp.GetRequiredService<IView<CommanderStatusModel>>()));
 
         // The inventory has no view of its own: rendition supplies the style, the game builds the list.
-        services.AddSingleton(sp => new InventoryController(
+        _ = services.AddSingleton(sp => new InventoryController(
             sp.GetRequiredService<PlayerShip>(),
             sp.GetRequiredService<Trade>(),
             sp.GetRequiredService<IKeyboard>(),
@@ -119,8 +120,8 @@ internal static class EliteSplitScreensServiceCollectionExtensions
             sp.GetRequiredService<IEliteDraw>(),
             sp.GetRequiredService<RenditionRegistry>().InventoryListStyle));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<PlanetDataModel>());
-        services.AddSingleton(sp => new PlanetDataController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<PlanetDataModel>());
+        _ = services.AddSingleton(sp => new PlanetDataController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<PlanetController>(),
             sp.GetRequiredService<RNG>(),
@@ -131,20 +132,20 @@ internal static class EliteSplitScreensServiceCollectionExtensions
     // The settings pair share one SettingsListStyle registration.
     private static void AddSplitMenuScreens(this IServiceCollection services)
     {
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<OptionsModel>());
-        services.AddSingleton(sp => new OptionsController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<OptionsModel>());
+        _ = services.AddSingleton(sp => new OptionsController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<IView<OptionsModel>>()));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<CreditsModel>());
-        services.AddSingleton(sp => new CreditsController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<CreditsModel>());
+        _ = services.AddSingleton(sp => new CreditsController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<IView<CreditsModel>>()));
 
         // The market has no view of its own: rendition supplies the style, the game builds the list.
-        services.AddSingleton(sp => new MarketController(
+        _ = services.AddSingleton(sp => new MarketController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<Trade>(),
@@ -153,8 +154,8 @@ internal static class EliteSplitScreensServiceCollectionExtensions
             sp.GetRequiredService<IEliteDraw>(),
             sp.GetRequiredService<RenditionRegistry>().MarketListStyle));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<EquipmentModel>());
-        services.AddSingleton(sp => new EquipmentController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<EquipmentModel>());
+        _ = services.AddSingleton(sp => new EquipmentController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<PlayerShip>(),
@@ -163,8 +164,8 @@ internal static class EliteSplitScreensServiceCollectionExtensions
             sp.GetRequiredService<IView<EquipmentModel>>()));
 
         // The settings screens have no view: the rendition contributes only the style.
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().SettingsListStyle);
-        services.AddSingleton(sp => new SettingsController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().SettingsListStyle);
+        _ = services.AddSingleton(sp => new SettingsController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<Space>(),
@@ -172,7 +173,7 @@ internal static class EliteSplitScreensServiceCollectionExtensions
             sp.GetRequiredService<RenditionRegistry>().BaseView,
             sp.GetRequiredService<IEliteDraw>(),
             sp.GetRequiredService<SettingsListStyle>()));
-        services.AddSingleton(sp => new EngineSettingsController(
+        _ = services.AddSingleton(sp => new EngineSettingsController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<Space>(),
@@ -188,15 +189,15 @@ internal static class EliteSplitScreensServiceCollectionExtensions
     // The name-typing screens: load and save commander.
     private static void AddSplitTextEntryScreens(this IServiceCollection services)
     {
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<LoadCommanderModel>());
-        services.AddSingleton(sp => new LoadCommanderController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<LoadCommanderModel>());
+        _ = services.AddSingleton(sp => new LoadCommanderController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<SaveFile>(),
             sp.GetRequiredService<IView<LoadCommanderModel>>()));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<SaveCommanderModel>());
-        services.AddSingleton(sp => new SaveCommanderController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<SaveCommanderModel>());
+        _ = services.AddSingleton(sp => new SaveCommanderController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<SaveFile>(),

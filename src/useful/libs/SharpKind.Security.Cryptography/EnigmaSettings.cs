@@ -12,7 +12,7 @@ public sealed record EnigmaSettings : IEnigmaSettings
     /// </summary>
     public EnigmaSettings()
     {
-        Reflector = new EnigmaReflector() { ReflectorNumber = EnigmaReflectorNumber.B };
+        Reflector = new EnigmaReflector { ReflectorNumber = EnigmaReflectorNumber.B };
         Rotors = new EnigmaRotors();
         Plugboard = new EnigmaPlugboard();
     }

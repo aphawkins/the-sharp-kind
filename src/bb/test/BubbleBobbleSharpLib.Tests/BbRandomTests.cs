@@ -50,5 +50,6 @@ public sealed class BbRandomTests
         Assert.Equal(0x00, random.Next());
     }
 
-    private static BbRandom Random(int timer) => new(new FakeRandomSource { RandomValue = timer });
+    private static BbRandom Random(int timer)
+        => new(new FakeRandomSource { RandomValue = timer });
 }

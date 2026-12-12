@@ -12,7 +12,7 @@ namespace BubbleBobbleSharpLib.Tests.Players;
 // $052A, worked by hand off the reference.
 public sealed class PlayerJoinTests
 {
-    private static readonly byte[] s_fireOnly = [unchecked((byte)~Input.Fire), unchecked((byte)~Input.Fire)];
+    private static readonly byte[] FireOnly = [unchecked((byte)~Input.Fire), unchecked((byte)~Input.Fire)];
 
     // $052C-$0535: a player who is out of the game and holds fire joins it with four lives, dead, and no score.
     [Theory]
@@ -87,7 +87,7 @@ public sealed class PlayerJoinTests
     {
         Rig rig = new();
 
-        rig.Join.Update(s_fireOnly);
+        rig.Join.Update(FireOnly);
 
         Assert.Equal(PlayerFrame.DeadState, rig.Entities.Slot(0).State);
         Assert.Equal(PlayerFrame.DeadState, rig.Entities.Slot(1).State);
@@ -101,7 +101,7 @@ public sealed class PlayerJoinTests
         Rig rig = new();
         rig.Players.Credits = 1;
 
-        rig.Join.Update(s_fireOnly);
+        rig.Join.Update(FireOnly);
 
         Assert.Equal(PlayerFrame.DeadState, rig.Entities.Slot(0).State);
         Assert.Equal(PlayerFrame.DeadState, rig.Entities.Slot(1).State);

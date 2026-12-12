@@ -58,23 +58,9 @@ public sealed class ExtendBonusOracleTests
         machine.Poke(Complete, 0);
 
         byte counter = machine.Peek(Counter);
-        int frames = 0;
         ExtendBonus extend = new(rig.Players, rig.End, () => resets++, rig.Random);
 
-        for (extend.Update(); extend.Hold is ExtendBonus.ExtendHold hold; extend.Update())
-        {
-            extend.Hold = null;
-            byte lives = rig.Players.Lives[hold.Player];
-
-            while (hold.Frame())
-            {
-                frames++;
-                rig.Timer.Advance();
-                Assert.Equal(lives, rig.Players.Lives[hold.Player]);
-            }
-
-            hold.Finish(0);
-        }
+        int frames = Run(extend, rig);
 
         machine.RunTo(0x0A5A, 40_000_000);
 
@@ -92,10 +78,33 @@ public sealed class ExtendBonusOracleTests
 
         for (int frame = 0; frame < over; frame++)
         {
-            rig.Timer.Advance();
+            _ = rig.Timer.Advance();
         }
 
         Assert.Equal(machine.Peek(Seconds), rig.Timer.Seconds);
         Assert.Equal(machine.Peek(Frames), rig.Timer.Frames);
+    }
+
+    // Runs the port's holds to their end, and counts their frames.
+    private static int Run(ExtendBonus extend, EndRig rig)
+    {
+        int frames = 0;
+
+        for (extend.Update(); extend.Hold is ExtendBonus.ExtendHold hold; extend.Update())
+        {
+            extend.Hold = null;
+            byte lives = rig.Players.Lives[hold.Player];
+
+            while (hold.Frame())
+            {
+                frames++;
+                _ = rig.Timer.Advance();
+                Assert.Equal(lives, rig.Players.Lives[hold.Player]);
+            }
+
+            _ = hold.Finish(0);
+        }
+
+        return frames;
     }
 }

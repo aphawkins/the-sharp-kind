@@ -65,7 +65,8 @@ public sealed class ComboBox : UIControl
     /// <summary>
     /// Gets the value currently selected, or empty if there are none.
     /// </summary>
-    public string Value => Setting.Value;
+    public string Value
+        => Setting.Value;
 
     /// <summary>
     /// Applies the keys this row answers to while the cursor is on it: Left
@@ -164,9 +165,11 @@ public sealed class ComboBox : UIControl
     // The setting seen from the value end - read through, never copied, so the label can't show a value the setting has moved off.
     private sealed class ValueOf(ISetting setting) : ISetting
     {
-        public string Name => setting.Value;
+        public string Name
+            => setting.Value;
 
-        public IReadOnlyList<string> Values => setting.Values;
+        public IReadOnlyList<string> Values
+            => setting.Values;
 
         public int SelectedIndex
         {

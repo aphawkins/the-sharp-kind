@@ -27,10 +27,11 @@ public sealed record MissionBriefingModel(
     /// Gets the screen with nothing on it, which the commander never sees: the
     /// screen is left as soon as no mission has anything to say.
     /// </summary>
-    public static MissionBriefingModel Nothing { get; } = new(string.Empty, [], false);
+    public static MissionBriefingModel Nothing { get; } = new(string.Empty, [], ShowPortrait: false);
 
     /// <summary>
     /// Gets a value indicating whether a headline is set above the message.
     /// </summary>
-    public bool HasHeadline => !string.IsNullOrEmpty(Headline);
+    public bool HasHeadline
+        => !string.IsNullOrEmpty(Headline);
 }

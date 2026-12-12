@@ -12,7 +12,7 @@ public class ModelGeometryTests
 
     // A triangle in the z = 0 plane, and a smaller one sitting in that same
     // plane - a decal on the face beneath it.
-    private static readonly Vector4[] s_decalPoints =
+    private static readonly Vector4[] DecalPoints =
     [
         new(-100, -100, 0, 0),
         new(100, -100, 0, 0),
@@ -38,7 +38,7 @@ public class ModelGeometryTests
     [Fact]
     public void AFaceLyingInAnEarlierFacesPlaneRootsToIt()
     {
-        ModelGeometry geometry = ModelGeometry.For(BuildModel(s_decalPoints, [[0, 2, 1], [3, 5, 4]]));
+        ModelGeometry geometry = ModelGeometry.For(BuildModel(DecalPoints, [[0, 2, 1], [3, 5, 4]]));
 
         Assert.Equal(0, geometry.FaceRoots[0]);
         Assert.Equal(0, geometry.FaceRoots[1]);
@@ -49,7 +49,7 @@ public class ModelGeometryTests
     [Fact]
     public void ATwoPointDetailLineTakesItsRootFacesNormal()
     {
-        ModelGeometry geometry = ModelGeometry.For(BuildModel(s_decalPoints, [[0, 2, 1], [3, 4]]));
+        ModelGeometry geometry = ModelGeometry.For(BuildModel(DecalPoints, [[0, 2, 1], [3, 4]]));
 
         Assert.Equal(0, geometry.FaceRoots[1]);
         AssertAlmostEqual(geometry.FaceNormals[0], geometry.FaceNormals[1]);
@@ -72,7 +72,7 @@ public class ModelGeometryTests
     [Fact]
     public void CornerNormalsExcludeADecalFromTheAveraging()
     {
-        ModelGeometry geometry = ModelGeometry.For(BuildModel(s_decalPoints, [[0, 2, 1], [3, 5, 4]]));
+        ModelGeometry geometry = ModelGeometry.For(BuildModel(DecalPoints, [[0, 2, 1], [3, 5, 4]]));
 
         Assert.All(geometry.CornerNormals[0], n => AssertAlmostEqual(new(0, 0, -1), n));
         Assert.All(geometry.CornerNormals[1], n => Assert.Equal(Vector3.Zero, n));

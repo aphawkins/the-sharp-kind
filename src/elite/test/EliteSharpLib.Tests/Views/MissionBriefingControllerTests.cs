@@ -109,7 +109,7 @@ public class MissionBriefingControllerTests
 
         // Assert
         Assert.Equal("Congratulations Commander!", controller.Briefing.Headline);
-        Assert.Single(controller.Briefing.Paragraphs);
+        _ = Assert.Single(controller.Briefing.Paragraphs);
         Assert.Equal(ConstrictorMission.Rewarded, gameState.Cmdr.Missions.StageOf(ConstrictorMission.Id));
         Assert.Equal(creditsBefore + 5000, trade.Credits);
     }
@@ -125,7 +125,7 @@ public class MissionBriefingControllerTests
         controller.Reset();
 
         // Assert
-        Assert.Single(controller.Briefing.Paragraphs);
+        _ = Assert.Single(controller.Briefing.Paragraphs);
         Assert.False(controller.Briefing.HasHeadline);
         Assert.False(controller.Briefing.ShowPortrait);
         Assert.Equal(ThargoidMission.Summoned, gameState.Cmdr.Missions.StageOf(ThargoidMission.Id));
@@ -161,7 +161,7 @@ public class MissionBriefingControllerTests
 
         // Assert
         Assert.Equal("Well done Commander!", controller.Briefing.Headline);
-        Assert.Single(controller.Briefing.Paragraphs);
+        _ = Assert.Single(controller.Briefing.Paragraphs);
         Assert.Equal(EnergyUnit.Naval, ship.EnergyUnit);
     }
 
@@ -182,7 +182,7 @@ public class MissionBriefingControllerTests
 
         // Assert
         Assert.Equal(ThargoidMission.Summoned, gameState.Cmdr.Missions.StageOf(ThargoidMission.Id));
-        Assert.Single(controller.Briefing.Paragraphs);
+        _ = Assert.Single(controller.Briefing.Paragraphs);
         Assert.False(controller.Briefing.HasHeadline);
     }
 
@@ -249,7 +249,7 @@ public class MissionBriefingControllerTests
         RNG rng = new(new FakeRandomSource());
         FakeShipFactory shipFactory = new(draw);
         Universe universe = new(shipFactory, rng);
-        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(), new());
+        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(StringComparer.Ordinal), new());
         Pilot pilot = new(draw, audio, universe, ship, gameState);
         MissionRunner missions = TestMissions.Runner(gameState, ship, trade);
         Combat combat = new(
@@ -278,7 +278,8 @@ public class MissionBriefingControllerTests
 
     private sealed class FakeMissionBriefingView : IMissionBriefingView
     {
-        public Vector4 ShipLocation => new(200, 90, 600, 0);
+        public Vector4 ShipLocation
+            => new(200, 90, 600, 0);
 
         public void Draw(MissionBriefingModel model)
         {

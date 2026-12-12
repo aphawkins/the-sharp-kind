@@ -27,7 +27,8 @@ internal sealed class PlanetController
         "Insect",
     ];
 
-    internal PlanetController(GameState gameState) => _gameState = gameState;
+    internal PlanetController(GameState gameState)
+        => _gameState = gameState;
 
     internal string Digrams { get; } = "ABOUSEITILETSTONLONUTHNOALLEXEGEZACEBISOUSESARMAINDIREA?ERATENBERALAVETIEDORQUANTEISRION";
 
@@ -152,7 +153,7 @@ internal sealed class PlanetController
         {
             string planet_name = NamePlanet(glx);
 
-            if (planet_name == find_name)
+            if (string.Equals(planet_name, find_name, StringComparison.Ordinal))
             {
                 found = true;
                 _gameState.HyperspacePlanet = glx;
@@ -199,12 +200,12 @@ internal sealed class PlanetController
 
         for (int i = 0; i < 256; i++)
         {
-            if ((planet.A == glx.A) &&
-                (planet.B == glx.B) &&
-                (planet.C == glx.C) &&
-                (planet.D == glx.D) &&
-                (planet.E == glx.E) &&
-                (planet.F == glx.F))
+            if ((planet.A == glx.A)
+                && (planet.B == glx.B)
+                && (planet.C == glx.C)
+                && (planet.D == glx.D)
+                && (planet.E == glx.E)
+                && (planet.F == glx.F))
             {
                 return i;
             }

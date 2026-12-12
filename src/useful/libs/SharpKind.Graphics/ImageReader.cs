@@ -10,10 +10,14 @@ public static class ImageReader
     {
         byte[] bytes = File.ReadAllBytes(path);
 
-        return bytes.Length == 0 ? new(0, 0)
-            : PngReader.IsPng(bytes) ? PngReader.Decode(bytes)
-            : BitmapReader.IsBmp(bytes) ? BitmapReader.Decode(bytes)
-            : TgaReader.IsTga(bytes) ? TgaReader.Decode(bytes)
-            : throw new SharpKindException($"Unrecognised image format: {path}");
+        return bytes.Length == 0
+            ? new(0, 0)
+            : PngReader.IsPng(bytes)
+                ? PngReader.Decode(bytes)
+                : BitmapReader.IsBmp(bytes)
+                    ? BitmapReader.Decode(bytes)
+                    : TgaReader.IsTga(bytes)
+                        ? TgaReader.Decode(bytes)
+                        : throw new SharpKindException($"Unrecognised image format: {path}");
     }
 }

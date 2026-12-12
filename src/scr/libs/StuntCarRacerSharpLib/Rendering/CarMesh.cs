@@ -49,6 +49,46 @@ public sealed class CarMesh
     {
         ArgumentNullException.ThrowIfNull(polygons);
 
+        (Matrix4x4 frame, Vector3 origin) = CalculateFrame(rearLeft, rearRight, frontLeft, frontRight);
+
+        Span<Vector3> world = stackalloc Vector3[_model.Points.Count];
+        MeshTransform.TransformPoints(_model, frame, origin, world);
+
+        Span<Vector3> facePoints = stackalloc Vector3[MeshTransform.MaxFacePoints(_model)];
+        for (int i = 0; i < _model.Faces.Count; i++)
+        {
+            int count = MeshTransform.FacePoints(_model, i, world, facePoints);
+
+            // The track works in whole units, so the mesh lands on them here -
+            // the same rounding the hand-rolled transform did.
+            Coord3D[] points = new Coord3D[count];
+            for (int j = 0; j < count; j++)
+            {
+                points[j] = new((int)facePoints[j].X, (int)facePoints[j].Y, (int)facePoints[j].Z);
+            }
+
+            polygons.Add(new(points, _model.Faces[i].Color));
+        }
+    }
+
+    private static (double X, double Y, double Z) Normalize(double x, double y, double z)
+    {
+        double length = Math.Sqrt((x * x) + (y * y) + (z * z));
+        if (length < 1e-9)
+        {
+            return (0, 0, 0);
+        }
+
+        return (x / length, y / length, z / length);
+    }
+
+    // Where the model's axes and origin land for a car standing on these wheel corners.
+    private (Matrix4x4 Frame, Vector3 Origin) CalculateFrame(
+        Coord3D rearLeft,
+        Coord3D rearRight,
+        Coord3D frontLeft,
+        Coord3D frontRight)
+    {
         // orientation frame from the wheel corners
         (double rightX, double rightY, double rightZ) = Normalize(
             rearRight.X - rearLeft.X,
@@ -90,38 +130,6 @@ public sealed class CarMesh
         frame.M33 = (float)forwardZ;
         frame.M44 = 1;
 
-        Span<Vector3> world = stackalloc Vector3[_model.Points.Count];
-        MeshTransform.TransformPoints(
-            _model,
-            frame,
-            new((float)originX, (float)originY, (float)originZ),
-            world);
-
-        Span<Vector3> facePoints = stackalloc Vector3[MeshTransform.MaxFacePoints(_model)];
-        for (int i = 0; i < _model.Faces.Count; i++)
-        {
-            int count = MeshTransform.FacePoints(_model, i, world, facePoints);
-
-            // The track works in whole units, so the mesh lands on them here -
-            // the same rounding the hand-rolled transform did.
-            Coord3D[] points = new Coord3D[count];
-            for (int j = 0; j < count; j++)
-            {
-                points[j] = new((int)facePoints[j].X, (int)facePoints[j].Y, (int)facePoints[j].Z);
-            }
-
-            polygons.Add(new(points, _model.Faces[i].Color));
-        }
-    }
-
-    private static (double X, double Y, double Z) Normalize(double x, double y, double z)
-    {
-        double length = Math.Sqrt((x * x) + (y * y) + (z * z));
-        if (length < 1e-9)
-        {
-            return (0, 0, 0);
-        }
-
-        return (x / length, y / length, z / length);
+        return (frame, new((float)originX, (float)originY, (float)originZ));
     }
 }

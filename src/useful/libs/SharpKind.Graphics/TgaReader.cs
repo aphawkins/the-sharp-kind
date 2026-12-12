@@ -1,6 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Buffers.Binary;
+using System.Globalization;
 
 namespace SharpKind.Graphics;
 
@@ -37,9 +38,11 @@ public static class TgaReader
     private const byte RunPacket = 0x80;
     private const byte PacketCountMask = 0x7F;
 
-    private static ReadOnlySpan<byte> FooterSignature => "TRUEVISION-XFILE"u8;
+    private static ReadOnlySpan<byte> FooterSignature
+        => "TRUEVISION-XFILE"u8;
 
-    public static FastBitmap Read(string path) => Decode(File.ReadAllBytes(path));
+    public static FastBitmap Read(string path)
+        => Decode(File.ReadAllBytes(path));
 
     internal static bool IsTga(byte[] bytes)
     {
@@ -127,7 +130,8 @@ public static class TgaReader
         => imageType is ColourMapped or TrueColour or Greyscale
             or RunLengthColourMapped or RunLengthTrueColour or RunLengthGreyscale;
 
-    private static bool IsSupportedDepth(byte pixelDepth) => pixelDepth is 8 or 16 or 24 or 32;
+    private static bool IsSupportedDepth(byte pixelDepth)
+        => pixelDepth is 8 or 16 or 24 or 32;
 
     private static bool IsRunLengthEncoded(byte imageType)
         => imageType is RunLengthColourMapped or RunLengthTrueColour or RunLengthGreyscale;
@@ -149,7 +153,7 @@ public static class TgaReader
 
         if (width <= 0 || height <= 0)
         {
-            throw new SharpKindException($"Invalid TGA dimensions: {width}x{height}.");
+            throw new SharpKindException(string.Create(CultureInfo.InvariantCulture, $"Invalid TGA dimensions: {width}x{height}."));
         }
     }
 
@@ -287,10 +291,8 @@ public static class TgaReader
         {
             case 32:
                 return BinaryPrimitives.ReadUInt32LittleEndian(samples.AsSpan(offset));
-
             case 24:
                 return Opaque(samples[offset + 2], samples[offset + 1], samples[offset]);
-
             default:
                 // 15 and 16 bit are the same five bits per channel. The spare top bit is an
                 // attribute bit files disagree about, so the pixel is opaque.
@@ -303,7 +305,8 @@ public static class TgaReader
     }
 
     // Replicated, not shifted, so full scale stays full scale rather than landing on 248.
-    private static byte Expand5(int value) => (byte)((value << 3) | (value >> 2));
+    private static byte Expand5(int value)
+        => (byte)((value << 3) | (value >> 2));
 
     private static uint Opaque(byte red, byte green, byte blue)
         => 0xFF00_0000u | ((uint)red << 16) | ((uint)green << 8) | blue;

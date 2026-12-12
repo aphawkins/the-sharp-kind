@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using SharpKind.Emulation.Sid;
 
 namespace SharpKind.Audio.Tests;
@@ -18,7 +19,7 @@ public sealed class ShippedSidTuneTests(ITestOutputHelper output)
     public void RenderEverySong(string tunePath)
     {
         PsidFile tune = PsidFile.Read(File.ReadAllBytes(Path.Combine(RepoRoot(), tunePath)));
-        output.WriteLine($"{tune.Name} ({tune.Songs} songs, start song {tune.StartSong})");
+        output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{tune.Name} ({tune.Songs} songs, start song {tune.StartSong})"));
 
         for (int song = 1; song <= tune.Songs; song++)
         {
@@ -38,12 +39,18 @@ public sealed class ShippedSidTuneTests(ITestOutputHelper output)
                 blocks++;
             }
 
-            string wav = Path.Combine(Path.GetTempPath(), $"{Path.GetFileNameWithoutExtension(tunePath)}-{song}.wav");
+            string wav = Path.Combine(
+                Path.GetTempPath(),
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"{Path.GetFileNameWithoutExtension(tunePath)}-{song}.wav"));
             WriteWav(wav, start);
 
             // A song is over after two seconds of quiet, so those are not part of it.
-            string length = player.Finished ? $"{(blocks / 10.0) - 2:F1} s" : $"over {MaxSeconds} s";
-            output.WriteLine($"  song {song}: {length}, {wav}");
+            string length = player.Finished
+                ? string.Create(CultureInfo.InvariantCulture, $"{(blocks / 10.0) - 2:F1} s")
+                : $"over {MaxSeconds} s";
+            output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"  song {song}: {length}, {wav}"));
         }
     }
 

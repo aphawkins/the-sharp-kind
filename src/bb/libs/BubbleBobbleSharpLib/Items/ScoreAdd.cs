@@ -2,6 +2,8 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Diagnostics.CodeAnalysis;
+
 namespace BubbleBobbleSharpLib.Items;
 
 // main:$30A5, SCORE_ADD: add the BCD value in DE to the current player's score. PLAYER_NOW (`E5D6`) picks the score:
@@ -9,6 +11,10 @@ namespace BubbleBobbleSharpLib.Items;
 // E goes on the low byte; a carry out of it is `inc d`, which wraps and is not decimal-adjusted, and D goes on the
 // middle byte. A carry out of the middle byte adds 1 to the high byte, and a carry out of that sets all three bytes to
 // `$99`. Each add is the Z80's ADD and DAA, so a byte that is not BCD adjusts as the Z80 adjusts it.
+[SuppressMessage(
+    "Design",
+    "MA0182",
+    Justification = "Used by the test project through InternalsVisibleTo.")]
 internal static class ScoreAdd
 {
     internal static void Add(byte playerNow, Span<byte> scoreP1, Span<byte> scoreP2, ushort de)

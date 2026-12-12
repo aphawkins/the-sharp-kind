@@ -42,15 +42,12 @@ public abstract class HeadlessGameHarnessBase<TState> : IDisposable
                     Keyboard.KeyDown(scriptEvent.Key, scriptEvent.Modifiers);
                     (taps ??= []).Add((scriptEvent.Key, scriptEvent.Modifiers));
                     break;
-
                 case KeyScriptAction.Hold:
                     Keyboard.KeyDown(scriptEvent.Key, scriptEvent.Modifiers);
                     break;
-
                 case KeyScriptAction.Release:
                     Keyboard.KeyUp(scriptEvent.Key, scriptEvent.Modifiers);
                     break;
-
                 case KeyScriptAction.SaveFrame:
                     // No-op here: only KeyScriptPlayer (the real-app counterpart) acts on this; headless callers use SaveFrame directly.
                     break;
@@ -83,7 +80,8 @@ public abstract class HeadlessGameHarnessBase<TState> : IDisposable
     }
 
     // Includes screens and HUD.
-    public void SaveFrame(string path) => BitmapWriter.Write(CaptureFrame(), path);
+    public void SaveFrame(string path)
+        => BitmapWriter.Write(CaptureFrame(), path);
 
     // For a caller that measures the frame rather than looking at it, e.g. comparing against a committed reference.
     public FastBitmap CaptureFrame()
@@ -94,7 +92,7 @@ public abstract class HeadlessGameHarnessBase<TState> : IDisposable
 
     public void Dispose()
     {
-        Dispose(true);
+        Dispose(disposing: true);
         GC.SuppressFinalize(this);
     }
 

@@ -18,11 +18,12 @@ public static class VertexColours
     /// corners of one face carry one face's alpha, and blending it would only
     /// invent values between two identical ones.
     /// </remarks>
-    public static FastColor Lerp(in FastColor from, in FastColor to, float t) => new(
-        from.A,
-        Channel(from.R, to.R, t),
-        Channel(from.G, to.G, t),
-        Channel(from.B, to.B, t));
+    public static FastColor Lerp(in FastColor from, in FastColor to, float t)
+        => new(
+            from.A,
+            Channel(from.R, to.R, t),
+            Channel(from.G, to.G, t),
+            Channel(from.B, to.B, t));
 
     /// <summary>
     /// The average of a face's corner colours - the single colour nearest to
@@ -79,5 +80,6 @@ public static class VertexColours
         => (byte)MathF.Round(from + ((to - from) * t), MidpointRounding.AwayFromZero);
 
     // Same rounding, so the mean of black and white is the midpoint Lerp gives at 0.5, not one less through truncation.
-    private static byte Average(int total, int count) => (byte)((total + (count / 2)) / count);
+    private static byte Average(int total, int count)
+        => (byte)((total + (count / 2)) / count);
 }

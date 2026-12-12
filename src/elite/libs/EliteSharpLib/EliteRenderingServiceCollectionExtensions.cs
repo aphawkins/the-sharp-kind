@@ -17,7 +17,7 @@ internal static class EliteRenderingServiceCollectionExtensions
 {
     internal static void AddEliteRendering(this IServiceCollection services)
     {
-        services.AddSingleton<IPolygonRenderer>(sp => new ConfigPolygonRenderer(
+        _ = services.AddSingleton<IPolygonRenderer>(sp => new ConfigPolygonRenderer(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IGraphics>(),
             sp.GetRequiredService<IAssetLocator>()));
@@ -25,8 +25,8 @@ internal static class EliteRenderingServiceCollectionExtensions
         // The drawing's own entropy, registered beside the surface that
         // carries it and deliberately not the game's stream. See
         // RenderRandom.
-        services.AddSingleton(_ => new RenderRandom(new()));
-        services.AddSingleton<IEliteDraw>(sp => new EliteDraw(
+        _ = services.AddSingleton(_ => new RenderRandom(new()));
+        _ = services.AddSingleton<IEliteDraw>(sp => new EliteDraw(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IGraphics>(),
             sp.GetRequiredService<ScreenLayout>(),
@@ -34,7 +34,7 @@ internal static class EliteRenderingServiceCollectionExtensions
             sp.GetRequiredService<IRendition>(),
             sp.GetRequiredService<IPolygonRenderer>(),
             sp.GetRequiredService<RenderRandom>()));
-        services.AddSingleton<IShipFactory>(sp => ShipFactory.Create(
+        _ = services.AddSingleton<IShipFactory>(sp => ShipFactory.Create(
             sp.GetRequiredService<IAssetLocator>(),
             sp.GetRequiredService<IEliteDraw>(),
             sp.GetRequiredService<RNG>()));

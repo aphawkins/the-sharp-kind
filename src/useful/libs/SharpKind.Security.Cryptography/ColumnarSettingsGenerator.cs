@@ -20,6 +20,6 @@ internal static class ColumnarSettingsGenerator
             keyword[i] = (char)('A' + RandomNumberGenerator.GetInt32(0, Alphabet.Length));
         }
 
-        return new ColumnarSettings() { Keyword = new string(keyword) };
+        return new ColumnarSettings { Keyword = new string(keyword) };
     }
 }

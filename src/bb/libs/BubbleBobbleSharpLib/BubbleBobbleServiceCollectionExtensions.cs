@@ -25,12 +25,12 @@ public static class BubbleBobbleServiceCollectionExtensions
     {
         ArgumentNullException.ThrowIfNull(services);
 
-        services.AddSingleton(sp => new ConfigFile<BbConfig>(
+        _ = services.AddSingleton(sp => new ConfigFile<BbConfig>(
             userDataPath,
             ConfigFileName,
             RepairConfig,
             sp.GetRequiredService<ILoggerFactory>().CreateLogger<ConfigFile<BbConfig>>()));
-        services.AddSingleton(sp =>
+        _ = services.AddSingleton(sp =>
         {
             BbConfig config = sp.GetRequiredService<ConfigFile<BbConfig>>().ReadConfig();
             return new AudioOptions { MusicOn = config.Engine.Sound.Music, EffectsOn = config.Engine.Sound.Effects };
@@ -56,15 +56,15 @@ public static class BubbleBobbleServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(renditions);
 
-        services.AddSingleton<IAssetLocator>(
+        _ = services.AddSingleton<IAssetLocator>(
             _ => AssetLocator.CreateFrom(renditions.Folder, renditions.Chosen.Name));
 
-        services.AddSingleton(renditions);
-        services.AddSingleton(renditions.Chosen);
+        _ = services.AddSingleton(renditions);
+        _ = services.AddSingleton(renditions.Chosen);
 
-        services.AddSingleton(_ => LevelStore.Read(LevelPath(renditions)));
+        _ = services.AddSingleton(_ => LevelStore.Read(LevelPath(renditions)));
 
-        services.AddSingleton(_ => ZoneStore.Read(ZonePath(renditions)));
+        _ = services.AddSingleton(_ => ZoneStore.Read(ZonePath(renditions)));
 
         return services;
     }
@@ -87,7 +87,7 @@ public static class BubbleBobbleServiceCollectionExtensions
     {
         ArgumentNullException.ThrowIfNull(services);
 
-        services.AddSingleton(_ => new BbRandom(new RandomSource(Random.Shared)));
+        _ = services.AddSingleton(_ => new BbRandom(new RandomSource(Random.Shared)));
         return services;
     }
 
@@ -95,15 +95,15 @@ public static class BubbleBobbleServiceCollectionExtensions
     {
         ArgumentNullException.ThrowIfNull(services);
 
-        services.AddSingleton(sp => new BubbleBobbleMain(
+        _ = services.AddSingleton(sp => new BubbleBobbleMain(
             sp.GetRequiredService<IAbstraction>(),
             sp.GetRequiredService<IAssetLocator>(),
             sp.GetRequiredService<IBbRendition>(),
             sp.GetRequiredService<LevelStore>(),
             sp.GetRequiredService<ZoneStore>(),
             sp.GetRequiredService<AudioOptions>()));
-        services.AddSingleton<IGame>(sp => sp.GetRequiredService<BubbleBobbleMain>());
-        services.AddSingleton<IGameApp>(sp => sp.GetRequiredService<BubbleBobbleMain>());
+        _ = services.AddSingleton<IGame>(sp => sp.GetRequiredService<BubbleBobbleMain>());
+        _ = services.AddSingleton<IGameApp>(sp => sp.GetRequiredService<BubbleBobbleMain>());
         return services;
     }
 

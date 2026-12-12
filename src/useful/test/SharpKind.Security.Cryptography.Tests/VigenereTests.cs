@@ -6,7 +6,8 @@ namespace SharpKind.Security.Cryptography.Tests;
 
 public class VigenereTests
 {
-    public static TheoryData<string, string, string> Data => new()
+    public static TheoryData<string, string, string> Data
+        => new()
     {
         { "ATTACKATDAWN", "LXFOPVEFRNHR", "LEMON" },
     };
@@ -14,7 +15,7 @@ public class VigenereTests
     [Fact]
     public void CtorSettings()
     {
-        Vigenere cipher = new(new VigenereSettings() { Keyword = "Hello" });
+        Vigenere cipher = new(new VigenereSettings { Keyword = "Hello" });
         Assert.Equal("HELLO", cipher.Settings.Keyword);
     }
 
@@ -53,7 +54,7 @@ public class VigenereTests
             keywords[i] = cipher.Settings.Keyword;
         }
 
-        Assert.True(keywords.Distinct().Count() > 1);
+        Assert.True(keywords.Distinct(StringComparer.Ordinal).Skip(1).Any());
         Assert.All(keywords, keyword => Assert.Matches("^[A-Z]{1,25}$", keyword));
     }
 
@@ -62,13 +63,13 @@ public class VigenereTests
     [InlineData("LEM ON")] // Space
     [InlineData("LEM-ON")] // Punctuation
     public void KeywordInvalidCharacters(string keyword)
-        => Assert.Throws<ArgumentException>("Keyword", () => new VigenereSettings() { Keyword = keyword });
+        => Assert.Throws<ArgumentException>("Keyword", () => new VigenereSettings { Keyword = keyword });
 
     [Fact]
     public void KeywordTooLong()
         => Assert.Throws<ArgumentOutOfRangeException>(
             "Keyword",
-            () => new VigenereSettings() { Keyword = new string('A', 26) });
+            () => new VigenereSettings { Keyword = new string('A', 26) });
 
     [Theory]
     [InlineData("ATTACK AT DAWN!", "LXFOPV EF RNHR!", "LEMON")] // Non-letters pass through and don't consume the keyword
@@ -76,7 +77,7 @@ public class VigenereTests
     {
         ArgumentNullException.ThrowIfNull(plaintext);
 
-        Vigenere cipher = new(new VigenereSettings() { Keyword = keyword });
+        Vigenere cipher = new(new VigenereSettings { Keyword = keyword });
         Assert.Equal(ciphertext, cipher.Encrypt(plaintext));
         Assert.Equal(plaintext.ToUpperInvariant(), cipher.Decrypt(ciphertext));
     }

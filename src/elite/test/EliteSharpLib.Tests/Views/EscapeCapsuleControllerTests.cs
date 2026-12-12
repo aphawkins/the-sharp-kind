@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -65,7 +65,7 @@ public class EscapeCapsuleControllerTests
 
         Assert.Contains(
             universe.GetAllObjects(),
-            obj => obj.Id == "CobraMk3" && obj.Flags.HasFlag(ShipProperties.Dead));
+            obj => string.Equals(obj.Id, "CobraMk3", StringComparison.Ordinal) && obj.Flags.HasFlag(ShipProperties.Dead));
     }
 
     [Fact]
@@ -95,7 +95,8 @@ public class EscapeCapsuleControllerTests
     private static EscapeCapsuleController CreateController(out GameState gameState, out Universe universe)
         => Build(out gameState, out universe);
 
-    private static EscapeCapsuleController CreateController() => Build(out _, out _);
+    private static EscapeCapsuleController CreateController()
+        => Build(out _, out _);
 
     private static EscapeCapsuleController Build(out GameState gameState, out Universe outUniverse)
     {
@@ -111,7 +112,7 @@ public class EscapeCapsuleControllerTests
 
         // The two effects the sequence plays; AudioController looks a sample up
         // whether or not effects are switched on.
-        Dictionary<string, SfxSample> sfx = new()
+        Dictionary<string, SfxSample> sfx = new(StringComparer.Ordinal)
         {
             { nameof(SoundEffect.Launch), new(32) },
             { nameof(SoundEffect.Explode), new(23) },

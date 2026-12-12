@@ -66,10 +66,10 @@ public class RenditionRegistryTests
         // Arrange: one of the two would never draw, so it is a mistake rather
         // than an override.
         ViewSet views = new();
-        views.Add(new NothingView<EquipmentModel>());
+        _ = views.Add(new NothingView<EquipmentModel>());
 
         // Act & Assert
-        Assert.Throws<InvalidOperationException>(() => views.Add(new NothingView<EquipmentModel>()));
+        _ = Assert.Throws<InvalidOperationException>(() => views.Add(new NothingView<EquipmentModel>()));
     }
 
     // Draws every screen except the ones it was told to leave out.
@@ -78,19 +78,26 @@ public class RenditionRegistryTests
         // Modern, because it is the one of the three no shipped rendition
         // claims - this stub is standing in for a rendition, not for either
         // of Elite's.
-        public Rendition Rendition => Rendition.Modern;
+        public Rendition Rendition
+            => Rendition.Modern;
 
-        public int ScreenWidth => 320;
+        public int ScreenWidth
+            => 320;
 
-        public int ScreenHeight => 256;
+        public int ScreenHeight
+            => 256;
 
-        public int ConsoleHeight => 56;
+        public int ConsoleHeight
+            => 56;
 
-        public int DesignScale => 1;
+        public int DesignScale
+            => 1;
 
-        public IBaseView CreateBaseView(IViewSurface surface) => new NothingBaseView();
+        public IBaseView CreateBaseView(IViewSurface surface)
+            => new NothingBaseView();
 
-        public IMissionBriefingView CreateMissionBriefingView(IViewSurface surface) => new NothingBriefingView();
+        public IMissionBriefingView CreateMissionBriefingView(IViewSurface surface)
+            => new NothingBriefingView();
 
         public IPlanetRenderer CreatePlanetRenderer(IViewSurface surface, PlanetLook look)
             => throw new NotSupportedException();
@@ -155,16 +162,18 @@ public class RenditionRegistryTests
         {
             if (!omitted.Contains(typeof(TModel)))
             {
-                views.Add(new NothingView<TModel>());
+                _ = views.Add(new NothingView<TModel>());
             }
         }
     }
 
     private sealed class NothingStarfield : IStarfieldRenderer
     {
-        public int NormalSpaceStarCount => 18;
+        public int NormalSpaceStarCount
+            => 18;
 
-        public int WitchspaceStarCount => 3;
+        public int WitchspaceStarCount
+            => 3;
 
         public void Draw(IReadOnlyList<StarMark> stars)
         {
@@ -180,7 +189,8 @@ public class RenditionRegistryTests
 
     private sealed class NothingBriefingView : IMissionBriefingView
     {
-        public Vector4 ShipLocation => Vector4.Zero;
+        public Vector4 ShipLocation
+            => Vector4.Zero;
 
         public void Draw(MissionBriefingModel model)
         {
@@ -189,9 +199,11 @@ public class RenditionRegistryTests
 
     private sealed class NothingBaseView : IBaseView
     {
-        public SharpKind.Graphics.IGraphics Graphics => throw new NotSupportedException();
+        public SharpKind.Graphics.IGraphics Graphics
+            => throw new NotSupportedException();
 
-        public ViewLayout Layout => throw new NotSupportedException();
+        public ViewLayout Layout
+            => throw new NotSupportedException();
 
         public void DrawFps(int fps)
         {

@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -8,17 +8,18 @@ namespace EliteSharpLib;
 
 internal static class Extensions
 {
-    internal static string CapitaliseFirstLetter(this string text) => string.Create(
-        text.Length,
-        text,
-        static (span, source) =>
-        {
-            span[0] = char.ToUpperInvariant(source[0]);
-            for (int i = 1; i < source.Length; i++)
+    internal static string CapitaliseFirstLetter(this string text)
+        => string.Create(
+            text.Length,
+            text,
+            static (span, source) =>
             {
-                span[i] = char.ToLowerInvariant(source[i]);
-            }
-        });
+                span[0] = char.ToUpperInvariant(source[0]);
+                for (int i = 1; i < source.Length; i++)
+                {
+                    span[i] = char.ToLowerInvariant(source[i]);
+                }
+            });
 
     internal static void CopyTo(this IShip from, IShip to)
     {

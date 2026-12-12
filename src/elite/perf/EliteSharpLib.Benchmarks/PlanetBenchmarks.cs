@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -65,16 +65,20 @@ public class PlanetBenchmarks : IDisposable
     }
 
     [Benchmark]
-    public void SolidPlanet() => _solidPlanet.Draw();
+    public void SolidPlanet()
+        => _solidPlanet.Draw();
 
     [Benchmark]
-    public void WireframePlanet() => _wireframePlanet.Draw();
+    public void WireframePlanet()
+        => _wireframePlanet.Draw();
 
     [Benchmark]
-    public void FractalPlanet() => _fractalPlanet.Draw();
+    public void FractalPlanet()
+        => _fractalPlanet.Draw();
 
     [Benchmark]
-    public void StripedPlanet() => _stripedPlanet.Draw();
+    public void StripedPlanet()
+        => _stripedPlanet.Draw();
 
     protected virtual void Dispose(bool disposing)
     {
@@ -97,7 +101,7 @@ public class PlanetBenchmarks : IDisposable
     private static Planet Planet(EliteDraw draw, SixteenBitRendition rendition, PlanetStyle style)
     {
         Random random = new(12345);
-        PlanetLook look = new(style, false, new RandomSource(random));
+        PlanetLook look = new(style, HasCrater: false, new RandomSource(random));
 
         return new(draw, rendition.CreatePlanetRenderer(draw, look), style == PlanetStyle.Wireframe);
     }

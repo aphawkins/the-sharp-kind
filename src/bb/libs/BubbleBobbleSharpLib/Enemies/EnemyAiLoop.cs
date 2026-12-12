@@ -178,19 +178,21 @@ internal sealed class EnemyAiLoop
         return _random.Next() >= threshold ? Sideways(slot) : Vertical(slot);
     }
 
-    private int Sideways(int slot) => _objects.Slot(slot).Column switch
-    {
-        < NearColumn => EntityMover.Right,
-        >= FarColumn => EntityMover.Left,
-        _ => _random.Next() | EntityMover.Right,
-    };
+    private int Sideways(int slot)
+        => _objects.Slot(slot).Column switch
+        {
+            < NearColumn => EntityMover.Right,
+            >= FarColumn => EntityMover.Left,
+            _ => _random.Next() | EntityMover.Right,
+        };
 
-    private int Vertical(int slot) => _objects.Slot(slot).Row switch
-    {
-        < NearEdge => EntityMover.Down,
-        >= FarRow => EntityMover.Up,
-        _ => _random.Next() & EntityMover.Down,
-    };
+    private int Vertical(int slot)
+        => _objects.Slot(slot).Row switch
+        {
+            < NearEdge => EntityMover.Down,
+            >= FarRow => EntityMover.Up,
+            _ => _random.Next() & EntityMover.Down,
+        };
 
     private int MapDirection(int slot, SolidMap map)
     {

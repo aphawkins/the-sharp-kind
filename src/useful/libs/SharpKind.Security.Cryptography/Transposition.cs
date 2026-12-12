@@ -12,7 +12,7 @@ namespace SharpKind.Security.Cryptography;
 internal static class Transposition
 {
     /// <summary>
-    /// Moves the letters of <paramref name="text"/> so that the k-th letter out is letter <c>order[k]</c> in.
+    /// Moves the letters of <paramref name="text"/> so that the k-th letter out is letter <c language="csharp">order[k]</c> in.
     /// </summary>
     /// <param name="text">The text to transpose.</param>
     /// <param name="order">Builds the reading order for a given number of letters.</param>

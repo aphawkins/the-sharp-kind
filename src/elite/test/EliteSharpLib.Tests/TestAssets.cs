@@ -11,7 +11,8 @@ internal static class TestAssets
 {
     private const string SixteenBit = "16-bit";
 
-    internal static IAssetLocator Locator() => Locator(SixteenBit);
+    internal static IAssetLocator Locator()
+        => Locator(SixteenBit);
 
     // The rendition is named the way the config names it: the assembly it
     // lives in is EliteSharp.Renditions.SixteenBit for "16-bit", which is
@@ -19,7 +20,7 @@ internal static class TestAssets
     // ships.
     internal static IAssetLocator Locator(string rendition)
     {
-        string assembly = rendition == SixteenBit
+        string assembly = string.Equals(rendition, SixteenBit, StringComparison.Ordinal)
             ? "EliteSharp.Renditions.SixteenBit"
             : "EliteSharp.Renditions.EightBit";
         string folder = Path.Combine("Renditions", assembly);

@@ -19,11 +19,12 @@ public class SharedPaletteNameTests
 {
     // Every name EliteSharpLib looks up through IEliteDraw.Palette. Grep for
     // Palette[" in the library to check this is still the whole list.
-    private static readonly string[] s_sharedNames = ["White"];
+    private static readonly string[] SharedNames = ["White"];
 
     // The renditions the game ships with. A third would have to define these
     // too, which is the point of keeping the list short.
-    public static TheoryData<string> Renditions => ["EightBit", "SixteenBit"];
+    public static TheoryData<string> Renditions
+        => ["EightBit", "SixteenBit"];
 
     [Theory]
     [MemberData(nameof(Renditions))]
@@ -31,7 +32,7 @@ public class SharedPaletteNameTests
     {
         IPaletteCollection palette = PaletteReader.Read(PaletteOf(rendition));
 
-        string[] missing = [.. s_sharedNames.Where(name => !palette.ContainsKey(name))];
+        string[] missing = [.. SharedNames.Where(name => !palette.ContainsKey(name))];
 
         Assert.Empty(missing);
     }
@@ -48,7 +49,8 @@ public class SharedPaletteNameTests
 
     // A rendition keeps its palette with the rest of its assets, in the folder
     // its assembly was loaded from.
-    private static string PaletteOf(string rendition) => AssetLocator
+    private static string PaletteOf(string rendition)
+        => AssetLocator
         .CreateFrom(Path.Combine(AppContext.BaseDirectory, "Renditions", $"EliteSharp.Renditions.{rendition}"), rendition)
         .PalettePath;
 }

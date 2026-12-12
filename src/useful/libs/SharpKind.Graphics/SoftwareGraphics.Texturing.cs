@@ -13,7 +13,7 @@ public sealed partial class SoftwareGraphics
     // built) rather than threaded through every caller, so the affine and
     // depth-tested texture paths stay call-compatible with the rest of the
     // renderer.
-    private static readonly ConditionalWeakTable<FastBitmap, FastBitmap[]> s_mipChainCache = [];
+    private static readonly ConditionalWeakTable<FastBitmap, FastBitmap[]> MipChainCache = [];
 
     // Sample the texture at a [0,1] coordinate with bilinear filtering,
     // clamping at the edges.
@@ -47,10 +47,11 @@ public sealed partial class SoftwareGraphics
     {
         float top = c00 + ((c10 - c00) * tx);
         float bottom = c01 + ((c11 - c01) * tx);
-        return (byte)Math.Clamp(MathF.Round(top + ((bottom - top) * ty)), 0f, 255f);
+        return (byte)Math.Clamp(MathF.Round(top + ((bottom - top) * ty), MidpointRounding.ToEven), 0f, 255f);
     }
 
-    private static FastBitmap[] GetMipChain(FastBitmap texture) => s_mipChainCache.GetValue(texture, BuildMipChain);
+    private static FastBitmap[] GetMipChain(FastBitmap texture)
+        => MipChainCache.GetValue(texture, BuildMipChain);
 
     // Box-filtered mip chain, halving each dimension (floor at 1) until both
     // reach 1.

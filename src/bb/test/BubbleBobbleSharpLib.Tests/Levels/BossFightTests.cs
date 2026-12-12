@@ -14,14 +14,14 @@ public sealed class BossFightTests
 {
     private const byte Idle = 0xFF;
 
-    private static readonly string s_assets = Path.Combine(
+    private static readonly string Assets = Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
         "Assets");
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(s_assets, "Levels", "levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(s_assets, "Levels", "zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(Assets, "Levels", "levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(Assets, "Levels", "zones.json"));
 
     [Fact]
     public void TheGiantComesWhenTheReadyIsGone()
@@ -89,7 +89,7 @@ public sealed class BossFightTests
     private static GameLoop Start(int number)
     {
         GameLoop loop = new(new(new RandomSource(new Random(1))), 2);
-        loop.Start(s_levels.Level(number), s_zones.Zones(number), number);
+        loop.Start(Levels.Level(number), Zones.Zones(number), number);
 
         return loop;
     }

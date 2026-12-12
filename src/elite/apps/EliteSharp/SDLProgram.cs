@@ -37,11 +37,11 @@ internal static class SDLProgram
         engine.WindowScale = WindowScales.Resolve(renditions.Chosen, engine.WindowScale);
 
         ServiceCollection services = new();
-        services.AddGameEngine(engine, renditions.Chosen.ScreenWidth, renditions.Chosen.ScreenHeight, Title, loggerFactory);
-        services.AddEliteConfig(userDataPath);
-        services.AddEliteControls(userDataPath);
-        services.AddRenditionAssets(renditions);
-        services.AddEliteMain(renditions);
+        _ = services.AddGameEngine(engine, renditions.Chosen.ScreenWidth, renditions.Chosen.ScreenHeight, Title, loggerFactory);
+        _ = services.AddEliteConfig(userDataPath);
+        _ = services.AddEliteControls(userDataPath);
+        _ = services.AddRenditionAssets(renditions);
+        _ = services.AddEliteMain(renditions);
 
         return services;
     }

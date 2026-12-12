@@ -1,4 +1,4 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
@@ -59,11 +59,11 @@ internal sealed class SpriteView8Bit : IView<SpriteModel>
     private const int MulticolourZero = 2;
     private const int MulticolourOne = 1;
 
-    private static readonly float[] s_bonusHeights = [42, 24, 21];
+    private static readonly float[] BonusHeights = [42, 24, 21];
 
     private readonly IGraphics _graphics;
     private readonly IPaletteCollection _palette;
-    private readonly HashSet<string> _pictures = [];
+    private readonly HashSet<string> _pictures = [with(StringComparer.Ordinal)];
     private readonly MulticolourSprites _sprites;
     private readonly MulticolourSprites _foods;
     private readonly MulticolourSprites[] _bonuses;
@@ -165,7 +165,7 @@ internal sealed class SpriteView8Bit : IView<SpriteModel>
         };
         float raise = model.BonusStage == MelonStage ? MelonRaise : 0;
 
-        float height = s_bonusHeights[kind];
+        float height = BonusHeights[kind];
 
         _graphics.DrawImagePart(
             _bonuses[kind].Paint(model.Colour(BonusFirstSlot)),
@@ -263,5 +263,6 @@ internal sealed class SpriteView8Bit : IView<SpriteModel>
         return name;
     }
 
-    private FastColor Colour(int index) => _palette[index.ToString(CultureInfo.InvariantCulture)];
+    private FastColor Colour(int index)
+        => _palette[index.ToString(CultureInfo.InvariantCulture)];
 }

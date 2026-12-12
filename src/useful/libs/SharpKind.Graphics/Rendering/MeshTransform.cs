@@ -14,7 +14,7 @@ namespace SharpKind.Graphics.Rendering;
 /// whatever it does next - one game carries on into a camera-space cull and a
 /// near-plane clip, another hands the points straight to a depth-sorted world.
 /// Rotation and translation are separate because the models carry
-/// <c>w = 0</c> coordinates, which a matrix's translation row would not reach.
+/// <c language="csharp">w = 0</c> coordinates, which a matrix's translation row would not reach.
 /// </remarks>
 public static class MeshTransform
 {

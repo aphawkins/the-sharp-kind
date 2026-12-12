@@ -12,7 +12,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class Vigenere(IVigenereSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Vigenere";
+    public string CipherName
+        => "Vigenere";
 
     /// <summary>
     /// Gets settings.
@@ -38,10 +39,12 @@ public sealed class Vigenere(IVigenereSettings settings) : ICipher
     /// <summary>
     /// Generates random settings.
     /// </summary>
-    public void GenerateSettings() => Settings = VigenereSettingsGenerator.Generate();
+    public void GenerateSettings()
+        => Settings = VigenereSettingsGenerator.Generate();
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
     /// <summary>
     /// Shifts each letter of <paramref name="text"/> by the matching letter of a non-empty keyword.

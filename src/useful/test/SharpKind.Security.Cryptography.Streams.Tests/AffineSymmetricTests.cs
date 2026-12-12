@@ -37,7 +37,7 @@ public class AffineSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(keyString);
         using SymmetricAlgorithm cipher = new AffineSymmetric();
-        Assert.Throws<ArgumentOutOfRangeException>("key", () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentOutOfRangeException>("key", () => cipher.Key = key);
     }
 
     [Fact]

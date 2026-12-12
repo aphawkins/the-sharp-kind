@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Bubbles;
 using BubbleBobbleSharpLib.Levels;
 using BubbleBobbleSharpLib.Specials;
@@ -95,7 +96,9 @@ internal sealed class PlayerFrame
                 return;
             default:
                 throw new NotSupportedException(
-                    $"slot {player}'s state ${_entities.Slot(player).State:X2} at $1E6C is not translated");
+                    string.Create(
+                        CultureInfo.InvariantCulture,
+                        $"slot {player}'s state ${_entities.Slot(player).State:X2} at $1E6C is not translated"));
         }
     }
 
@@ -113,7 +116,10 @@ internal sealed class PlayerFrame
 
         if (_entities.Slot(player).HoldTimer != 0)
         {
-            throw new NotSupportedException($"slot {player} with $8638 set at $1D11 is not translated");
+            throw new NotSupportedException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"slot {player} with $8638 set at $1D11 is not translated"));
         }
 
         Step(player, port, map);

@@ -1,4 +1,4 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
@@ -41,29 +41,34 @@ public sealed record BbViewLayout(float ScreenWidth, float ScreenHeight)
     public int ScreenRows { get; init; } = 25;
 
     /// <summary>Gets the character grid of the C64's screen.</summary>
-    public CharacterGrid Screen => new(CellWidth, CellHeight, Vector2.Zero);
+    public CharacterGrid Screen
+        => new(CellWidth, CellHeight, Vector2.Zero);
 
     /// <summary>Gets the level's character grid, counted from the level's top-left corner.</summary>
-    public CharacterGrid Playfield => new(
-        CellWidth,
-        CellHeight,
-        new(Screen.Column(PlayfieldColumn), Screen.Row(PlayfieldRow)));
+    public CharacterGrid Playfield
+        => new(
+            CellWidth,
+            CellHeight,
+            new(Screen.Column(PlayfieldColumn), Screen.Row(PlayfieldRow)));
 
     /// <summary>Gets the whole level as a rectangle on the screen.</summary>
-    public (Vector2 Position, float Width, float Height) PlayfieldArea => (
-        Playfield.Cell(0, 0),
-        PlayfieldColumns * CellWidth,
-        PlayfieldRows * CellHeight);
+    public (Vector2 Position, float Width, float Height) PlayfieldArea
+        => (
+            Playfield.Cell(0, 0),
+            PlayfieldColumns * CellWidth,
+            PlayfieldRows * CellHeight);
 
     /// <summary>Gets the level between its two edges of decoration.</summary>
-    public (Vector2 Position, float Width, float Height) PlayfieldInterior => (
-        Playfield.Cell(SidebarColumns, 0),
-        (PlayfieldColumns - (2 * SidebarColumns)) * CellWidth,
-        PlayfieldRows * CellHeight);
+    public (Vector2 Position, float Width, float Height) PlayfieldInterior
+        => (
+            Playfield.Cell(SidebarColumns, 0),
+            (PlayfieldColumns - (2 * SidebarColumns)) * CellWidth,
+            PlayfieldRows * CellHeight);
 
     /// <summary>Gets the HUD as a rectangle on the screen.</summary>
-    public (Vector2 Position, float Width, float Height) HudArea => (
-        Screen.Cell(PlayfieldColumn + PlayfieldColumns, PlayfieldRow),
-        HudColumns * CellWidth,
-        PlayfieldRows * CellHeight);
+    public (Vector2 Position, float Width, float Height) HudArea
+        => (
+            Screen.Cell(PlayfieldColumn + PlayfieldColumns, PlayfieldRow),
+            HudColumns * CellWidth,
+            PlayfieldRows * CellHeight);
 }

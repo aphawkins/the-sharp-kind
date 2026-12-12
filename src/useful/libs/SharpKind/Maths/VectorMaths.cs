@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Numerics;
 
@@ -7,42 +7,44 @@ namespace SharpKind.Maths;
 public static class VectorMaths
 {
     // Left-handed basis matrix.
-    public static Matrix4x4 GetLeftHandedBasisMatrix => new(
-        1,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        -1,
-        0,
-        0,
-        0,
-        0,
-        0);
+    public static Matrix4x4 GetLeftHandedBasisMatrix
+        => new(
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0);
 
     // Right-handed basis matrix.
-    public static Matrix4x4 GetRightHandedBasisMatrix => new(
-        1,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0);
+    public static Matrix4x4 GetRightHandedBasisMatrix
+        => new(
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0);
 
     /// <summary>
     /// Rotate a 4x4 matrix's basis vectors by three small angles.
@@ -118,13 +120,15 @@ public static class VectorMaths
     /// <summary>
     /// Convert a vector into a vector of unit (1) length (normalize XYZ and preserve W).
     /// </summary>
-    public static Vector4 UnitVector(Vector4 vec) => Vector4.Divide(vec, vec.Length());
+    public static Vector4 UnitVector(Vector4 vec)
+        => Vector4.Divide(vec, vec.Length());
 
     /// <summary>
     /// Calculate the dot product of two vectors sharing a common point.
     /// </summary>
     /// <returns>The cosine of the angle between the two vectors.</returns>
-    public static float VectorDotProduct(Vector4 first, Vector4 second) => Vector4.Dot(first, second);
+    public static float VectorDotProduct(Vector4 first, Vector4 second)
+        => Vector4.Dot(first, second);
 
     private static void RotateVector(ref Vector4 vec, float alpha, float beta, float gamma)
     {

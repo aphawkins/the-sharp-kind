@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -15,7 +15,7 @@ namespace EliteSharpLib.Tests.Ships;
 public sealed class ShipTableTests : IDisposable
 {
     // Real files, not JSON spelled out in C#: the subject here is a file, and a string literal isn't one.
-    private static readonly string s_oneShip = Fixture("one-ship.json");
+    private static readonly string OneShip = Fixture("one-ship.json");
 
     private readonly string _directory;
     private bool _isDisposed;
@@ -29,7 +29,7 @@ public sealed class ShipTableTests : IDisposable
     [Fact]
     public void ReadsAShipAndAllOfItsNumbers()
     {
-        ShipDefinition ship = Assert.Single(ShipTable.LoadFrom(Given(s_oneShip)));
+        ShipDefinition ship = Assert.Single(ShipTable.LoadFrom(Given(OneShip)));
 
         Assert.Equal("Adder", ship.Id);
         Assert.Equal("Adder", ship.Model);
@@ -93,7 +93,7 @@ public sealed class ShipTableTests : IDisposable
         EliteException ex = Assert.Throws<EliteException>(() => ShipTable.LoadFrom(path));
 
         Assert.Contains(path, ex.Message, StringComparison.Ordinal);
-        Assert.IsType<System.Text.Json.JsonException>(ex.InnerException);
+        _ = Assert.IsType<System.Text.Json.JsonException>(ex.InnerException);
     }
 
     [Fact]
@@ -108,7 +108,7 @@ public sealed class ShipTableTests : IDisposable
     [Fact]
     public void RejectsAShipWithNoId()
     {
-        string path = Given(s_oneShip.Replace("\"id\": \"Adder\"", "\"id\": \"\"", StringComparison.Ordinal));
+        string path = Given(OneShip.Replace("\"id\": \"Adder\"", "\"id\": \"\"", StringComparison.Ordinal));
 
         EliteException ex = Assert.Throws<EliteException>(() => ShipTable.LoadFrom(path));
 
@@ -118,7 +118,7 @@ public sealed class ShipTableTests : IDisposable
     [Fact]
     public void RejectsATraitTheGameDoesNotHave()
     {
-        string path = Given(s_oneShip.Replace("\"Crewed\"", "\"Amphibious\"", StringComparison.Ordinal));
+        string path = Given(OneShip.Replace("\"Crewed\"", "\"Amphibious\"", StringComparison.Ordinal));
 
         EliteException ex = Assert.Throws<EliteException>(() => ShipTable.LoadFrom(path));
 
@@ -128,7 +128,7 @@ public sealed class ShipTableTests : IDisposable
     [Fact]
     public void RejectsABehaviourTheGameDoesNotHave()
     {
-        string path = Given(s_oneShip.Replace("\"Bold\"", "\"Reckless\"", StringComparison.Ordinal));
+        string path = Given(OneShip.Replace("\"Bold\"", "\"Reckless\"", StringComparison.Ordinal));
 
         EliteException ex = Assert.Throws<EliteException>(() => ShipTable.LoadFrom(path));
 
@@ -151,7 +151,7 @@ public sealed class ShipTableTests : IDisposable
     [Fact]
     public void RejectsTheSameShipTwice()
     {
-        string path = Given(s_oneShip.Replace(
+        string path = Given(OneShip.Replace(
             "\"ships\": [",
             "\"ships\": [ { \"id\": \"Adder\", \"name\": \"Adder\" },",
             StringComparison.Ordinal));
@@ -173,8 +173,8 @@ public sealed class ShipTableTests : IDisposable
         // The four the goods set is checked against still name their good.
         Assert.Equal(
             ScoopableGoods.Required.Order(StringComparer.Ordinal),
-            ships.Where(x => x.ScoopedType != null)
-                .Select(x => x.ScoopedType!)
+            ships.Where(x => x.ScoopedType is not null)
+                .Select(x => x.ScoopedType)
                 .Order(StringComparer.Ordinal));
     }
 

@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharpLib.Graphics;
 
@@ -20,7 +21,7 @@ public class ExplosionScatterTests
         {
             Vector2 offset = EliteDraw.ScatterOffset(rng);
 
-            Assert.True(offset.Length() <= 128, $"Offset {offset} is outside the radius.");
+            Assert.True(offset.Length() <= 128, string.Create(CultureInfo.InvariantCulture, $"Offset {offset} is outside the radius."));
         }
     }
 

@@ -2,6 +2,8 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
+
 namespace BubbleBobbleSharp.Abstractions.Views;
 
 /// <summary>The eight hardware sprites: the players and the enemies.</summary>
@@ -13,7 +15,7 @@ public sealed class SpriteModel
 
     private const byte FlashStates = 0x11;
 
-    private static readonly byte[] s_flashColour = [0x05, 0x03, 0x0A, 0x0A, 0x0A, 0x0A, 0x0A, 0x0A];
+    private static readonly byte[] FlashColour = [0x05, 0x03, 0x0A, 0x0A, 0x0A, 0x0A, 0x0A, 0x0A];
 
     private readonly byte _enabled;
     private readonly bool[] _drawn;
@@ -68,53 +70,58 @@ public sealed class SpriteModel
             _pointer[slot] = pointer;
 
             bool flashing = state[slot] is not 0 and < FlashStates && flashTimer[slot] != 0;
-            _colour[slot] = (flashing ? s_flashColour[slot] : colour[slot]) & ColourMask;
+            _colour[slot] = (flashing ? FlashColour[slot] : colour[slot]) & ColourMask;
         }
     }
 
     /// <summary>Gets how many hardware sprites there are.</summary>
-    public static int Capacity => 8;
+    public static int Capacity
+        => 8;
 
     /// <summary>Gets the mask on a frame before it becomes a sprite pointer.</summary>
-    public static int FrameMask => 0x1F;
+    public static int FrameMask
+        => 0x1F;
 
     /// <summary>Gets the mask on a sprite's colour.</summary>
-    public static int ColourMask => 0x0F;
+    public static int ColourMask
+        => 0x0F;
 
-    /// <summary>Gets the first of the sprites the game builds at run time (<c>$7D00</c>), which the sheet does not have.</summary>
-    public static int FirstPicture => 0xF4;
+    /// <summary>Gets the first of the sprites the game builds at run time (<c language="text">$7D00</c>), which the sheet does not have.</summary>
+    public static int FirstPicture
+        => 0xF4;
 
     /// <summary>Gets how many bytes each of those has.</summary>
-    public static int PictureBytes => 0x40;
+    public static int PictureBytes
+        => 0x40;
 
     /// <summary>
-    /// Gets the sprites <c>$F4</c> onwards as the game has built them (<c>$7D00</c>): the diamonds of the special item of type
+    /// Gets the sprites <c language="text">$F4</c> onwards as the game has built them (<c language="text">$7D00</c>): the diamonds of the special item of type
     /// 11 and the giant of type 29, 64 bytes each, three to a row of 21 multicolour rows. Empty when there are none.
     /// </summary>
     public IReadOnlyList<byte> Pictures { get; init; } = [];
 
-    /// <summary>Gets the sprites drawn twice the size (<c>$D017</c>, <c>$D01D</c>), a bit a slot.</summary>
+    /// <summary>Gets the sprites drawn twice the size (<c language="text">$D017</c>, <c language="text">$D01D</c>), a bit a slot.</summary>
     public byte Expanded { get; init; }
 
     /// <summary>
     /// Gets the block of item art each slot is drawn from when it is food, or -1. The game builds a food's sprite at run time
-    /// from the art (<c>$2921</c>), so its pointer names no sprite of the sheet.
+    /// from the art (<c language="text">$2921</c>), so its pointer names no sprite of the sheet.
     /// </summary>
     public IReadOnlyList<int>? FoodArt { get; init; }
 
     /// <summary>
-    /// Gets the stage of the giant bonus a cleared level has dropped (<c>$6A</c>; the block of four sprites at <c>$7D00</c>,
+    /// Gets the stage of the giant bonus a cleared level has dropped (<c language="text">$6A</c>; the block of four sprites at <c language="text">$7D00</c>,
     /// slots 2 to 5), or -1: a cake for 0, a melon for 1 and a diamond above.
     /// </summary>
     public int BonusStage { get; init; } = -1;
 
     /// <summary>
-    /// Gets the last level's giant (<c>$BC</c> to <c>$C0</c>): nine sprites in a block, or null when it is not about.
+    /// Gets the last level's giant (<c language="text">$BC</c> to <c language="text">$C0</c>): nine sprites in a block, or null when it is not about.
     /// </summary>
     public BossPicture? Boss { get; init; }
 
     /// <summary>
-    /// Gets the frame of the dragons in bubbles the players hang in while the screen scrolls to the next level (<c>$E4DF</c>,
+    /// Gets the frame of the dragons in bubbles the players hang in while the screen scrolls to the next level (<c language="text">$E4DF</c>,
     /// four sprites each at the player's place less 10 across and 8 up), or -1. Only the players' slots are drawn then.
     /// </summary>
     public int TransitFrame { get; init; } = -1;
@@ -122,7 +129,8 @@ public sealed class SpriteModel
     /// <summary>Whether a slot is drawn at all.</summary>
     /// <param name="slot">The slot, 0 to 7.</param>
     /// <returns>Whether that slot is drawn.</returns>
-    public bool IsDrawn(int slot) => _drawn[slot] || Picture(slot) >= 0;
+    public bool IsDrawn(int slot)
+        => _drawn[slot] || Picture(slot) >= 0;
 
     /// <summary>Which of the sprites the game builds at run time a slot is drawn as, or -1.</summary>
     /// <param name="slot">The slot, 0 to 7.</param>
@@ -137,44 +145,51 @@ public sealed class SpriteModel
     /// <summary>Whether a slot is drawn twice the size.</summary>
     /// <param name="slot">The slot, 0 to 7.</param>
     /// <returns>Whether it is.</returns>
-    public bool IsExpanded(int slot) => (Expanded & (1 << slot)) != 0;
+    public bool IsExpanded(int slot)
+        => (Expanded & (1 << slot)) != 0;
 
     /// <summary>A slot's X position.</summary>
     /// <param name="slot">The slot, 0 to 7.</param>
     /// <returns>The position byte.</returns>
-    public byte X(int slot) => _x[slot];
+    public byte X(int slot)
+        => _x[slot];
 
     /// <summary>A slot's Y position.</summary>
     /// <param name="slot">The slot, 0 to 7.</param>
     /// <returns>The position byte.</returns>
-    public byte Y(int slot) => _y[slot];
+    public byte Y(int slot)
+        => _y[slot];
 
     /// <summary>Which of the game's sprites a slot is drawn as.</summary>
     /// <param name="slot">The slot, 0 to 7.</param>
     /// <returns>The sprite's index in the sheet.</returns>
-    public int Sprite(int slot) => _sprite[slot];
+    public int Sprite(int slot)
+        => _sprite[slot];
 
     /// <summary>Whether a slot is drawn as food, from a block of item art.</summary>
     /// <param name="slot">The slot, 0 to 7.</param>
     /// <returns>Whether that slot is food.</returns>
-    public bool IsFood(int slot) => FoodArt?[slot] is >= 0 && (_enabled & (1 << slot)) != 0;
+    public bool IsFood(int slot)
+        => FoodArt?[slot] is >= 0 && (_enabled & (1 << slot)) != 0;
 
     /// <summary>A food slot's block of item art.</summary>
     /// <param name="slot">The slot, 0 to 7.</param>
     /// <returns>The block's index in item-chars.tga.</returns>
-    public int Food(int slot) => FoodArt?[slot] ?? -1;
+    public int Food(int slot)
+        => FoodArt?[slot] ?? -1;
 
     /// <summary>The colour a slot is drawn in.</summary>
     /// <param name="slot">The slot, 0 to 7.</param>
     /// <returns>The colour's entry number.</returns>
-    public int Colour(int slot) => _colour[slot];
+    public int Colour(int slot)
+        => _colour[slot];
 
     private static void Check(ReadOnlySpan<byte> bytes, string name)
     {
         if (bytes.Length < Capacity)
         {
             throw new ArgumentException(
-                $"There are {Capacity} sprites, and only {bytes.Length} bytes of '{name}'.",
+                string.Create(CultureInfo.InvariantCulture, $"There are {Capacity} sprites, and only {bytes.Length} bytes of '{name}'."),
                 name);
         }
     }

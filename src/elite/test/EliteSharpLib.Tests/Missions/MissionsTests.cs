@@ -200,9 +200,10 @@ public class MissionsTests
         Assert.Equal("Thargoid", mission.Ambush(context, ThargoidMission.CarryingPlans)?.ShipName);
     }
 
-    private static GameState CreateGameState() => new(
-        new ScreenManager<Screen, IScreenController>(new FakeKeyboard()),
-        TestMissions.Registry());
+    private static GameState CreateGameState()
+        => new(
+            new ScreenManager<Screen, IScreenController>(new FakeKeyboard()),
+            TestMissions.Registry());
 
     private sealed class FakeContext : IMissionContext
     {
@@ -220,6 +221,7 @@ public class MissionsTests
         /// </summary>
         public string? Stage { get; init; }
 
-        public string? StageOf(string missionName) => Stage;
+        public string? StageOf(string missionName)
+            => Stage;
     }
 }

@@ -19,7 +19,8 @@ public sealed class SfxSample(int runtime, float volume = 1f, float pan = 0f)
     /// </summary>
     internal float Pan { get; } = pan;
 
-    internal bool HasTimeRemaining => _timeleft > 0;
+    internal bool HasTimeRemaining
+        => _timeleft > 0;
 
     /// <summary>
     /// Ages the sample by <paramref name="ticks"/> of its caller's clock.
@@ -38,5 +39,6 @@ public sealed class SfxSample(int runtime, float volume = 1f, float pan = 0f)
         }
     }
 
-    internal void ResetTime() => _timeleft = _runtime;
+    internal void ResetTime()
+        => _timeleft = _runtime;
 }

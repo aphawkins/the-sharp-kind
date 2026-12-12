@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -66,7 +66,8 @@ internal sealed class Intro2Controller : IScreenController
         _logger = logger ?? NullLogger<Intro2Controller>.Instance;
     }
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
@@ -110,7 +111,7 @@ internal sealed class Intro2Controller : IScreenController
         _combat.Reset();
         _stars.CreateNewStars();
         _rotmat = VectorMaths.GetLeftHandedBasisMatrix;
-        _audio.PlayMusic(nameof(MusicType.BlueDanube), true);
+        _audio.PlayMusic(nameof(MusicType.BlueDanube), loop: true);
 
         AddNewShip();
     }
@@ -124,7 +125,7 @@ internal sealed class Intro2Controller : IScreenController
             _direction = -_direction;
         }
 
-        if (_universe.FirstShip != null)
+        if (_universe.FirstShip is not null)
         {
             _universe.FirstShip.Location = new(
                 _universe.FirstShip.Location.X,
@@ -154,7 +155,8 @@ internal sealed class Intro2Controller : IScreenController
     }
 
     // Exposed for tests: the prompt and the current ship's name.
-    internal Intro2Model BuildModel() => new(Prompt, _universe.FirstShip != null ? ((IShip)_universe.FirstShip).Name : string.Empty);
+    internal Intro2Model BuildModel()
+        => new(Prompt, _universe.FirstShip is not null ? ((IShip)_universe.FirstShip).Name : string.Empty);
 
     private void AddNewShip()
     {

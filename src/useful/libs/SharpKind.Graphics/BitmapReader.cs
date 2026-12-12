@@ -1,6 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Buffers.Binary;
+using System.Globalization;
 
 namespace SharpKind.Graphics;
 
@@ -19,9 +20,11 @@ public static class BitmapReader
     private const int CompressionRgb = 0;
     private const int CompressionBitfields = 3;
 
-    public static FastBitmap Read(string path) => Decode(File.ReadAllBytes(path));
+    public static FastBitmap Read(string path)
+        => Decode(File.ReadAllBytes(path));
 
-    internal static bool IsBmp(byte[] bytes) => bytes.Length >= 2 && bytes[0] == 'B' && bytes[1] == 'M';
+    internal static bool IsBmp(byte[] bytes)
+        => bytes.Length >= 2 && bytes[0] == 'B' && bytes[1] == 'M';
 
     internal static FastBitmap Decode(byte[] bytes)
     {
@@ -82,26 +85,33 @@ public static class BitmapReader
     {
         if (dibHeaderSize < InfoHeaderSize)
         {
-            throw new SharpKindException($"Unsupported BMP header size: {dibHeaderSize}. BITMAPCOREHEADER is not supported.");
+            throw new SharpKindException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"Unsupported BMP header size: {dibHeaderSize}. BITMAPCOREHEADER is not supported."));
         }
 
         if (compression is not (CompressionRgb or CompressionBitfields))
         {
-            throw new SharpKindException($"Unsupported BMP compression: {compression}. Only uncompressed BMPs are supported.");
+            throw new SharpKindException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"Unsupported BMP compression: {compression}. Only uncompressed BMPs are supported."));
         }
 
         if (width <= 0 || signedHeight == 0)
         {
-            throw new SharpKindException($"Invalid BMP dimensions: {width}x{signedHeight}.");
+            throw new SharpKindException(string.Create(CultureInfo.InvariantCulture, $"Invalid BMP dimensions: {width}x{signedHeight}."));
         }
 
         if (bitsPerPixel is not (1 or 4 or 8 or 24 or 32))
         {
-            throw new SharpKindException($"Unsupported BMP bit depth: {bitsPerPixel}.");
+            throw new SharpKindException(string.Create(CultureInfo.InvariantCulture, $"Unsupported BMP bit depth: {bitsPerPixel}."));
         }
     }
 
-    private static int ReadInt32(byte[] bytes, int offset) => BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(offset));
+    private static int ReadInt32(byte[] bytes, int offset)
+        => BinaryPrimitives.ReadInt32LittleEndian(bytes.AsSpan(offset));
 
     private static uint Opaque(byte red, byte green, byte blue)
         => 0xFF00_0000u | ((uint)red << 16) | ((uint)green << 8) | blue;

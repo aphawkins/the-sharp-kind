@@ -11,5 +11,6 @@ namespace SharpKind.Graphics.Rendering;
 /// </summary>
 public sealed class UnlitShading : IShadingModel
 {
-    public FastColor Shade(in FastColor faceColour, Vector3 cameraNormal, byte fullyLit) => faceColour;
+    public FastColor Shade(in FastColor faceColour, Vector3 cameraNormal, byte fullyLit)
+        => faceColour;
 }

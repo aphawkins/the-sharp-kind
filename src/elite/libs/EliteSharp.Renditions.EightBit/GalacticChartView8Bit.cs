@@ -100,7 +100,8 @@ internal sealed class GalacticChartView8Bit : BaseView8Bit, IView<GalacticChartM
     }
 
     // Galaxy space (D, B) to this tier's screen coordinates.
-    private Vector2 ToScreen(Vector2 galaxy) => new(
-        (galaxy.X * _surface.Layout.DesignScale * ChartScale) + ChartLeft,
-        (galaxy.Y * _surface.Layout.DesignScale * ChartScale / 2) + _surface.Layout.ViewportTop + 24);
+    private Vector2 ToScreen(Vector2 galaxy)
+        => new(
+            (galaxy.X * _surface.Layout.DesignScale * ChartScale) + ChartLeft,
+            (galaxy.Y * _surface.Layout.DesignScale * ChartScale / 2) + _surface.Layout.ViewportTop + 24);
 }

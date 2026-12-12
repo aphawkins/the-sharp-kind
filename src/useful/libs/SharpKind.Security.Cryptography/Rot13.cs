@@ -10,7 +10,8 @@ public sealed class Rot13 : ICipher
     private const int Rotation = 13;
 
     /// <inheritdoc />
-    public string CipherName => "ROT13";
+    public string CipherName
+        => "ROT13";
 
     /// <inheritdoc />
     public string Decrypt(string ciphertext)
@@ -25,7 +26,8 @@ public sealed class Rot13 : ICipher
     }
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
     /// <inheritdoc />
     /// <remarks>ROT13 always rotates by 13 and has no key, so this does nothing.</remarks>

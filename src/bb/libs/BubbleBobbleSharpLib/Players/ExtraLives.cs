@@ -15,7 +15,7 @@ namespace BubbleBobbleSharpLib.Players;
 internal sealed class ExtraLives
 {
     // $05B9-$05C4.
-    private static readonly byte[] s_marks = [0x30, 0x01, 0x04, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80, 0x90];
+    private static readonly byte[] Marks = [0x30, 0x01, 0x04, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80, 0x90];
 
     private readonly PlayerTable _players;
     private readonly Scores _scores;
@@ -53,7 +53,7 @@ internal sealed class ExtraLives
         int step = _players.ExtraLifeStep[player];
 
         // Past the table the 6502 reads code from $05C5, whose smallest byte is above any score byte (BCD).
-        return step < s_marks.Length && _scores.Bytes[index + 1] >= s_marks[step];
+        return step < Marks.Length && _scores.Bytes[index + 1] >= Marks[step];
     }
 
     private void Award(int player)

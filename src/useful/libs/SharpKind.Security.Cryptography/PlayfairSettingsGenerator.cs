@@ -18,6 +18,6 @@ internal static class PlayfairSettingsGenerator
         char[] keyword = [.. PlayfairSettings.GridLetters];
         RandomNumberGenerator.Shuffle(keyword);
 
-        return new PlayfairSettings() { Keyword = new string(keyword) };
+        return new PlayfairSettings { Keyword = new string(keyword) };
     }
 }

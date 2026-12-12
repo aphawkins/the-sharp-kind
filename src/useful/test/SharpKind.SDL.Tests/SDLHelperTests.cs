@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using SDL;
 
 namespace SharpKind.SDL.Tests;
@@ -7,9 +8,11 @@ namespace SharpKind.SDL.Tests;
 public class SDLHelperTests
 {
     // A case left out of the switch falls through to ConsoleKey.None, which is what these catch, one key at a time.
-    public static TheoryData<SDL_Keycode, ConsoleKey> Letters => Pairs('A', 'Z', c => c.ToString());
+    public static TheoryData<SDL_Keycode, ConsoleKey> Letters
+        => Pairs('A', 'Z', c => c.ToString());
 
-    public static TheoryData<SDL_Keycode, ConsoleKey> Digits => Pairs('0', '9', c => "D" + c);
+    public static TheoryData<SDL_Keycode, ConsoleKey> Digits
+        => Pairs('0', '9', c => "D" + c);
 
     public static TheoryData<SDL_Keycode, ConsoleKey> FunctionKeys
     {
@@ -18,7 +21,9 @@ public class SDLHelperTests
             TheoryData<SDL_Keycode, ConsoleKey> data = [];
             for (int i = 1; i <= 12; i++)
             {
-                data.Add(Enum.Parse<SDL_Keycode>("SDLK_F" + i), Enum.Parse<ConsoleKey>("F" + i));
+                data.Add(
+                    Enum.Parse<SDL_Keycode>("SDLK_F" + i.ToString(CultureInfo.InvariantCulture)),
+                    Enum.Parse<ConsoleKey>("F" + i.ToString(CultureInfo.InvariantCulture)));
             }
 
             return data;

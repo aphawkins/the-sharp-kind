@@ -32,7 +32,6 @@ internal static class GamepadControls
             case -1:
                 input |= CarInput.Left;
                 break;
-
             case 1:
                 input |= CarInput.Right;
                 break;
@@ -61,5 +60,6 @@ internal static class GamepadControls
         return input;
     }
 
-    private static bool IsPulled(IGamepad gamepad, GamepadAxis axis) => gamepad.Axis(axis) >= Threshold;
+    private static bool IsPulled(IGamepad gamepad, GamepadAxis axis)
+        => gamepad.Axis(axis) >= Threshold;
 }

@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Diagnostics.CodeAnalysis;
 using SharpKind.Input;
 
 namespace SharpKind.Abstraction;
@@ -27,6 +28,10 @@ public sealed class ScreenManager<TId, TScreen>
         _keyboard = keyboard;
     }
 
+    [SuppressMessage(
+        "Design",
+        "MA0191",
+        Justification = "No screen id exists before the first Set, and TId has no empty value.")]
     public TId CurrentId { get; private set; } = default!;
 
     /// <summary>
@@ -36,8 +41,9 @@ public sealed class ScreenManager<TId, TScreen>
     /// </summary>
     /// <exception cref="InvalidOperationException"><see cref="Set"/> has not
     /// been called yet.</exception>
-    public TScreen Current => _current
-        ?? throw new InvalidOperationException($"No screen is current; call {nameof(Set)} first.");
+    public TScreen Current
+        => _current
+            ?? throw new InvalidOperationException($"No screen is current; call {nameof(Set)} first.");
 
     public void Add(TId id, TScreen screen)
     {

@@ -26,7 +26,10 @@ public sealed class ObjectView8BitColourTests
         new EightBitRendition().CreateObjectView(new TestSurface(graphics, "ObjectSprites"))
             .Draw(new ObjectsModel(drawn, zeros, zeros, zeros, Colours) { SlotColours = colours });
 
-        Assert.Equal(["ObjectSprites.11.Recoloured", "ObjectSprites.13.Recoloured"], graphics.ImageParts.Select(x => x.ImageType));
+        Assert.Equal(
+            ["ObjectSprites.11.Recoloured", "ObjectSprites.13.Recoloured"],
+            graphics.ImageParts.Select(x => x.ImageType),
+            StringComparer.Ordinal);
         Assert.Equal(TestSurface.Colour(5), graphics.Image("ObjectSprites.13.Recoloured").GetPixel(3, 0));
         Assert.Equal(TestSurface.Colour(3), graphics.Image("ObjectSprites.11.Recoloured").GetPixel(3, 0));
     }

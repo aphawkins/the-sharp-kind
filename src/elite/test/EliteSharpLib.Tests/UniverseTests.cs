@@ -20,7 +20,7 @@ public class UniverseTests
         IShip ship = fakeShipFactory.CreateShip("CobraMk3");
 
         // Act
-        universe.AddNewShip(ship);
+        _ = universe.AddNewShip(ship);
 
         // Assert
         Assert.Equal(ship, Assert.Single(universe.GetAllObjects()));
@@ -43,7 +43,7 @@ public class UniverseTests
         IShip ship = fakeShipFactory.CreateShip("CobraMk3");
 
         // Act
-        universe.AddNewShip(ship);
+        _ = universe.AddNewShip(ship);
         universe.RemoveShip(ship);
 
         // Assert
@@ -66,7 +66,7 @@ public class UniverseTests
         IShip planet = new FakeShip(draw) { Id = ObjectIds.Planet };
 
         // Act
-        universe.AddNewShip(planet, new(0, 0, 30000, 0), Matrix4x4.Identity, 0, 0);
+        _ = universe.AddNewShip(planet, new(0, 0, 30000, 0), Matrix4x4.Identity, 0, 0);
         universe.RemoveShip(planet);
 
         // Assert
@@ -90,7 +90,7 @@ public class UniverseTests
         };
 
         // Act
-        universe.AddNewShip(station, new(0, 0, 30000, 0), Matrix4x4.Identity, 0, -127);
+        _ = universe.AddNewShip(station, new(0, 0, 30000, 0), Matrix4x4.Identity, 0, -127);
         universe.RemoveShip(station);
 
         // Assert

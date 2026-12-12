@@ -16,7 +16,8 @@ public class ClassicalSymmetricTransformTests
 {
     private const string Plaintext = "THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG";
 
-    public static TheoryData<string> Ciphers => ["Atbash", "Caesar", "ROT13", "MonoAlphabetic"];
+    public static TheoryData<string> Ciphers
+        => ["Atbash", "Caesar", "ROT13", "MonoAlphabetic"];
 
     [Theory]
     [MemberData(nameof(Ciphers))]

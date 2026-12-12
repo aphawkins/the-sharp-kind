@@ -6,7 +6,8 @@ namespace SharpKind.Graphics.Tests;
 // decoder tests use have to reach disk somehow.
 internal sealed class TempImageFile : IDisposable
 {
-    private TempImageFile(string path) => Path = path;
+    private TempImageFile(string path)
+        => Path = path;
 
     public string Path { get; }
 
@@ -17,5 +18,6 @@ internal sealed class TempImageFile : IDisposable
         return new(path);
     }
 
-    public void Dispose() => File.Delete(Path);
+    public void Dispose()
+        => File.Delete(Path);
 }

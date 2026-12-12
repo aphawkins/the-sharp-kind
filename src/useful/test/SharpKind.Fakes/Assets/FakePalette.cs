@@ -6,5 +6,6 @@ namespace SharpKind.Fakes.Assets;
 
 public sealed class FakePalette : Dictionary<string, FastColor>, IPaletteCollection
 {
-    public new FastColor this[string key] => FakeColor.TestColor;
+    public new FastColor this[string key]
+        => FakeColor.TestColor;
 }

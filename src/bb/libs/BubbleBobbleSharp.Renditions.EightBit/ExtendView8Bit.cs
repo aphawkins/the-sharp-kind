@@ -167,5 +167,6 @@ internal sealed class ExtendView8Bit : IView<ExtendPicture>
     private void DrawText(string text, int column, int row)
         => _graphics.DrawTextLeft(_layout.Playfield.Cell(column, row), text, TextFont, Colour(ExtendPicture.TextColourRam));
 
-    private FastColor Colour(int index) => _surface.Palette[index.ToString(CultureInfo.InvariantCulture)];
+    private FastColor Colour(int index)
+        => _surface.Palette[index.ToString(CultureInfo.InvariantCulture)];
 }

@@ -19,13 +19,14 @@ public sealed class ItemView8BitTests
     private const int Colours = 0x69;
 
     // Level 1's cells, and the food $10's and the special item $1E's art and colour.
-    private static readonly byte[] s_column = [9, 21];
-    private static readonly byte[] s_row = [7, 7];
-    private static readonly byte[] s_art = [0x26, 0x1A];
-    private static readonly byte[] s_colour = [0x0B, 0x0C];
+    private static readonly byte[] Column = [9, 21];
+    private static readonly byte[] Row = [7, 7];
+    private static readonly byte[] Art = [0x26, 0x1A];
+    private static readonly byte[] Colour = [0x0B, 0x0C];
 
     [Fact]
-    public void DrawsNothingWhileBothAreHidden() => Assert.Empty(Draw([0x90, 0x9E]).ImageParts);
+    public void DrawsNothingWhileBothAreHidden()
+        => Assert.Empty(Draw([0x90, 0x9E]).ImageParts);
 
     // The special item first, then the food, each two characters square.
     [Fact]
@@ -34,7 +35,10 @@ public sealed class ItemView8BitTests
         RecordingGraphics graphics = Draw([0x10, 0x1E]);
         BbViewLayout layout = new(320, 200);
 
-        Assert.Equal(["ItemChars.Special.Recoloured", "ItemChars.Food.Recoloured"], graphics.ImageParts.Select(x => x.ImageType));
+        Assert.Equal(
+            ["ItemChars.Special.Recoloured", "ItemChars.Food.Recoloured"],
+            graphics.ImageParts.Select(x => x.ImageType),
+            StringComparer.Ordinal);
         Assert.Equal(layout.Playfield.Cell(21, 7), graphics.ImageParts[0].Position);
         Assert.Equal(layout.Playfield.Cell(9, 7), graphics.ImageParts[1].Position);
         Assert.Equal(new Vector2(16, 16), graphics.ImageParts[1].Size);
@@ -47,7 +51,7 @@ public sealed class ItemView8BitTests
     {
         RecordingGraphics graphics = Draw([0x10, 0x9E]);
 
-        Assert.Equal(["ItemChars.Food.Recoloured"], graphics.ImageParts.Select(x => x.ImageType));
+        Assert.Equal(["ItemChars.Food.Recoloured"], graphics.ImageParts.Select(x => x.ImageType), StringComparer.Ordinal);
     }
 
     // Entry 11 is the low three bits of the item's colour RAM byte, not the playfield's 5.
@@ -71,7 +75,7 @@ public sealed class ItemView8BitTests
         EightBitRendition rendition = new();
 
         rendition.CreateItemView(new TestSurface(graphics, "ItemChars"))
-            .Draw(new ItemsModel(type, s_column, s_row, s_art, s_colour, Colours));
+            .Draw(new ItemsModel(type, Column, Row, Art, Colour, Colours));
 
         return graphics;
     }

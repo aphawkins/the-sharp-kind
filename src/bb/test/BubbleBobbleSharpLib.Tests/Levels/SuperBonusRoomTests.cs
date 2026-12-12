@@ -15,14 +15,14 @@ public sealed class SuperBonusRoomTests
 {
     private const byte Idle = 0xFF;
 
-    private static readonly string s_assets = Path.Combine(
+    private static readonly string Assets = Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
         "Assets");
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(s_assets, "Levels", "levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(s_assets, "Levels", "zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(Assets, "Levels", "levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(Assets, "Levels", "zones.json"));
 
     [Fact]
     public void TheItemBeginsTheRoomWithItsSong()
@@ -52,7 +52,7 @@ public sealed class SuperBonusRoomTests
         Assert.Equal(0x74, loop.Boss.X);
         Assert.Equal(0x35, loop.Boss.Y);
 
-        loop.Start(s_levels.Level(3), s_zones.Zones(3), 1);
+        loop.Start(Levels.Level(3), Zones.Zones(3), 1);
 
         Assert.False(loop.Boss.Active);
     }
@@ -136,7 +136,7 @@ public sealed class SuperBonusRoomTests
         loop.Entities.Slot(0).X = 0x8C;
         loop.Entities.Slot(0).Y = 0x9D;
 
-        room.Frame();
+        _ = room.Frame();
 
         Assert.Equal(y, loop.Entities.Slot(0).Y);
     }
@@ -157,7 +157,7 @@ public sealed class SuperBonusRoomTests
     private static GameLoop Take()
     {
         GameLoop loop = new(new(new RandomSource(new Random(1))), 1);
-        loop.Start(s_levels.Level(1), s_zones.Zones(1), 1);
+        loop.Start(Levels.Level(1), Zones.Zones(1), 1);
 
         loop.Items.Type[1] = SuperBonusRoom.Effect;
         loop.Items.X[1] = loop.Entities.Slot(0).X;

@@ -1,6 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace SharpKind.Security.Cryptography;
 
@@ -23,7 +24,8 @@ public sealed record ReflectorSettings : IReflectorSettings
     /// <exception cref="InvalidOperationException">The substitutions are already set.</exception>
     public IList<char> CharacterSet
     {
-        get => field ??= ReadOnly(DefaultCharacterSet);
+        get
+            => field ??= ReadOnly(DefaultCharacterSet);
 
         init
         {
@@ -40,7 +42,8 @@ public sealed record ReflectorSettings : IReflectorSettings
     /// <inheritdoc />
     public IList<char> Substitutions
     {
-        get => _substitutions;
+        get
+            => _substitutions;
 
         init
         {
@@ -148,10 +151,11 @@ public sealed record ReflectorSettings : IReflectorSettings
     /// </summary>
     /// <param name="letter">The letter to match.</param>
     /// <returns>The letter that substitutes to this letter.</returns>
-    public char Reflect(char letter) => GetSubstitution(letter);
+    public char Reflect(char letter)
+        => GetSubstitution(letter);
 
     /// <inheritdoc />
-    public bool Equals(ReflectorSettings? other)
+    public bool Equals([NotNullWhen(true)] ReflectorSettings? other)
         => other is not null
             && CharacterSet.SequenceEqual(other.CharacterSet)
             && Substitutions.SequenceEqual(other.Substitutions);
@@ -168,7 +172,7 @@ public sealed record ReflectorSettings : IReflectorSettings
 
     private static IList<char> ParseCharacterSet(IList<char> characterSet)
     {
-        if (characterSet == null || characterSet.Count == 0)
+        if (characterSet is null || characterSet.Count is 0)
         {
             throw new ArgumentException("Invalid number of characters.", nameof(characterSet));
         }
@@ -181,15 +185,22 @@ public sealed record ReflectorSettings : IReflectorSettings
             }
         }
 
-        return characterSet.Count != characterSet.Distinct().Count()
+        return characterSet.Count != characterSet.ToHashSet().Count
             ? throw new ArgumentException("Characters must not be duplicated.", nameof(characterSet))
             : characterSet;
     }
 
     private static IList<char> ParseSubstitutions(IList<char> characterSet, IList<char> substitutions)
-        => substitutions.Count != characterSet.Count
-            ? throw new ArgumentException("Incorrect number of substitutions.", nameof(substitutions))
-            : !substitutions.All(characterSet.Contains)
-            ? throw new ArgumentException("Substitutions must be in the character set.", nameof(substitutions))
-            : characterSet;
+    {
+        if (substitutions.Count != characterSet.Count)
+        {
+            throw new ArgumentException("Incorrect number of substitutions.", nameof(substitutions));
+        }
+
+        bool isInCharacterSet = substitutions.All(characterSet.Contains);
+
+        return isInCharacterSet
+            ? characterSet
+            : throw new ArgumentException("Substitutions must be in the character set.", nameof(substitutions));
+    }
 }

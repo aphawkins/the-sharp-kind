@@ -1,7 +1,8 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharp.Abstractions.Renditions;
 using EliteSharpLib.Audio;
@@ -179,8 +180,9 @@ internal sealed class Space
             return;
         }
 
-        float jump = _universe.Planet.Location.Length() < _universe.StationOrSun.Location.Length() ?
-            _universe.Planet.Location.Length() - 75000 : _universe.StationOrSun.Location.Length() - 75000;
+        float jump = _universe.Planet.Location.Length() < _universe.StationOrSun.Location.Length()
+            ? _universe.Planet.Location.Length() - 75000
+            : _universe.StationOrSun.Location.Length() - 75000;
 
         if (jump > 1024)
         {
@@ -189,7 +191,7 @@ internal sealed class Space
 
         foreach (IObject obj in _universe.GetAllObjects())
         {
-            if (obj.Id != ObjectIds.None)
+            if (!string.Equals(obj.Id, ObjectIds.None, StringComparison.Ordinal))
             {
                 obj.Location = new(obj.Location.X, obj.Location.Y, obj.Location.Z - jump, 0);
             }
@@ -321,17 +323,17 @@ internal sealed class Space
             return;
         }
 
-        if (_universe.Planet == null)
+        if (_universe.Planet is null)
         {
             return;
         }
 
         Vector4 vec = Vector4.Abs(_universe.Planet.Location);
 
-        if (vec == Vector4.Zero ||
-            vec.X > 65535 ||
-            vec.Y > 65535 ||
-            vec.Z > 65535)
+        if (vec == Vector4.Zero
+            || vec.X > 65535
+            || vec.Y > 65535
+            || vec.Z > 65535)
         {
             return;
         }
@@ -369,27 +371,17 @@ internal sealed class Space
     {
         _ship.CabinTemperature = PlayerShip.AmbientTemperature;
 
-        if (_gameState.InWitchspace)
-        {
-            return;
-        }
-
-        if (_universe.IsStationPresent)
-        {
-            return;
-        }
-
-        if (_universe.StationOrSun == null)
+        if (_gameState.InWitchspace || _universe.IsStationPresent || _universe.StationOrSun is null)
         {
             return;
         }
 
         Vector4 vec = Vector4.Abs(_universe.StationOrSun.Location);
 
-        if (vec == Vector4.Zero ||
-            vec.X > 65535 ||
-            vec.Y > 65535 ||
-            vec.Z > 65535)
+        if (vec == Vector4.Zero
+            || vec.X > 65535
+            || vec.Y > 65535
+            || vec.Z > 65535)
         {
             return;
         }
@@ -480,7 +472,8 @@ internal sealed class Space
         _draw.RenderEnd();
     }
 
-    private static int RotateByteLeft(int x) => ((x << 1) | (x >> 7)) & 255;
+    private static int RotateByteLeft(int x)
+        => ((x << 1) | (x >> 7)) & 255;
 
     // Winds down by one unit a tick unless pegged at the limit. Tests against magnitude rather than
     // an exact match, since a fraction-of-a-tick spin can sit just inside the peg and never equal it.
@@ -573,12 +566,84 @@ internal sealed class Space
         }
     }
 
+    private static void TurnToRear(IObject flip)
+    {
+        flip.Location = new(-flip.Location.X, flip.Location.Y, -flip.Location.Z, 0);
+
+        Matrix4x4 rotmat = flip.Rotmat;
+
+        rotmat.M11 = -rotmat.M11;
+        rotmat.M13 = -rotmat.M13;
+
+        rotmat.M21 = -rotmat.M21;
+        rotmat.M23 = -rotmat.M23;
+
+        rotmat.M31 = -rotmat.M31;
+        rotmat.M33 = -rotmat.M33;
+
+        flip.Rotmat = rotmat;
+    }
+
+    private static void TurnToLeft(IObject flip)
+    {
+        float tmp = flip.Location.X;
+        flip.Location = new(flip.Location.Z, flip.Location.Y, -tmp, 0);
+
+        if (flip.Traits.HasFlag(ShipTraits.Stellar))
+        {
+            return;
+        }
+
+        Matrix4x4 rotmat = flip.Rotmat;
+
+        tmp = rotmat.M11;
+        rotmat.M11 = rotmat.M13;
+        rotmat.M13 = -tmp;
+
+        tmp = rotmat.M21;
+        rotmat.M21 = rotmat.M23;
+        rotmat.M23 = -tmp;
+
+        tmp = rotmat.M31;
+        rotmat.M31 = rotmat.M33;
+        rotmat.M33 = -tmp;
+
+        flip.Rotmat = rotmat;
+    }
+
+    private static void TurnToRight(IObject flip)
+    {
+        float tmp = flip.Location.X;
+        flip.Location = new(-flip.Location.Z, flip.Location.Y, tmp, 0);
+
+        if (flip.Traits.HasFlag(ShipTraits.Stellar))
+        {
+            return;
+        }
+
+        Matrix4x4 rotmat = flip.Rotmat;
+
+        tmp = rotmat.M11;
+        rotmat.M11 = -rotmat.M13;
+        rotmat.M13 = tmp;
+
+        tmp = rotmat.M21;
+        rotmat.M21 = -rotmat.M23;
+        rotmat.M23 = tmp;
+
+        tmp = rotmat.M31;
+        rotmat.M31 = -rotmat.M33;
+        rotmat.M33 = tmp;
+
+        flip.Rotmat = rotmat;
+    }
+
     /// <summary>
     /// Update and render a single object in the universe.
     /// </summary>
     private void UpdateUniverseObject(IObject obj, int i, float ticks)
     {
-        if (obj.Id == ObjectIds.None)
+        if (string.Equals(obj.Id, ObjectIds.None, StringComparison.Ordinal))
         {
             return;
         }
@@ -641,7 +706,7 @@ internal sealed class Space
     /// for removal once the cloud has spread as far as it goes.
     /// </summary>
     /// <remarks>
-    /// This used to live in <c>EliteDraw.DrawObject</c>/<c>DrawExplosion</c>,
+    /// This used to live in <c language="csharp">EliteDraw.DrawObject</c>/<c language="csharp">DrawExplosion</c>,
     /// which meant the renderer owned a piece of game state and advanced it
     /// once per drawn frame. Here it advances once per tick, whatever the
     /// frame rate does.
@@ -685,7 +750,7 @@ internal sealed class Space
     /// </summary>
     private void RemoveUniverseObject(IObject obj)
     {
-        if (obj.Id == ObjectIds.Viper)
+        if (string.Equals(obj.Id, ObjectIds.Viper, StringComparison.Ordinal))
         {
             _gameState.Cmdr.LegalStatus |= 64;
         }
@@ -695,7 +760,7 @@ internal sealed class Space
         if (((int)bounty != 0) && (!_gameState.InWitchspace))
         {
             _trade.Credits += bounty;
-            _gameState.InfoMessage($"{_trade.Credits:N1} Credits");
+            _gameState.InfoMessage(string.Create(CultureInfo.InvariantCulture, $"{_trade.Credits:N1} Credits"));
         }
 
         _combat.RemoveShip(obj);
@@ -703,9 +768,12 @@ internal sealed class Space
 
     private void DrawStellarObject(IObject obj, IObject flip)
     {
-        if (obj.Id == ObjectIds.Planet &&
-            !_universe.IsStationPresent &&
-            (obj.Location.Length() < 65792 /* was 49152 */))
+        if (string.Equals(
+            obj.Id,
+            ObjectIds.Planet,
+            StringComparison.Ordinal)
+            && !_universe.IsStationPresent
+            && (obj.Location.Length() < 65792 /* was 49152 */))
         {
             MakeStationAppear();
         }
@@ -726,95 +794,34 @@ internal sealed class Space
     }
 
     private bool IsDestroyedByBomb(IObject obj)
-        => _gameState.DetonateBomb &&
-            (!obj.Flags.HasFlag(ShipProperties.Dead)) &&
-            !obj.Traits.HasFlag(ShipTraits.Stellar) &&
-            !obj.Flags.HasFlag(ShipProperties.Station);
+        => _gameState.DetonateBomb
+            && (!obj.Flags.HasFlag(ShipProperties.Dead))
+            && !obj.Traits.HasFlag(ShipTraits.Stellar)
+            && !obj.Flags.HasFlag(ShipProperties.Station);
 
     private bool NeedsTactics(IObject obj)
         => (_gameState.CurrentScreen is
                 not Screen.IntroOne and
                 not Screen.IntroTwo and
                 not Screen.GameOver and
-                not Screen.EscapeCapsule) &&
-            !obj.Traits.HasFlag(ShipTraits.Stellar) &&
-            !obj.Flags.HasFlag(ShipProperties.Dead) &&
-            !obj.Flags.HasFlag(ShipProperties.Inactive);
+                not Screen.EscapeCapsule)
+            && !obj.Traits.HasFlag(ShipTraits.Stellar)
+            && !obj.Flags.HasFlag(ShipProperties.Dead)
+            && !obj.Flags.HasFlag(ShipProperties.Inactive);
 
     private void SwitchToView(IObject flip)
     {
         if (_gameState.CurrentScreen is Screen.RearView or Screen.GameOver)
         {
-            flip.Location = new(-flip.Location.X, flip.Location.Y, -flip.Location.Z, 0);
-
-            Matrix4x4 rotmat = flip.Rotmat;
-
-            rotmat.M11 = -rotmat.M11;
-            rotmat.M13 = -rotmat.M13;
-
-            rotmat.M21 = -rotmat.M21;
-            rotmat.M23 = -rotmat.M23;
-
-            rotmat.M31 = -rotmat.M31;
-            rotmat.M33 = -rotmat.M33;
-
-            flip.Rotmat = rotmat;
-            return;
+            TurnToRear(flip);
         }
-
-        if (_gameState.CurrentScreen == Screen.LeftView)
+        else if (_gameState.CurrentScreen == Screen.LeftView)
         {
-            float tmp = flip.Location.X;
-            flip.Location = new(flip.Location.Z, flip.Location.Y, -tmp, 0);
-
-            if (flip.Traits.HasFlag(ShipTraits.Stellar))
-            {
-                return;
-            }
-
-            Matrix4x4 rotmat = flip.Rotmat;
-
-            tmp = rotmat.M11;
-            rotmat.M11 = rotmat.M13;
-            rotmat.M13 = -tmp;
-
-            tmp = rotmat.M21;
-            rotmat.M21 = rotmat.M23;
-            rotmat.M23 = -tmp;
-
-            tmp = rotmat.M31;
-            rotmat.M31 = rotmat.M33;
-            rotmat.M33 = -tmp;
-
-            flip.Rotmat = rotmat;
-            return;
+            TurnToLeft(flip);
         }
-
-        if (_gameState.CurrentScreen == Screen.RightView)
+        else if (_gameState.CurrentScreen == Screen.RightView)
         {
-            float tmp = flip.Location.X;
-            flip.Location = new(-flip.Location.Z, flip.Location.Y, tmp, 0);
-
-            if (flip.Traits.HasFlag(ShipTraits.Stellar))
-            {
-                return;
-            }
-
-            Matrix4x4 rotmat = flip.Rotmat;
-
-            tmp = rotmat.M11;
-            rotmat.M11 = -rotmat.M13;
-            rotmat.M13 = tmp;
-
-            tmp = rotmat.M21;
-            rotmat.M21 = -rotmat.M23;
-            rotmat.M23 = tmp;
-
-            tmp = rotmat.M31;
-            rotmat.M31 = -rotmat.M33;
-            rotmat.M33 = tmp;
-
-            flip.Rotmat = rotmat;
+            TurnToRight(flip);
         }
     }
 
@@ -879,6 +886,13 @@ internal sealed class Space
         _stars.CreateNewStars();
         _combat.Reset();
         _universe.ClearUniverse();
+        CreatePlanetAndSun();
+
+        _gameState.SetView(Screen.Hyperspace);
+    }
+
+    private void CreatePlanetAndSun()
+    {
         Vector4 position = new()
         {
             Z = ((_gameState.DockedPlanet.B & 7) + 7) / 2f,
@@ -916,8 +930,6 @@ internal sealed class Space
         {
             LogMessages.FailedToCreateShip(_logger, "Sun");
         }
-
-        _gameState.SetView(Screen.Hyperspace);
     }
 
     private void EnterNextGalaxy()
@@ -1038,9 +1050,9 @@ internal sealed class Space
         float gamma = _ship.Yaw / 256 * ticks;
 
         Vector4 position = obj.Location;
-        if (obj is IShip shipEx &&
-            !obj.Flags.HasFlag(ShipProperties.Dead) &&
-            !obj.Traits.HasFlag(ShipTraits.Stellar))
+        if (obj is IShip shipEx
+            && !obj.Flags.HasFlag(ShipProperties.Dead)
+            && !obj.Traits.HasFlag(ShipTraits.Stellar))
         {
             position = ApplyShipVelocity(shipEx, position, ticks);
         }
@@ -1059,12 +1071,12 @@ internal sealed class Space
         obj.Location = position;
 
         // Original MV45: the sun returns here, before rotating its own orientation or spin.
-        if (obj.Id == ObjectIds.Sun)
+        if (string.Equals(obj.Id, ObjectIds.Sun, StringComparison.Ordinal))
         {
             return;
         }
 
-        if (obj.Id == ObjectIds.Planet)
+        if (string.Equals(obj.Id, ObjectIds.Planet, StringComparison.Ordinal))
         {
             beta = 0.0f;
             gamma = 0.0f;

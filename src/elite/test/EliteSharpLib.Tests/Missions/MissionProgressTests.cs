@@ -67,7 +67,7 @@ public class MissionProgressTests
         MissionProgress progress = Progress();
 
         // Act & Assert
-        Assert.Throws<ArgumentException>(() => progress.MoveTo(ConstrictorMission.Id, "NoSuchStage"));
+        _ = Assert.Throws<ArgumentException>(() => progress.MoveTo(ConstrictorMission.Id, "NoSuchStage"));
     }
 
     [Fact]
@@ -78,7 +78,7 @@ public class MissionProgressTests
         MissionProgress progress = Progress();
 
         // Act & Assert
-        Assert.Throws<ArgumentException>(() => progress.MoveTo(ConstrictorMission.Id, ThargoidMission.Summoned));
+        _ = Assert.Throws<ArgumentException>(() => progress.MoveTo(ConstrictorMission.Id, ThargoidMission.Summoned));
     }
 
     [Fact]
@@ -88,7 +88,7 @@ public class MissionProgressTests
         MissionProgress progress = Progress();
 
         // Act & Assert
-        Assert.Throws<ArgumentException>(() => progress.MoveTo("Generation", "Briefed"));
+        _ = Assert.Throws<ArgumentException>(() => progress.MoveTo("Generation", "Briefed"));
     }
 
     [Fact]
@@ -118,5 +118,6 @@ public class MissionProgressTests
         Assert.Empty(progress.Recorded);
     }
 
-    private static MissionProgress Progress() => new(TestMissions.Registry());
+    private static MissionProgress Progress()
+        => new(TestMissions.Registry());
 }

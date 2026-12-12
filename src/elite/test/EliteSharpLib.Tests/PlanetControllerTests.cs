@@ -196,7 +196,7 @@ public class PlanetControllerTests
 
         Assert.StartsWith("(", description, StringComparison.Ordinal);
         Assert.EndsWith("s)", description, StringComparison.Ordinal);
-        Assert.NotEqual("(Human Colonials)", description);
+        Assert.NotEqual("(Human Colonials)", description, StringComparer.Ordinal);
     }
 
     private static GameState CreateGameState()

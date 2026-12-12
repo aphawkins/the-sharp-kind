@@ -83,11 +83,11 @@ public class CommanderStatusControllerTests
 
         IReadOnlyList<string> equipment = controller.BuildModel().Equipment;
 
-        Assert.Contains("E.C.M. System", equipment);
-        Assert.Contains("Fuel Scoops", equipment);
-        Assert.Contains("Naval Energy Unit", equipment);
-        Assert.DoesNotContain("Energy Bomb", equipment);
-        Assert.DoesNotContain("Escape Capsule", equipment);
+        Assert.Contains("E.C.M. System", equipment, StringComparer.Ordinal);
+        Assert.Contains("Fuel Scoops", equipment, StringComparer.Ordinal);
+        Assert.Contains("Naval Energy Unit", equipment, StringComparer.Ordinal);
+        Assert.DoesNotContain("Energy Bomb", equipment, StringComparer.Ordinal);
+        Assert.DoesNotContain("Escape Capsule", equipment, StringComparer.Ordinal);
     }
 
     [Fact]

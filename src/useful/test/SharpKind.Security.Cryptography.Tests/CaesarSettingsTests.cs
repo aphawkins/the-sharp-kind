@@ -23,7 +23,7 @@ public class CaesarSettingsTests
     public void ConstructOutOfRange(int rightShift)
         => Assert.Throws<ArgumentOutOfRangeException>(
             nameof(CaesarSettings.RightShift),
-            () => new CaesarSettings()
+            () => new CaesarSettings
             {
                 RightShift = rightShift,
             });
@@ -48,6 +48,6 @@ public class CaesarSettingsTests
     public void SetRightShiftOutOfRange(int rightShift)
     {
         CaesarSettings settings = new();
-        Assert.Throws<ArgumentOutOfRangeException>(nameof(CaesarSettings.RightShift), () => settings.RightShift = rightShift);
+        _ = Assert.Throws<ArgumentOutOfRangeException>(nameof(CaesarSettings.RightShift), () => settings.RightShift = rightShift);
     }
 }

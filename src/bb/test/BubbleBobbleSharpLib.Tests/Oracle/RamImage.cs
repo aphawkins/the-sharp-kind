@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Bubbles;
 using BubbleBobbleSharpLib.Players;
 
@@ -14,7 +15,7 @@ internal static class RamImage
     internal const int EnemyCount = 0x4A;
     internal const int ClimbNext = 0x86B0;
 
-    private static readonly (int Address, SlotField<ObjectSlot> Field)[] s_object =
+    private static readonly (int Address, SlotField<ObjectSlot> Field)[] Object =
     [
         (0x00CA, static slot => ref slot.Type),
         (0x00DC, static slot => ref slot.Column),
@@ -31,7 +32,7 @@ internal static class RamImage
         (0x0193, static slot => ref slot.Direction),
     ];
 
-    private static readonly (int Address, SlotField<EntitySlot> Field)[] s_entity =
+    private static readonly (int Address, SlotField<EntitySlot> Field)[] Entity =
     [
         (0x00B2, static slot => ref slot.State),
         (0x00BA, static slot => ref slot.X),
@@ -61,7 +62,7 @@ internal static class RamImage
 
     internal static void Load(ReadOnlySpan<byte> ram, ObjectTable objects)
     {
-        foreach ((int address, SlotField<ObjectSlot> field) in s_object)
+        foreach ((int address, SlotField<ObjectSlot> field) in Object)
         {
             for (int slot = 0; slot < ObjectTable.Capacity; slot++)
             {
@@ -72,7 +73,7 @@ internal static class RamImage
 
     internal static void Load(ReadOnlySpan<byte> ram, EntityTable entities)
     {
-        foreach ((int address, SlotField<EntitySlot> field) in s_entity)
+        foreach ((int address, SlotField<EntitySlot> field) in Entity)
         {
             for (int slot = 0; slot < EntityTable.Capacity; slot++)
             {
@@ -112,7 +113,7 @@ internal static class RamImage
     {
         List<byte> bytes = [];
 
-        foreach ((_, SlotField<ObjectSlot> field) in s_object)
+        foreach ((_, SlotField<ObjectSlot> field) in Object)
         {
             for (int slot = 0; slot < ObjectTable.Capacity; slot++)
             {
@@ -127,7 +128,7 @@ internal static class RamImage
     {
         List<byte> bytes = [];
 
-        foreach ((int address, _) in s_object)
+        foreach ((int address, _) in Object)
         {
             bytes.AddRange(ram.Slice(address, ObjectTable.Capacity));
         }
@@ -140,7 +141,7 @@ internal static class RamImage
     {
         List<byte> bytes = [];
 
-        foreach ((_, SlotField<EntitySlot> field) in s_entity)
+        foreach ((_, SlotField<EntitySlot> field) in Entity)
         {
             for (int slot = 0; slot < EntityTable.Capacity; slot++)
             {
@@ -157,7 +158,7 @@ internal static class RamImage
     {
         List<byte> bytes = [];
 
-        foreach ((int address, _) in s_entity)
+        foreach ((int address, _) in Entity)
         {
             bytes.AddRange(ram.Slice(address, EntityTable.Capacity));
         }
@@ -169,11 +170,11 @@ internal static class RamImage
 
     // Which slots and fields of two object images differ, by address, for a failing assertion's message.
     internal static string Difference(string expected, string actual)
-        => Compare(expected, actual, [.. s_object.Select(f => f.Address)], ObjectTable.Capacity);
+        => Compare(expected, actual, [.. Object.Select(f => f.Address)], ObjectTable.Capacity);
 
     // As `Difference`, for two entity images.
     internal static string EntityDifference(string expected, string actual)
-        => Compare(expected, actual, [.. s_entity.Select(f => f.Address), EnemyCount], EntityTable.Capacity);
+        => Compare(expected, actual, [.. Entity.Select(f => f.Address), EnemyCount], EntityTable.Capacity);
 
     private static string Compare(string expected, string actual, int[] addresses, int width)
     {
@@ -190,7 +191,9 @@ internal static class RamImage
             int field = Math.Min(index / width, addresses.Length - 1);
             int slot = index >= (addresses.Length - 1) * width && addresses[^1] == EnemyCount ? 0 : index % width;
 
-            differences.Add($"${addresses[field]:X4}+{slot}: game {expected.Substring(i, 2)}, port {actual.Substring(i, 2)}");
+            differences.Add(string.Create(
+                CultureInfo.InvariantCulture,
+                $"${addresses[field]:X4}+{slot}: game {expected.AsSpan(i, 2)}, port {actual.AsSpan(i, 2)}"));
         }
 
         return string.Join("; ", differences);

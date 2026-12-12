@@ -15,9 +15,9 @@ public class Cpu6502Tests
         (Cpu6502 cpu, Ram ram) = Load(0xA9, 0x00, 0xA2, 0x80);
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
         bool zero = cpu.Zero;
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.True(zero);
@@ -37,7 +37,7 @@ public class Cpu6502Tests
         ram.Poke(0x0105, 0x99);
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
         int cycles = cpu.Step();
 
         // Assert
@@ -53,7 +53,7 @@ public class Cpu6502Tests
         ram.Poke(0x0300, 0x77);
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
         int cycles = cpu.Step();
 
         // Assert
@@ -68,8 +68,8 @@ public class Cpu6502Tests
         (Cpu6502 cpu, Ram ram) = Load(0xA2, 0x01, 0xA9, 0x55, 0x9D, 0xFF, 0x02);
 
         // Act
-        cpu.Step();
-        cpu.Step();
+        _ = cpu.Step();
+        _ = cpu.Step();
         int cycles = cpu.Step();
 
         // Assert
@@ -87,8 +87,8 @@ public class Cpu6502Tests
         ram.Poke(0x0303, 0x5A);
 
         // Act
-        cpu.Step();
-        cpu.Step();
+        _ = cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(0x5A, cpu.A);
@@ -104,8 +104,8 @@ public class Cpu6502Tests
         ram.Poke(0x0300, 0x31);
 
         // Act
-        cpu.Step();
-        cpu.Step();
+        _ = cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(0x31, cpu.A);
@@ -120,7 +120,7 @@ public class Cpu6502Tests
         ram.Poke(0x0300, 0x99);
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert: $0200 holds the opcode 0x6C.
         Assert.Equal(0x6C34, cpu.PC);
@@ -139,7 +139,7 @@ public class Cpu6502Tests
         cpu.Carry = carryIn;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(expected, cpu.A);
@@ -161,7 +161,7 @@ public class Cpu6502Tests
         cpu.DecimalMode = true;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(expected, cpu.A);
@@ -181,7 +181,7 @@ public class Cpu6502Tests
         cpu.Carry = carryIn;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(expected, cpu.A);
@@ -202,7 +202,7 @@ public class Cpu6502Tests
         cpu.DecimalMode = true;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(expected, cpu.A);
@@ -217,11 +217,11 @@ public class Cpu6502Tests
         cpu.A = 0x40;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
         (bool carryEqual, bool zeroEqual) = (cpu.Carry, cpu.Zero);
-        cpu.Step();
+        _ = cpu.Step();
         (bool carryBelow, bool negativeBelow) = (cpu.Carry, cpu.Negative);
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.True(carryEqual);
@@ -241,7 +241,7 @@ public class Cpu6502Tests
         cpu.A = 0x01;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.True(cpu.Negative);
@@ -257,13 +257,13 @@ public class Cpu6502Tests
         cpu.A = 0x81;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
         (byte afterAsl, bool carryAsl) = (cpu.A, cpu.Carry);
-        cpu.Step();
+        _ = cpu.Step();
         (byte afterRol, bool carryRol) = (cpu.A, cpu.Carry);
-        cpu.Step();
+        _ = cpu.Step();
         (byte afterLsr, bool carryLsr) = (cpu.A, cpu.Carry);
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(0x02, afterAsl);
@@ -286,9 +286,9 @@ public class Cpu6502Tests
         ram.Poke(0x12, 0x41);
 
         // Act
-        cpu.Step();
-        cpu.Step();
-        cpu.Step();
+        _ = cpu.Step();
+        _ = cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(0x00, ram.Read(0x10));
@@ -312,8 +312,8 @@ public class Cpu6502Tests
         ram.Poke(0xD020, 0x81);
 
         // Act
-        cpu.Step();
-        cpu.Step();
+        _ = cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal([(0xD019, 0xF1), (0xD019, 0xF0), (0xD020, 0x81), (0xD020, 0x02)], ram.Writes);
@@ -352,9 +352,9 @@ public class Cpu6502Tests
         cpu.Carry = true;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
         cpu.Carry = false;
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(0x31, ram.Read(0x01FF));
@@ -393,12 +393,12 @@ public class Cpu6502Tests
         (Cpu6502 cpu, _) = Load(0xA2, 0x03, 0xCA, 0xD0, 0xFD);
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
         int steps = 0;
 
         while (cpu.PC != Origin + 5)
         {
-            cpu.Step();
+            _ = cpu.Step();
             steps++;
         }
 
@@ -417,7 +417,7 @@ public class Cpu6502Tests
         cpu.S = 0xFF;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(0x0400, cpu.PC);
@@ -438,9 +438,9 @@ public class Cpu6502Tests
         cpu.S = 0xFF;
 
         // Act
-        cpu.Irq();
+        _ = cpu.Irq();
         byte pushed = ram.Read(0x01FD);
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(0x20, pushed);
@@ -469,7 +469,7 @@ public class Cpu6502Tests
         (Cpu6502 cpu, Ram ram) = Load(0x85, 0x10, 0x86, 0x11, 0x84, 0x12, 0x60);
 
         // Act
-        cpu.Call(Origin, 1, 100, 2, 3);
+        _ = cpu.Call(Origin, 1, 100, 2, 3);
 
         // Assert
         Assert.Equal(1, ram.Read(0x10));
@@ -533,7 +533,7 @@ public class Cpu6502Tests
     {
         // Arrange: LDX #$FF, then NOP $0201,X crosses to $0300.
         (Cpu6502 cpu, _) = Load(0xA2, 0xFF, 0x5C, 0x01, 0x02);
-        cpu.Step();
+        _ = cpu.Step();
 
         // Act
         int cycles = cpu.Step();
@@ -551,7 +551,7 @@ public class Cpu6502Tests
         cpu.A = 0x66;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.Equal(0xFF, cpu.S);
@@ -567,12 +567,12 @@ public class Cpu6502Tests
         cpu.Y = 0x01;
 
         // Act
-        cpu.Step();
+        _ = cpu.Step();
         cpu.Zero = true;
-        cpu.Step();
+        _ = cpu.Step();
         bool zero = cpu.Zero;
-        cpu.Step();
-        cpu.Step();
+        _ = cpu.Step();
+        _ = cpu.Step();
 
         // Assert
         Assert.True(zero);
@@ -600,7 +600,8 @@ public class Cpu6502Tests
 
         public List<(int Address, byte Value)> Writes { get; } = [];
 
-        public byte Read(int address) => _memory[address & 0xFFFF];
+        public byte Read(int address)
+            => _memory[address & 0xFFFF];
 
         public void Write(int address, byte value)
         {
@@ -608,17 +609,21 @@ public class Cpu6502Tests
             _memory[address & 0xFFFF] = value;
         }
 
-        public void Poke(int address, byte value) => _memory[address] = value;
+        public void Poke(int address, byte value)
+            => _memory[address] = value;
     }
 
     private sealed class Ram : IBus
     {
         private readonly byte[] _memory = new byte[0x10000];
 
-        public byte Read(int address) => _memory[address & 0xFFFF];
+        public byte Read(int address)
+            => _memory[address & 0xFFFF];
 
-        public void Write(int address, byte value) => _memory[address & 0xFFFF] = value;
+        public void Write(int address, byte value)
+            => _memory[address & 0xFFFF] = value;
 
-        public void Poke(int address, byte value) => _memory[address] = value;
+        public void Poke(int address, byte value)
+            => _memory[address] = value;
     }
 }

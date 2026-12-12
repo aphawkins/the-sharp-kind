@@ -64,7 +64,7 @@ public class PlanetDataControllerTests
         PlanetDataController controller = CreateController(out GameState gameState);
         gameState.HyperspacePlanet = new() { A = 1, B = 1, C = 1, D = 1, E = 1, F = 1 };
 
-        Assert.NotEqual(string.Empty, controller.BuildModel().Description);
+        Assert.NotEqual(string.Empty, controller.BuildModel().Description, StringComparer.Ordinal);
     }
 
     private static PlanetDataController CreateController(out GameState gameState)

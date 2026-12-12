@@ -106,7 +106,8 @@ internal sealed class PlanetDataController : IScreenController
         _view = view;
     }
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
@@ -124,16 +125,19 @@ internal sealed class PlanetDataController : IScreenController
 
     // Exposed for tests: every formatted field, including the generated
     // description.
-    internal PlanetDataModel BuildModel() => new(
-        $"DATA ON {_planet.NamePlanet(_gameState.HyperspacePlanet)}",
-        _distanceToPlanet > 0 ? $"{_distanceToPlanet:N1} Light Years" : string.Empty,
-        _economyType[_hyperPlanetData.Economy],
-        _governmentType[_hyperPlanetData.Government],
-        $"{_hyperPlanetData.TechLevel + 1}",
-        $"{_hyperPlanetData.Population:N1} Billion {_planet.DescribeInhabitants(_gameState.HyperspacePlanet)}",
-        $"{_hyperPlanetData.Productivity} Million Credits",
-        $"{_hyperPlanetData.Radius} km",
-        DescribePlanet(_gameState.HyperspacePlanet));
+    internal PlanetDataModel BuildModel()
+        => new(
+            $"DATA ON {_planet.NamePlanet(_gameState.HyperspacePlanet)}",
+            _distanceToPlanet > 0 ? string.Create(CultureInfo.InvariantCulture, $"{_distanceToPlanet:N1} Light Years") : string.Empty,
+            _economyType[_hyperPlanetData.Economy],
+            _governmentType[_hyperPlanetData.Government],
+            string.Create(CultureInfo.InvariantCulture, $"{_hyperPlanetData.TechLevel + 1}"),
+            string.Create(
+                CultureInfo.InvariantCulture,
+                $"{_hyperPlanetData.Population:N1} Billion {_planet.DescribeInhabitants(_gameState.HyperspacePlanet)}"),
+            string.Create(CultureInfo.InvariantCulture, $"{_hyperPlanetData.Productivity} Million Credits"),
+            string.Create(CultureInfo.InvariantCulture, $"{_hyperPlanetData.Radius} km"),
+            DescribePlanet(_gameState.HyperspacePlanet));
 
     private string DescribePlanet(GalaxySeed planet)
     {
@@ -251,13 +255,11 @@ internal sealed class PlanetDataController : IScreenController
             case 'H':
                 planetDescription.Append(_planet.NamePlanet(_gameState.HyperspacePlanet).CapitaliseFirstLetter());
                 break;
-
             case 'I':
                 planetDescription
                     .Append(_planet.NamePlanet(_gameState.HyperspacePlanet).CapitaliseFirstLetter())
                     .Append("ian");
                 break;
-
             case 'R':
                 AppendRandomName(planetDescription);
                 break;

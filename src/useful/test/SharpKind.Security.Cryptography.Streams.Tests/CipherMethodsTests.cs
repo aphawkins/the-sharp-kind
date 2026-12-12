@@ -52,7 +52,7 @@ public class CipherMethodsTests
     public void StringKeepsLeadingByteOrderMarkCharacter()
     {
         using SymmetricAlgorithm cipher = new AtbashSymmetric();
-        Assert.Equal("﻿Z", CipherMethods.SymmetricTransform(cipher, CipherTransformMode.Encrypt, "﻿A"));
+        Assert.Equal("\uFEFFZ", CipherMethods.SymmetricTransform(cipher, CipherTransformMode.Encrypt, "\uFEFFA"));
     }
 
     [Fact]
@@ -61,13 +61,13 @@ public class CipherMethodsTests
         using SymmetricAlgorithm cipher = new AtbashSymmetric();
         using MemoryStream stream = new();
 
-        Assert.Throws<ArgumentNullException>(
+        _ = Assert.Throws<ArgumentNullException>(
             "input",
             () => CipherMethods.SymmetricTransform(cipher, CipherTransformMode.Encrypt, null!, stream));
-        Assert.Throws<ArgumentNullException>(
+        _ = Assert.Throws<ArgumentNullException>(
             "output",
             () => CipherMethods.SymmetricTransform(cipher, CipherTransformMode.Encrypt, stream, null!));
-        Assert.Throws<ArgumentNullException>(
+        _ = Assert.Throws<ArgumentNullException>(
             "input",
             () => CipherMethods.SymmetricTransform(cipher, CipherTransformMode.Encrypt, null!));
     }

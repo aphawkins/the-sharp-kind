@@ -1,7 +1,8 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using System.Text.Json;
 using BubbleBobbleSharpLib.Levels;
 using BubbleBobbleSharpLib.Players;
@@ -16,14 +17,14 @@ public sealed class GameSongTests
     private const byte Idle = 0xFF;
     private const byte AllLetters = 0x3F;
 
-    private static readonly string s_assets = Path.Combine(
+    private static readonly string Assets = Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
         "Assets");
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(s_assets, "Levels", "levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(s_assets, "Levels", "zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(Assets, "Levels", "levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(Assets, "Levels", "zones.json"));
 
     [Fact]
     public void TheFirstLevelStartsWithTheTheme()
@@ -35,7 +36,8 @@ public sealed class GameSongTests
     }
 
     [Fact]
-    public void ALevelThatFollowsAnotherResumesTheTune() => Assert.Equal(Song.Resume, Start(2, next: true).TakeSong());
+    public void ALevelThatFollowsAnotherResumesTheTune()
+        => Assert.Equal(Song.Resume, Start(2, next: true).TakeSong());
 
     // $05DD-$05F0: the theme still playing goes on into the next level; nothing is asked for.
     [Fact]
@@ -44,7 +46,7 @@ public sealed class GameSongTests
         GameLoop loop = Start(1, next: false);
         _ = loop.TakeSong();
 
-        loop.Start(s_levels.Level(2), s_zones.Zones(2), 2, next: true);
+        loop.Start(Levels.Level(2), Zones.Zones(2), 2, next: true);
 
         Assert.Null(loop.TakeSong());
     }
@@ -59,7 +61,7 @@ public sealed class GameSongTests
         HurryUp(loop);
         _ = Drain(loop);
 
-        loop.Start(s_levels.Level(2), s_zones.Zones(2), 2, next: true);
+        loop.Start(Levels.Level(2), Zones.Zones(2), 2, next: true);
 
         Assert.Equal(Song.Resume, loop.TakeSong());
     }
@@ -71,13 +73,14 @@ public sealed class GameSongTests
         GameLoop loop = Start(1, next: false);
         _ = loop.TakeSong();
 
-        loop.Start(s_levels.Level(100), s_zones.Zones(100), 100, next: true);
+        loop.Start(Levels.Level(100), Zones.Zones(100), 100, next: true);
 
         Assert.Equal(Song.FinalTheme, loop.TakeSong());
     }
 
     [Fact]
-    public void TheLastLevelHasItsOwnTune() => Assert.Equal(Song.FinalTheme, Start(100, next: true).TakeSong());
+    public void TheLastLevelHasItsOwnTune()
+        => Assert.Equal(Song.FinalTheme, Start(100, next: true).TakeSong());
 
     [Fact]
     public void TheClockRunningOutPlaysTheHurryUpTune()
@@ -152,7 +155,7 @@ public sealed class GameSongTests
     [Fact]
     public void EverySongIsInTheManifest()
     {
-        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(s_assets, "AssetManifest.json")));
+        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(Assets, "AssetManifest.json")));
         JsonElement music = manifest.RootElement.GetProperty("Music");
 
         foreach (Song song in Enum.GetValues<Song>())
@@ -164,10 +167,12 @@ public sealed class GameSongTests
                 _ => (int)song,
             };
 
-            Assert.Equal($"bubble-bobble.sid#{number}", music.GetProperty(song.ToString()).GetString());
+            Assert.Equal(
+                string.Create(CultureInfo.InvariantCulture, $"bubble-bobble.sid#{number}"),
+                music.GetProperty(song.ToString()).GetString());
         }
 
-        Assert.True(File.Exists(Path.Combine(s_assets, "Music", "bubble-bobble.sid")));
+        Assert.True(File.Exists(Path.Combine(Assets, "Music", "bubble-bobble.sid")));
     }
 
     // $3AB8: the scroll asks for the hurry-up's tune at row 11, and for song 6 once it has ended.
@@ -196,7 +201,7 @@ public sealed class GameSongTests
     private static GameLoop Start(int number, bool next)
     {
         GameLoop loop = new(new(new RandomSource(new Random(number))), 1);
-        loop.Start(s_levels.Level(number), s_zones.Zones(number), number, next);
+        loop.Start(Levels.Level(number), Zones.Zones(number), number, next);
         return loop;
     }
 }

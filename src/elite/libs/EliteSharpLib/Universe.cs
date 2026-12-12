@@ -33,9 +33,11 @@ internal sealed class Universe
 
     internal IObject? Planet { get; private set; }
 
-    internal IObject? FirstShip => _objects.Count > 0 ? _objects[0] : StationOrSun;
+    internal IObject? FirstShip
+        => _objects.Count > 0 ? _objects[0] : StationOrSun;
 
-    internal int PoliceCount => ShipCount(ObjectIds.Viper);
+    internal int PoliceCount
+        => ShipCount(ObjectIds.Viper);
 
     internal IObject? StationOrSun { get; private set; }
 
@@ -58,11 +60,11 @@ internal sealed class Universe
 
         Count(newObj, 1);
 
-        if (newObj.Flags.HasFlag(ShipProperties.Station) || newObj.Id == ObjectIds.Sun)
+        if (newObj.Flags.HasFlag(ShipProperties.Station) || string.Equals(newObj.Id, ObjectIds.Sun, StringComparison.Ordinal))
         {
             StationOrSun = newObj;
         }
-        else if (newObj.Id == ObjectIds.Planet)
+        else if (string.Equals(newObj.Id, ObjectIds.Planet, StringComparison.Ordinal))
         {
             Planet = newObj;
         }
@@ -99,7 +101,7 @@ internal sealed class Universe
     internal void AddNewStation(int planetTechLevel, Vector4 position, Matrix4x4 rotmat)
     {
         IShip station = planetTechLevel >= 10 ? _shipFactory.CreateShip("DodecStation") : _shipFactory.CreateShip("Coriolis");
-        AddNewShip(station, position, rotmat, 0, -127);
+        _ = AddNewShip(station, position, rotmat, 0, -127);
     }
 
     internal void ClearUniverse()
@@ -113,12 +115,12 @@ internal sealed class Universe
 
     internal IEnumerable<IObject> GetAllObjects()
     {
-        if (Planet != null)
+        if (Planet is not null)
         {
             yield return Planet;
         }
 
-        if (StationOrSun != null)
+        if (StationOrSun is not null)
         {
             yield return StationOrSun;
         }
@@ -143,11 +145,12 @@ internal sealed class Universe
         }
         else
         {
-            _objects.Remove(ship);
+            _ = _objects.Remove(ship);
         }
     }
 
-    internal int ShipCount(string shipId) => _shipCount.GetValueOrDefault(shipId);
+    internal int ShipCount(string shipId)
+        => _shipCount.GetValueOrDefault(shipId);
 
     // The planet and sun are not ships and are not counted, matching the original.
     private void Count(IObject obj, int delta)

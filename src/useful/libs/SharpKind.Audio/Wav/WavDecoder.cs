@@ -1,6 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Buffers.Binary;
+using System.Globalization;
 using System.Runtime.InteropServices;
 
 namespace SharpKind.Audio.Wav;
@@ -50,7 +51,7 @@ internal static class WavDecoder
             }
 
             // Chunks are word-aligned: an odd-sized chunk is followed by a single pad byte.
-            offset = chunkStart + chunkLength + ((chunkSize % 2 == 1) ? 1 : 0);
+            offset = chunkStart + chunkLength + (chunkSize % 2 == 1 ? 1 : 0);
         }
 
         return data.IsEmpty
@@ -69,7 +70,10 @@ internal static class WavDecoder
         // No sample-rate converter: assets must already be at the mixer's rate.
         if (sampleRate != SoftwareSound.SampleRate)
         {
-            throw new SharpKindException($"'{path}' is at {sampleRate} Hz; only {SoftwareSound.SampleRate} Hz is supported.");
+            throw new SharpKindException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"'{path}' is at {sampleRate} Hz; only {SoftwareSound.SampleRate} Hz is supported."));
         }
 
         if (channels is not (1 or 2))

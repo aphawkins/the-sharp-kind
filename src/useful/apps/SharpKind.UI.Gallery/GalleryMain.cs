@@ -22,7 +22,8 @@ internal sealed class GalleryMain(IAbstraction abstraction, EngineConfigSettings
 
     public bool IsRunning { get; private set; } = true;
 
-    public void Run() => GameHost.Run(abstraction, this, TicksPerSecond, engine.Graphics.Fps);
+    public void Run()
+        => GameHost.Run(abstraction, this, TicksPerSecond, engine.Graphics.Fps);
 
     public void Update()
     {

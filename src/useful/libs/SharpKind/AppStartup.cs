@@ -11,8 +11,8 @@ public static class AppStartup
     private const string AppDataDirName = "The Sharp Kind";
 
     /// <summary>
-    /// Resolves the shared per-user data directory (e.g. <c>%AppData%\The Sharp Kind</c> on Windows,
-    /// <c>~/.config/The Sharp Kind</c> on Linux). Returns <see langword="false"/>, prints a diagnostic
+    /// Resolves the shared per-user data directory (e.g. <c language="text">%AppData%\The Sharp Kind</c> on Windows,
+    /// <c language="text">~/.config/The Sharp Kind</c> on Linux). Returns <see langword="false"/>, prints a diagnostic
     /// to stderr, and appends a fallback startup log if it cannot be resolved to an absolute path -
     /// most commonly because the HOME environment variable is unset on Linux.
     /// </summary>
@@ -76,7 +76,7 @@ public static class AppStartup
         {
             File.AppendAllText(
                 Path.Combine(Path.GetTempPath(), $"{AppDataDirName}-startup-error.log"),
-                $"{DateTime.UtcNow:O} {message}{Environment.NewLine}");
+                $"{TimeProvider.System.GetUtcNow().UtcDateTime:O} {message}{Environment.NewLine}");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

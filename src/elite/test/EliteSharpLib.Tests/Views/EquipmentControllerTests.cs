@@ -5,18 +5,14 @@
 using EliteSharp.Abstractions.Ships;
 using EliteSharp.Abstractions.Views;
 using EliteSharp.Renditions.SixteenBit;
-using EliteSharpLib.Conflict;
 using EliteSharpLib.Equipment;
-using EliteSharpLib.Fakes;
 using EliteSharpLib.Lasers;
-using EliteSharpLib.Missions;
 using EliteSharpLib.Ships;
 using EliteSharpLib.Tests.Missions;
 using EliteSharpLib.Trader;
 using EliteSharpLib.Views;
 using SharpKind.Abstraction;
 using SharpKind.Audio;
-using SharpKind.Fakes;
 using SharpKind.Fakes.Audio;
 using SharpKind.Fakes.Input;
 
@@ -25,7 +21,7 @@ namespace EliteSharpLib.Tests.Views;
 // The equip-ship list's visibility and cursor: collapsed laser categories never reach the model at all.
 public class EquipmentControllerTests
 {
-    private static readonly string[] s_mounts = ["Front", "Rear", "Left", "Right"];
+    private static readonly string[] Mounts = ["Front", "Rear", "Left", "Right"];
 
     [Fact]
     public void ResetShowsOnlyTopLevelRows()
@@ -37,7 +33,7 @@ public class EquipmentControllerTests
 
         EquipmentModel model = controller.BuildModel();
         Assert.All(model.Rows, row => Assert.False(row.IsIndented));
-        Assert.Contains(model.Rows, row => row.Name == "Pulse Laser");
+        Assert.Contains(model.Rows, row => string.Equals(row.Name, "Pulse Laser", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -57,7 +53,7 @@ public class EquipmentControllerTests
 
         // ListPrices resets the cursor to row zero as a side effect of expanding a category.
         EquipmentModel model = controller.BuildModel();
-        Assert.Contains(model.Rows, row => row.Name == "Front" && row.IsIndented);
+        Assert.Contains(model.Rows, row => string.Equals(row.Name, "Front", StringComparison.Ordinal) && row.IsIndented);
         Assert.True(model.Rows[0].IsHighlighted);
     }
 
@@ -94,7 +90,10 @@ public class EquipmentControllerTests
         controller.Reset();
 
         EquipmentModel model = controller.BuildModel();
-        Assert.Equal("1,000.0", Assert.Single(model.Rows, row => row.Name == "Docking Computers").Price);
+        EquipmentRow dockingComputers = Assert.Single(
+            model.Rows,
+            row => string.Equals(row.Name, "Docking Computers", StringComparison.Ordinal));
+        Assert.Equal("1,000.0", dockingComputers.Price);
     }
 
     [Theory]
@@ -109,7 +108,7 @@ public class EquipmentControllerTests
         controller.Reset();
 
         EquipmentModel model = controller.BuildModel();
-        Assert.Equal(expectedVisible, model.Rows.Any(row => row.Name == "Military Laser"));
+        Assert.Equal(expectedVisible, model.Rows.Any(row => string.Equals(row.Name, "Military Laser", StringComparison.Ordinal)));
     }
 
     [Theory]
@@ -124,7 +123,7 @@ public class EquipmentControllerTests
         controller.Reset();
 
         EquipmentModel model = controller.BuildModel();
-        Assert.Equal(expectedVisible, model.Rows.Any(row => row.Name == "Mining Laser"));
+        Assert.Equal(expectedVisible, model.Rows.Any(row => string.Equals(row.Name, "Mining Laser", StringComparison.Ordinal)));
     }
 
     [Theory]
@@ -241,7 +240,10 @@ public class EquipmentControllerTests
         Assert.True(IsFitted(ship, name));
 
         // Fitted equipment cannot be bought twice, so the row stops offering.
-        Assert.False(Assert.Single(controller.BuildModel().Rows, row => row.Name == name).IsAffordable);
+        Assert.False(
+            Assert.Single(
+                controller.BuildModel().Rows,
+                row => string.Equals(row.Name, name, StringComparison.Ordinal)).IsAffordable);
     }
 
     [Fact]
@@ -329,7 +331,7 @@ public class EquipmentControllerTests
         controller.Buy();
 
         Assert.Equal(expected, LaserOn(ship, mount).Type);
-        foreach (string other in s_mounts.Where(m => m != mount))
+        foreach (string other in Mounts.Where(m => !string.Equals(m, mount, StringComparison.Ordinal)))
         {
             Assert.Equal(LaserType.None, LaserOn(ship, other).Type);
         }
@@ -355,8 +357,8 @@ public class EquipmentControllerTests
         controller.Buy();
         float afterFirst = trade.Credits;
 
-        string replacement = category == "Pulse Laser" ? "Beam Laser" : "Pulse Laser";
-        float replacementPrice = replacement == "Pulse Laser" ? 400 : 1000;
+        string replacement = string.Equals(category, "Pulse Laser", StringComparison.Ordinal) ? "Beam Laser" : "Pulse Laser";
+        float replacementPrice = string.Equals(replacement, "Pulse Laser", StringComparison.Ordinal) ? 400 : 1000;
         SelectRow(controller, replacement);
         controller.Buy();
         SelectRow(controller, "Front");
@@ -379,7 +381,7 @@ public class EquipmentControllerTests
         controller.Buy();
 
         // Only one set of mounts is ever on screen, however many categories have been opened.
-        Assert.Equal(1, controller.BuildModel().Rows.Count(row => row.Name == "Front"));
+        Assert.Equal(1, controller.BuildModel().Rows.Count(row => string.Equals(row.Name, "Front", StringComparison.Ordinal)));
     }
 
     [Fact]
@@ -409,34 +411,36 @@ public class EquipmentControllerTests
         Assert.Equal(controller.BuildModel().Cash, view.Drawn?.Cash);
     }
 
-    private static ILaser LaserOn(PlayerShip ship, string mount) => mount switch
-    {
-        "Front" => ship.LaserFront,
-        "Rear" => ship.LaserRear,
-        "Left" => ship.LaserLeft,
-        "Right" => ship.LaserRight,
-        _ => throw new ArgumentOutOfRangeException(nameof(mount)),
-    };
+    private static ILaser LaserOn(PlayerShip ship, string mount)
+        => mount switch
+        {
+            "Front" => ship.LaserFront,
+            "Rear" => ship.LaserRear,
+            "Left" => ship.LaserLeft,
+            "Right" => ship.LaserRight,
+            _ => throw new ArgumentOutOfRangeException(nameof(mount)),
+        };
 
-    private static bool IsFitted(PlayerShip ship, string name) => name switch
-    {
-        "Large Cargo Bay" => ship.CargoCapacity == 35,
-        "E.C.M. System" => ship.HasECM,
-        "Fuel Scoops" => ship.HasFuelScoop,
-        "Escape Capsule" => ship.HasEscapeCapsule,
-        "Energy Bomb" => ship.HasEnergyBomb,
-        "Extra Energy Unit" => ship.EnergyUnit == EnergyUnit.Extra,
-        "Docking Computers" => ship.HasDockingComputer,
-        "Galactic Hyperdrive" => ship.HasGalacticHyperdrive,
-        _ => throw new ArgumentOutOfRangeException(nameof(name)),
-    };
+    private static bool IsFitted(PlayerShip ship, string name)
+        => name switch
+        {
+            "Large Cargo Bay" => ship.CargoCapacity == 35,
+            "E.C.M. System" => ship.HasECM,
+            "Fuel Scoops" => ship.HasFuelScoop,
+            "Escape Capsule" => ship.HasEscapeCapsule,
+            "Energy Bomb" => ship.HasEnergyBomb,
+            "Extra Energy Unit" => ship.EnergyUnit == EnergyUnit.Extra,
+            "Docking Computers" => ship.HasDockingComputer,
+            "Galactic Hyperdrive" => ship.HasGalacticHyperdrive,
+            _ => throw new ArgumentOutOfRangeException(nameof(name)),
+        };
 
     // Walks the cursor down to the named row; a bounded walk either lands on it or shows it is not on screen.
     private static void SelectRow(EquipmentController controller, string name)
     {
         for (int i = 0; i < 40; i++)
         {
-            if (controller.BuildModel().Rows.Any(row => row.IsHighlighted && row.Name == name))
+            if (controller.BuildModel().Rows.Any(row => row.IsHighlighted && string.Equals(row.Name, name, StringComparison.Ordinal)))
             {
                 return;
             }
@@ -479,27 +483,9 @@ public class EquipmentControllerTests
         ship = new PlayerShip(gameState);
         trade = TestGoods.Trade(gameState, ship);
         view = new FakeEquipmentView();
-        FakeEliteDraw draw = new();
-        RNG rng = new(new FakeRandomSource());
-        FakeShipFactory shipFactory = new(draw);
-        Universe universe = new(shipFactory, rng);
-        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(), new());
-        Pilot pilot = new(draw, audio, universe, ship, gameState);
-        MissionRunner missions = TestMissions.Runner(gameState, ship, trade);
-
-        Combat combat = new(
-            gameState,
-            audio,
-            ship,
-            trade,
-            pilot,
-            universe,
-            draw,
-            new SixteenBitRendition(),
-            shipFactory,
-            rng,
-            missions);
-        ScannerController scanner = new(gameState, ship, universe, combat, new NothingScannerView());
+        AudioController audio = new(new FakeSound(), new Dictionary<string, SfxSample>(StringComparer.Ordinal), new());
+        TestFlight flight = TestFlight.Create(gameState, ship, trade, audio, new SixteenBitRendition(), new());
+        ScannerController scanner = new(gameState, ship, flight.Universe, flight.Combat, new NothingScannerView());
 
         return new EquipmentController(gameState, keyboard, ship, trade, scanner, view);
     }
@@ -518,6 +504,7 @@ public class EquipmentControllerTests
     {
         public EquipmentModel? Drawn { get; private set; }
 
-        public void Draw(EquipmentModel model) => Drawn = model;
+        public void Draw(EquipmentModel model)
+            => Drawn = model;
     }
 }

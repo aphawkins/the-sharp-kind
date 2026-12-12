@@ -84,17 +84,17 @@ public class DrawImagePartTests
 
     private static SoftwareGraphics CreateGraphics(Action<FastBitmap> screenUpdate)
     {
-        Dictionary<string, string> images = new()
+        Dictionary<string, string> images = new(StringComparer.Ordinal)
         {
             { TestImage, Path.Combine("golden", "2x2redtopleft.bmp") },
         };
 
         Mock<IAssetLocator> assets = new();
-        assets.SetupGet(a => a.Rendition).Returns("Test");
-        assets.SetupGet(a => a.Colours).Returns(new AssetColourLimits());
-        assets.Setup(a => a.ImagePaths).Returns(images);
-        assets.Setup(a => a.FontBitmaps).Returns(new Dictionary<string, BitmapFontAsset>());
-        assets.Setup(a => a.FontFons).Returns(new Dictionary<string, FonFontAsset>());
+        _ = assets.SetupGet(a => a.Rendition).Returns("Test");
+        _ = assets.SetupGet(a => a.Colours).Returns(new AssetColourLimits());
+        _ = assets.Setup(a => a.ImagePaths).Returns(images);
+        _ = assets.Setup(a => a.FontBitmaps).Returns(new Dictionary<string, BitmapFontAsset>(StringComparer.Ordinal));
+        _ = assets.Setup(a => a.FontFons).Returns(new Dictionary<string, FonFontAsset>(StringComparer.Ordinal));
 
         return SoftwareGraphics.Create(100, 100, screenUpdate, assets.Object);
     }

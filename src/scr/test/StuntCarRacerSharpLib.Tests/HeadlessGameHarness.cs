@@ -1,4 +1,4 @@
-﻿// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
+// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
@@ -32,14 +32,17 @@ internal sealed class HeadlessGameHarness : HeadlessGameHarnessBase<GameStateSum
 
     public StuntCarRacerMain Game { get; }
 
-    public override GameStateSummary State => new(
-        Game.Screens.CurrentId,
-        Game.Screens.CurrentId is GameMode.GameInProgress or GameMode.GameOver,
-        Game.Race.Car.CurrentPiece,
-        Game.Race.Opponent.CurrentPiece,
-        Game.Race.Opponent.DistanceToPlayer());
+    public override GameStateSummary State
+        => new(
+            Game.Screens.CurrentId,
+            Game.Screens.CurrentId is GameMode.GameInProgress or GameMode.GameOver,
+            Game.Race.Car.CurrentPiece,
+            Game.Race.Opponent.CurrentPiece,
+            Game.Race.Opponent.DistanceToPlayer());
 
-    protected override void UpdateGame() => Game.Update();
+    protected override void UpdateGame()
+        => Game.Update();
 
-    protected override void DrawGame() => Game.Draw();
+    protected override void DrawGame()
+        => Game.Draw();
 }

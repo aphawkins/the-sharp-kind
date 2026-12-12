@@ -16,9 +16,11 @@ namespace SharpKind.UI.Gallery;
 /// </summary>
 internal sealed class ClockSetting : ISetting
 {
-    public string Name => DateTime.Now.ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture);
+    public string Name
+        => TimeProvider.System.GetLocalNow().ToString("HH:mm:ss.fff", CultureInfo.InvariantCulture);
 
-    public IReadOnlyList<string> Values => [];
+    public IReadOnlyList<string> Values
+        => [];
 
     public int SelectedIndex { get; set; } = -1;
 }

@@ -83,7 +83,7 @@ public class ConfigFileTests
         ConfigFile<TestSettings> configFile = new(directory, ConfigFileName, Repair);
 
         // Act
-        configFile.ReadConfig();
+        _ = configFile.ReadConfig();
 
         // Assert: reading again, with nothing to repair, sees the fixed value.
         Assert.Equal(5, new ConfigFile<TestSettings>(directory, ConfigFileName).ReadConfig().Number);
@@ -99,7 +99,7 @@ public class ConfigFileTests
         ConfigFile<TestSettings> configFile = new(directory, ConfigFileName, Repair);
 
         // Act
-        configFile.ReadConfig();
+        _ = configFile.ReadConfig();
 
         // Assert: the original is still recoverable by hand.
         Assert.Contains("-1", File.ReadAllText(Path.Combine(directory, ConfigFileName + ".bad")), StringComparison.Ordinal);
@@ -115,7 +115,7 @@ public class ConfigFileTests
         ConfigFile<TestSettings> configFile = new(directory, ConfigFileName);
 
         // Act
-        configFile.ReadConfig();
+        _ = configFile.ReadConfig();
 
         // Assert
         Assert.Contains("hello!", File.ReadAllText(Path.Combine(directory, ConfigFileName + ".bad")), StringComparison.Ordinal);
@@ -131,7 +131,7 @@ public class ConfigFileTests
         ConfigFile<TestSettings> configFile = new(directory, ConfigFileName, Repair);
 
         // Act
-        configFile.ReadConfig();
+        _ = configFile.ReadConfig();
 
         // Assert
         Assert.False(File.Exists(Path.Combine(directory, ConfigFileName + ".bad")));
@@ -145,10 +145,10 @@ public class ConfigFileTests
         Directory.CreateDirectory(directory);
         File.WriteAllText(Path.Combine(directory, ConfigFileName), /*lang=json,strict*/ "{\"Flag\": \"hello!\"}");
         RecordingLogger<ConfigFile<TestSettings>> logger = new();
-        ConfigFile<TestSettings> configFile = new(directory, ConfigFileName, null, logger);
+        ConfigFile<TestSettings> configFile = new(directory, ConfigFileName, repair: null, logger);
 
         // Act
-        configFile.ReadConfig();
+        _ = configFile.ReadConfig();
 
         // Assert
         Assert.Contains(LogLevel.Warning, logger.Levels);
@@ -167,7 +167,7 @@ public class ConfigFileTests
         ConfigFile<TestSettings> configFile = new(directory, ConfigFileName, Repair, logger);
 
         // Act
-        configFile.ReadConfig();
+        _ = configFile.ReadConfig();
 
         // Assert: a warning for the repair itself, and information for the
         // copy taken of the file it replaced - neither carries an exception.
@@ -203,12 +203,15 @@ public class ConfigFileTests
     {
         public List<(LogLevel Level, Exception? Exception)> Entries { get; } = [];
 
-        public IEnumerable<LogLevel> Levels => Entries.Select(e => e.Level);
+        public IEnumerable<LogLevel> Levels
+            => Entries.Select(e => e.Level);
 
         public IDisposable? BeginScope<TState>(TState state)
-            where TState : notnull => null;
+            where TState : notnull
+            => null;
 
-        public bool IsEnabled(LogLevel logLevel) => true;
+        public bool IsEnabled(LogLevel logLevel)
+            => true;
 
         public void Log<TState>(
             LogLevel logLevel,

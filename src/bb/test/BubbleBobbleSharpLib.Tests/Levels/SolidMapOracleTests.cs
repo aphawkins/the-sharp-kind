@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Levels;
 using BubbleBobbleSharpLib.Tests.Oracle;
 using Xunit;
@@ -27,8 +28,8 @@ public sealed class SolidMapOracleTests
     private const int RowStride = 40;
     private const int Mask = 0x83;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Asset("zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Asset("zones.json"));
 
     [Fact]
     public void EveryLevelsMapIsTheGames()
@@ -47,13 +48,15 @@ public sealed class SolidMapOracleTests
                 machine.EnterLevel(number);
             }
 
-            List<string> cells = Mismatches(machine, SolidMap.Build(s_levels.Level(number), s_zones.Zones(number)));
+            List<string> cells = Mismatches(machine, SolidMap.Build(Levels.Level(number), Zones.Zones(number)));
 
             if (cells.Count > 0)
             {
                 int solid = cells.Count(x => x.EndsWith(" S", StringComparison.Ordinal));
 
-                wrong.Add($"level {number}: {cells.Count} cells, {solid} solid, first {string.Join("; ", cells.Take(6))}");
+                wrong.Add(string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"level {number}: {cells.Count} cells, {solid} solid, first {string.Join("; ", cells.Take(6))}"));
             }
         }
 
@@ -75,7 +78,7 @@ public sealed class SolidMapOracleTests
                 {
                     string solid = (game ^ port) >= 0x80 ? " S" : string.Empty;
 
-                    cells.Add($"({row},{column}) game {game:X2} port {port:X2}{solid}");
+                    cells.Add(string.Create(CultureInfo.InvariantCulture, $"({row},{column}) game {game:X2} port {port:X2}{solid}"));
                 }
             }
         }
@@ -83,11 +86,12 @@ public sealed class SolidMapOracleTests
         return cells;
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

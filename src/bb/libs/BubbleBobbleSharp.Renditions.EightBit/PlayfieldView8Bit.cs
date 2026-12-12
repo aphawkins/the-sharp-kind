@@ -1,4 +1,4 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
@@ -151,14 +151,16 @@ internal sealed class PlayfieldView8Bit : IView<PlayfieldModel>
         }
     }
 
-    private void DrawLetter(string sheet, int letter, int sheetY, Vector2 position) => _graphics.DrawImagePart(
-        sheet,
-        position,
-        new(SourceCharacterWidth * 2, CharacterHeight),
-        new(letter * SourceCharacterWidth, sheetY),
-        new(SourceCharacterWidth, CharacterHeight));
+    private void DrawLetter(string sheet, int letter, int sheetY, Vector2 position)
+        => _graphics.DrawImagePart(
+            sheet,
+            position,
+            new(SourceCharacterWidth * 2, CharacterHeight),
+            new(letter * SourceCharacterWidth, sheetY),
+            new(SourceCharacterWidth, CharacterHeight));
 
-    private FastColor Colour(int colourRam) => _palette[(colourRam & 0x07).ToString(CultureInfo.InvariantCulture)];
+    private FastColor Colour(int colourRam)
+        => _palette[(colourRam & 0x07).ToString(CultureInfo.InvariantCulture)];
 
     // The room's own characters, and its two blocks of item art. Its edges are blank (`$3665`), and `$1A` and `$1B` are the
     // scroll's.

@@ -12,17 +12,17 @@ public class AssetManifest
 
     public string Palette { get; set; } = string.Empty;
 
-    public Dictionary<string, string> Images { get; init; } = [];
+    public IDictionary<string, string> Images { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
-    public Dictionary<string, string> Sfx { get; init; } = [];
+    public IDictionary<string, string> Sfx { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
-    public Dictionary<string, string> Music { get; init; } = [];
+    public IDictionary<string, string> Music { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
-    public Dictionary<string, string> SoundFonts { get; init; } = [];
+    public IDictionary<string, string> SoundFonts { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
     // Every kind of font, under one section, mirroring the single Fonts
     // folder the files themselves share.
     public FontManifest Fonts { get; init; } = new();
 
-    public Dictionary<string, string> Models { get; init; } = [];
+    public IDictionary<string, string> Models { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
 }

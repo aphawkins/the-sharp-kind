@@ -45,7 +45,8 @@ internal sealed class SuperBonus
     }
 
     // Whether the block is on the screen.
-    internal bool Showing => _entities.Slot(FirstSlot).State == State;
+    internal bool Showing
+        => _entities.Slot(FirstSlot).State == State;
 
     // `$1E2E`, then `$1757`-`$175D`: the six enemy slots are emptied, and the first made the block, with its lower pair
     // ($C6, $C7: slots 4 and 5) a sprite's height below the upper.

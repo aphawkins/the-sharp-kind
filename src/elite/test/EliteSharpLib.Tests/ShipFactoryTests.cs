@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -12,6 +12,39 @@ namespace EliteSharpLib.Tests;
 
 public class ShipFactoryTests
 {
+    private static readonly string[] ParadeNames =
+    [
+        "Missile",
+        "Coriolis",
+        "EscapeCapsule",
+        "Alloy",
+        "CargoCannister",
+        "Boulder",
+        "Asteroid",
+        "RockSplinter",
+        "Shuttle",
+        "Transporter",
+        "CobraMk3",
+        "Python",
+        "Boa",
+        "Anaconda",
+        "RockHermit",
+        "Viper",
+        "Sidewinder",
+        "Mamba",
+        "Krait",
+        "Adder",
+        "Gecko",
+        "CobraMk1",
+        "Worm",
+        "AspMk2",
+        "FerDeLance",
+        "Moray",
+        "Thargoid",
+        "Tharglet",
+        "DodecStation",
+    ];
+
     [Theory]
     [InlineData(254, "RockHermit")]
     [InlineData(0, "Asteroid")]
@@ -24,7 +57,7 @@ public class ShipFactoryTests
         RNG rng = new(new FakeRandomSource { RandomValue = roll });
         ShipFactory factory = ShipFactory.Create(locator, draw, rng);
 
-        Dictionary<string, IShip> dict = new()
+        Dictionary<string, IShip> dict = new(StringComparer.Ordinal)
         {
             { "RockHermit", new FakeShip(draw) { Name = "RockHermit" } },
             { "Asteroid", new FakeShip(draw) { Name = "Asteroid" } },
@@ -52,7 +85,7 @@ public class ShipFactoryTests
             Energy = 42,
         };
 
-        Dictionary<string, IShip> dict = new()
+        Dictionary<string, IShip> dict = new(StringComparer.Ordinal)
         {
             { "Prototype", prototype },
         };
@@ -83,7 +116,7 @@ public class ShipFactoryTests
         ShipFactory factory = ShipFactory.Create(locator, draw, new(new Random(0)));
 
         // Act & Assert
-        Assert.Throws<EliteException>(() => factory.CreateShip("DoesNotExist"));
+        _ = Assert.Throws<EliteException>(() => factory.CreateShip("DoesNotExist"));
     }
 
     [Theory]
@@ -137,7 +170,7 @@ public class ShipFactoryTests
         // Arrange
         FakeAssetLocator locator = new()
         {
-            ModelPaths = new Dictionary<string, string>()
+            ModelPaths = new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 { "NotAShip", "Assets/Models/adder.obj" },
             },
@@ -146,7 +179,7 @@ public class ShipFactoryTests
         FakeEliteDraw draw = new();
 
         // Act & Assert
-        Assert.Throws<EliteException>(() => ShipFactory.Create(locator, draw, new(new Random(0))));
+        _ = Assert.Throws<EliteException>(() => ShipFactory.Create(locator, draw, new(new Random(0))));
     }
 
     [Fact]
@@ -155,7 +188,7 @@ public class ShipFactoryTests
         // Arrange
         FakeAssetLocator locator = new()
         {
-            ModelPaths = new Dictionary<string, string>()
+            ModelPaths = new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 { "Adder", "Renditions/EliteSharp.Renditions.SixteenBit/Assets/Models/adder.obj" },
             },
@@ -164,41 +197,8 @@ public class ShipFactoryTests
         FakeEliteDraw draw = new();
         ShipFactory factory = ShipFactory.Create(locator, draw, new(new Random(0)));
 
-        string[] names =
-        [
-            "Missile",
-            "Coriolis",
-            "EscapeCapsule",
-            "Alloy",
-            "CargoCannister",
-            "Boulder",
-            "Asteroid",
-            "RockSplinter",
-            "Shuttle",
-            "Transporter",
-            "CobraMk3",
-            "Python",
-            "Boa",
-            "Anaconda",
-            "RockHermit",
-            "Viper",
-            "Sidewinder",
-            "Mamba",
-            "Krait",
-            "Adder",
-            "Gecko",
-            "CobraMk1",
-            "Worm",
-            "AspMk2",
-            "FerDeLance",
-            "Moray",
-            "Thargoid",
-            "Tharglet",
-            "DodecStation",
-        ];
-
-        Dictionary<string, IShip> dict = [];
-        foreach (string name in names)
+        Dictionary<string, IShip> dict = [with(StringComparer.Ordinal)];
+        foreach (string name in ParadeNames)
         {
             dict[name] = new FakeShip(draw)
             {

@@ -6,7 +6,7 @@ namespace EliteSharpLib.Ships;
 
 /// <summary>
 /// One ship as the table declares it: everything that used to be a class in
-/// <c>Ships</c> whose whole body was a constructor setting these fields. None
+/// <c language="csharp">Ships</c> whose whole body was a constructor setting these fields. None
 /// of it changes while playing - the energy a ship has left, where it is and
 /// what it is angry at are the game's to track, not the table's to state.
 /// </summary>

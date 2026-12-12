@@ -32,10 +32,10 @@ internal static class SDLProgram
     private static ServiceCollection BuildServices(string userDataPath, ILoggerFactory loggerFactory, EngineConfigSettings engine)
     {
         ServiceCollection services = new();
-        services.AddGameEngine(engine, ScreenWidth, ScreenHeight, Title, loggerFactory);
-        services.AddScrConfig(userDataPath);
-        services.AddScrRandom();
-        services.AddScrMain();
+        _ = services.AddGameEngine(engine, ScreenWidth, ScreenHeight, Title, loggerFactory);
+        _ = services.AddScrConfig(userDataPath);
+        _ = services.AddScrRandom();
+        _ = services.AddScrMain();
 
         return services;
     }

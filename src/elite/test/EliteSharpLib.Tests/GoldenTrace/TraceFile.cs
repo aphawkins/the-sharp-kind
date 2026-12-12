@@ -111,7 +111,7 @@ internal static class TraceFile
             }
 
             string[] f = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            if (f[0] == "T")
+            if (string.Equals(f[0], "T", StringComparison.Ordinal))
             {
                 Flush(samples, ref pending);
                 objects = [];
@@ -127,40 +127,42 @@ internal static class TraceFile
         return samples;
     }
 
-    private static TraceObject ReadObject(string[] f) => new(
-        ReadInt(f[2]),
-        f[3],
-        ReadNum(f[4]),
-        ReadNum(f[5]),
-        ReadNum(f[6]),
-        ReadNum(f[7]),
-        ReadNum(f[8]),
-        f[9],
-        ReadNum(f[10]));
+    private static TraceObject ReadObject(string[] f)
+        => new(
+            ReadInt(f[2]),
+            f[3],
+            ReadNum(f[4]),
+            ReadNum(f[5]),
+            ReadNum(f[6]),
+            ReadNum(f[7]),
+            ReadNum(f[8]),
+            f[9],
+            ReadNum(f[10]));
 
-    private static TraceSample ReadSample(string[] f, IReadOnlyList<TraceObject> objects) => new(
-        ReadInt(f[1]),
-        Enum.Parse<Screen>(f[2]),
-        f[3] == "1",
-        f[4] == "1",
-        ReadInt(f[5]),
-        ReadNum(f[6]),
-        ReadNum(f[7]),
-        ReadNum(f[8]),
-        ReadNum(f[9]),
-        ReadNum(f[10]),
-        ReadNum(f[11]),
-        ReadNum(f[12]),
-        ReadNum(f[13]),
-        ReadNum(f[14]),
-        ReadNum(f[15]),
-        ReadNum(f[16]),
-        objects);
+    private static TraceSample ReadSample(string[] f, IReadOnlyList<TraceObject> objects)
+        => new(
+            ReadInt(f[1]),
+            Enum.Parse<Screen>(f[2]),
+            string.Equals(f[3], "1", StringComparison.Ordinal),
+            string.Equals(f[4], "1", StringComparison.Ordinal),
+            ReadInt(f[5]),
+            ReadNum(f[6]),
+            ReadNum(f[7]),
+            ReadNum(f[8]),
+            ReadNum(f[9]),
+            ReadNum(f[10]),
+            ReadNum(f[11]),
+            ReadNum(f[12]),
+            ReadNum(f[13]),
+            ReadNum(f[14]),
+            ReadNum(f[15]),
+            ReadNum(f[16]),
+            objects);
 
     private static void CheckBanner(string line)
     {
         if (line.StartsWith(Banner, StringComparison.Ordinal)
-            && line != Banner + SchemaVersion.ToString(CultureInfo.InvariantCulture))
+            && !string.Equals(line, Banner + SchemaVersion.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal))
         {
             throw new InvalidOperationException(
                 $"Baseline is '{line}' but this build writes v{SchemaVersion}. Regenerate the baselines.");
@@ -179,7 +181,8 @@ internal static class TraceFile
 
     // ShipProperties is a flags enum, so its ToString separates with ", " -
     // and a space would split the field. Joined with '+' instead.
-    private static string Flags(string flags) => flags.Replace(", ", "+", StringComparison.Ordinal);
+    private static string Flags(string flags)
+        => flags.Replace(", ", "+", StringComparison.Ordinal);
 
     // A literal newline, never Environment.NewLine: a baseline committed on
     // one platform has to read identically on another.
@@ -189,9 +192,11 @@ internal static class TraceFile
         _ = text.Append('\n');
     }
 
-    private static string Bit(bool value) => value ? "1" : "0";
+    private static string Bit(bool value)
+        => value ? "1" : "0";
 
-    private static string Int(int value) => value.ToString(CultureInfo.InvariantCulture);
+    private static string Int(int value)
+        => value.ToString(CultureInfo.InvariantCulture);
 
     private static string Num(float value)
 
@@ -199,7 +204,9 @@ internal static class TraceFile
         // read as a difference in a diff.
         => (value == 0 ? 0f : value).ToString(NumberFormat, CultureInfo.InvariantCulture);
 
-    private static float ReadNum(string value) => float.Parse(value, CultureInfo.InvariantCulture);
+    private static float ReadNum(string value)
+        => float.Parse(value, CultureInfo.InvariantCulture);
 
-    private static int ReadInt(string value) => int.Parse(value, CultureInfo.InvariantCulture);
+    private static int ReadInt(string value)
+        => int.Parse(value, CultureInfo.InvariantCulture);
 }

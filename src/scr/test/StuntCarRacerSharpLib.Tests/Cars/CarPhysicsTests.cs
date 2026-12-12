@@ -640,7 +640,7 @@ public class CarPhysicsTests
         }
 
         Assert.Equal(1, car.LapNumber);
-        Assert.NotNull(car.BestLapTicks);
+        _ = Assert.NotNull(car.BestLapTicks);
         Assert.True(car.BestLapTicks > 0);
 
         // the current lap has just restarted, so it is short relative to

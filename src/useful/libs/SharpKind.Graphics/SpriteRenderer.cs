@@ -20,7 +20,8 @@ public sealed class SpriteRenderer
         _sheet = sheet;
     }
 
-    public void Draw(string name, Vector2 position) => Draw(name, position, false);
+    public void Draw(string name, Vector2 position)
+        => Draw(name, position, mirrored: false);
 
     // Sprites are drawn at their own size: an 8-bit game's pixels are the screen's, and scaling is the window's
     // job, not the sprite's. A negative source width is how DrawImagePart is told to mirror.

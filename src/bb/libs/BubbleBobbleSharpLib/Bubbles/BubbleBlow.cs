@@ -25,7 +25,7 @@ internal sealed class BubbleBlow
 
     private const int LowInCell = 0x04;
 
-    private static readonly byte[] s_blowSprite = [0x00, 0x08, 0x08, 0x09, 0x09, 0x08, 0x08];
+    private static readonly byte[] BlowSprite = [0x00, 0x08, 0x08, 0x09, 0x09, 0x08, 0x08];
 
     private readonly PlayerTable _players;
     private readonly EntityTable _entities;
@@ -84,7 +84,7 @@ internal sealed class BubbleBlow
             return;
         }
 
-        _entities.Slot(player).Frame = (byte)(_players.BlowFacing[player] + s_blowSprite[timer]);
+        _entities.Slot(player).Frame = (byte)(_players.BlowFacing[player] + BlowSprite[timer]);
         _entities.Slot(player).BubbleTimer--;
 
         if (timer != SpawnTimer)

@@ -64,7 +64,7 @@ public class HeadlessGameHarnessTests
     public void SaveFrameWritesABmpOfTheWholeGame()
     {
         using HeadlessGameHarness harness = new();
-        harness.Run(2, []);
+        _ = harness.Run(2, []);
 
         string path = Path.Combine(Path.GetTempPath(), $"elite_harness_frame_{Guid.NewGuid():N}.bmp");
         try

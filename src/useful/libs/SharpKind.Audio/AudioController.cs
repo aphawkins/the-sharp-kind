@@ -36,7 +36,8 @@ public sealed class AudioController
 
     public bool MusicOn { get; set; }
 
-    public void PlayEffect(string effectType) => PlayEffect(effectType, volume: null, pitch: 1.0);
+    public void PlayEffect(string effectType)
+        => PlayEffect(effectType, volume: null, pitch: 1.0);
 
     /// <summary>
     /// Play an effect, using the sample's static volume/pan unless overridden.
@@ -82,7 +83,8 @@ public sealed class AudioController
     }
 
     // Unconditional: also how the settings screen silences music already playing when switched off.
-    public void StopMusic() => _sound.StopMusic();
+    public void StopMusic()
+        => _sound.StopMusic();
 
     /// <summary>
     /// Ages every playing sample by one whole tick of the caller's clock.
@@ -92,7 +94,8 @@ public sealed class AudioController
     /// was: it counts sample lifetimes in its own updates and says nothing
     /// about time, so it calls this one and nothing changes.
     /// </remarks>
-    public void UpdateSound() => UpdateSound(1f);
+    public void UpdateSound()
+        => UpdateSound(1f);
 
     /// <summary>
     /// Ages every playing sample by a fraction of a tick, for a caller that

@@ -7,7 +7,7 @@ using System.Text.Json;
 namespace EliteSharpLib.Ships;
 
 /// <summary>
-/// The ships the game can build, read from the <c>ships.json</c> that ships
+/// The ships the game can build, read from the <c language="text">ships.json</c> that ships
 /// beside the assembly. Every one of them used to be a class whose whole body
 /// was a constructor setting the same ten fields - <see cref="ShipBase"/> was
 /// already all the behaviour any of them had, and cloning one returned a
@@ -28,8 +28,10 @@ internal static class ShipTable
     /// </summary>
     internal const string FileName = "ships.json";
 
-    private static readonly JsonSerializerOptions s_options = new()
+    private static readonly JsonSerializerOptions Options = new()
     {
+        RespectNullableAnnotations = false,
+        RespectRequiredConstructorParameters = false,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         PropertyNameCaseInsensitive = true,
         AllowTrailingCommas = true,
@@ -60,7 +62,7 @@ internal static class ShipTable
     internal static IReadOnlyList<ShipDefinition> LoadFrom(string path)
     {
         ShipFile file = Read(path);
-        Dictionary<string, ShipEntry> byId = [];
+        Dictionary<string, ShipEntry> byId = [with(StringComparer.Ordinal)];
         List<ShipDefinition> ships = [];
 
         foreach (ShipEntry entry in file.Ships)
@@ -96,7 +98,7 @@ internal static class ShipTable
         try
         {
             using FileStream stream = File.OpenRead(path);
-            file = JsonSerializer.Deserialize<ShipFile>(stream, s_options);
+            file = JsonSerializer.Deserialize<ShipFile>(stream, Options);
         }
         catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
         {
@@ -114,7 +116,7 @@ internal static class ShipTable
     {
         ShipEntry? parent = null;
 
-        if (entry.BasedOn != null && !byId.TryGetValue(entry.BasedOn, out parent))
+        if (entry.BasedOn is not null && !byId.TryGetValue(entry.BasedOn, out parent))
         {
             throw new EliteException(
                 $"The ship file '{path}' bases '{entry.Id}' on '{entry.BasedOn}', which it does not describe before it.");
@@ -144,24 +146,26 @@ internal static class ShipTable
 
     // A field the parent doesn't state either stays unsaid, so Resolve still decides what an absent one means.
     private static ShipEntry Merge(ShipEntry entry, ShipEntry? parent)
-        => parent == null ? entry : entry with
-        {
-            Model = entry.Model ?? parent.Model,
-            Flags = entry.Flags ?? parent.Flags,
-            Traits = entry.Traits ?? parent.Traits,
-            Name = entry.Name ?? parent.Name,
-            ScoopedType = entry.ScoopedType ?? parent.ScoopedType,
-            Bounty = entry.Bounty ?? parent.Bounty,
-            EnergyMax = entry.EnergyMax ?? parent.EnergyMax,
-            LaserFront = entry.LaserFront ?? parent.LaserFront,
-            LaserStrength = entry.LaserStrength ?? parent.LaserStrength,
-            LootMax = entry.LootMax ?? parent.LootMax,
-            MinDistance = entry.MinDistance ?? parent.MinDistance,
-            MissilesMax = entry.MissilesMax ?? parent.MissilesMax,
-            Size = entry.Size ?? parent.Size,
-            VanishPoint = entry.VanishPoint ?? parent.VanishPoint,
-            VelocityMax = entry.VelocityMax ?? parent.VelocityMax,
-        };
+        => parent is null
+            ? entry
+            : entry with
+            {
+                Model = entry.Model ?? parent.Model,
+                Flags = entry.Flags ?? parent.Flags,
+                Traits = entry.Traits ?? parent.Traits,
+                Name = entry.Name ?? parent.Name,
+                ScoopedType = entry.ScoopedType ?? parent.ScoopedType,
+                Bounty = entry.Bounty ?? parent.Bounty,
+                EnergyMax = entry.EnergyMax ?? parent.EnergyMax,
+                LaserFront = entry.LaserFront ?? parent.LaserFront,
+                LaserStrength = entry.LaserStrength ?? parent.LaserStrength,
+                LootMax = entry.LootMax ?? parent.LootMax,
+                MinDistance = entry.MinDistance ?? parent.MinDistance,
+                MissilesMax = entry.MissilesMax ?? parent.MissilesMax,
+                Size = entry.Size ?? parent.Size,
+                VanishPoint = entry.VanishPoint ?? parent.VanishPoint,
+                VelocityMax = entry.VelocityMax ?? parent.VelocityMax,
+            };
 
     private static EliteException NoName(string path, string id)
         => new($"The ship file '{path}' gives '{id}' no name to show.");

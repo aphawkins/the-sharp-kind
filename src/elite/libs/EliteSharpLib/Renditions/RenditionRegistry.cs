@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -17,7 +17,7 @@ namespace EliteSharpLib.Renditions;
 internal sealed class RenditionRegistry
 {
     // Every screen with a controller of its own, the HUD included. Mission briefing is excluded: the rendition hands it over separately.
-    private static readonly Type[] s_requiredModels =
+    private static readonly Type[] RequiredModels =
     [
         typeof(CommanderStatusModel),
         typeof(CreditsModel),
@@ -51,10 +51,12 @@ internal sealed class RenditionRegistry
         InventoryListStyle = rendition.CreateInventoryListStyle(surface);
         _views = rendition.CreateViews(surface);
 
-        string[] missing = [.. s_requiredModels
-            .Except(_views.ModelTypes)
-            .Select(model => model.Name)
-            .Order(StringComparer.Ordinal)];
+        string[] missing = [
+            .. RequiredModels
+                .Except(_views.ModelTypes)
+                .Select(model => model.Name)
+                .Order(StringComparer.Ordinal),
+        ];
 
         if (missing.Length > 0)
         {
@@ -109,5 +111,6 @@ internal sealed class RenditionRegistry
     /// </summary>
     /// <typeparam name="TModel">The model the screen draws.</typeparam>
     /// <returns>The view for that model.</returns>
-    internal IView<TModel> View<TModel>() => _views.Get<TModel>();
+    internal IView<TModel> View<TModel>()
+        => _views.Get<TModel>();
 }

@@ -31,8 +31,8 @@ internal static class EliteSplitAnimatedScreensServiceCollectionExtensions
     // animated sequences that run to a tick count.
     private static void AddSplitSequenceScreens(this IServiceCollection services)
     {
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().MissionBriefingView);
-        services.AddSingleton(sp => new MissionBriefingController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().MissionBriefingView);
+        _ = services.AddSingleton(sp => new MissionBriefingController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<IKeyboard>(),
             sp.GetRequiredService<PlayerShip>(),
@@ -43,8 +43,8 @@ internal static class EliteSplitAnimatedScreensServiceCollectionExtensions
             sp.GetRequiredService<IMissionBriefingView>(),
             sp.GetRequiredService<ILoggerFactory>().CreateLogger<MissionBriefingController>()));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<EscapeCapsuleModel>());
-        services.AddSingleton(sp => new EscapeCapsuleController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<EscapeCapsuleModel>());
+        _ = services.AddSingleton(sp => new EscapeCapsuleController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<AudioController>(),
             sp.GetRequiredService<Stars>(),
@@ -57,8 +57,8 @@ internal static class EliteSplitAnimatedScreensServiceCollectionExtensions
             sp.GetRequiredService<IView<EscapeCapsuleModel>>(),
             sp.GetRequiredService<ILoggerFactory>().CreateLogger<EscapeCapsuleController>()));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<GameOverModel>());
-        services.AddSingleton(sp => new GameOverController(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<GameOverModel>());
+        _ = services.AddSingleton(sp => new GameOverController(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<AudioController>(),
             sp.GetRequiredService<Stars>(),
@@ -76,8 +76,8 @@ internal static class EliteSplitAnimatedScreensServiceCollectionExtensions
     // PilotControllers directly since they aren't otherwise-distinct types.
     private static void AddSplitFlightScreens(this IServiceCollection services)
     {
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<Intro2Model>());
-        services.AddSingleton(sp => new Intro2Controller(
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<Intro2Model>());
+        _ = services.AddSingleton(sp => new Intro2Controller(
             sp.GetRequiredService<GameState>(),
             sp.GetRequiredService<AudioController>(),
             sp.GetRequiredService<IKeyboard>(),
@@ -90,6 +90,6 @@ internal static class EliteSplitAnimatedScreensServiceCollectionExtensions
             sp.GetRequiredService<IView<Intro2Model>>(),
             sp.GetRequiredService<ILoggerFactory>().CreateLogger<Intro2Controller>()));
 
-        services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<PilotModel>());
+        _ = services.AddSingleton(sp => sp.GetRequiredService<RenditionRegistry>().View<PilotModel>());
     }
 }

@@ -23,8 +23,8 @@ public sealed class SidebarView8BitTests
     private const int Colours = 0x69;
 
     // A multicolour character: four pixels wide in the sheet, eight on screen, eight rows tall.
-    private static readonly Vector2 s_sourceSize = new(4, 8);
-    private static readonly Vector2 s_screenSize = new(8, 8);
+    private static readonly Vector2 SourceSize = new(4, 8);
+    private static readonly Vector2 ScreenSize = new(8, 8);
 
     [Fact]
     public void DrawsBothEdgesFromTopToBottom()
@@ -32,8 +32,8 @@ public sealed class SidebarView8BitTests
         RecordingGraphics graphics = Draw(new(3, 7, Colours));
 
         Assert.Equal(ExpectedCharacters, graphics.ImageParts.Count);
-        Assert.All(graphics.ImageParts, x => Assert.Equal(s_screenSize, x.Size));
-        Assert.All(graphics.ImageParts, x => Assert.Equal(s_sourceSize, x.SourceSize));
+        Assert.All(graphics.ImageParts, x => Assert.Equal(ScreenSize, x.Size));
+        Assert.All(graphics.ImageParts, x => Assert.Equal(SourceSize, x.SourceSize));
 
         // The level's leftmost two columns and its rightmost two, and nothing in between.
         Assert.Equal(
@@ -97,7 +97,7 @@ public sealed class SidebarView8BitTests
     {
         RecordingGraphics graphics = Draw(new(3, 7, Colours));
 
-        Assert.DoesNotContain(graphics.ImageParts, x => x.ImageType == "ExtendChars.Recoloured");
+        Assert.DoesNotContain(graphics.ImageParts, x => string.Equals(x.ImageType, "ExtendChars.Recoloured", StringComparison.Ordinal));
     }
 
     // Player one's letters go down the left wall from row 10, player two's down the right, two rows a
@@ -115,7 +115,7 @@ public sealed class SidebarView8BitTests
         RecordingGraphics graphics = Draw(model);
 
         (_, Vector2 position, Vector2 size, _, Vector2 sourceSize) =
-            Assert.Single(graphics.ImageParts, part => part.ImageType == "ExtendChars.Recoloured");
+            Assert.Single(graphics.ImageParts, part => string.Equals(part.ImageType, "ExtendChars.Recoloured", StringComparison.Ordinal));
 
         Assert.Equal(new Vector2(x, y), position);
         Assert.Equal(new Vector2(16, 16), size);
@@ -130,7 +130,8 @@ public sealed class SidebarView8BitTests
 
         Assert.Equal(
             [0f, 8f, 16f, 0f, 24f, 32f],
-            graphics.ImageParts.Where(x => x.ImageType == "ExtendChars.Recoloured").Select(x => x.SourcePosition.X));
+            graphics.ImageParts.Where(x => string.Equals(x.ImageType, "ExtendChars.Recoloured", StringComparison.Ordinal))
+                .Select(x => x.SourcePosition.X));
     }
 
     // $E658 reads the wall's four characters a column at a time, so the wall under a letter has its
@@ -156,7 +157,7 @@ public sealed class SidebarView8BitTests
         RecordingGraphics graphics = Draw(new(3, 7, Colours) { PlayerTwoRoll = [4, 0, 3, 1, 2, 4] });
 
         (string ImageType, Vector2 Position, Vector2 Size, Vector2 SourcePosition, Vector2 SourceSize)[] letters =
-            [.. graphics.ImageParts.Where(x => x.ImageType == "ExtendChars.Recoloured")];
+            [.. graphics.ImageParts.Where(x => string.Equals(x.ImageType, "ExtendChars.Recoloured", StringComparison.Ordinal))];
 
         Assert.Equal([32f, 0f, 24f, 8f, 16f, 32f], letters.Select(x => x.SourcePosition.X));
         Assert.Equal([80f, 96f, 112f, 128f, 144f, 160f], letters.Select(x => x.Position.Y));

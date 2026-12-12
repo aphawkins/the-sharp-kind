@@ -16,7 +16,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class Adfgvx(IAdfgvxSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "ADFGVX";
+    public string CipherName
+        => "ADFGVX";
 
     /// <summary>
     /// Gets settings.
@@ -101,10 +102,12 @@ public sealed class Adfgvx(IAdfgvxSettings settings) : ICipher
     /// <summary>
     /// Generates random settings: a shuffled square and a random keyword of the same length, with the same labels.
     /// </summary>
-    public void GenerateSettings() => Settings = AdfgvxSettingsGenerator.Generate(Settings);
+    public void GenerateSettings()
+        => Settings = AdfgvxSettingsGenerator.Generate(Settings);
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
     /// <summary>
     /// Gets the keyword's column numbers in alphabetical order of their letters, earlier columns first when letters repeat.

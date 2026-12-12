@@ -36,7 +36,8 @@ public interface IColourQuantiser
     /// where the pixel is, and so has to be asked per pixel rather than once
     /// for a whole face.
     /// </summary>
-    public bool IsPositionDependent => Period > 1;
+    public bool IsPositionDependent
+        => Period > 1;
 
     /// <summary>
     /// Gets the typical gap, per channel, between neighbouring colours this

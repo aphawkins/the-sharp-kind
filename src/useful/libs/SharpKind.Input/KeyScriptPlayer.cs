@@ -5,12 +5,12 @@ namespace SharpKind.Input;
 /// <summary>
 /// Replays a <see cref="KeyScriptEvent"/> timeline into a real
 /// <see cref="IKeyboardSink"/>, one tick at a time - the production
-/// counterpart to the headless test harnesses' scripted <c>FakeKeyboard</c>
+/// counterpart to the headless test harnesses' scripted <c language="csharp">FakeKeyboard</c>
 /// driving, for the rare live SDL run that needs reproducible input instead
 /// of a human at the keyboard. <see cref="BeforeUpdate"/> runs before the
 /// game's Update (so held/tapped keys are visible to it) and
 /// <see cref="AfterUpdate"/> runs after (so single-tick taps release again),
-/// mirroring <c>HeadlessGameHarnessBase.Step</c>.
+/// mirroring <c language="csharp">HeadlessGameHarnessBase.Step</c>.
 /// </summary>
 public sealed class KeyScriptPlayer
 {
@@ -45,15 +45,12 @@ public sealed class KeyScriptPlayer
                     _sink.KeyDown(scriptEvent.Key, scriptEvent.Modifiers);
                     _pendingTaps.Add((scriptEvent.Key, scriptEvent.Modifiers));
                     break;
-
                 case KeyScriptAction.Hold:
                     _sink.KeyDown(scriptEvent.Key, scriptEvent.Modifiers);
                     break;
-
                 case KeyScriptAction.Release:
                     _sink.KeyUp(scriptEvent.Key, scriptEvent.Modifiers);
                     break;
-
                 case KeyScriptAction.SaveFrame:
                     _saveFramePending = true;
                     break;

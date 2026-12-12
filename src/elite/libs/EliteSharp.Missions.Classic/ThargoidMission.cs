@@ -91,13 +91,15 @@ public sealed class ThargoidMission : IMission, IMissionEncounters
     /// The stages, in the order the commander passes through them, under the
     /// names the save file has always used.
     /// </summary>
-    private static readonly MissionStages s_declared = new([None, Summoned, CarryingPlans, Rewarded]);
+    private static readonly MissionStages Declared = new([None, Summoned, CarryingPlans, Rewarded]);
 
     /// <inheritdoc/>
-    public string Name => Id;
+    public string Name
+        => Id;
 
     /// <inheritdoc/>
-    public MissionStages Stages => s_declared;
+    public MissionStages Stages
+        => Declared;
 
     /// <inheritdoc/>
     public MissionStep? Advance(IMissionContext context, string stage)
@@ -110,14 +112,14 @@ public sealed class ThargoidMission : IMission, IMissionEncounters
             && context.CombatScore >= DangerousScore
             && context.GalaxyNumber == RunGalaxy)
         {
-            return s_declared.Step(stage, Summoned, new MissionBriefing { Paragraphs = [BriefA] });
+            return Declared.Step(stage, Summoned, new MissionBriefing { Paragraphs = [BriefA] });
         }
 
         if (string.Equals(stage, Summoned, StringComparison.Ordinal) && IsAt(context, Ceerdi))
         {
             // Blake hands the plans over in person, so this is the one briefing
             // with somebody pictured on it.
-            return s_declared.Step(
+            return Declared.Step(
                 stage,
                 CarryingPlans,
                 new MissionBriefing
@@ -128,7 +130,7 @@ public sealed class ThargoidMission : IMission, IMissionEncounters
         }
 
         return string.Equals(stage, CarryingPlans, StringComparison.Ordinal) && IsAt(context, Birera)
-            ? s_declared.Step(
+            ? Declared.Step(
                 stage,
                 Rewarded,
                 new MissionBriefing
@@ -154,7 +156,8 @@ public sealed class ThargoidMission : IMission, IMissionEncounters
             : null;
 
     /// <inheritdoc/>
-    public LoneWolfEncounter? LoneWolfSubstitute(IMissionContext context, string stage) => null;
+    public LoneWolfEncounter? LoneWolfSubstitute(IMissionContext context, string stage)
+        => null;
 
     private static bool IsAt(IMissionContext context, int planetNumber)
         => context.GalaxyNumber == RunGalaxy && context.CurrentPlanetNumber == planetNumber;

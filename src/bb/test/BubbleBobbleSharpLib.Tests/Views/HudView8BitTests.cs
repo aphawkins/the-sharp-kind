@@ -44,9 +44,11 @@ public sealed class HudView8BitTests
         RecordingGraphics graphics = Draw(Hud(3, 3));
 
         Assert.Equal(
-            [("1UP", new Vector2(LabelColumn, 4 * Cell)),
-             ("2UP", new Vector2(LabelColumn, 11 * Cell)),
-             ("TOP", new Vector2(LabelColumn, 18 * Cell))],
+            [
+                ("1UP", new Vector2(LabelColumn, 4 * Cell)),
+                ("2UP", new Vector2(LabelColumn, 11 * Cell)),
+                ("TOP", new Vector2(LabelColumn, 18 * Cell)),
+            ],
             graphics.LeftTexts
                 .Where(x => x.Colour == TestSurface.Colour(7))
                 .Select(x => (x.Text, x.Position)));
@@ -60,9 +62,11 @@ public sealed class HudView8BitTests
             new([0x00, 0x11, 0x11], [0x00, 0x22, 0x22], [0x00, 0x33, 0x33], 3, 3, 9));
 
         Assert.Equal(
-            [("  11110", new Vector2(Column, 5 * Cell), TestSurface.Colour(5)),
-             ("  22220", new Vector2(Column, 12 * Cell), TestSurface.Colour(3)),
-             ("  33330", new Vector2(Column, 20 * Cell), TestSurface.Colour(1))],
+            [
+                ("  11110", new Vector2(Column, 5 * Cell), TestSurface.Colour(5)),
+                ("  22220", new Vector2(Column, 12 * Cell), TestSurface.Colour(3)),
+                ("  33330", new Vector2(Column, 20 * Cell), TestSurface.Colour(1)),
+            ],
             graphics.LeftTexts
                 .Where(x => x.Text.Length == HudModel.ScoreCharacters && x.Text.All(c => c is ' ' or (>= '0' and <= '9')))
                 .Select(x => (x.Text, x.Position, x.Colour)));
@@ -80,8 +84,10 @@ public sealed class HudView8BitTests
         RecordingGraphics graphics = Draw(Hud(lives, lives));
 
         Assert.Equal(
-            [(lives, new Vector2(Column + (empty * Cell), 7 * Cell), TestSurface.Colour(5)),
-             (lives, new Vector2(Column + (empty * Cell), 14 * Cell), TestSurface.Colour(3))],
+            [
+                (lives, new Vector2(Column + (empty * Cell), 7 * Cell), TestSurface.Colour(5)),
+                (lives, new Vector2(Column + (empty * Cell), 14 * Cell), TestSurface.Colour(3)),
+            ],
             Markers(graphics));
     }
 
@@ -108,7 +114,7 @@ public sealed class HudView8BitTests
 
         // The label and the score are not the lives, and both are still drawn. GAME OVER takes two rows.
         Assert.Equal(ExpectedRows + 1, graphics.LeftTexts.Count);
-        Assert.Contains(graphics.LeftTexts, x => x.Text == "2UP");
+        Assert.Contains(graphics.LeftTexts, x => string.Equals(x.Text, "2UP", StringComparison.Ordinal));
     }
 
     // $7BE8: "GAME" and "OVER" in white, on the player's row of lives and the one below it, at column 35.
@@ -121,10 +127,15 @@ public sealed class HudView8BitTests
         RecordingGraphics graphics = Draw(Hud(playerOneLives, playerTwoLives));
 
         Assert.Equal(
-            [("GAME", new Vector2(LabelColumn, row * Cell), TestSurface.Colour(1)),
-             ("OVER", new Vector2(LabelColumn, (row + 1) * Cell), TestSurface.Colour(1))],
+            [
+                ("GAME", new Vector2(LabelColumn, row * Cell), TestSurface.Colour(1)),
+                ("OVER", new Vector2(LabelColumn, (row + 1) * Cell), TestSurface.Colour(1)),
+            ],
             graphics.LeftTexts
-                .Where(x => x.Text is "GAME" or "OVER")
+                .Where(
+                    x
+                        => string.Equals(x.Text, "GAME", StringComparison.Ordinal)
+                            || string.Equals(x.Text, "OVER", StringComparison.Ordinal))
                 .Select(x => (x.Text, x.Position, x.Colour)));
     }
 
@@ -133,7 +144,11 @@ public sealed class HudView8BitTests
     {
         RecordingGraphics graphics = Draw(Hud(3, 0));
 
-        Assert.DoesNotContain(graphics.LeftTexts, x => x.Text is "GAME" or "OVER");
+        Assert.DoesNotContain(
+            graphics.LeftTexts,
+            x
+                => string.Equals(x.Text, "GAME", StringComparison.Ordinal)
+                    || string.Equals(x.Text, "OVER", StringComparison.Ordinal));
     }
 
     // $7B53: "CREDITS" at column 33, row 23, and the count at column 36, row 24, both in colour 3.
@@ -143,8 +158,10 @@ public sealed class HudView8BitTests
         RecordingGraphics graphics = Draw(Hud(3, 3));
 
         Assert.Equal(
-            [("CREDITS", new Vector2(Column, 23 * Cell), TestSurface.Colour(3)),
-             ("9", new Vector2(36 * Cell, 24 * Cell), TestSurface.Colour(3))],
+            [
+                ("CREDITS", new Vector2(Column, 23 * Cell), TestSurface.Colour(3)),
+                ("9", new Vector2(36 * Cell, 24 * Cell), TestSurface.Colour(3)),
+            ],
             graphics.LeftTexts
                 .Where(x => x.Position.Y >= 23 * Cell)
                 .Select(x => (x.Text, x.Position, x.Colour)));
@@ -169,13 +186,14 @@ public sealed class HudView8BitTests
             .Where(x => x.Text.All(c => c == LifeMarker))
             .Select(x => (x.Text.Length, x.Position, x.Colour));
 
-    private static HudModel Hud(int playerOneLives, int playerTwoLives) => new(
-        new byte[HudModel.ScoreBytes],
-        new byte[HudModel.ScoreBytes],
-        new byte[HudModel.ScoreBytes],
-        playerOneLives,
-        playerTwoLives,
-        9);
+    private static HudModel Hud(int playerOneLives, int playerTwoLives)
+        => new(
+            new byte[HudModel.ScoreBytes],
+            new byte[HudModel.ScoreBytes],
+            new byte[HudModel.ScoreBytes],
+            playerOneLives,
+            playerTwoLives,
+            9);
 
     private static RecordingGraphics Draw(HudModel model)
     {

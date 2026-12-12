@@ -43,9 +43,9 @@ public class MissionBriefingTests
         MissionBriefing briefing = new() { Paragraphs = ["Something."] };
 
         // Act & Assert
-        Assert.Throws<ArgumentException>(() => briefing with { Paragraphs = [] });
-        Assert.Throws<ArgumentException>(() => briefing with { Headline = " " });
-        Assert.Throws<ArgumentException>(() => briefing with { ShipName = " " });
+        _ = Assert.Throws<ArgumentException>(() => briefing with { Paragraphs = [] });
+        _ = Assert.Throws<ArgumentException>(() => briefing with { Headline = " " });
+        _ = Assert.Throws<ArgumentException>(() => briefing with { ShipName = " " });
     }
 
     [Fact]

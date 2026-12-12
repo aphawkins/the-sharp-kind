@@ -19,6 +19,6 @@ internal static class EnigmaReflectorGenerator
 
         int nextRandomNumber = RandomNumberGenerator.GetInt32(0, reflectors.Count);
 
-        return new EnigmaReflector() { ReflectorNumber = reflectors[nextRandomNumber] };
+        return new EnigmaReflector { ReflectorNumber = reflectors[nextRandomNumber] };
     }
 }

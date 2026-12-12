@@ -13,7 +13,7 @@ namespace EliteSharpLib.Conflict;
 /// The original spread the thinking by phase: a ship thinks on the counts
 /// whose low three bits match its own slot, which costs a constant amount of
 /// work per count and keeps the cost even. That is
-/// <c>((slot ^ count) &amp; 7) == 0</c>, and it is kept exactly.
+/// <c language="csharp">((slot ^ count) &amp; 7) == 0</c>, and it is kept exactly.
 /// </para>
 /// <para>
 /// What it cannot do on its own any more is stay once. The count used to be
@@ -45,7 +45,8 @@ internal sealed class TacticsSchedule
     // Indexed the way Space walks the universe: planet, then station or sun, then ships.
     private readonly int[] _lastThoughtOn = new int[Universe.MaxUniverseObjects + 2];
 
-    internal TacticsSchedule() => Reset();
+    internal TacticsSchedule()
+        => Reset();
 
     /// <summary>
     /// Whether the ship in <paramref name="slot"/> should run its tactics on
@@ -69,5 +70,6 @@ internal sealed class TacticsSchedule
     /// A slot outlives the ship in it, so without this a newcomer would
     /// inherit whenever the last occupant of its slot happened to think.
     /// </remarks>
-    internal void Reset() => Array.Fill(_lastThoughtOn, NoThoughtYet);
+    internal void Reset()
+        => Array.Fill(_lastThoughtOn, NoThoughtYet);
 }

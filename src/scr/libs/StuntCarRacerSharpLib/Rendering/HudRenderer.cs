@@ -3,6 +3,7 @@
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
 using System.Globalization;
+using System.Runtime.InteropServices;
 using SharpKind;
 using SharpKind.Graphics;
 using StuntCarRacerSharpLib.Tracks;
@@ -52,21 +53,21 @@ internal sealed class HudRenderer
 
     // Amiga StuntCarRacerSharp 1024x1024 atlas coordinates (InitAtlasCoord,
     // Windows/DirectX branch: top-down, matching our BMP loader).
-    private static readonly int[] s_wheelSourceX = [160, 128, 96, 64, 32, 0];
-    private static readonly AtlasRect s_hole = new(0, 64, HoleWidth, HoleHeight);
-    private static readonly AtlasRect s_cracking = new(0, 128, CrackingWidth, CrackingHeight);
-    private static readonly AtlasRect s_cockpitTop = new(41, 160, 238, 16);
-    private static readonly AtlasRect s_cockpitLeft = new(0, 160, 41, 153);
-    private static readonly AtlasRect s_cockpitRight = new(279, 160, 41, 153);
-    private static readonly AtlasRect s_cockpitBottom = new(0, 313, 320, 47);
-    private static readonly AtlasRect s_engine = new(42, 592, 235, 35);
-    private static readonly AtlasRect s_engineFlames0 = new(42, 784, 235, 35);
-    private static readonly AtlasRect s_engineFlames1 = new(42, 976, 235, 35);
-    private static readonly AtlasRect s_engineFlames2 = new(362, 123, 235, 35);
+    private static readonly int[] WheelSourceX = [160, 128, 96, 64, 32, 0];
+    private static readonly AtlasRect Hole = new(0, 64, HoleWidth, HoleHeight);
+    private static readonly AtlasRect Cracking = new(0, 128, CrackingWidth, CrackingHeight);
+    private static readonly AtlasRect CockpitTop = new(41, 160, 238, 16);
+    private static readonly AtlasRect CockpitLeft = new(0, 160, 41, 153);
+    private static readonly AtlasRect CockpitRight = new(279, 160, 41, 153);
+    private static readonly AtlasRect CockpitBottom = new(0, 313, 320, 47);
+    private static readonly AtlasRect Engine = new(42, 592, 235, 35);
+    private static readonly AtlasRect EngineFlames0 = new(42, 784, 235, 35);
+    private static readonly AtlasRect EngineFlames1 = new(42, 976, 235, 35);
+    private static readonly AtlasRect EngineFlames2 = new(362, 123, 235, 35);
 
     // The engine flame cycles through these frames every other tick while
     // boost is applied (the original's engineframes[8] table).
-    private static readonly int[] s_engineFlameFrames = [0, 0, 0, 1, 2, 2, 2, 1];
+    private static readonly int[] EngineFlameFrames = [0, 0, 0, 1, 2, 2, 2, 1];
 
     private readonly IGraphics _graphics;
     private readonly ScreenLayout _screen;
@@ -154,7 +155,7 @@ internal sealed class HudRenderer
             float t = i / (float)linkCount;
             float x = x0 + (dx * t);
             float y = y0 + (dy * t);
-            FastColor colour = (i % 2 == 0) ? darkLink : lightLink;
+            FastColor colour = i % 2 == 0 ? darkLink : lightLink;
             _graphics.DrawRectangleFilled(new(x - (linkWidth / 2f), y), linkWidth, linkHeight, colour);
         }
     }
@@ -163,23 +164,23 @@ internal sealed class HudRenderer
     {
         float destY1 = BaseHeight - (WheelHeight * 2.4f) - (WheelBottomGap * 2.4f) - bounce;
         float destY2 = BaseHeight - (WheelBottomGap * 2.4f) - bounce;
-        AtlasRect source = new(s_wheelSourceX[frame], 0, WheelWidth, WheelHeight);
+        AtlasRect source = new(WheelSourceX[frame], 0, WheelWidth, WheelHeight);
 
         DrawSprite(scaleX, scaleY, destX, destY1, WheelWidth * 2f, destY2 - destY1, source, mirrored);
     }
 
     private void DrawEngine(float scaleX, float scaleY, bool boostActivated)
     {
-        AtlasRect source = s_engine;
+        AtlasRect source = Engine;
         if (boostActivated)
         {
             _engineFlameTick = (_engineFlameTick + 1) % 16;
-            int flame = s_engineFlameFrames[_engineFlameTick >> 1];
+            int flame = EngineFlameFrames[_engineFlameTick >> 1];
             source = flame switch
             {
-                0 => s_engineFlames0,
-                1 => s_engineFlames1,
-                _ => s_engineFlames2,
+                0 => EngineFlames0,
+                1 => EngineFlames1,
+                _ => EngineFlames2,
             };
         }
 
@@ -190,10 +191,10 @@ internal sealed class HudRenderer
     // dashboard, drawn around the (transparent) view of the world.
     private void DrawFrame(float scaleX, float scaleY)
     {
-        DrawSprite(scaleX, scaleY, TopDestX, 0, TopDestWidth, TopDestHeight, s_cockpitTop);
-        DrawSprite(scaleX, scaleY, 0, 0, TopDestX, SideDestHeight, s_cockpitLeft);
-        DrawSprite(scaleX, scaleY, FrameRightDestX, 0, BaseWidth - FrameRightDestX, SideDestHeight, s_cockpitRight);
-        DrawSprite(scaleX, scaleY, 0, SideDestHeight, BaseWidth, BottomDestHeight, s_cockpitBottom);
+        DrawSprite(scaleX, scaleY, TopDestX, 0, TopDestWidth, TopDestHeight, CockpitTop);
+        DrawSprite(scaleX, scaleY, 0, 0, TopDestX, SideDestHeight, CockpitLeft);
+        DrawSprite(scaleX, scaleY, FrameRightDestX, 0, BaseWidth - FrameRightDestX, SideDestHeight, CockpitRight);
+        DrawSprite(scaleX, scaleY, 0, SideDestHeight, BaseWidth, BottomDestHeight, CockpitBottom);
     }
 
     // Revealed progressively, not stretched: sampled source width grows with damage at constant scale.
@@ -202,14 +203,14 @@ internal sealed class HudRenderer
         int dam = Math.Clamp(newDamage, 0, CrackingWidth);
         if (dam > 0)
         {
-            AtlasRect crack = s_cracking with { Width = dam };
+            AtlasRect crack = Cracking with { Width = dam };
             DrawSprite(scaleX, scaleY, TopDestX, 0, dam * 2f, DamageDestHeight, crack);
         }
 
         for (int i = 0; i < smashHoles; i++)
         {
             float holeDestX = HoleDestX + (HoleDestSpacing * i);
-            DrawSprite(scaleX, scaleY, holeDestX, 0, HoleWidth * 2f, DamageDestHeight, s_hole);
+            DrawSprite(scaleX, scaleY, holeDestX, 0, HoleWidth * 2f, DamageDestHeight, Hole);
         }
     }
 
@@ -268,5 +269,6 @@ internal sealed class HudRenderer
             new(source.X, source.Y),
             new(mirrored ? -source.Width : source.Width, source.Height));
 
+    [StructLayout(LayoutKind.Sequential)]
     private readonly record struct AtlasRect(int X, int Y, int Width, int Height);
 }

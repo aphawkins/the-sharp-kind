@@ -28,7 +28,8 @@ internal sealed class MissionProgress(MissionRegistry registry)
     /// write. A mission that is not here has not been started, so a fresh
     /// commander writes nothing and a mission added later needs no entry.
     /// </summary>
-    public IReadOnlyDictionary<string, string> Recorded => _stages;
+    public IReadOnlyDictionary<string, string> Recorded
+        => _stages;
 
     /// <summary>
     /// The stage the commander has reached in the named mission, or null when
@@ -79,5 +80,6 @@ internal sealed class MissionProgress(MissionRegistry registry)
     /// Forgets every stage, putting every mission back to not started - what a
     /// commander who has just started a new game has.
     /// </summary>
-    public void Clear() => _stages.Clear();
+    public void Clear()
+        => _stages.Clear();
 }

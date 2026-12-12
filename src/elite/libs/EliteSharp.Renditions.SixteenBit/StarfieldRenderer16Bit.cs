@@ -27,15 +27,19 @@ internal sealed class StarfieldRenderer16Bit : StarfieldRendererBase
     }
 
     // Denser than the 8-bit tier's 18; that sparse looks empty over four times the area.
-    public override int NormalSpaceStarCount => 55;
+    public override int NormalSpaceStarCount
+        => 55;
 
-    public override int WitchspaceStarCount => 9;
+    public override int WitchspaceStarCount
+        => 9;
 
     protected override FastColor Colour { get; }
 
     protected override FastColor HaloColour { get; }
 
-    protected override float WideDistance => 192;
+    protected override float WideDistance
+        => 192;
 
-    protected override float BlockDistance => 144;
+    protected override float BlockDistance
+        => 144;
 }

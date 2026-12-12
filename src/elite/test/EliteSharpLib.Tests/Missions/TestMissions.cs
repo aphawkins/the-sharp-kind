@@ -48,5 +48,6 @@ internal static class TestMissions
         return galaxy;
     }
 
-    private static int Rotate(int value) => ((value << 1) | ((value >> 7) & 1)) & 0xFF;
+    private static int Rotate(int value)
+        => ((value << 1) | ((value >> 7) & 1)) & 0xFF;
 }

@@ -24,8 +24,8 @@ internal static class TraceRecorder
         // Must record the commander the game ships with, not whatever ELITE_DEBUG_COMMANDER asks
         // for (SaveFile swaps Jameson for a fully-equipped Max). Cleared, not set, so it agrees with SaveFileTests whichever order they run in.
         using EnvironmentVariableScope commander =
-            EnvironmentVariableScope.Set(SaveFile.DebugCommanderEnvVar, null);
-        using EnvironmentVariableScope yaw = EnvironmentVariableScope.Set(DebugYaw.EnvVar, null);
+            EnvironmentVariableScope.Set(SaveFile.DebugCommanderEnvVar, value: null);
+        using EnvironmentVariableScope yaw = EnvironmentVariableScope.Set(DebugYaw.EnvVar, value: null);
 
         using HeadlessGameHarness harness = new(randomSeed: scenario.RandomSeed);
         PlayerShip ship = harness.Resolve<PlayerShip>();
@@ -35,7 +35,7 @@ internal static class TraceRecorder
         List<TraceSample> samples = [with(scenario.Ticks)];
         for (int tick = 0; tick < scenario.Ticks; tick++)
         {
-            harness.Step(scenario.Script);
+            _ = harness.Step(scenario.Script);
             samples.Add(Capture(tick, state, ship, universe));
         }
 
@@ -51,7 +51,7 @@ internal static class TraceRecorder
             slot++;
 
             // An empty slot is still a slot: Combat.Tactics phases a ship's AI by slot index, so the trace keeps the numbering, not a compact list.
-            if (obj.Id == ObjectIds.None)
+            if (string.Equals(obj.Id, ObjectIds.None, StringComparison.Ordinal))
             {
                 continue;
             }

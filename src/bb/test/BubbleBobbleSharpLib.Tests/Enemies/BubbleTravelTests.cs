@@ -32,7 +32,7 @@ public sealed class BubbleTravelTests
 
     private const byte Popping = 0x3A;
 
-    private static readonly SolidMap s_level1 = LevelOne();
+    private static readonly SolidMap Level1 = LevelOne();
 
     // Frames 32 to 44: eight moves of eight pixels, X $34 to $74, and no change in Y.
     [Fact]
@@ -149,7 +149,7 @@ public sealed class BubbleTravelTests
 
         for (int pass = 1; pass <= passes; pass++)
         {
-            loop.Update(s_level1);
+            loop.Update(Level1);
             timers.Update(0);
             path[pass] = Snapshot(objects);
         }
@@ -157,7 +157,8 @@ public sealed class BubbleTravelTests
         return path;
     }
 
-    private static byte[] Snapshot(ObjectTable objects) => [objects.Slot(Slot).X, objects.Slot(Slot).Y, objects.Slot(Slot).Type];
+    private static byte[] Snapshot(ObjectTable objects)
+        => [objects.Slot(Slot).X, objects.Slot(Slot).Y, objects.Slot(Slot).Type];
 
     private static SolidMap LevelOne()
     {

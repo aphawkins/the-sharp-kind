@@ -21,7 +21,7 @@ internal sealed class GameEnding
     private const byte FireBit = 0x10;
     private const byte OnlyTheGiant = 0xFC;
 
-    private static readonly RoomText[] s_lines =
+    private static readonly RoomText[] LineTexts =
     [
         new(12, 5, 7, "CONGRATULATIONS"),
         new(4, 8, 5, "YOU HAVE COMPLETED BUBBLE BOBBLE"),
@@ -60,15 +60,19 @@ internal sealed class GameEnding
     }
 
     // The game has ended, and takes no more passes of the level.
-    internal bool Active => _stage != Stage.Idle;
+    internal bool Active
+        => _stage != Stage.Idle;
 
     // The screen is blank but for the ending's text and the giant.
-    internal bool Blank => _stage is Stage.Showing or Stage.Done;
+    internal bool Blank
+        => _stage is Stage.Showing or Stage.Done;
 
     // Fire was pressed and let go: the game goes back to the front end.
-    internal bool Finished => _stage == Stage.Done;
+    internal bool Finished
+        => _stage == Stage.Done;
 
-    internal IReadOnlyList<RoomText> Lines => Blank ? s_lines : [];
+    internal IReadOnlyList<RoomText> Lines
+        => Blank ? LineTexts : [];
 
     // `$0AA8`.
     internal void Begin()
@@ -91,7 +95,6 @@ internal sealed class GameEnding
 
                 Next(PayPasses, Stage.Waiting);
                 break;
-
             case Stage.Waiting:
                 Next(WaitPasses, Stage.Showing);
 
@@ -101,7 +104,6 @@ internal sealed class GameEnding
                 }
 
                 break;
-
             case Stage.Showing:
                 for (int frame = 0; frame < FramesAPass; frame++)
                 {

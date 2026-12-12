@@ -43,21 +43,28 @@ internal sealed class LevelScroll
     // How many rows the screen has moved up.
     internal int Rows { get; private set; }
 
-    internal bool Finished => Rows == Steps;
+    internal bool Finished
+        => Rows == Steps;
 
     // The first screen row in the new level's colours: the split, which is under the screen until the first row of the
     // new level's top wall comes in.
-    internal int Split => Math.Clamp(OutgoingRows - Rows, 0, PlayfieldRows);
+    internal int Split
+        => Math.Clamp(OutgoingRows - Rows, 0, PlayfieldRows);
 
-    internal int BubbleFrame => BubbleGlide.BubbleFrame(Rows);
+    internal int BubbleFrame
+        => BubbleGlide.BubbleFrame(Rows);
 
-    internal PlayfieldModel OutgoingField => OutgoingStart.Scrolled(-Rows, 0, Split);
+    internal PlayfieldModel OutgoingField
+        => OutgoingStart.Scrolled(-Rows, 0, Split);
 
-    internal SidebarModel OutgoingSidebar => OutgoingSidebarStart with { Shift = -Rows, EndRow = Split };
+    internal SidebarModel OutgoingSidebar
+        => OutgoingSidebarStart with { Shift = -Rows, EndRow = Split };
 
-    internal PlayfieldModel IncomingField => IncomingStart.Scrolled(Steps - Rows, Split, PlayfieldRows);
+    internal PlayfieldModel IncomingField
+        => IncomingStart.Scrolled(Steps - Rows, Split, PlayfieldRows);
 
-    internal SidebarModel IncomingSidebar => IncomingSidebarStart with { Shift = Steps - Rows, FirstRow = Split };
+    internal SidebarModel IncomingSidebar
+        => IncomingSidebarStart with { Shift = Steps - Rows, FirstRow = Split };
 
     private PlayfieldModel OutgoingStart { get; }
 
@@ -79,5 +86,6 @@ internal sealed class LevelScroll
             BubbleFrame);
     }
 
-    internal void Pass() => Rows = Math.Min(Rows + RowsPerPass, Steps);
+    internal void Pass()
+        => Rows = Math.Min(Rows + RowsPerPass, Steps);
 }

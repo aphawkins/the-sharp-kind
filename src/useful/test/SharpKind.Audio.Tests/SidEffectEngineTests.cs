@@ -12,13 +12,14 @@ public sealed class SidEffectEngineTests
     private const int Voice2Control = 11;
     private const int Voice3Control = 18;
 
-    private readonly IReadOnlyDictionary<string, IReadOnlyList<SidEffectStep>> _sounds
-        = SidEffectFile.Parse(SidFixtures.EffectFile, "fixture").Sounds;
+    private readonly IReadOnlyDictionary<string, IReadOnlyList<SidEffectStep>> _sounds =
+        SidEffectFile.Parse(SidFixtures.EffectFile, "fixture").Sounds;
 
     private readonly List<(int Register, byte Value)> _writes = [];
     private readonly SidEffectEngine _engine;
 
-    public SidEffectEngineTests() => _engine = new((register, value) => _writes.Add((register, value)));
+    public SidEffectEngineTests()
+        => _engine = new((register, value) => _writes.Add((register, value)));
 
     [Fact]
     public void EffectsOnAnIdleChipTakeVoices3Then2Then1()
@@ -87,7 +88,7 @@ public sealed class SidEffectEngineTests
     public void AnEffectWithAnEvenPriorityTakesBackItsOwnVoice()
     {
         _engine.Trigger(_sounds["Beep"]);
-        Tick();
+        _ = Tick();
 
         _engine.Trigger(_sounds["Beep"]);
 
@@ -98,7 +99,7 @@ public sealed class SidEffectEngineTests
     public void AnEffectWithAnOddPriorityTakesAnotherVoice()
     {
         _engine.Trigger(_sounds["Launch"]);
-        Tick();
+        _ = Tick();
 
         _engine.Trigger(_sounds["Launch"]);
 
@@ -111,7 +112,7 @@ public sealed class SidEffectEngineTests
         _engine.Trigger(_sounds["Ecm"]);
         _engine.Trigger(_sounds["Launch"]);
         _engine.Trigger(_sounds["Pulse"]);
-        Tick();
+        _ = Tick();
 
         _engine.Trigger(_sounds["Faint"]);
         Dictionary<int, byte> registers = Tick();
@@ -141,7 +142,7 @@ public sealed class SidEffectEngineTests
         _engine.Trigger(_sounds["Beep"]);
         _engine.Trigger(_sounds["Boop"]);
         _engine.Trigger(_sounds["Launch"]);
-        Tick();
+        _ = Tick();
 
         _engine.Flush();
 
@@ -153,7 +154,7 @@ public sealed class SidEffectEngineTests
     {
         _engine.Trigger(_sounds["Hyperspace"]);
         _engine.Flush();
-        Tick();
+        _ = Tick();
 
         Assert.DoesNotContain(Voice1Control, Tick().Keys);
     }

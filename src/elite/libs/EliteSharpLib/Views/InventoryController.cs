@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -79,9 +79,11 @@ internal sealed class InventoryController : IScreenController
     }
 
     // Exposed for tests: what the list is showing, and where its window is.
-    internal int CarriedRowCount => _rows.Rows.Count;
+    internal int CarriedRowCount
+        => _rows.Rows.Count;
 
-    internal int FirstVisibleRow => _rows.FirstVisible;
+    internal int FirstVisibleRow
+        => _rows.FirstVisible;
 
     public void Draw()
     {
@@ -114,7 +116,8 @@ internal sealed class InventoryController : IScreenController
         _rows.SelectedIndex = 0;
     }
 
-    public void Update() => RefreshCarried();
+    public void Update()
+        => RefreshCarried();
 
     private static Label Value(IViewSurface surface, InventoryListStyle style, in PlacedText placed, ISetting setting)
         => new(surface.Graphics, style.RowStyle, setting)
@@ -157,7 +160,8 @@ internal sealed class InventoryController : IScreenController
     /// </summary>
     private sealed class CargoRowCells(StockItem stock) : IRowCells
     {
-        public IReadOnlyList<string> Cells => BuildCells();
+        public IReadOnlyList<string> Cells
+            => BuildCells();
 
         private string[] BuildCells()
         {
@@ -169,18 +173,22 @@ internal sealed class InventoryController : IScreenController
 
     private sealed class FuelText(PlayerShip ship) : ISetting
     {
-        public string Name => $"{ship.Fuel.ToString("N1", CultureInfo.CurrentCulture)} Light Years";
+        public string Name
+            => $"{ship.Fuel.ToString("N1", CultureInfo.CurrentCulture)} Light Years";
 
-        public IReadOnlyList<string> Values => [];
+        public IReadOnlyList<string> Values
+            => [];
 
         public int SelectedIndex { get; set; }
     }
 
     private sealed class CreditsText(Trade trade) : ISetting
     {
-        public string Name => $"{trade.Credits.ToString("N1", CultureInfo.CurrentCulture)} Credits";
+        public string Name
+            => $"{trade.Credits.ToString("N1", CultureInfo.CurrentCulture)} Credits";
 
-        public IReadOnlyList<string> Values => [];
+        public IReadOnlyList<string> Values
+            => [];
 
         public int SelectedIndex { get; set; }
     }

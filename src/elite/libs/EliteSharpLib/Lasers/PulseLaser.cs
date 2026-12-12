@@ -8,11 +8,14 @@ namespace EliteSharpLib.Lasers;
 
 internal sealed class PulseLaser : ILaser
 {
-    public string Name => "Pulse";
+    public string Name
+        => "Pulse";
 
-    public int Strength => 15;
+    public int Strength
+        => 15;
 
     public int Temperature { get; set; }
 
-    public LaserType Type => LaserType.Pulse;
+    public LaserType Type
+        => LaserType.Pulse;
 }

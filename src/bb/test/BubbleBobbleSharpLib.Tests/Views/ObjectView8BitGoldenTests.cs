@@ -49,7 +49,7 @@ public sealed class ObjectView8BitGoldenTests
     private const string Shots = "shots-level-1.txt";
     private const string Pops = "pops-level-1.txt";
 
-    private static readonly string s_rendition = Path.Combine(
+    private static readonly string Rendition = Path.Combine(
         AppContext.BaseDirectory, "Renditions", "BubbleBobbleSharp.Renditions.EightBit");
 
     [Fact]
@@ -106,14 +106,16 @@ public sealed class ObjectView8BitGoldenTests
         foreach (Case @case in Cases(capture))
         {
             RecordingGraphics graphics = new(320, 200);
-            AssetSet assets = AssetSet.Load(AssetLocator.CreateFrom(s_rendition, "8-bit"));
+            AssetSet assets = AssetSet.Load(AssetLocator.CreateFrom(Rendition, "8-bit"));
             graphics.SetImage("ObjectSprites", assets.Images["ObjectSprites"]);
-            BbViewSurface surface = new(graphics, new ScreenLayout(320, 200), AssetLocator.CreateFrom(s_rendition, "8-bit"));
+            BbViewSurface surface = new(graphics, new ScreenLayout(320, 200), AssetLocator.CreateFrom(Rendition, "8-bit"));
 
             new EightBitRendition().CreateObjectView(surface).Draw(Model(@case));
 
             (string sheet, Vector2 position, _, Vector2 source, _) = Assert.Single(graphics.ImageParts);
-            Assert.True(new Vector2(@case.Left, @case.Top) == position, $"{@case.Name}: drawn at {position}");
+            Assert.True(
+                new Vector2(@case.Left, @case.Top) == position,
+                string.Create(CultureInfo.InvariantCulture, $"{@case.Name}: drawn at {position}"));
 
             FastBitmap painted = graphics.Image(sheet);
             for (int y = 0; y < CellHeight; y++)
@@ -125,7 +127,7 @@ public sealed class ObjectView8BitGoldenTests
                     {
                         Assert.True(
                             @case.Pixels[y][x] == Index(surface.Palette, argb),
-                            $"{@case.Name}: pixel {x},{y}");
+                            string.Create(CultureInfo.InvariantCulture, $"{@case.Name}: pixel {x},{y}"));
                     }
                 }
             }
@@ -201,7 +203,8 @@ public sealed class ObjectView8BitGoldenTests
         return cases;
     }
 
-    private static byte Hex(string text) => byte.Parse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+    private static byte Hex(string text)
+        => byte.Parse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
 
     private sealed record Case(
         string Name,

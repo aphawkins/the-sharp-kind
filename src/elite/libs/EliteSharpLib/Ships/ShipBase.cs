@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -126,7 +126,8 @@ internal class ShipBase : IShip
 
     // Gets the model's normal at each corner of each face. A Gouraud fill
     // interpolates between these; a flat one has no use for them.
-    internal IReadOnlyList<IReadOnlyList<Vector3>> CornerNormals => _geometry.CornerNormals;
+    internal IReadOnlyList<IReadOnlyList<Vector3>> CornerNormals
+        => _geometry.CornerNormals;
 
     public IObject Clone()
     {
@@ -214,7 +215,8 @@ internal class ShipBase : IShip
         return vec;
     }
 
-    private Vector2 ProjectCameraPoint(Vector3 cameraPoint) => _draw.Projector.Project(cameraPoint);
+    private Vector2 ProjectCameraPoint(Vector3 cameraPoint)
+        => _draw.Projector.Project(cameraPoint);
 
     private void DrawModelFaces(Vector4[] pointList)
     {
@@ -277,7 +279,7 @@ internal class ShipBase : IShip
             bias,
             out float[] depths);
 
-        if (poly_list != null)
+        if (poly_list is not null)
         {
             FastColor color = _draw.ShadeFace(Model.Faces[faceIndex].Color, cameraNormal, _geometry.FullyLit);
             _draw.DrawPolygonFilled(poly_list, depths, color, FaceMeanZ(_geometry.FaceRoots[faceIndex], pointList));
@@ -302,7 +304,7 @@ internal class ShipBase : IShip
             out float[] depths,
             out FastColor[] colours);
 
-        if (polygon != null)
+        if (polygon is not null)
         {
             _draw.DrawPolygonFilled(polygon, depths, colours, FaceMeanZ(faceIndex, pointList));
         }
@@ -438,7 +440,7 @@ internal class ShipBase : IShip
             return line;
         }
 
-        MeshTransform.FacePoints(Model, faceIndex, _cameraList, cameraPoints);
+        _ = MeshTransform.FacePoints(Model, faceIndex, _cameraList, cameraPoints);
 
         int count = NearPlaneClip.Clip(cameraPoints[..numPoints], NearPlane, clipped);
         if (count < 3)
@@ -473,7 +475,7 @@ internal class ShipBase : IShip
         IReadOnlyList<Vector3> cornerNormals = CornerNormals[faceIndex];
         int numPoints = face.Points.Count;
 
-        MeshTransform.FacePoints(Model, faceIndex, _cameraList, cameraPoints);
+        _ = MeshTransform.FacePoints(Model, faceIndex, _cameraList, cameraPoints);
 
         for (int j = 0; j < numPoints; j++)
         {
@@ -537,7 +539,8 @@ internal class ShipBase : IShip
         }
 
         // A Viper's beam is the colour a Viper is on the scanner: both come from one rendition definition.
-        FastColor color = _draw.Ships.For(Id == ObjectIds.Viper ? ShipClass.Police : ShipClass.Default);
+        FastColor color = _draw.Ships
+            .For(string.Equals(Id, ObjectIds.Viper, StringComparison.Ordinal) ? ShipClass.Police : ShipClass.Default);
 
         Vector2 mount = new(pointList[lasv].X, pointList[lasv].Y);
 

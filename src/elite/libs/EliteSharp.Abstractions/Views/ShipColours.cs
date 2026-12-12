@@ -35,12 +35,13 @@ public sealed record ShipColours(
     /// </summary>
     /// <param name="shipClass">The class to colour.</param>
     /// <returns>That class's colour in this tier's palette.</returns>
-    public FastColor For(ShipClass shipClass) => shipClass switch
-    {
-        ShipClass.Station => Station,
-        ShipClass.Missile => Missile,
-        ShipClass.Police => Police,
-        ShipClass.Hostile => Hostile,
-        _ => Default,
-    };
+    public FastColor For(ShipClass shipClass)
+        => shipClass switch
+        {
+            ShipClass.Station => Station,
+            ShipClass.Missile => Missile,
+            ShipClass.Police => Police,
+            ShipClass.Hostile => Hostile,
+            _ => Default,
+        };
 }

@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -87,7 +87,9 @@ internal static class MarketListStyle8Bit
     private static PlacedText Heading(IViewSurface surface, string text, int column, int row, TextAlignment alignment)
         => new(text, Column(surface, column), Row(surface, row), alignment);
 
-    private static float Column(IViewSurface surface, int column) => EightBitGrid.Of(surface).Column(column);
+    private static float Column(IViewSurface surface, int column)
+        => EightBitGrid.Of(surface).Column(column);
 
-    private static float Row(IViewSurface surface, int row) => EightBitGrid.Of(surface).Row(row);
+    private static float Row(IViewSurface surface, int row)
+        => EightBitGrid.Of(surface).Row(row);
 }

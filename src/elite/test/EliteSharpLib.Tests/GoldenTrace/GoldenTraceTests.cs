@@ -53,7 +53,7 @@ public class GoldenTraceTests
     [MemberData(nameof(ScenarioNames))]
     public void ScenarioMatchesItsBaseline(string scenarioName)
     {
-        TraceScenario scenario = TraceScenarios.All.Single(s => s.Name == scenarioName);
+        TraceScenario scenario = TraceScenarios.All.Single(s => string.Equals(s.Name, scenarioName, StringComparison.Ordinal));
         string text = TraceFile.Write(scenario, TraceRecorder.Record(scenario));
 
         if (TraceBaselines.Regenerating)

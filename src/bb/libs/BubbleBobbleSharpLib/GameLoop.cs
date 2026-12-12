@@ -1,4 +1,4 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
@@ -136,10 +136,12 @@ internal sealed class GameLoop
     internal EntityTable Entities { get; } = new();
 
     // $0A64: both players out of the game.
-    internal bool IsOver => (Entities.Slot(0).State | Entities.Slot(1).State) == 0;
+    internal bool IsOver
+        => (Entities.Slot(0).State | Entities.Slot(1).State) == 0;
 
     // $0A99-$0AA5: the game over has waited its time, and the game goes back to the front end (step 9).
-    internal bool Finished => _overPasses >= GameOverPasses;
+    internal bool Finished
+        => _overPasses >= GameOverPasses;
 
     internal ObjectTable Objects { get; } = new();
 
@@ -170,15 +172,19 @@ internal sealed class GameLoop
     internal SpriteShow Show { get; private set; }
 
     // The colour a routine of the game's has put in the border and the background while it waits, or none.
-    internal int? Border => _hold?.Border;
+    internal int? Border
+        => _hold?.Border;
 
     // The HURRY UP! scroll's text, while it is on the screen.
-    internal HurryText? Hurry => End.Hurrying is { Row: int row } scroll ? new(row, scroll.ColourRam, scroll.Backed) : null;
+    internal HurryText? Hurry
+        => End.Hurrying is { Row: int row } scroll ? new(row, scroll.ColourRam, scroll.Backed) : null;
 
     // The special item of type 8's wipe: how many rows of the level, from the bottom, and whether it is still going up.
-    internal int WipedRows => World.Wipe.Wiped;
+    internal int WipedRows
+        => World.Wipe.Wiped;
 
-    internal bool Wiping => World.Wipe.Wiping;
+    internal bool Wiping
+        => World.Wipe.Wiping;
 
     internal RoundState Round { get; } = new();
 
@@ -196,14 +202,17 @@ internal sealed class GameLoop
     internal WorldEffects World { get; }
 
     // $0A6A: the level's clock has run out on a cleared level, and the game goes on to the next.
-    internal bool IsComplete => End.Complete != 0;
+    internal bool IsComplete
+        => End.Complete != 0;
 
     // $F1AC. Made on first use: the constructor is as coupled as the analyser lets it be.
-    private ExtraLives ExtraLives => field ??= new(PlayerTable, Scores);
+    private ExtraLives ExtraLives
+        => field ??= new(PlayerTable, Scores);
 
     // The next song the game has asked for ($F477's music_start), or none. The song of a level's start is the first the
     // game asks for: $08E7 for the first level, and $05C5 for the others when the level's tune is not already playing.
-    internal Song? TakeSong() => _songs.TryDequeue(out Song song) ? song : null;
+    internal Song? TakeSong()
+        => _songs.TryDequeue(out Song song) ? song : null;
 
     // $0A6E-$0A8B: the next level's number is kept for each player in the game, as the round they have reached.
     // Level 100's end is $A5B7's ending, which starts and returns nothing. Otherwise returns the number of the level to start.
@@ -807,7 +816,8 @@ internal sealed class GameLoop
 
     // $05C5 and $0491: a level's tune, and the one that comes back after a death; the last level has its own.
     // $16C1: the READY!! has gone, and on the last level the giant comes.
-    private GameEnding BuildEnding() => new(Entities, Scores, Boss, Ask);
+    private GameEnding BuildEnding()
+        => new(Entities, Scores, Boss, Ask);
 
     private void AppearBoss()
     {
@@ -831,9 +841,11 @@ internal sealed class GameLoop
 
     // $04A0-$04B8: a death resumes the level's tune only over a song from the game over's on in the song table, and not
     // over the super bonus's; the level's own tunes and the bonus round's play on.
-    private bool ResumesOnDeath() => _song is >= Song.GameOver and not Song.SuperBonus;
+    private bool ResumesOnDeath()
+        => _song is >= Song.GameOver and not Song.SuperBonus;
 
-    private Song LevelSong() => _subflg == BonusLevel ? Song.FinalTheme : Song.Resume;
+    private Song LevelSong()
+        => _subflg == BonusLevel ? Song.FinalTheme : Song.Resume;
 
     private void NoteLives()
     {

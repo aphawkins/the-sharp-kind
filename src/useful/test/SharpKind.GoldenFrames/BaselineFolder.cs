@@ -28,10 +28,10 @@ namespace SharpKind.GoldenFrames;
 /// </param>
 /// <param name="ProjectFileName">
 /// The test project's own csproj, used to find the source tree by walking up
-/// from the build output. Not <c>[CallerFilePath]</c>: this repo builds with
+/// from the build output. Not <c language="csharp">[CallerFilePath]</c>: this repo builds with
 /// deterministic source paths, so a caller path is the rewritten
-/// <c>/_/src/...</c> and regenerating through it silently wrote the
-/// baselines to <c>C:\_</c> instead of the working tree.
+/// <c language="text">/_/src/...</c> and regenerating through it silently wrote the
+/// baselines to <c language="text">C:\_</c> instead of the working tree.
 /// </param>
 /// <param name="ProjectFolder">The folder inside the project holding them.</param>
 public sealed record BaselineFolder(string RegenerateEnvVar, string ProjectFileName, string ProjectFolder)
@@ -39,7 +39,8 @@ public sealed record BaselineFolder(string RegenerateEnvVar, string ProjectFileN
     private const string Folder = "Baselines";
 
     public bool Regenerating
-        => Environment.GetEnvironmentVariable(RegenerateEnvVar) is "1" or "true";
+        => string.Equals(Environment.GetEnvironmentVariable(RegenerateEnvVar), "1", StringComparison.Ordinal)
+            || string.Equals(Environment.GetEnvironmentVariable(RegenerateEnvVar), "true", StringComparison.Ordinal);
 
     public string OutputPath(string scenarioName, string extension)
         => Path.Combine(AppContext.BaseDirectory, ProjectFolder, Folder, scenarioName + extension);

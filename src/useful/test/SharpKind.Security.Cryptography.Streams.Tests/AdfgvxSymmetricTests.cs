@@ -37,7 +37,7 @@ public class AdfgvxSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(value);
         using SymmetricAlgorithm cipher = new AdfgvxSymmetric();
-        Assert.Throws<ArgumentException>(nameof(value), () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentException>(nameof(value), () => cipher.Key = key);
     }
 
     [Fact]

@@ -1,8 +1,9 @@
-﻿// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
+// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 using System.Numerics;
 using SharpKind;
 using SharpKind.Audio;
@@ -97,7 +98,8 @@ internal sealed class Race
 
     internal int RaceFinishedTick { get; set; }
 
-    internal void NextScenery() => _backdrop.NextSceneryType();
+    internal void NextScenery()
+        => _backdrop.NextSceneryType();
 
     // The original's frameCount countdown: the physics only steps every
     // FrameGap ticks.
@@ -171,7 +173,7 @@ internal sealed class Race
 
         _graphics.DrawTextLeft(
             new(4f, 4f),
-            $"Frame gap: {FrameGap} ({(float)StuntCarRacerMain.TickRate / FrameGap:0.#}Hz)",
+            string.Create(CultureInfo.InvariantCulture, $"Frame gap: {FrameGap} ({(float)StuntCarRacerMain.TickRate / FrameGap:0.#}Hz)"),
             StuntCarRacerMain.SmallFont,
             white);
 
@@ -252,7 +254,7 @@ internal sealed class Race
         }
 
         double frequency = (double)amigaPalHz / period;
-        string sample = index == 0 ? "TickOver" : $"EnginePitch{index + 1}";
+        string sample = index == 0 ? "TickOver" : string.Create(CultureInfo.InvariantCulture, $"EnginePitch{index + 1}");
         _sound.PlayLoop(sample, frequency / sampleRate);
     }
 

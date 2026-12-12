@@ -7,13 +7,13 @@ namespace SharpKind.Graphics.Tests;
 
 public class LambertShadingTests
 {
-    private static readonly Vector3 s_light = Vector3.Normalize(new(0, 0, -1));
+    private static readonly Vector3 Light = Vector3.Normalize(new(0, 0, -1));
 
     // Full brightness already, so the base is the colour itself.
     [Fact]
     public void AFaceTurnedFullyIntoTheLightKeepsItsColour()
     {
-        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, -1), s_light, 0.25f, 255);
+        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, -1), Light, 0.25f, 255);
 
         Assert.Equal(new FastColor(255, 255, 128, 0), shaded);
     }
@@ -21,7 +21,7 @@ public class LambertShadingTests
     [Fact]
     public void AFaceTurnedFullyAwayFallsToTheAmbientFloor()
     {
-        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, 1), s_light, 0.25f, 255);
+        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, 1), Light, 0.25f, 255);
 
         Assert.Equal(new FastColor(255, 64, 32, 0), shaded);
     }
@@ -29,7 +29,7 @@ public class LambertShadingTests
     [Fact]
     public void AlphaIsNotShaded()
     {
-        FastColor shaded = LambertShading.Shade(new(128, 255, 128, 0), new(0, 0, 1), s_light, 0.25f, 255);
+        FastColor shaded = LambertShading.Shade(new(128, 255, 128, 0), new(0, 0, 1), Light, 0.25f, 255);
 
         Assert.Equal(128, shaded.A);
     }
@@ -39,7 +39,7 @@ public class LambertShadingTests
     [Fact]
     public void ADegenerateNormalIsLeftUnshaded()
     {
-        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), Vector3.Zero, s_light, 0.25f, 255);
+        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), Vector3.Zero, Light, 0.25f, 255);
 
         Assert.Equal(new FastColor(255, 255, 128, 0), shaded);
     }
@@ -47,7 +47,7 @@ public class LambertShadingTests
     [Fact]
     public void ANormalThatIsNotUnitLengthShadesAsItsDirection()
     {
-        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, -8), s_light, 0.25f, 255);
+        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, -8), Light, 0.25f, 255);
 
         Assert.Equal(new FastColor(255, 255, 128, 0), shaded);
     }
@@ -56,7 +56,7 @@ public class LambertShadingTests
     [Fact]
     public void AFaceParallelToTheLightTakesTheAmbientFloor()
     {
-        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), new(1, 0, 0), s_light, 0.25f, 255);
+        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), new(1, 0, 0), Light, 0.25f, 255);
 
         Assert.Equal(new FastColor(255, 64, 32, 0), shaded);
     }
@@ -70,7 +70,7 @@ public class LambertShadingTests
         {
             float radians = degrees * MathF.PI / 180f;
             Vector3 normal = new(MathF.Sin(radians), 0, -MathF.Cos(radians));
-            FastColor shaded = LambertShading.Shade(baseColour, normal, s_light, 0.25f, 255);
+            FastColor shaded = LambertShading.Shade(baseColour, normal, Light, 0.25f, 255);
 
             Assert.True(shaded.R <= baseColour.R);
             Assert.True(shaded.G <= baseColour.G);
@@ -81,14 +81,14 @@ public class LambertShadingTests
     [Fact]
     public void AFullAmbientFloorLeavesEveryFaceAtItsUnlitBase()
     {
-        Assert.Equal(new FastColor(255, 255, 128, 0), LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, 1), s_light, 1f, 255));
-        Assert.Equal(new FastColor(255, 255, 128, 0), LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, -1), s_light, 1f, 255));
+        Assert.Equal(new FastColor(255, 255, 128, 0), LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, 1), Light, 1f, 255));
+        Assert.Equal(new FastColor(255, 255, 128, 0), LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, -1), Light, 1f, 255));
     }
 
     [Fact]
     public void AZeroAmbientFloorDarkensAFaceTurnedAwayToBlack()
     {
-        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, 1), s_light, 0f, 255);
+        FastColor shaded = LambertShading.Shade(new(255, 255, 128, 0), new(0, 0, 1), Light, 0f, 255);
 
         Assert.Equal(new FastColor(255, 0, 0, 0), shaded);
     }
@@ -139,7 +139,7 @@ public class LambertShadingTests
 
         Assert.Equal(0xAA, fullyLit);
 
-        FastColor intoTheLight = LambertShading.Shade(new(0xFF555555), new(0, 0, -1), s_light, 0.35f, fullyLit);
+        FastColor intoTheLight = LambertShading.Shade(new(0xFF555555), new(0, 0, -1), Light, 0.35f, fullyLit);
 
         Assert.Equal(new FastColor(255, 0xAA, 0xAA, 0xAA), intoTheLight);
     }
@@ -157,7 +157,7 @@ public class LambertShadingTests
         Assert.Equal(0xFF, fullyLit);
         Assert.Equal(
             new FastColor(255, 255, 0, 0),
-            LambertShading.Shade(new(0xFF880000), new(0, 0, -1), s_light, 0.35f, fullyLit));
+            LambertShading.Shade(new(0xFF880000), new(0, 0, -1), Light, 0.35f, fullyLit));
     }
 
     [Fact]
@@ -168,7 +168,7 @@ public class LambertShadingTests
         Assert.Equal(0, fullyLit);
         Assert.Equal(
             new FastColor(255, 0, 0, 0),
-            LambertShading.Shade(new(0xFF000000), new(0, 0, -1), s_light, 0.35f, fullyLit));
+            LambertShading.Shade(new(0xFF000000), new(0, 0, -1), Light, 0.35f, fullyLit));
     }
 
     [Fact]
@@ -179,12 +179,12 @@ public class LambertShadingTests
 
         // Two different painted greys on faces turned the same way now agree.
         Assert.Equal(
-            LambertShading.Shade(darker, new(0, 0, -1), s_light, 0.35f, 255),
-            LambertShading.Shade(lighter, new(0, 0, -1), s_light, 0.35f, 255));
+            LambertShading.Shade(darker, new(0, 0, -1), Light, 0.35f, 255),
+            LambertShading.Shade(lighter, new(0, 0, -1), Light, 0.35f, 255));
 
         // The same painted grey on faces turned differently now differs.
         Assert.NotEqual(
-            LambertShading.Shade(darker, new(0, 0, -1), s_light, 0.35f, 255),
-            LambertShading.Shade(darker, new(1, 0, 0), s_light, 0.35f, 255));
+            LambertShading.Shade(darker, new(0, 0, -1), Light, 0.35f, 255),
+            LambertShading.Shade(darker, new(1, 0, 0), Light, 0.35f, 255));
     }
 }

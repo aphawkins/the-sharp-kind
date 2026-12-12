@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using EliteSharpLib.Config;
 using EliteSharpLib.Suns;
 using SharpKind.Abstraction.Config;
@@ -59,7 +60,7 @@ public class ConfigFileTests
         GraphicsConfigSettings graphics = new() { FontKind = FontKind.Fon };
 
         // Act
-        graphics.Repair();
+        _ = graphics.Repair();
 
         // Assert
         Assert.Equal(FontKind.Fon, graphics.FontKind);
@@ -187,7 +188,9 @@ public class ConfigFileTests
     public void ReadConfigWithAnUnusableWindowScaleRepairsThatSettingAlone(int scale)
     {
         EliteConfig config = ReadWritten(
-            /*lang=json,strict*/ $"{{\"engine\": {{\"windowScale\": {scale}, \"tier\": \"8Bit\"}}}}");
+            /*lang=json,strict*/ string.Create(
+     CultureInfo.InvariantCulture,
+/*lang=json,strict*/     $"{{\"engine\": {{\"windowScale\": {scale}, \"tier\": \"8Bit\"}}}}"));
 
         Assert.Null(config.Engine.WindowScale);
         Assert.Equal("8-bit", config.Engine.Rendition);

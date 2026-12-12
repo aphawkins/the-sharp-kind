@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharp.Abstractions.Assets;
 using EliteSharp.Abstractions.Views;
@@ -43,14 +44,14 @@ internal class BaseView16Bit : IBaseView
     public void DrawFps(int fps)
         => Graphics.DrawTextRight(
             new(Layout.ViewportRight - 4, Layout.ViewportTop + 4),
-            $"FPS: {fps}",
+            string.Create(CultureInfo.InvariantCulture, $"FPS: {fps}"),
             nameof(FontType.Small),
             _colorWhite);
 
     public void DrawHyperspaceCountdown(int countdown)
         => Graphics.DrawTextRight(
             new(Layout.ViewportLeft + 21, Layout.ViewportTop + 4),
-            $"{countdown}",
+            string.Create(CultureInfo.InvariantCulture, $"{countdown}"),
             nameof(FontType.Small),
             _colorWhite);
 

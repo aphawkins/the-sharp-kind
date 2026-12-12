@@ -94,17 +94,18 @@ internal sealed class BubblePush
         return y;
     }
 
-    private byte Peek(int address) => address switch
-    {
-        >= StateBase and < XBase => _entities.Slot(address - StateBase).State,
-        >= XBase and < YBase => _entities.Slot(address - XBase).X,
-        >= YBase and < TypeBase => _entities.Slot(address - YBase).Y,
-        >= TypeBase and < ColumnBase => _objects.Slot(address - TypeBase).Type,
-        >= ColumnBase and < RowBase => _objects.Slot(address - ColumnBase).Column,
-        >= RowBase and < RowBase + ObjectTable.Capacity => _objects.Slot(address - RowBase).Row,
-        >= FrameBase and < FrameBase + EntityTable.Capacity => _entities.Slot(address - FrameBase).Frame,
-        _ => throw new NotSupportedException($"$0AAB reading ${address:X4} with the row in Y is not translated"),
-    };
+    private byte Peek(int address)
+        => address switch
+        {
+            >= StateBase and < XBase => _entities.Slot(address - StateBase).State,
+            >= XBase and < YBase => _entities.Slot(address - XBase).X,
+            >= YBase and < TypeBase => _entities.Slot(address - YBase).Y,
+            >= TypeBase and < ColumnBase => _objects.Slot(address - TypeBase).Type,
+            >= ColumnBase and < RowBase => _objects.Slot(address - ColumnBase).Column,
+            >= RowBase and < RowBase + ObjectTable.Capacity => _objects.Slot(address - RowBase).Row,
+            >= FrameBase and < FrameBase + EntityTable.Capacity => _entities.Slot(address - FrameBase).Frame,
+            _ => throw new NotSupportedException($"$0AAB reading ${address:X4} with the row in Y is not translated"),
+        };
 
     private bool Near(byte y, int slot, byte dx, byte range)
     {
@@ -203,7 +204,8 @@ internal sealed class BubblePush
         _objects.Slot(slot).X = (byte)((((byte)(pushed - 0x1C)) & 0xF8) + 0x13 + carry);
     }
 
-    private bool Walled(int slot, SolidMap map, int column) => Walled(slot, map, column, _objects.Slot(slot).Row);
+    private bool Walled(int slot, SolidMap map, int column)
+        => Walled(slot, map, column, _objects.Slot(slot).Row);
 
     private bool Walled(int slot, SolidMap map, int column, int row)
     {

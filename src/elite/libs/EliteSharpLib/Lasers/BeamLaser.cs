@@ -8,11 +8,14 @@ namespace EliteSharpLib.Lasers;
 
 internal sealed class BeamLaser : ILaser
 {
-    public string Name => "Beam";
+    public string Name
+        => "Beam";
 
-    public int Strength => 143;
+    public int Strength
+        => 143;
 
     public int Temperature { get; set; }
 
-    public LaserType Type => LaserType.Beam;
+    public LaserType Type
+        => LaserType.Beam;
 }

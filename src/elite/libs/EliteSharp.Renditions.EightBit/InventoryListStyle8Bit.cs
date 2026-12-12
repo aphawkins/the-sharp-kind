@@ -65,7 +65,9 @@ internal static class InventoryListStyle8Bit
     private static PlacedText Placed(IViewSurface surface, string text, int column, int row)
         => new(text, Column(surface, column), Row(surface, row), TextAlignment.Left);
 
-    private static float Column(IViewSurface surface, int column) => EightBitGrid.Of(surface).Column(column);
+    private static float Column(IViewSurface surface, int column)
+        => EightBitGrid.Of(surface).Column(column);
 
-    private static float Row(IViewSurface surface, int row) => EightBitGrid.Of(surface).Row(row);
+    private static float Row(IViewSurface surface, int row)
+        => EightBitGrid.Of(surface).Row(row);
 }

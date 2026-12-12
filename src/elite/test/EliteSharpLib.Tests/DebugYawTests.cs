@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -15,7 +15,7 @@ namespace EliteSharpLib.Tests;
 public class DebugYawTests
 {
     // Launch zeroes the yaw, so the key must be held after it.
-    private static readonly KeyScriptEvent[] s_launchThenYawLeft =
+    private static readonly KeyScriptEvent[] LaunchThenYawLeft =
     [
         new(1, ConsoleKey.N, KeyScriptAction.Tap),
         new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap),
@@ -29,7 +29,7 @@ public class DebugYawTests
         using EnvironmentVariableScope yaw = EnvironmentVariableScope.Set(DebugYaw.EnvVar, "1");
         using HeadlessGameHarness harness = new(randomSeed: 1);
 
-        harness.Run(60, s_launchThenYawLeft);
+        _ = harness.Run(60, LaunchThenYawLeft);
 
         Assert.True(harness.Resolve<PlayerShip>().Yaw < 0);
     }
@@ -37,10 +37,10 @@ public class DebugYawTests
     [Fact]
     public void TheYawKeysDoNothingWhenTheVariableIsUnset()
     {
-        using EnvironmentVariableScope yaw = EnvironmentVariableScope.Set(DebugYaw.EnvVar, null);
+        using EnvironmentVariableScope yaw = EnvironmentVariableScope.Set(DebugYaw.EnvVar, value: null);
         using HeadlessGameHarness harness = new(randomSeed: 1);
 
-        harness.Run(60, s_launchThenYawLeft);
+        _ = harness.Run(60, LaunchThenYawLeft);
 
         Assert.Equal(0, harness.Resolve<PlayerShip>().Yaw);
     }
@@ -52,7 +52,7 @@ public class DebugYawTests
         using EnvironmentVariableScope yaw = EnvironmentVariableScope.Set(DebugYaw.EnvVar, "1");
         using HeadlessGameHarness harness = new(randomSeed: 1);
 
-        harness.Run(
+        _ = harness.Run(
             120,
             [
                 new(1, ConsoleKey.N, KeyScriptAction.Tap),

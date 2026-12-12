@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using SharpKind.Emulation.Cpu;
 using SharpKind.Emulation.Sid;
 
@@ -32,7 +33,7 @@ internal sealed class Rebb64Machine : IBus
     private const int IoStart = 0xD000;
     private const int IoEnd = 0xE000;
 
-    private static readonly Lazy<byte[]?> s_image = new(ReadImage);
+    private static readonly Lazy<byte[]?> ImageCache = new(ReadImage);
 
     private readonly byte[] _ram = new byte[0x10000];
     private readonly byte[] _vic = new byte[0x40];
@@ -71,7 +72,8 @@ internal sealed class Rebb64Machine : IBus
         Cpu = new Cpu6502(this) { PC = GameEntry, S = 0xFF };
     }
 
-    internal static bool Available => Image() is not null;
+    internal static bool Available
+        => Image() is not null;
 
     internal Cpu6502 Cpu { get; }
 
@@ -89,7 +91,8 @@ internal sealed class Rebb64Machine : IBus
     // Joystick 2 on CIA 1 port A, as the game reads it: a bit clear is pressed. Bit 4 is fire.
     internal byte Joystick { get; set; } = 0xFF;
 
-    internal ReadOnlySpan<byte> Ram => _ram;
+    internal ReadOnlySpan<byte> Ram
+        => _ram;
 
     // Called for every write, with the address of the instruction that made it.
     internal Action<int, int, byte>? WriteWatch { get; set; }
@@ -97,9 +100,11 @@ internal sealed class Rebb64Machine : IBus
     // The bytes read from CIA 1's timer B ($DC06, `CIA1_TBLO`) since the log was last cleared: the timer byte each `$E9EA` mixes in.
     internal List<byte> TimerLog { get; } = [];
 
-    private bool IoVisible => (_ram[1] & 3) != 0 && (_ram[1] & 4) != 0;
+    private bool IoVisible
+        => (_ram[1] & 3) != 0 && (_ram[1] & 4) != 0;
 
-    private int Line => (int)(Math.DivRem(Cycles, CyclesPerLine).Quotient % LinesPerFrame);
+    private int Line
+        => (int)(Math.DivRem(Cycles, CyclesPerLine).Quotient % LinesPerFrame);
 
     public byte Read(int address)
     {
@@ -123,25 +128,34 @@ internal sealed class Rebb64Machine : IBus
         _ram[masked] = value;
     }
 
-    internal byte Peek(int address) => _ram[address];
+    internal byte Peek(int address)
+        => _ram[address];
 
-    internal int PeekWord(int address) => _ram[address] | (_ram[address + 1] << 8);
+    internal int PeekWord(int address)
+        => _ram[address] | (_ram[address + 1] << 8);
 
-    internal void Poke(int address, byte value) => _ram[address] = value;
+    internal void Poke(int address, byte value)
+        => _ram[address] = value;
 
-    internal void Poke(int address, ReadOnlySpan<byte> values) => values.CopyTo(_ram.AsSpan(address));
+    internal void Poke(int address, ReadOnlySpan<byte> values)
+        => values.CopyTo(_ram.AsSpan(address));
 
     // A VIC-II register, which the game reads and writes apart from the RAM under it.
-    internal byte PeekVic(int register) => _vic[register];
+    internal byte PeekVic(int register)
+        => _vic[register];
 
-    internal byte PeekColour(int offset) => _colour[offset];
+    internal byte PeekColour(int offset)
+        => _colour[offset];
 
-    internal void PokeVic(int register, byte value) => _vic[register] = value;
+    internal void PokeVic(int register, byte value)
+        => _vic[register] = value;
 
     // One key, or none: column and row as the keyboard matrix numbers them (the '1' key is column 7, row 0).
-    internal void Press(int column, int row) => _keys[column] = (byte)~(1 << row);
+    internal void Press(int column, int row)
+        => _keys[column] = (byte)~(1 << row);
 
-    internal void ReleaseKeys() => Array.Fill(_keys, (byte)0xFF);
+    internal void ReleaseKeys()
+        => Array.Fill(_keys, (byte)0xFF);
 
     internal int Step()
     {
@@ -161,11 +175,12 @@ internal sealed class Rebb64Machine : IBus
 
         do
         {
-            Step();
+            _ = Step();
 
             if (Cycles > limit)
             {
-                throw new InvalidOperationException($"${pc:X4} was not reached in {maxCycles} cycles; at ${Cpu.PC:X4}.");
+                throw new InvalidOperationException(
+                    string.Create(CultureInfo.InvariantCulture, $"${pc:X4} was not reached in {maxCycles} cycles; at ${Cpu.PC:X4}."));
             }
         }
         while (Cpu.PC != pc);
@@ -217,7 +232,7 @@ internal sealed class Rebb64Machine : IBus
         InterruptsEnabled = false;
         TimerLog.Clear();
         _logging = true;
-        Cpu.Call(address, a, (int)maxCycles, x, 0);
+        _ = Cpu.Call(address, a, (int)maxCycles, x, 0);
         _logging = false;
         InterruptsEnabled = enabled;
 
@@ -245,7 +260,7 @@ internal sealed class Rebb64Machine : IBus
 
         while (Frame < target)
         {
-            Step();
+            _ = Step();
         }
     }
 
@@ -267,7 +282,7 @@ internal sealed class Rebb64Machine : IBus
                 ReleaseKeys();
             }
 
-            Step();
+            _ = Step();
 
             if (Cycles > limit)
             {
@@ -279,7 +294,8 @@ internal sealed class Rebb64Machine : IBus
         ReleaseKeys();
     }
 
-    private static byte[]? Image() => s_image.Value;
+    private static byte[]? Image()
+        => ImageCache.Value;
 
     private static byte[]? ReadImage()
     {
@@ -288,15 +304,16 @@ internal sealed class Rebb64Machine : IBus
         return File.Exists(path) ? File.ReadAllBytes(path) : null;
     }
 
-    private byte ReadIo(int address) => address switch
-    {
-        < 0xD400 => ReadVic(address & 0x3F),
-        < 0xD800 => Sid.Read(address & 0x1F),
-        < 0xDC00 => _colour[address - 0xD800],
-        < 0xDD00 => ReadCia(0, address & 0x0F),
-        < 0xDE00 => ReadCia(1, address & 0x0F),
-        _ => 0xFF,
-    };
+    private byte ReadIo(int address)
+        => address switch
+        {
+            < 0xD400 => ReadVic(address & 0x3F),
+            < 0xD800 => Sid.Read(address & 0x1F),
+            < 0xDC00 => _colour[address - 0xD800],
+            < 0xDD00 => ReadCia(0, address & 0x0F),
+            < 0xDE00 => ReadCia(1, address & 0x0F),
+            _ => 0xFF,
+        };
 
     private void WriteIo(int address, byte value)
     {
@@ -320,14 +337,15 @@ internal sealed class Rebb64Machine : IBus
         }
     }
 
-    private byte ReadVic(int register) => register switch
-    {
-        0x11 => (byte)((_vic[0x11] & 0x7F) | ((Line & 0x100) >> 1)),
-        0x12 => (byte)Line,
-        0x19 => (byte)(_vicFlags | 0x70),
-        0x1E or 0x1F => 0,
-        _ => _vic[register],
-    };
+    private byte ReadVic(int register)
+        => register switch
+        {
+            0x11 => (byte)((_vic[0x11] & 0x7F) | ((Line & 0x100) >> 1)),
+            0x12 => (byte)Line,
+            0x19 => (byte)(_vicFlags | 0x70),
+            0x1E or 0x1F => 0,
+            _ => _vic[register],
+        };
 
     private void WriteVic(int register, byte value)
     {
@@ -346,7 +364,8 @@ internal sealed class Rebb64Machine : IBus
         }
     }
 
-    private void UpdateVicLine() => _vicFlags = (_vicFlags & 0x0F) | (((_vicFlags & _vic[0x1A] & 0x0F) != 0) ? 0x80 : 0);
+    private void UpdateVicLine()
+        => _vicFlags = (_vicFlags & 0x0F) | ((_vicFlags & _vic[0x1A] & 0x0F) != 0 ? 0x80 : 0);
 
     private byte ReadCia(int chip, int register)
     {

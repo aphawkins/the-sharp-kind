@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -23,7 +23,8 @@ internal sealed class EnvironmentVariableScope : IDisposable
         Environment.SetEnvironmentVariable(name, value);
     }
 
-    public void Dispose() => Environment.SetEnvironmentVariable(_name, _original);
+    public void Dispose()
+        => Environment.SetEnvironmentVariable(_name, _original);
 
     /// <summary>
     /// Sets the variable until the scope is disposed.
@@ -31,5 +32,6 @@ internal sealed class EnvironmentVariableScope : IDisposable
     /// <param name="name">The environment variable to set.</param>
     /// <param name="value">The value to give it, or null to clear it.</param>
     /// <returns>The scope that restores the previous value.</returns>
-    internal static EnvironmentVariableScope Set(string name, string? value) => new(name, value);
+    internal static EnvironmentVariableScope Set(string name, string? value)
+        => new(name, value);
 }

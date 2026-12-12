@@ -11,7 +11,7 @@ internal static class EnemyProbes
 {
     private const int ClimbRows = 4;
 
-    private static readonly int[] s_climbColumn = [0x02, 0x2A, 0x52, 0x7A, 0xA2];
+    private static readonly int[] ClimbColumn = [0x02, 0x2A, 0x52, 0x7A, 0xA2];
 
     internal static bool Blocked(in PlayerCell cell, SolidMap map, int left, int middle, int right)
         => cell.Solid(map, left) || cell.Solid(map, middle) || (cell.FineX != 0 && cell.Solid(map, right));
@@ -22,7 +22,7 @@ internal static class EnemyProbes
 
         for (int i = 0; i < ClimbRows; i++)
         {
-            if (!top.Solid(map, s_climbColumn[i]) && top.Solid(map, s_climbColumn[i + 1]))
+            if (!top.Solid(map, ClimbColumn[i]) && top.Solid(map, ClimbColumn[i + 1]))
             {
                 return true;
             }

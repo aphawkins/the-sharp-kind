@@ -20,7 +20,7 @@ internal static class FrameRecorder
 
         for (int tick = 0; tick <= last; tick++)
         {
-            harness.Step(scenario.Script);
+            _ = harness.Step(scenario.Script);
 
             if (scenario.FrameTicks.Contains(tick))
             {

@@ -23,8 +23,8 @@ public sealed class PlayfieldView8BitTests
     private const int ColourRam = 0x0D & 0x07;
 
     // A multicolour character: four pixels wide in the sheet, eight on screen, eight rows tall.
-    private static readonly Vector2 s_sourceSize = new(4, 8);
-    private static readonly Vector2 s_screenSize = new(8, 8);
+    private static readonly Vector2 SourceSize = new(4, 8);
+    private static readonly Vector2 ScreenSize = new(8, 8);
 
     [Fact]
     public void DrawsNothingForAnEmptyLevel()
@@ -49,8 +49,8 @@ public sealed class PlayfieldView8BitTests
         Assert.Equal("LevelTiles.Recoloured", sheet);
         Assert.Equal(new(12, 16), sourcePosition);
         Assert.Equal(new(40, 24), position);
-        Assert.Equal(s_screenSize, size);
-        Assert.Equal(s_sourceSize, sourceSize);
+        Assert.Equal(ScreenSize, size);
+        Assert.Equal(SourceSize, sourceSize);
     }
 
     // The six characters a tile's edges and shadow are drawn with are a row of their own sheet, in the
@@ -72,7 +72,7 @@ public sealed class PlayfieldView8BitTests
         Assert.Equal("TileEdges.Recoloured", sheet);
         Assert.Equal(new(sourceX, 0), sourcePosition);
         Assert.Equal(Vector2.Zero, position);
-        Assert.Equal(s_screenSize, size);
+        Assert.Equal(ScreenSize, size);
     }
 
     // Every cell of the level, and the last of them at the bottom right of the screen.
@@ -167,7 +167,7 @@ public sealed class PlayfieldView8BitTests
         Assert.Equal("SuperRoomChars.Recoloured", sheet);
         Assert.Equal(new(sourceX, 0), sourcePosition);
         Assert.Equal(new(40, 24), position);
-        Assert.Equal(s_screenSize, size);
+        Assert.Equal(ScreenSize, size);
         Assert.Equal(TestSurface.Colour(PlayfieldModel.SuperRoomColourRam & 0x07), graphics.Images[sheet].GetPixel(3, 0));
     }
 
@@ -236,17 +236,22 @@ public sealed class PlayfieldView8BitTests
                 "HurryChars.Backing.Recoloured",
                 "HurryChars.Letters.Recoloured",
             ],
-            graphics.ImageParts.Take(4).Select(part => part.ImageType));
+            graphics.ImageParts.Take(4).Select(part => part.ImageType),
+            StringComparer.Ordinal);
         Assert.All(graphics.ImageParts.Take(4).Skip(1), part => Assert.Equal(new(96, 88), part.Position));
 
         List<(string ImageType, Vector2 Position, Vector2 Size, Vector2 SourcePosition, Vector2 SourceSize)> letters =
-            [.. graphics.ImageParts.Where(part => part.ImageType == "HurryChars.Letters.Recoloured")];
+            [
+                .. graphics.ImageParts
+                    .Where(part => string.Equals(part.ImageType, "HurryChars.Letters.Recoloured", StringComparison.Ordinal)),
+            ];
         Assert.Equal(9, letters.Count);
         Assert.Equal(new(160, 88), letters[^1].Position);
         Assert.Equal(new(32, 0), letters[^1].SourcePosition);
-        Assert.Equal(
-            new(32, 8),
-            graphics.ImageParts.Last(part => part.ImageType == "HurryChars.Backing.Recoloured").SourcePosition);
+        Vector2 backingSource = graphics.ImageParts
+            .Last(part => string.Equals(part.ImageType, "HurryChars.Backing.Recoloured", StringComparison.Ordinal))
+            .SourcePosition;
+        Assert.Equal(new(32, 8), backingSource);
 
         Assert.Equal(TestSurface.Colour(4), graphics.Image("HurryChars.Letters.Recoloured").GetPixel(3, 0));
         Assert.Equal(TestSurface.Colour(0), graphics.Image("HurryChars.Backing.Recoloured").GetPixel(3, 0));

@@ -12,7 +12,7 @@ public class QuantiserBenchmarks
     private const int Height = 512;
     private const int Width = 512;
 
-    private static readonly FastColor s_colour = new(255, 137, 91, 203);
+    private static readonly FastColor Colour = new(255, 137, 91, 203);
 
     private readonly IColourQuantiser _channelGrid = new ChannelGridQuantiser(4);
     private readonly IColourQuantiser _palette = new PaletteQuantiser(SixteenEntries());
@@ -42,16 +42,20 @@ public class QuantiserBenchmarks
     }
 
     [Benchmark]
-    public int ChannelGrid() => Walk(_channelGrid);
+    public int ChannelGrid()
+        => Walk(_channelGrid);
 
     [Benchmark]
-    public int Palette() => Walk(_palette);
+    public int Palette()
+        => Walk(_palette);
 
     [Benchmark]
-    public int DitheredGrid() => Walk(_ditheredGrid);
+    public int DitheredGrid()
+        => Walk(_ditheredGrid);
 
     [Benchmark]
-    public int DitheredPalette() => Walk(_ditheredPalette);
+    public int DitheredPalette()
+        => Walk(_ditheredPalette);
 
     // What a flat face could pay instead: the sixteen answers a 4x4 dither
     // can give for one colour, resolved once, then indexed per pixel.
@@ -61,7 +65,7 @@ public class QuantiserBenchmarks
         FastColor[] cells = new FastColor[16];
         for (int cell = 0; cell < cells.Length; cell++)
         {
-            cells[cell] = _ditheredPalette.Quantise(s_colour, cell & 3, cell >> 2);
+            cells[cell] = _ditheredPalette.Quantise(Colour, cell & 3, cell >> 2);
         }
 
         int sink = 0;
@@ -94,7 +98,7 @@ public class QuantiserBenchmarks
         {
             for (int x = 0; x < Width; x++)
             {
-                sink += quantiser.Quantise(s_colour, x, y).R;
+                sink += quantiser.Quantise(Colour, x, y).R;
             }
         }
 

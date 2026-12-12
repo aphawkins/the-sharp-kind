@@ -14,7 +14,8 @@ namespace SharpKind.Security.Cryptography;
 public sealed class Columnar(IColumnarSettings settings) : ICipher
 {
     /// <inheritdoc />
-    public string CipherName => "Columnar";
+    public string CipherName
+        => "Columnar";
 
     /// <summary>
     /// Gets settings.
@@ -40,10 +41,12 @@ public sealed class Columnar(IColumnarSettings settings) : ICipher
     /// <summary>
     /// Generates random settings.
     /// </summary>
-    public void GenerateSettings() => Settings = ColumnarSettingsGenerator.Generate();
+    public void GenerateSettings()
+        => Settings = ColumnarSettingsGenerator.Generate();
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
     /// <summary>
     /// Gets the letter positions in the order the columns are read off.

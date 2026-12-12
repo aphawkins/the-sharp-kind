@@ -59,7 +59,7 @@ public sealed class SidSoundTests : IDisposable
     {
         using SidSound sound = new(Locator());
         sound.PlayMusic("Theme", repeat: false);
-        Render(sound, 0.05);
+        _ = Render(sound, 0.05);
 
         sound.StopMusic();
         sound.PlayEffect("Beep");
@@ -75,7 +75,7 @@ public sealed class SidSoundTests : IDisposable
         sound.PlayMusic("Theme", repeat: false);
         for (int i = 0; i < 30; i++)
         {
-            Render(sound, 0.1);
+            _ = Render(sound, 0.1);
         }
 
         sound.PlayEffect("Beep");
@@ -129,7 +129,8 @@ public sealed class SidSoundTests : IDisposable
         return buffer;
     }
 
-    private static bool Loud(float[] buffer) => buffer.Any(sample => Math.Abs(sample) > 0.01f);
+    private static bool Loud(float[] buffer)
+        => buffer.Any(sample => Math.Abs(sample) > 0.01f);
 
     private FakeAssetLocator Locator()
     {

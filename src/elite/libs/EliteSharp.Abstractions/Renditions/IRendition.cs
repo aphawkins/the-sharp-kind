@@ -41,7 +41,8 @@ public interface IRendition
     /// <see cref="Rendition"/> rather than declared, so the two cannot
     /// disagree.
     /// </summary>
-    public string Name => RenditionNames.Of(Rendition);
+    public string Name
+        => RenditionNames.Of(Rendition);
 
     /// <summary>
     /// Gets the width in pixels this rendition draws at. The game renders at
@@ -94,7 +95,8 @@ public interface IRendition
     /// show.
     /// </para>
     /// </summary>
-    public IReadOnlyList<int> WindowScales => [1];
+    public IReadOnlyList<int> WindowScales
+        => [1];
 
     /// <summary>
     /// Gets the window scale a commander who has never chosen one gets. Stated
@@ -102,7 +104,8 @@ public interface IRendition
     /// window a rendition wants to open at is its own choice, not a
     /// consequence of what it will tolerate.
     /// </summary>
-    public int DefaultWindowScale => 1;
+    public int DefaultWindowScale
+        => 1;
 
     /// <summary>
     /// Gets a value indicating whether this rendition's ships are lit by a
@@ -115,14 +118,16 @@ public interface IRendition
     /// so, which is why the default is <see langword="false"/>.
     /// </para>
     /// </summary>
-    public bool ShadesShips => false;
+    public bool ShadesShips
+        => false;
 
     /// <summary>
     /// Gets how many sides the docking and hyperspace rings have. The
     /// original machines drew them as polygons, not circles, so each tier
     /// states its own count; zero draws true circles.
     /// </summary>
-    public int RingSides => 0;
+    public int RingSides
+        => 0;
 
     /// <summary>
     /// Builds the chrome every screen of this tier shares - the border, the

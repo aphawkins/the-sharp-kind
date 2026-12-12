@@ -22,13 +22,13 @@ internal sealed class OptionsController : IScreenController
 {
     private readonly (string Label, bool DockedOnly)[] _optionList =
     [
-        new("Save Commander", true),
-        new("Load Commander", true),
-        new("Game Settings", false),
-        new("Engine Settings", false),
-        new("Credits", false),
-        new("Quit", false),
-        new("Back", false),
+        new("Save Commander", item2: true),
+        new("Load Commander", item2: true),
+        new("Game Settings", item2: false),
+        new("Engine Settings", item2: false),
+        new("Credits", item2: false),
+        new("Quit", item2: false),
+        new("Back", item2: false),
     ];
 
     private readonly GameState _gameState;
@@ -44,7 +44,8 @@ internal sealed class OptionsController : IScreenController
         _view = view;
     }
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
@@ -65,7 +66,8 @@ internal sealed class OptionsController : IScreenController
         }
     }
 
-    public void Reset() => _highlightedItem = 0;
+    public void Reset()
+        => _highlightedItem = 0;
 
     public void Update()
     {
@@ -92,27 +94,21 @@ internal sealed class OptionsController : IScreenController
                 case 0:
                     _gameState.SetView(Screen.SaveCommander);
                     break;
-
                 case 1:
                     _gameState.SetView(Screen.LoadCommander);
                     break;
-
                 case 2:
                     _gameState.SetView(Screen.Settings);
                     break;
-
                 case 3:
                     _gameState.SetView(Screen.EngineSettings);
                     break;
-
                 case 4:
                     _gameState.SetView(Screen.Credits);
                     break;
-
                 case 5:
                     _gameState.SetView(Screen.Quit);
                     break;
-
                 case 6:
                     _gameState.SetView(_gameState.OptionsReturn);
                     break;

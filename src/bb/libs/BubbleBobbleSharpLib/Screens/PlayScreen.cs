@@ -13,7 +13,9 @@ internal sealed class PlayScreen(Action update, Action draw) : IGameScreen
     {
     }
 
-    public void Update() => update();
+    public void Update()
+        => update();
 
-    public void Draw() => draw();
+    public void Draw()
+        => draw();
 }

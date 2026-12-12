@@ -23,7 +23,7 @@ public class MonoAlphabeticSettingsTests
     public void CtorCharacterSetInvalid(string characterSet, string substitutions)
         => Assert.Throws<ArgumentException>(
             nameof(characterSet),
-            () => new MonoAlphabeticSettings()
+            () => new MonoAlphabeticSettings
             {
                 CharacterSet = characterSet,
                 Substitutions = substitutions,
@@ -41,7 +41,7 @@ public class MonoAlphabeticSettingsTests
     public void CtorSubstitutionsInvalid(string characterSet, string substitutions)
         => Assert.Throws<ArgumentException>(
             nameof(substitutions),
-            () => new MonoAlphabeticSettings()
+            () => new MonoAlphabeticSettings
             {
                 CharacterSet = characterSet,
                 Substitutions = substitutions,
@@ -75,7 +75,7 @@ public class MonoAlphabeticSettingsTests
             Substitutions = substitutions,
         };
 
-        Assert.Throws<ArgumentException>(parameterName, () => settings.SetSubstitution(from, to));
+        _ = Assert.Throws<ArgumentException>(parameterName, () => settings.SetSubstitution(from, to));
     }
 
     [Theory]
@@ -94,7 +94,7 @@ public class MonoAlphabeticSettingsTests
 
     [Fact]
     public void SubstitutionsBeforeCharacterSet()
-        => Assert.Throws<InvalidOperationException>(() => new MonoAlphabeticSettings()
+        => Assert.Throws<InvalidOperationException>(() => new MonoAlphabeticSettings
         {
             Substitutions = "BACDEFGHIJKLMNOPQRSTUVWXYZ",
             CharacterSet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
@@ -109,11 +109,11 @@ public class MonoAlphabeticSettingsTests
 
         Assert.Equal(initialised, substituted);
         Assert.Equal(initialised.GetHashCode(), substituted.GetHashCode());
-        Assert.NotEqual(initialised, new MonoAlphabeticSettings() { CharacterSet = "ABC" });
+        Assert.NotEqual(initialised, new MonoAlphabeticSettings { CharacterSet = "ABC" });
     }
 
     [Theory]
-    [InlineData('­')] // Soft hyphen
+    [InlineData('\u00AD')] // Soft hyphen
     [InlineData('‍')] // Zero width joiner
     public void IgnorableCharactersHaveNoSubstitution(char letter)
     {
@@ -194,7 +194,7 @@ public class MonoAlphabeticSettingsTests
             Substitutions = substitutions,
         };
 
-        Assert.Throws<ArgumentException>(parameterName, () => settings.SetSubstitution(from, to));
+        _ = Assert.Throws<ArgumentException>(parameterName, () => settings.SetSubstitution(from, to));
         Assert.Equal(substitutionCount, settings.SubstitutionCount);
         Assert.Equal(substitutions, settings.Substitutions);
     }

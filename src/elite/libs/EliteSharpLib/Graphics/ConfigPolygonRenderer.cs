@@ -29,11 +29,12 @@ internal sealed class ConfigPolygonRenderer : IPolygonRenderer
         _current = Selected;
     }
 
-    private IPolygonRenderer Selected => _gameState.Config.Engine.Graphics.FillMode == FillMode.Wireframe
-        ? _wireframe
-        : _gameState.Config.Engine.Graphics.DepthSort == DepthSort.Painter
-            ? _painter
-            : _zBuffer;
+    private IPolygonRenderer Selected
+        => _gameState.Config.Engine.Graphics.FillMode == FillMode.Wireframe
+            ? _wireframe
+            : _gameState.Config.Engine.Graphics.DepthSort == DepthSort.Painter
+                ? _painter
+                : _zBuffer;
 
     public void Submit(Vector2[] points, float[] depths, FastColor color, float z)
         => Submit(points, depths, color, z, dither: null);
@@ -50,5 +51,6 @@ internal sealed class ConfigPolygonRenderer : IPolygonRenderer
         _current.StartFrame();
     }
 
-    public void EndFrame() => _current.EndFrame();
+    public void EndFrame()
+        => _current.EndFrame();
 }

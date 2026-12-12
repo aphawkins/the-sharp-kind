@@ -15,7 +15,7 @@ namespace BubbleBobbleSharpLib.Tests.Items;
 public sealed class LevelItemsTests
 {
     // Level 1's cells: food at 9,7 and the special item at 21,7.
-    private static readonly Level s_level = new()
+    private static readonly Level Level = new()
     {
         Number = 1,
         FoodDrop = new() { X = 9, Y = 7 },
@@ -29,7 +29,7 @@ public sealed class LevelItemsTests
         Rig rig = new();
         rig.Items.FoodBase = 0x10;
 
-        rig.Items.Setup(s_level, 0);
+        rig.Items.Setup(Level, 0);
 
         Assert.Equal([0x90, 0x9E], rig.Items.Type.ToArray());
         Assert.Equal([0x5C, 0xBC], rig.Items.X.ToArray());
@@ -45,7 +45,7 @@ public sealed class LevelItemsTests
         Rig rig = new();
         rig.Items.FoodBase = 0x40;
 
-        rig.Items.Setup(s_level, 0);
+        rig.Items.Setup(Level, 0);
 
         Assert.Equal(0xAE, rig.Items.Type[0]);
     }
@@ -74,7 +74,7 @@ public sealed class LevelItemsTests
         rig.Items.Undying = 0x01;
         rig.Items.Milestone = milestone;
 
-        rig.Items.Setup(s_level, number);
+        rig.Items.Setup(Level, number);
 
         Assert.Equal(type, rig.Items.Type[1]);
         Assert.Equal(next, rig.Items.Milestone);
@@ -88,7 +88,7 @@ public sealed class LevelItemsTests
         Rig rig = new();
         rig.Items.FoodBase = 0x10;
 
-        rig.Items.Setup(s_level, 0);
+        rig.Items.Setup(Level, 0);
 
         Assert.Equal([0x26, 0x1A], rig.Items.Art.ToArray());
         Assert.Equal([0x0B, 0x0C], rig.Items.Colour.ToArray());
@@ -103,7 +103,7 @@ public sealed class LevelItemsTests
     public void TheFlashingItemFlipsItsColour(byte type, byte colour)
     {
         Rig rig = new();
-        rig.Items.Setup(s_level, 0);
+        rig.Items.Setup(Level, 0);
         rig.Items.Type[1] = type;
 
         rig.Items.Collect(0);
@@ -117,7 +117,7 @@ public sealed class LevelItemsTests
     {
         Rig rig = new();
 
-        rig.Items.Setup(s_level, 0x63);
+        rig.Items.Setup(Level, 0x63);
 
         Assert.Equal([0x2A, 0x2A], rig.Items.Art.ToArray());
         Assert.Equal([0x0D, 0x0D], rig.Items.Colour.ToArray());
@@ -273,11 +273,12 @@ public sealed class LevelItemsTests
 
     private sealed class Rig
     {
-        internal Rig() => Items = new(
-            Entities,
-            Scores,
-            new(Players, Entities),
-            new(new FakeRandomSource()));
+        internal Rig()
+            => Items = new(
+                Entities,
+                Scores,
+                new(Players, Entities),
+                new(new FakeRandomSource()));
 
         internal EntityTable Entities { get; } = new();
 

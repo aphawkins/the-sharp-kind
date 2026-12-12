@@ -12,19 +12,21 @@ namespace SharpKind.Graphics.Tests;
 public class AssetSetTests
 {
     // Stand-ins for what a rendition declares about itself, since these are no longer fixed game-side facts.
-    private static AssetColourLimits EightBit => new()
-    {
-        MaxColours = 16,
-        PaletteNamesEveryColour = true,
-        ChannelBits = 8,
-    };
+    private static AssetColourLimits EightBit
+        => new()
+        {
+            MaxColours = 16,
+            PaletteNamesEveryColour = true,
+            ChannelBits = 8,
+        };
 
-    private static AssetColourLimits SixteenBit => new()
-    {
-        MaxColours = 4096,
-        PaletteNamesEveryColour = false,
-        ChannelBits = 4,
-    };
+    private static AssetColourLimits SixteenBit
+        => new()
+        {
+            MaxColours = 4096,
+            PaletteNamesEveryColour = false,
+            ChannelBits = 4,
+        };
 
     [Fact]
     public void CountsDistinctOpaqueColoursAcrossTheWholeSet()
@@ -81,7 +83,7 @@ public class AssetSetTests
         IAssetLocator locator = Locator(SixteenBit, ("Image", image));
 
         // Act / Assert
-        Assert.Throws<SharpKindException>(() => AssetSet.Load(locator));
+        _ = Assert.Throws<SharpKindException>(() => AssetSet.Load(locator));
     }
 
     [Fact]
@@ -93,7 +95,7 @@ public class AssetSetTests
         IAssetLocator locator = Locator(EightBit, ("Image", image));
 
         // Act / Assert
-        Assert.Throws<SharpKindException>(() => AssetSet.Load(locator));
+        _ = Assert.Throws<SharpKindException>(() => AssetSet.Load(locator));
     }
 
     [Fact]
@@ -120,7 +122,7 @@ public class AssetSetTests
         AssetSet assets = AssetSet.Load(Locator(SixteenBit, ("Image", image)));
 
         // Assert
-        Assert.Single(assets.Images);
+        _ = Assert.Single(assets.Images);
         Assert.Equal(17, assets.Budget.ColourCount);
     }
 
@@ -300,7 +302,7 @@ public class AssetSetTests
     {
         // Arrange
         string path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.fon");
-        File.WriteAllBytes(path, FonFileBuilder.Build(new FontSpec(0x0200, 8, false, 'A', 'A', [Block(4, 8)])));
+        File.WriteAllBytes(path, FonFileBuilder.Build(new FontSpec(0x0200, 8, IsProportional: false, 'A', 'A', [Block(4, 8)])));
 
         try
         {
@@ -323,7 +325,7 @@ public class AssetSetTests
     {
         // Arrange
         string path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.fon");
-        File.WriteAllBytes(path, FonFileBuilder.Build(new FontSpec(0x0200, 8, false, 'A', 'A', [Block(4, 8)])));
+        File.WriteAllBytes(path, FonFileBuilder.Build(new FontSpec(0x0200, 8, IsProportional: false, 'A', 'A', [Block(4, 8)])));
 
         try
         {
@@ -332,7 +334,7 @@ public class AssetSetTests
 
             // Assert
             Assert.Equal(0, assets.Budget.ColourCount);
-            Assert.DoesNotContain("Small", assets.Budget.PerAsset.Keys);
+            Assert.DoesNotContain("Small", assets.Budget.PerAsset.Keys, StringComparer.Ordinal);
         }
         finally
         {
@@ -360,7 +362,7 @@ public class AssetSetTests
 
     private static TempImageFile Palette(params (string Name, uint Argb)[] colours)
         => TempImageFile.From(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(
-            colours.ToDictionary(x => x.Name, x => x.Argb.ToString("X8", CultureInfo.InvariantCulture)))));
+            colours.ToDictionary(x => x.Name, x => x.Argb.ToString("X8", CultureInfo.InvariantCulture), StringComparer.Ordinal))));
 
     private static byte[] Bmp(params uint[] colours)
     {
@@ -385,13 +387,13 @@ public class AssetSetTests
     private static IAssetLocator LocatorWithFon(string path, int pixelHeight)
     {
         Mock<IAssetLocator> locator = new();
-        locator.SetupGet(x => x.Rendition).Returns("Test");
-        locator.SetupGet(x => x.Colours).Returns(SixteenBit);
-        locator.SetupGet(x => x.PalettePath).Returns(string.Empty);
-        locator.SetupGet(x => x.ImagePaths).Returns(new Dictionary<string, string>());
-        locator.SetupGet(x => x.FontBitmaps).Returns(new Dictionary<string, BitmapFontAsset>());
-        Dictionary<string, FonFontAsset> fons = new() { { "Small", new(path, pixelHeight) } };
-        locator.SetupGet(x => x.FontFons).Returns(fons);
+        _ = locator.SetupGet(x => x.Rendition).Returns("Test");
+        _ = locator.SetupGet(x => x.Colours).Returns(SixteenBit);
+        _ = locator.SetupGet(x => x.PalettePath).Returns(string.Empty);
+        _ = locator.SetupGet(x => x.ImagePaths).Returns(new Dictionary<string, string>(StringComparer.Ordinal));
+        _ = locator.SetupGet(x => x.FontBitmaps).Returns(new Dictionary<string, BitmapFontAsset>(StringComparer.Ordinal));
+        Dictionary<string, FonFontAsset> fons = new(StringComparer.Ordinal) { { "Small", new(path, pixelHeight) } };
+        _ = locator.SetupGet(x => x.FontFons).Returns(fons);
 
         return locator.Object;
     }
@@ -417,7 +419,7 @@ public class AssetSetTests
     }
 
     private static IAssetLocator Locator(AssetColourLimits limits, params (string Name, TempImageFile File)[] images)
-        => Locator(limits, null, images, []);
+        => Locator(limits, palette: null, images, []);
 
     private static IAssetLocator Locator(
         AssetColourLimits limits,
@@ -429,7 +431,7 @@ public class AssetSetTests
         AssetColourLimits limits,
         (string Name, TempImageFile File)[] images,
         (string Name, TempImageFile File)[] fonts)
-        => Locator(limits, null, images, fonts);
+        => Locator(limits, palette: null, images, fonts);
 
     private static IAssetLocator Locator(
         AssetColourLimits limits,
@@ -438,16 +440,17 @@ public class AssetSetTests
         (string Name, TempImageFile File)[] fonts)
     {
         Mock<IAssetLocator> locator = new();
-        locator.SetupGet(x => x.Rendition).Returns("Test");
-        locator.SetupGet(x => x.Colours).Returns(limits);
-        locator.SetupGet(x => x.PalettePath).Returns(palette?.Path ?? string.Empty);
-        locator.SetupGet(x => x.ImagePaths).Returns(images.ToDictionary(x => x.Name, x => x.File.Path));
-        locator.SetupGet(x => x.FontBitmaps).Returns(fonts.ToDictionary(
+        _ = locator.SetupGet(x => x.Rendition).Returns("Test");
+        _ = locator.SetupGet(x => x.Colours).Returns(limits);
+        _ = locator.SetupGet(x => x.PalettePath).Returns(palette?.Path ?? string.Empty);
+        _ = locator.SetupGet(x => x.ImagePaths).Returns(images.ToDictionary(x => x.Name, x => x.File.Path, StringComparer.Ordinal));
+        _ = locator.SetupGet(x => x.FontBitmaps).Returns(fonts.ToDictionary(
             x => x.Name,
             x => new BitmapFontAsset(
                 x.File.Path,
-                new BitmapFontEntry { File = x.File.Path, CellWidth = 32, CellHeight = 32, Columns = 16 })));
-        locator.SetupGet(x => x.FontFons).Returns(new Dictionary<string, FonFontAsset>());
+                new BitmapFontEntry { File = x.File.Path, CellWidth = 32, CellHeight = 32, Columns = 16 }),
+            StringComparer.Ordinal));
+        _ = locator.SetupGet(x => x.FontFons).Returns(new Dictionary<string, FonFontAsset>(StringComparer.Ordinal));
         return locator.Object;
     }
 }

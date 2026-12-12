@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Diagnostics;
 using System.Numerics;
@@ -16,7 +16,9 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
 
     private readonly FastBitmap _screen;
     private readonly Action<FastBitmap> _screenUpdate;
-    private readonly Dictionary<string, LinkedListNode<(string Key, FastBitmap Bitmap)>> _textCache = [];
+    private readonly Dictionary<string, LinkedListNode<(string Key, FastBitmap Bitmap)>> _textCache =
+        [with(StringComparer.Ordinal)];
+
     private readonly LinkedList<(string Key, FastBitmap Bitmap)> _textCacheOrder = new();
 
     // This renderer neither knows nor cares how any font kind works, only that it can blit the result.
@@ -46,7 +48,7 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         float screenWidth,
         float screenHeight,
         Action<FastBitmap> screenUpdate,
-        Dictionary<string, FastBitmap> images,
+        IDictionary<string, FastBitmap> images,
         FontRasteriserSet fontRasterisers)
     {
         ScreenWidth = screenWidth;
@@ -66,7 +68,8 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
 
     public FontKind FontKind
     {
-        get => _fontRasterisers.Kind;
+        get
+            => _fontRasterisers.Kind;
 
         set
         {
@@ -81,14 +84,14 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         }
     }
 
-    internal Dictionary<string, FastBitmap> Images { get; }
+    internal IDictionary<string, FastBitmap> Images { get; }
 
     public static SoftwareGraphics Create(
         float screenWidth,
         float screenHeight,
         Action<FastBitmap> screenUpdate,
         IAssetLocator assetLocator)
-        => Create(screenWidth, screenHeight, screenUpdate, assetLocator, null);
+        => Create(screenWidth, screenHeight, screenUpdate, assetLocator, logger: null);
 
     public static SoftwareGraphics Create(
         float screenWidth,
@@ -137,7 +140,8 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         return new(screenWidth, screenHeight, screenUpdate, assets.Images, fontRasterisers);
     }
 
-    public void Clear() => _screen.Clear();
+    public void Clear()
+        => _screen.Clear();
 
     public void ClearDepth()
     {
@@ -258,8 +262,8 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         bool mirrorX = sourceSize.X < 0;
         float sourceWidth = Math.Abs(sourceSize.X);
         float sourceHeight = sourceSize.Y;
-        int destWidth = (int)MathF.Round(size.X);
-        int destHeight = (int)MathF.Round(size.Y);
+        int destWidth = (int)MathF.Round(size.X, MidpointRounding.ToEven);
+        int destHeight = (int)MathF.Round(size.Y, MidpointRounding.ToEven);
         if (destWidth <= 0 || destHeight <= 0 || sourceWidth <= 0 || sourceHeight <= 0)
         {
             return;
@@ -342,7 +346,7 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
 
     public void DrawPolygon(Vector2[] points, FastColor lineColor)
     {
-        if (points == null)
+        if (points is null)
         {
             return;
         }
@@ -360,7 +364,7 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
 
     public void DrawPolygonFilled(Vector2[] points, FastColor faceColor, IColourQuantiser? dither)
     {
-        if (points == null)
+        if (points is null)
         {
             return;
         }
@@ -392,13 +396,13 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         => FillPolygonDepth(
             points,
             depths,
-            new(stackalloc FastColor[DitherCells.Count], BaseColors.Black, null),
+            new(stackalloc FastColor[DitherCells.Count], BaseColors.Black, quantiser: null),
             writeColor: false,
             surfaceId);
 
     public void DrawPolygonTextured(Vector2[] points, Vector2[] textureCoords, FastBitmap texture)
     {
-        if (points == null || textureCoords == null || texture == null || textureCoords.Length < points.Length)
+        if (points is null || textureCoords is null || texture is null || textureCoords.Length < points.Length)
         {
             return;
         }
@@ -421,12 +425,12 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
 
     public void DrawPolygonTexturedDepth(Vector2[] points, float[] depths, Vector2[] textureCoords, FastBitmap texture)
     {
-        if (points == null ||
-            depths == null ||
-            textureCoords == null ||
-            texture == null ||
-            depths.Length < points.Length ||
-            textureCoords.Length < points.Length)
+        if (points is null
+            || depths is null
+            || textureCoords is null
+            || texture is null
+            || depths.Length < points.Length
+            || textureCoords.Length < points.Length)
         {
             return;
         }
@@ -469,7 +473,8 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
             (int)MathF.Floor(height),
             color);
 
-    public Vector2 MeasureText(string text, string fontType) => _fontRasterisers.Measure(text, fontType);
+    public Vector2 MeasureText(string text, string fontType)
+        => _fontRasterisers.Measure(text, fontType);
 
     public void DrawTextCentre(float y, string text, string fontType, FastColor color)
     {
@@ -522,7 +527,8 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
             c + _translation,
             new DitherCells(stackalloc FastColor[DitherCells.Count], color, dither));
 
-    public void ScreenUpdate() => _screenUpdate(_screen);
+    public void ScreenUpdate()
+        => _screenUpdate(_screen);
 
     public void SaveScreen(string path)
     {
@@ -539,7 +545,8 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         _clipBottom = (int)Math.Clamp(position.Y + height, 0, ScreenHeight);
     }
 
-    public void SetTranslation(Vector2 offset) => _translation = offset;
+    public void SetTranslation(Vector2 offset)
+        => _translation = offset;
 
     // Texture coordinates interpolated affinely (no perspective correction, fine for small
     // triangles), sampled bilinearly from whichever mip level best matches the texel-to-pixel ratio.
@@ -555,22 +562,8 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         FastBitmap[] mipChain = GetMipChain(texture);
         FastBitmap mip = SelectMip(mipChain, a, b, c, ta, tb, tc);
 
-        // Sort the points so that a.Y <= b.Y <= c.Y, keeping each texture
-        // coordinate paired with its point
-        if (b.Y < a.Y)
-        {
-            (a, b, ta, tb) = (b, a, tb, ta);
-        }
-
-        if (c.Y < a.Y)
-        {
-            (a, c, ta, tc) = (c, a, tc, ta);
-        }
-
-        if (c.Y < b.Y)
-        {
-            (b, c, tb, tc) = (c, b, tc, tb);
-        }
+        // Sort the corners so that a.Y <= b.Y <= c.Y.
+        ((a, ta), (b, tb), (c, tc)) = TriangleSort.ByY((a, ta), (b, tb), (c, tc));
 
         // Clamp Y range to screen bounds
         int firstY = Math.Max((int)MathF.Ceiling(a.Y), _clipTop);
@@ -637,22 +630,8 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
             return;
         }
 
-        // Sort the points so that a.Y <= b.Y <= c.Y, keeping each depth
-        // paired with its point
-        if (b.Y < a.Y)
-        {
-            (a, b, za, zb) = (b, a, zb, za);
-        }
-
-        if (c.Y < a.Y)
-        {
-            (a, c, za, zc) = (c, a, zc, za);
-        }
-
-        if (c.Y < b.Y)
-        {
-            (b, c, zb, zc) = (c, b, zc, zb);
-        }
+        // Sort the corners so that a.Y <= b.Y <= c.Y.
+        ((a, za), (b, zb), (c, zc)) = TriangleSort.ByY((a, za), (b, zb), (c, zc));
 
         float ia = 1f / za;
         float ib = 1f / zb;
@@ -717,22 +696,8 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
 
         FastBitmap[] mipChain = GetMipChain(texture);
 
-        // Sort the points so that a.Y <= b.Y <= c.Y, keeping each depth and
-        // texture coordinate paired with its point
-        if (b.Y < a.Y)
-        {
-            (a, b, za, zb, ta, tb) = (b, a, zb, za, tb, ta);
-        }
-
-        if (c.Y < a.Y)
-        {
-            (a, c, za, zc, ta, tc) = (c, a, zc, za, tc, ta);
-        }
-
-        if (c.Y < b.Y)
-        {
-            (b, c, zb, zc, tb, tc) = (c, b, zc, zb, tc, tb);
-        }
+        // Sort the corners so that a.Y <= b.Y <= c.Y.
+        ((a, (za, ta)), (b, (zb, tb)), (c, (zc, tc))) = TriangleSort.ByY((a, (za, ta)), (b, (zb, tb)), (c, (zc, tc)));
 
         float ia = 1f / za;
         float ib = 1f / zb;
@@ -824,7 +789,7 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
     // The points moved by the translation: the same array when there is none, so an untranslated draw allocates nothing.
     private Vector2[] Translate(Vector2[] points)
     {
-        if (points == null || _translation == Vector2.Zero)
+        if (points is null || _translation == Vector2.Zero)
         {
             return points!;
         }
@@ -940,7 +905,7 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
     {
         points = Translate(points);
 
-        if (points == null || depths == null || depths.Length < points.Length)
+        if (points is null || depths is null || depths.Length < points.Length)
         {
             return;
         }
@@ -1192,7 +1157,7 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         {
             LinkedListNode<(string Key, FastBitmap Bitmap)> lru = _textCacheOrder.Last!;
             _textCacheOrder.RemoveLast();
-            _textCache.Remove(lru.Value.Key);
+            _ = _textCache.Remove(lru.Value.Key);
             lru.Value.Bitmap.Dispose();
         }
 

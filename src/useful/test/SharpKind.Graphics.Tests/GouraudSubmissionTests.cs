@@ -11,10 +11,10 @@ namespace SharpKind.Graphics.Tests;
 // sensible with a Gouraud face.
 public class GouraudSubmissionTests
 {
-    private static readonly Vector2[] s_points = [new(0, 0), new(10, 0), new(5, 10)];
-    private static readonly float[] s_depths = [100f, 100f, 100f];
+    private static readonly Vector2[] Points = [new(0, 0), new(10, 0), new(5, 10)];
+    private static readonly float[] Depths = [100f, 100f, 100f];
 
-    private static readonly FastColor[] s_corners =
+    private static readonly FastColor[] Corners =
     [
         new(255, 0, 0, 0),
         new(255, 255, 255, 255),
@@ -28,11 +28,11 @@ public class GouraudSubmissionTests
         ZBufferRenderer renderer = new(graphics.Object);
 
         renderer.StartFrame();
-        renderer.Submit(s_points, s_depths, s_corners, 100f, null);
+        renderer.Submit(Points, Depths, Corners, 100f, quantiser: null);
         renderer.EndFrame();
 
         graphics.Verify(
-            x => x.DrawPolygonFilledDepth(s_points, It.IsAny<float[]>(), It.Is<FastColor[]>(c => c.Length == 3), null),
+            x => x.DrawPolygonFilledDepth(Points, It.IsAny<float[]>(), It.Is<FastColor[]>(c => c.Length == 3), quantiser: null),
             Times.Once);
 
         graphics.Verify(
@@ -47,7 +47,7 @@ public class GouraudSubmissionTests
     {
         Mock<IGraphics> graphics = MockSetup.MockGraphics();
         FastColor[]? drawn = null;
-        graphics
+        _ = graphics
             .Setup(x => x.DrawPolygonFilledDepth(
                 It.IsAny<Vector2[]>(),
                 It.IsAny<float[]>(),
@@ -56,15 +56,15 @@ public class GouraudSubmissionTests
             .Callback<Vector2[], float[], FastColor[], IColourQuantiser?>((_, _, colours, _) => drawn = colours);
 
         ZBufferRenderer renderer = new(graphics.Object);
-        FastColor[] reused = [.. s_corners];
+        FastColor[] reused = [.. Corners];
 
         renderer.StartFrame();
-        renderer.Submit(s_points, s_depths, reused, 100f, null);
+        renderer.Submit(Points, Depths, reused, 100f, quantiser: null);
         reused[0] = new(255, 7, 7, 7);
         renderer.EndFrame();
 
         Assert.NotNull(drawn);
-        Assert.Equal(s_corners[0], drawn[0]);
+        Assert.Equal(Corners[0], drawn[0]);
     }
 
     // A plain fill has no per-pixel hook, so the face stands down to the one
@@ -76,11 +76,11 @@ public class GouraudSubmissionTests
         PainterRenderer renderer = new(graphics.Object);
 
         renderer.StartFrame();
-        renderer.Submit(s_points, s_depths, s_corners, 100f, null);
+        renderer.Submit(Points, Depths, Corners, 100f, quantiser: null);
         renderer.EndFrame();
 
         graphics.Verify(
-            x => x.DrawPolygonFilled(s_points, VertexColours.Mean(s_corners), null),
+            x => x.DrawPolygonFilled(Points, VertexColours.Mean(Corners), dither: null),
             Times.Once);
     }
 
@@ -95,7 +95,7 @@ public class GouraudSubmissionTests
         FastColor[] ends = [new(255, 0, 0, 0), new(255, 255, 255, 255)];
 
         renderer.StartFrame();
-        renderer.Submit(line, [100f, 100f], ends, 100f, null);
+        renderer.Submit(line, [100f, 100f], ends, 100f, quantiser: null);
         renderer.EndFrame();
 
         graphics.Verify(

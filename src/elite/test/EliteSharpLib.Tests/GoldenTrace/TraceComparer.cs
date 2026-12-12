@@ -31,7 +31,7 @@ internal static class TraceComparer
             string? difference = CompareSample(expected[i], actual[i], tolerance);
             if (difference is not null)
             {
-                return $"tick {expected[i].Tick}: {difference}";
+                return string.Create(CultureInfo.InvariantCulture, $"tick {expected[i].Tick}: {difference}");
             }
         }
 
@@ -71,7 +71,7 @@ internal static class TraceComparer
         {
             TraceObject e = expected[i];
             TraceObject a = actual[i];
-            string at = $"slot {e.Slot} ({e.Type})";
+            string at = string.Create(CultureInfo.InvariantCulture, $"slot {e.Slot} ({e.Type})");
 
             string? difference = Exact($"{at} slot", e.Slot, a.Slot)
                 ?? Exact($"{at} type", e.Type, a.Type)
@@ -93,7 +93,9 @@ internal static class TraceComparer
     }
 
     private static string Describe(IReadOnlyList<TraceObject> objects)
-        => objects.Count == 0 ? "nothing" : string.Join(", ", objects.Select(o => $"{o.Slot}:{o.Type}"));
+        => objects.Count == 0
+            ? "nothing"
+            : string.Join(", ", objects.Select(o => string.Create(CultureInfo.InvariantCulture, $"{o.Slot}:{o.Type}")));
 
     private static string? Exact<T>(string field, T expected, T actual)
         where T : notnull
@@ -107,5 +109,6 @@ internal static class TraceComparer
             : $"{field}: expected {F(expected)}, got {F(actual)} (off by {F(difference)}, tolerance {F(tolerance)})";
     }
 
-    private static string F(float value) => value.ToString("0.0000", CultureInfo.InvariantCulture);
+    private static string F(float value)
+        => value.ToString("0.0000", CultureInfo.InvariantCulture);
 }

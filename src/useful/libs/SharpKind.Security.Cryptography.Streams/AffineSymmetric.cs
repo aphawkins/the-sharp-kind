@@ -26,7 +26,8 @@ public sealed class AffineSymmetric : ClassicalSymmetricAlgorithm
     }
 
     /// <inheritdoc />
-    private protected override ICipher Cipher => _algorithm;
+    private protected override ICipher Cipher
+        => _algorithm;
 
     /// <inheritdoc />
     public override void GenerateKey()
@@ -50,7 +51,7 @@ public sealed class AffineSymmetric : ClassicalSymmetricAlgorithm
 
         try
         {
-            return new AffineSettings() { Multiplier = multiplier, Shift = shift };
+            return new AffineSettings { Multiplier = multiplier, Shift = shift };
         }
         catch (ArgumentOutOfRangeException ex)
         {

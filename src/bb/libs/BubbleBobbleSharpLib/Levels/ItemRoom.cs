@@ -47,7 +47,7 @@ internal sealed class ItemRoom
 
     private const int FirstEnemy = 2;
 
-    private static readonly (byte Art, byte Colour)[] s_kinds = [(0x3F, 0x0D), (0x41, 0x0C), (0x40, 0x0F)];
+    private static readonly (byte Art, byte Colour)[] Kinds = [(0x3F, 0x0D), (0x41, 0x0C), (0x40, 0x0F)];
 
     private readonly EntityTable _entities;
     private readonly Scores _scores;
@@ -89,16 +89,19 @@ internal sealed class ItemRoom
 
     internal Stage Phase { get; private set; }
 
-    internal bool Active => Phase != Stage.Off;
+    internal bool Active
+        => Phase != Stage.Off;
 
     // The items still to take, in the order the game placed them, and what became of them.
-    internal IReadOnlyList<RoomItem> Items => _placed;
+    internal IReadOnlyList<RoomItem> Items
+        => _placed;
 
     // `$597F`: how many are left.
     internal int Remaining { get; private set; }
 
     // `$31`, `$32`: how many each player has taken.
-    internal ReadOnlySpan<byte> Counts => _counts;
+    internal ReadOnlySpan<byte> Counts
+        => _counts;
 
     // Which block of the item art (item-chars.tga) the items are, and the colour RAM byte they are in.
     internal byte Art { get; private set; }
@@ -109,7 +112,8 @@ internal sealed class ItemRoom
     internal IReadOnlyList<RoomText> Lines { get; private set; } = [];
 
     // Whether the items are on the screen: from when their art has come in until the results wipe it away.
-    internal bool ItemsShown => Phase == Stage.Playing || (Phase == Stage.Results && _frames < ArtFrames);
+    internal bool ItemsShown
+        => Phase == Stage.Playing || (Phase == Stage.Results && _frames < ArtFrames);
 
     // The row pairs of the level the items are looked for in: `$2F98`-`$2FA4`, from the level.
     internal static int RowPairs(byte level)
@@ -206,7 +210,7 @@ internal sealed class ItemRoom
     {
         ArgumentNullException.ThrowIfNull(map);
 
-        (Art, Colour) = s_kinds[effect - FirstEffect];
+        (Art, Colour) = Kinds[effect - FirstEffect];
 
         ClearLevel(_entities, _items, _timer, _resetObjects);
 

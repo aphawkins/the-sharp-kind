@@ -1,13 +1,14 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Numerics;
+using SharpKind.Graphics;
 using SharpKind.Graphics.Rendering;
 
 namespace SharpKind.SDL;
 
 // Gouraud fill for the CPU depth layer. Its own file for the repo's per-file size limit, and
 // mirrors SoftwareGraphics.Gouraud.cs as the rest of the layer mirrors SoftwareGraphics.
-public sealed unsafe partial class SDLGraphics
+public sealed partial class SDLGraphics
 {
     public void DrawPolygonFilledDepth(
         Vector2[] points,
@@ -16,12 +17,12 @@ public sealed unsafe partial class SDLGraphics
         IColourQuantiser? quantiser)
     {
         if (_isDisposed
-            || points == null
-            || depths == null
-            || vertexColors == null
+            || points is null
+            || depths is null
+            || vertexColors is null
             || depths.Length < points.Length
             || vertexColors.Length < points.Length
-            || _depthLayer == null)
+            || _depthLayer is null)
         {
             return;
         }
@@ -66,20 +67,8 @@ public sealed unsafe partial class SDLGraphics
         FastColor cb = colorB;
         FastColor cc = colorC;
 
-        if (b.Y < a.Y)
-        {
-            (a, b, za, zb, ca, cb) = (b, a, zb, za, cb, ca);
-        }
-
-        if (c.Y < a.Y)
-        {
-            (a, c, za, zc, ca, cc) = (c, a, zc, za, cc, ca);
-        }
-
-        if (c.Y < b.Y)
-        {
-            (b, c, zb, zc, cb, cc) = (c, b, zc, zb, cc, cb);
-        }
+        // Sort the corners so that a.Y <= b.Y <= c.Y.
+        ((a, (za, ca)), (b, (zb, cb)), (c, (zc, cc))) = TriangleSort.ByY((a, (za, ca)), (b, (zb, cb)), (c, (zc, cc)));
 
         float ia = 1f / za;
         float ib = 1f / zb;
@@ -146,7 +135,7 @@ public sealed unsafe partial class SDLGraphics
             if (DepthTestLayer(x, y, i0 + ((i1 - i0) * t), surfaceId: 0))
             {
                 FastColor colour = VertexColours.Lerp(colour0, colour1, t);
-                _depthLayer!.SetPixel(x, y, quantiser == null ? colour : quantiser.Quantise(colour, x, y));
+                _depthLayer!.SetPixel(x, y, quantiser is null ? colour : quantiser.Quantise(colour, x, y));
             }
         }
     }

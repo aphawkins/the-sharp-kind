@@ -44,9 +44,11 @@ internal sealed class PlayerRespawn
         _round = round ?? new();
     }
 
-    internal static ReadOnlySpan<byte> SpawnX => [0x2C, 0xEC];
+    internal static ReadOnlySpan<byte> SpawnX
+        => [0x2C, 0xEC];
 
-    internal static ReadOnlySpan<byte> SpawnFrame => [0x00, 0x04];
+    internal static ReadOnlySpan<byte> SpawnFrame
+        => [0x00, 0x04];
 
     // The last level's giant, which patches the game as a player's reset finds it ($7F83).
     internal BossFight? Boss { get; set; }
@@ -54,7 +56,8 @@ internal sealed class PlayerRespawn
     // How many times a player has come back into the level, for the song ($04A3).
     internal int Respawns { get; private set; }
 
-    private static ReadOnlySpan<byte> PlayerBit => [0x01, 0x02];
+    private static ReadOnlySpan<byte> PlayerBit
+        => [0x01, 0x02];
 
     internal void Update(byte subflg)
     {

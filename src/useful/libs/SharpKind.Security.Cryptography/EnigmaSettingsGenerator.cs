@@ -18,6 +18,6 @@ internal static class EnigmaSettingsGenerator
         // Plugboard
         IEnigmaPlugboard plugboard = EnigmaPlugboardGenerator.Generate();
 
-        return new EnigmaSettings() { Reflector = reflector, Rotors = rotors, Plugboard = plugboard };
+        return new EnigmaSettings { Reflector = reflector, Rotors = rotors, Plugboard = plugboard };
     }
 }

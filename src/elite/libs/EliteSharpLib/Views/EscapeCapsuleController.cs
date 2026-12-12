@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -66,7 +66,8 @@ internal sealed class EscapeCapsuleController : IScreenController
         _logger = logger ?? NullLogger<EscapeCapsuleController>.Instance;
     }
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
@@ -108,7 +109,7 @@ internal sealed class EscapeCapsuleController : IScreenController
             {
                 foreach (IObject universeObj in _universe.GetAllObjects())
                 {
-                    if (universeObj.Id != ObjectIds.None)
+                    if (!string.Equals(universeObj.Id, ObjectIds.None, StringComparison.Ordinal))
                     {
                         universeObj.Location = new(universeObj.Location.X, universeObj.Location.Y, universeObj.Location.Z - 1500, 0);
                     }
@@ -129,7 +130,8 @@ internal sealed class EscapeCapsuleController : IScreenController
     }
 
     // Exposed for tests: the alert is only up while the ship is still going.
-    internal EscapeCapsuleModel BuildModel() => new(Alert, _tick < LaunchTicks);
+    internal EscapeCapsuleModel BuildModel()
+        => new(Alert, _tick < LaunchTicks);
 
     // Crossed, not equalled: a fractional tick can step past the explosion moment and miss an == test.
     private void BlowUpTheAbandonedShip(float ticks)

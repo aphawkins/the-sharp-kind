@@ -62,7 +62,8 @@ internal sealed class GameOverController : IScreenController
     // The wording never changes, so the model is built once.
     private static GameOverModel Model { get; } = new("GAME OVER");
 
-    public void Draw() => _view.Draw(Model);
+    public void Draw()
+        => _view.Draw(Model);
 
     public void HandleInput()
     {

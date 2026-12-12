@@ -102,8 +102,8 @@ public class FonFontRasteriserTests
 
         FonGlyph[] built = [.. glyphs.Select(x => new FonGlyph(x.Width, x.Ink.Length / x.Width, x.Ink))];
 
-        FonFont font = new(height, glyphs.Max(x => x.Width), firstChar, lastChar, true, built);
+        FonFont font = new(height, glyphs.Max(x => x.Width), firstChar, lastChar, isProportional: true, built);
 
-        return new(new() { { "TestFont", font } });
+        return new(new Dictionary<string, FonFont>(StringComparer.Ordinal) { { "TestFont", font } });
     }
 }

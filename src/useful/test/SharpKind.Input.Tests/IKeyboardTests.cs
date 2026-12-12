@@ -103,7 +103,7 @@ public class IKeyboardTests
         kb.Poll();
 
         // demonstrate Close is readable; implementation may control it
-        kb.SetClose(true);
+        kb.SetClose(value: true);
         Assert.True(kb.Close);
     }
 }

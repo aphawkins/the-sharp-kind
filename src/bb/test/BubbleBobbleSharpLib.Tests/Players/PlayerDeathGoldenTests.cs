@@ -69,10 +69,12 @@ public sealed class PlayerDeathGoldenTests
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Players", "Captures", "death-level-1.txt");
 
-        return [.. File.ReadAllLines(path).Select(line =>
-        {
-            string[] parts = line.Split(' ');
-            return (Convert.FromHexString(parts[0]), Convert.FromHexString(parts[1]));
-        })];
+        return [
+            .. File.ReadAllLines(path).Select(line =>
+            {
+                string[] parts = line.Split(' ');
+                return (Convert.FromHexString(parts[0]), Convert.FromHexString(parts[1]));
+            }),
+        ];
     }
 }

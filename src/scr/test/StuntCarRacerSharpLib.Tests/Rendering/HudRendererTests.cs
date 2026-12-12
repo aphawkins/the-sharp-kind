@@ -1,4 +1,4 @@
-﻿// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
+// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
@@ -21,7 +21,23 @@ public class HudRendererTests
         RecordingGraphics graphics = new(640, 480);
         HudRenderer hud = new(graphics, graphics.Layout);
 
-        hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 0, null));
+        hud.Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
 
         // frame (top/left/right/bottom), two wheels and the engine
         Assert.True(graphics.ImageParts.Count >= 7);
@@ -34,24 +50,72 @@ public class HudRendererTests
         RecordingGraphics graphics = new(640, 480);
         HudRenderer hud = new(graphics, graphics.Layout);
 
-        hud.Draw(new CockpitState(2, 3, 0, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 0, null));
+        hud.Draw(new CockpitState(
+            2,
+            3,
+            0,
+            0,
+            BoostActivated: false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
 
         // wheel sprites are 24x56 in atlas space; a negative source width marks mirroring
         List<(string ImageType, Vector2 Position, Vector2 Size, Vector2 SourcePosition, Vector2 SourceSize)> wheelParts =
             [.. graphics.ImageParts.Where(p => IsClose(p.SourceSize.Y, 56))];
         Assert.Equal(2, wheelParts.Count);
-        Assert.Single(wheelParts, p => p.SourceSize.X > 0);
-        Assert.Single(wheelParts, p => p.SourceSize.X < 0);
+        _ = Assert.Single(wheelParts, p => p.SourceSize.X > 0);
+        _ = Assert.Single(wheelParts, p => p.SourceSize.X < 0);
     }
 
     [Fact]
     public void WheelBounceRaisesTheSpriteByTheBounceAmount()
     {
         RecordingGraphics graphics1 = new(640, 480);
-        new HudRenderer(graphics1, graphics1.Layout).Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 0, null));
+        new HudRenderer(graphics1, graphics1.Layout).Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
 
         RecordingGraphics graphics2 = new(640, 480);
-        new HudRenderer(graphics2, graphics2.Layout).Draw(new CockpitState(0, 0, 20, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 0, null));
+        new HudRenderer(graphics2, graphics2.Layout).Draw(new CockpitState(
+            0,
+            0,
+            20,
+            0,
+            BoostActivated: false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
 
         float y1 = graphics1.ImageParts.First(p => IsClose(p.SourceSize.Y, 56) && p.SourceSize.X > 0).Position.Y;
         float y2 = graphics2.ImageParts.First(p => IsClose(p.SourceSize.Y, 56) && p.SourceSize.X > 0).Position.Y;
@@ -65,11 +129,43 @@ public class HudRendererTests
         RecordingGraphics graphics = new(640, 480);
         HudRenderer hud = new(graphics, graphics.Layout);
 
-        hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 0, null));
+        hud.Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
         Vector2 noBoostSource = graphics.ImageParts.First(p => IsClose(p.SourceSize.Y, 35)).SourcePosition;
 
         graphics.ImageParts.Clear();
-        hud.Draw(new CockpitState(0, 0, 0, 0, true, 0, 0, 0, 0, 0, 0, false, false, 0, 0, null));
+        hud.Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: true,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
         Vector2 boostSource = graphics.ImageParts.First(p => IsClose(p.SourceSize.Y, 35)).SourcePosition;
 
         Assert.NotEqual(noBoostSource, boostSource);
@@ -81,7 +177,23 @@ public class HudRendererTests
         RecordingGraphics graphics = new(640, 480);
         HudRenderer hud = new(graphics, graphics.Layout);
 
-        hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 0, null));
+        hud.Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
 
         Assert.DoesNotContain(graphics.ImageParts, p => IsClose(p.SourceSize.Y, 8) && IsClose(p.SourcePosition.Y, 128));
     }
@@ -95,7 +207,23 @@ public class HudRendererTests
         RecordingGraphics graphics = new(640, 480);
         HudRenderer hud = new(graphics, graphics.Layout);
 
-        hud.Draw(new CockpitState(0, 0, 0, 0, false, newDamage, 0, 0, 0, 0, 0, false, false, 0, 0, null));
+        hud.Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: false,
+            newDamage,
+            0,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
 
         (_, _, Vector2 size, _, Vector2 sourceSize) =
             graphics.ImageParts.Single(p => IsClose(p.SourcePosition.X, 0) && IsClose(p.SourcePosition.Y, 128));
@@ -113,7 +241,23 @@ public class HudRendererTests
         RecordingGraphics graphics = new(640, 480);
         HudRenderer hud = new(graphics, graphics.Layout);
 
-        hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 3, 0, 0, 0, 0, false, false, 0, 0, null));
+        hud.Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: false,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
 
         List<(string ImageType, Vector2 Position, Vector2 Size, Vector2 SourcePosition, Vector2 SourceSize)> holes =
             [.. graphics.ImageParts.Where(p => IsClose(p.SourceSize.Y, 8) && IsClose(p.SourcePosition.Y, 64))];
@@ -133,7 +277,23 @@ public class HudRendererTests
         RecordingGraphics graphics = new(640, 480);
         HudRenderer hud = new(graphics, graphics.Layout);
 
-        hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, displaySpeed, 0, 0, 0, false, false, 0, 0, null));
+        hud.Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: false,
+            0,
+            0,
+            displaySpeed,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
 
         if (expectedUnits == 0)
         {
@@ -153,11 +313,27 @@ public class HudRendererTests
         RecordingGraphics graphics = new(640, 480);
         HudRenderer hud = new(graphics, graphics.Layout);
 
-        hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, 0, 3, 15, -340, false, false, 0, 0, null));
+        hud.Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: false,
+            0,
+            0,
+            0,
+            3,
+            15,
+            -340,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
 
-        Assert.Contains(graphics.LeftTexts, t => t.Text == "L3");
-        Assert.Contains(graphics.LeftTexts, t => t.Text == "B15");
-        Assert.Contains(graphics.LeftTexts, t => t.Text == "-0340");
+        Assert.Contains(graphics.LeftTexts, t => string.Equals(t.Text, "L3", StringComparison.Ordinal));
+        Assert.Contains(graphics.LeftTexts, t => string.Equals(t.Text, "B15", StringComparison.Ordinal));
+        Assert.Contains(graphics.LeftTexts, t => string.Equals(t.Text, "-0340", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -166,16 +342,49 @@ public class HudRendererTests
         RecordingGraphics graphics = new(640, 480);
         HudRenderer hud = new(graphics, graphics.Layout);
 
-        hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 130, null));
+        hud.Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            130,
+            BestLapTicks: null));
 
-        Assert.Contains(graphics.RightTexts, t => t.Text == "T0:02.60");
+        Assert.Contains(graphics.RightTexts, t => string.Equals(t.Text, "T0:02.60", StringComparison.Ordinal));
         Assert.DoesNotContain(graphics.RightTexts, t => t.Text.StartsWith('B', StringComparison.Ordinal));
 
         graphics.RightTexts.Clear();
-        hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 0, 75));
+        hud.Draw(
+            new CockpitState(
+                0,
+                0,
+                0,
+                0,
+                BoostActivated: false,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                OnChains: false,
+                WaitingToReleaseChains: false,
+                0,
+                0,
+                75));
 
-        Assert.Contains(graphics.RightTexts, t => t.Text == "T0:00.00");
-        Assert.Contains(graphics.RightTexts, t => t.Text == "B0:01.50");
+        Assert.Contains(graphics.RightTexts, t => string.Equals(t.Text, "T0:00.00", StringComparison.Ordinal));
+        Assert.Contains(graphics.RightTexts, t => string.Equals(t.Text, "B0:01.50", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -185,10 +394,59 @@ public class HudRendererTests
         HudRenderer hud = new(graphics, graphics.Layout);
 
         // Wheel frame is always 0-5 in practice (masked non-negative); other fields can still take unusual values.
-        hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 0, null));
-        hud.Draw(new CockpitState(5, 5, 200, 200, true, 238, 8, 0x7FFF, 4, 99, 9999, false, false, 0, 0, null));
-        hud.Draw(new CockpitState(0, 5, -50, -50, false, -10, 0, -100, -1, -5, -12345, false, false, 0, 0, null));
+        hud.Draw(new CockpitState(
+            0,
+            0,
+            0,
+            0,
+            BoostActivated: false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
+        hud.Draw(new CockpitState(
+            5,
+            5,
+            200,
+            200,
+            BoostActivated: true,
+            238,
+            8,
+            0x7FFF,
+            4,
+            99,
+            9999,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
+        hud.Draw(new CockpitState(
+            0,
+            5,
+            -50,
+            -50,
+            BoostActivated: false,
+            -10,
+            0,
+            -100,
+            -1,
+            -5,
+            -12345,
+            OnChains: false,
+            WaitingToReleaseChains: false,
+            0,
+            0,
+            BestLapTicks: null));
     }
 
-    private static bool IsClose(float value, float target) => Math.Abs(value - target) < Epsilon;
+    private static bool IsClose(float value, float target)
+        => Math.Abs(value - target) < Epsilon;
 }

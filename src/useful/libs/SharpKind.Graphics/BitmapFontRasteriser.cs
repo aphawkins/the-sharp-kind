@@ -10,9 +10,9 @@ namespace SharpKind.Graphics;
 /// </summary>
 public sealed class BitmapFontRasteriser : IFontRasteriser
 {
-    private readonly Dictionary<string, BitmapFont> _fonts;
+    private readonly IDictionary<string, BitmapFont> _fonts;
 
-    public BitmapFontRasteriser(Dictionary<string, BitmapFont> fonts)
+    public BitmapFontRasteriser(IDictionary<string, BitmapFont> fonts)
     {
         ArgumentNullException.ThrowIfNull(fonts);
 
@@ -31,9 +31,11 @@ public sealed class BitmapFontRasteriser : IFontRasteriser
 
         foreach (char letter in text)
         {
-            totalWidth += !font.Has(letter) ? MissingWidth(font)
-                : font.IsProportional ? AppendProportionalGlyph(font, temp, totalWidth, letter, color)
-                : AppendGridGlyph(font, temp, totalWidth, letter, color);
+            totalWidth += !font.Has(letter)
+                    ? MissingWidth(font)
+                    : font.IsProportional
+                        ? AppendProportionalGlyph(font, temp, totalWidth, letter, color)
+                        : AppendGridGlyph(font, temp, totalWidth, letter, color);
         }
 
         return temp.Resize(totalWidth, font.CellHeight);
@@ -54,9 +56,11 @@ public sealed class BitmapFontRasteriser : IFontRasteriser
         int width = 0;
         foreach (char letter in text)
         {
-            width += !font.Has(letter) ? MissingWidth(font)
-                : font.IsProportional ? ProportionalGlyphWidth(font, letter)
-                : font.DrawnCellWidth;
+            width += !font.Has(letter)
+                    ? MissingWidth(font)
+                    : font.IsProportional
+                        ? ProportionalGlyphWidth(font, letter)
+                        : font.DrawnCellWidth;
         }
 
         return new(width, font.CellHeight);
@@ -71,9 +75,7 @@ public sealed class BitmapFontRasteriser : IFontRasteriser
     {
         FastColor pixelColor = font.Image.GetPixel(x, y);
 
-        return pixelColor == font.Ink ? color
-            : pixelColor == font.Background ? BaseColors.TransparentBlack
-            : pixelColor;
+        return pixelColor == font.Ink ? color : pixelColor == font.Background ? BaseColors.TransparentBlack : pixelColor;
     }
 
     // Monospaced: every glyph fills its cell, so there is nothing to measure

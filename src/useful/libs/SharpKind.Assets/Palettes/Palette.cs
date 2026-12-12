@@ -2,6 +2,4 @@
 
 namespace SharpKind.Assets.Palettes;
 
-public class Palette(IDictionary<string, FastColor> dictionary) : Dictionary<string, FastColor>(dictionary), IPaletteCollection
-{
-}
+public class Palette(IDictionary<string, FastColor> dictionary) : Dictionary<string, FastColor>(dictionary), IPaletteCollection;

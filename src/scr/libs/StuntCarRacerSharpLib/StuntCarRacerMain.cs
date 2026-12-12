@@ -1,4 +1,4 @@
-﻿// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
+// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
@@ -82,7 +82,7 @@ public sealed class StuntCarRacerMain : IGame, IGameApp
         SfxSample offRoadOrWreck = new(10, pan: 1f);
         AudioController audio = new(
             Sound,
-            new Dictionary<string, SfxSample>
+            new Dictionary<string, SfxSample>(StringComparer.Ordinal)
             {
                 { "Grounded", new(4, pan: 1f) },
                 { "Creak", new(6, pan: 1f) },
@@ -122,7 +122,8 @@ public sealed class StuntCarRacerMain : IGame, IGameApp
 
     internal Race Race { get; }
 
-    public void Run() => GameHost.Run(_abstraction, this, TickRate, TickRate);
+    public void Run()
+        => GameHost.Run(_abstraction, this, TickRate, TickRate);
 
     // One 50Hz tick (the original OnFrameMove).
     public void Update()

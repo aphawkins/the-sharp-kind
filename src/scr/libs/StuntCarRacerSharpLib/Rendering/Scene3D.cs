@@ -58,5 +58,6 @@ public sealed class Scene3D
     public Vector2 ProjectPoint(Coord3D cameraPoint)
         => ProjectPoint(new Vector3(cameraPoint.X, cameraPoint.Y, cameraPoint.Z));
 
-    public Vector2 ProjectPoint(Vector3 cameraPoint) => _projector.Project(cameraPoint);
+    public Vector2 ProjectPoint(Vector3 cameraPoint)
+        => _projector.Project(cameraPoint);
 }

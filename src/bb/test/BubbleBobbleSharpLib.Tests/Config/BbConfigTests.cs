@@ -38,7 +38,7 @@ public sealed class BbConfigTests
         BbConfig config = new();
         config.Engine.Rendition = RenditionNames.Modern;
 
-        config.Repair();
+        _ = config.Repair();
 
         Assert.Equal(RenditionNames.Modern, config.Engine.Rendition);
     }

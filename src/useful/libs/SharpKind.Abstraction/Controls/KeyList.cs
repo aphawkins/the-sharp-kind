@@ -11,7 +11,7 @@ namespace SharpKind.Abstraction.Controls;
 /// </summary>
 /// <remarks>
 /// <para>
-/// Most actions have a single key, and <c>"FireLaser": "A"</c> reads better
+/// Most actions have a single key, and <c language="text">"FireLaser": "A"</c> reads better
 /// than a one-item array - the file is meant to be edited by hand.
 /// </para>
 /// <para>

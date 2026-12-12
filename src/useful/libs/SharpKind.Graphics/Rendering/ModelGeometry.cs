@@ -23,7 +23,7 @@ public sealed class ModelGeometry
     // Models are authored in whole units, so a decal panel meant to sit on a hull face lands exactly; this covers rounding only.
     private const float PlaneTolerance = 0.1f;
 
-    private static readonly ConditionalWeakTable<ThreeDModel, ModelGeometry> s_cache = [];
+    private static readonly ConditionalWeakTable<ThreeDModel, ModelGeometry> Cache = [];
 
     private ModelGeometry(ThreeDModel model)
     {
@@ -82,7 +82,7 @@ public sealed class ModelGeometry
     {
         ArgumentNullException.ThrowIfNull(model);
 
-        return s_cache.GetValue(model, static m => new ModelGeometry(m));
+        return Cache.GetValue(model, static m => new ModelGeometry(m));
     }
 
     private static float FindBoundingRadius(ThreeDModel model)

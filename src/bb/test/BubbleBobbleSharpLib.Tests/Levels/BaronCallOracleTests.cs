@@ -77,7 +77,7 @@ public sealed class BaronCallOracleTests
                 asked.Add(((byte)(machine.Peek(Counter) - counter), machine.Cpu.Y));
             }
 
-            machine.Step();
+            _ = machine.Step();
             Assert.True(machine.Cycles < limit, "The call did not return.");
         }
 
@@ -90,7 +90,7 @@ public sealed class BaronCallOracleTests
 
         while (machine.Cpu.PC != pc)
         {
-            machine.Step();
+            _ = machine.Step();
             Assert.True(machine.Cycles < limit, $"The game did not reach ${pc:X4}.");
         }
     }

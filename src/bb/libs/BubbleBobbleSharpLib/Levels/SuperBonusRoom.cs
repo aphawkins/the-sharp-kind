@@ -53,14 +53,14 @@ internal sealed class SuperBonusRoom
     private const byte MulticolourBit = 0x08;
 
     // `$A710` (columns) and `$A722` (rows).
-    private static readonly byte[] s_columns =
+    private static readonly byte[] Columns =
         [0x06, 0x08, 0x06, 0x08, 0x02, 0x04, 0x06, 0x08, 0x02, 0x04, 0x06, 0x08, 0x02, 0x04, 0x06, 0x08, 0x0A, 0x0C];
 
-    private static readonly byte[] s_rows =
+    private static readonly byte[] Rows =
         [0x02, 0x02, 0x05, 0x05, 0x08, 0x08, 0x08, 0x08, 0x0B, 0x0B, 0x0B, 0x0B, 0x16, 0x16, 0x16, 0x16, 0x16, 0x16];
 
     // The platforms `$E2C3` draws from `$8C00`, rows 1 to 23, as the game has them on the screen.
-    private static readonly string[] s_bitmap =
+    private static readonly string[] Bitmap =
     [
         "##..#......................#..##",
         "##..#......................#..##",
@@ -90,7 +90,7 @@ internal sealed class SuperBonusRoom
     // The room's screen codes as the game has them at `$31A2` (`$5400`, without the items): `$E2C3`'s chambers (`$65`-`$6F`) and
     // door (`$70`-`$75`), `$36A2`'s rows of `$77` and `$78`, `$370C`'s blocks of `$46`-`$49`, and the walls in `$10`-`$14`
     // and their edges, which `$3665` has blanked. `$1A` and `$1B`, top left, are the scroll's (`$3870`).
-    private static readonly string[] s_screen =
+    private static readonly string[] Screen =
     [
         "1A1B101010101010101010101010101010101010101010101010101010101112",
         "13140F0D100F0D0D0D0D0D0D0D0D0D0D0D0D0D0D0D0D0D0D0D0D0D100F0D1314",
@@ -163,37 +163,42 @@ internal sealed class SuperBonusRoom
 
     internal Stage Phase { get; private set; }
 
-    internal bool Active => Phase != Stage.Off;
+    internal bool Active
+        => Phase != Stage.Off;
 
     // The items, in the order the game placed them, a taken one at (0, 0).
-    internal IReadOnlyList<RoomItem> Items => _placed;
+    internal IReadOnlyList<RoomItem> Items
+        => _placed;
 
     // `$597F`.
     internal int Remaining { get; private set; }
 
     // `$31`, `$32`: how many each player has taken.
-    internal ReadOnlySpan<byte> Counts => _counts;
+    internal ReadOnlySpan<byte> Counts
+        => _counts;
 
     // The room as a level, for its map and its picture: the level being played lends it its number and so its tile.
-    internal static Level Map(int number) => new()
-    {
-        Number = number,
-        Colours = Colours,
-        Bitmap = s_bitmap,
-    };
+    internal static Level Map(int number)
+        => new()
+        {
+            Number = number,
+            Colours = Colours,
+            Bitmap = Bitmap,
+        };
 
     // The room's picture, in its colours.
-    internal static PlayfieldModel Picture() => PlayfieldModel.SuperBonusRoom(Colours, Convert.FromHexString(string.Concat(s_screen)));
+    internal static PlayfieldModel Picture()
+        => PlayfieldModel.SuperBonusRoom(Colours, Convert.FromHexString(string.Concat(Screen)));
 
     // `$3748`-`$3762` and `$3421`: from the tables' last entry to their first, an item at the column and its mirror.
     internal static List<RoomItem> Place()
     {
         List<RoomItem> items = [];
 
-        for (int i = s_columns.Length - 1; i >= 0; i--)
+        for (int i = Columns.Length - 1; i >= 0; i--)
         {
-            items.Add(Item(s_columns[i], s_rows[i]));
-            items.Add(Item(MirrorColumn - s_columns[i], s_rows[i]));
+            items.Add(Item(Columns[i], Rows[i]));
+            items.Add(Item(MirrorColumn - Columns[i], Rows[i]));
         }
 
         return items;

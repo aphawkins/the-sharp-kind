@@ -34,7 +34,7 @@ public sealed class EnemyWalkerGoldenTests
 {
     private const int Fields = 22;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -42,7 +42,7 @@ public sealed class EnemyWalkerGoldenTests
         "Levels",
         "levels.json"));
 
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -96,17 +96,28 @@ public sealed class EnemyWalkerGoldenTests
     private static EnemyFrame Frame(EntityTable entities)
         => TestEnemies.Frame(entities, new(), new(new FakeRandomSource()));
 
-    private static SolidMap Map(int level) => SolidMap.Build(s_levels.Level(level), s_zones.Zones(level));
+    private static SolidMap Map(int level)
+        => SolidMap.Build(Levels.Level(level), Zones.Zones(level));
 
     private static List<(int Slot, byte[] Before, byte[] After)> Capture(int level)
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "Enemies", "Captures", $"walker-level-{level}.txt");
+        string path = Path.Combine(
+            AppContext.BaseDirectory,
+            "Enemies",
+            "Captures",
+            string.Create(CultureInfo.InvariantCulture, $"walker-level-{level}.txt"));
 
-        return [.. File.ReadAllLines(path).Select(line =>
-        {
-            string[] parts = line.Split(' ');
-            return (int.Parse(parts[0], CultureInfo.InvariantCulture), Convert.FromHexString(parts[1]), Convert.FromHexString(parts[2]));
-        })];
+        return [
+            .. File.ReadAllLines(path).Select(line =>
+            {
+                string[] parts = line.Split(' ');
+                return (
+                    int.Parse(parts[0], CultureInfo.InvariantCulture),
+                    Convert.FromHexString(parts[1]),
+                    Convert.FromHexString(
+                        parts[2]));
+            }),
+        ];
     }
 
     // A captured slot, with the players and the three arrays $1CDB tests set so that $1E6C runs.
@@ -142,7 +153,8 @@ public sealed class EnemyWalkerGoldenTests
         entities.Slot(slot).FrameMask = b[21];
     }
 
-    private static byte[] Save(EntityTable entities, int slot) => [
+    private static byte[] Save(EntityTable entities, int slot)
+        => [
         entities.Slot(0).State, entities.Slot(1).State, entities.Slot(0).Y, entities.Slot(1).Y,
         entities.Slot(slot).State, entities.Slot(slot).X, entities.Slot(slot).Y, entities.Slot(slot).Frame,
         entities.Slot(slot).AnimationTimer, entities.Slot(slot).Heading, entities.Slot(slot).RiseCounter,
@@ -150,14 +162,15 @@ public sealed class EnemyWalkerGoldenTests
         entities.Slot(slot).RightFlag, entities.Slot(slot).TurnTimer, entities.Slot(slot).TurnInterval,
         (byte)(slot + (entities.Slot(slot).ClimbNext ? 0x28 : 0x00)), entities.Slot(slot).LeapFlag,
         entities.Slot(slot).ClimbFlag, entities.Slot(slot).FrameCount, entities.Slot(slot).FrameMask,
-    ];
+        ];
 
     // $86B0 holds the slot, or the slot plus $28. Nothing else is a value it can hold.
     private static bool ClimbNext(int slot, byte raw)
     {
-        Assert.True(raw == slot || raw == slot + 0x28, $"$86B0 is {raw:X2} for slot {slot}");
+        Assert.True(raw == slot || raw == slot + 0x28, string.Create(CultureInfo.InvariantCulture, $"$86B0 is {raw:X2} for slot {slot}"));
         return raw != slot;
     }
 
-    private static string Hex(byte[] bytes) => Convert.ToHexString(bytes);
+    private static string Hex(byte[] bytes)
+        => Convert.ToHexString(bytes);
 }

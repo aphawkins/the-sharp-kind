@@ -18,7 +18,7 @@ public class SidOscillatorTests
         {
             oscillator.Clock();
 
-            if (oscillator.Output(false) == 0)
+            if (oscillator.Output(ringSourceMsb: false) == 0)
             {
                 wraps++;
             }
@@ -39,7 +39,7 @@ public class SidOscillatorTests
         for (int i = 0; i < 4096; i++)
         {
             oscillator.Clock();
-            high += oscillator.Output(false) == 0xFFF ? 1 : 0;
+            high += oscillator.Output(ringSourceMsb: false) == 0xFFF ? 1 : 0;
         }
 
         // Assert
@@ -60,7 +60,7 @@ public class SidOscillatorTests
         }
 
         // Assert
-        Assert.Equal(0, oscillator.Output(false));
+        Assert.Equal(0, oscillator.Output(ringSourceMsb: false));
     }
 
     [Fact]
@@ -69,14 +69,14 @@ public class SidOscillatorTests
         // Arrange: bit 19 rises every 2^20 / 2^12 = 256 cycles at this frequency.
         SidOscillator oscillator = new() { Frequency = 0x1000, Control = SidOscillator.NoiseBit };
         int changes = 0;
-        int last = oscillator.Output(false);
+        int last = oscillator.Output(ringSourceMsb: false);
 
         // Act
         for (int i = 0; i < 4096; i++)
         {
             oscillator.Clock();
 
-            int now = oscillator.Output(false);
+            int now = oscillator.Output(ringSourceMsb: false);
             changes += now != last ? 1 : 0;
             last = now;
         }
@@ -97,10 +97,10 @@ public class SidOscillatorTests
         }
 
         // Act
-        oscillator.Synchronise(true);
+        oscillator.Synchronise(sourceRose: true);
 
         // Assert
-        Assert.Equal(0, oscillator.Output(false));
+        Assert.Equal(0, oscillator.Output(ringSourceMsb: false));
     }
 
     [Fact]
@@ -114,7 +114,7 @@ public class SidOscillatorTests
         for (int i = 0; i < 4096; i++)
         {
             oscillator.Clock();
-            peak = Math.Max(peak, oscillator.Output(false));
+            peak = Math.Max(peak, oscillator.Output(ringSourceMsb: false));
         }
 
         // Assert
@@ -180,7 +180,7 @@ public class SidOscillatorTests
         oscillator.Advance(1000);
 
         // Assert
-        Assert.Equal(0, oscillator.Output(false));
+        Assert.Equal(0, oscillator.Output(ringSourceMsb: false));
     }
 
     // The saw shows the accumulator and the noise shows the shift register.
@@ -188,9 +188,9 @@ public class SidOscillatorTests
     {
         byte control = oscillator.Control;
         oscillator.Control = SidOscillator.SawBit;
-        int saw = oscillator.Output(false);
+        int saw = oscillator.Output(ringSourceMsb: false);
         oscillator.Control = SidOscillator.NoiseBit;
-        int noise = oscillator.Output(false);
+        int noise = oscillator.Output(ringSourceMsb: false);
         oscillator.Control = control;
         return (saw, noise);
     }

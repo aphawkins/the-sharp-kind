@@ -76,9 +76,11 @@ internal sealed class PlayerSteer
         }
     }
 
-    private static bool MovesLeft(byte frame) => frame is (>= 0x04 and < 0x08) or >= 0x0A;
+    private static bool MovesLeft(byte frame)
+        => frame is (>= 0x04 and < 0x08) or >= 0x0A;
 
-    private static bool MovesRight(byte frame) => frame is < 0x04 or 0x08 or 0x09;
+    private static bool MovesRight(byte frame)
+        => frame is < 0x04 or 0x08 or 0x09;
 
     private void Left(int player, in PlayerCell cell, SolidMap map)
     {

@@ -13,5 +13,6 @@ namespace BubbleBobbleSharpLib.Renditions;
 public sealed record InstalledRenditions(IBbRendition Chosen, string Folder, IReadOnlyList<IBbRendition> Installed)
 {
     /// <summary>Gets every installed rendition's name, in order.</summary>
-    public IReadOnlyList<string> Names => [.. Installed.Select(r => r.Name)];
+    public IReadOnlyList<string> GetNames()
+        => [.. Installed.Select(r => r.Name)];
 }

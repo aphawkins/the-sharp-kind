@@ -1,6 +1,8 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
+
+using System.Globalization;
 
 namespace BubbleBobbleSharp.Abstractions.Views;
 
@@ -21,7 +23,7 @@ public sealed class PlayfieldModel
         if (characters.Length != Columns * Rows)
         {
             throw new ArgumentException(
-                $"A playfield is {Columns * Rows} characters, not {characters.Length}.",
+                string.Create(CultureInfo.InvariantCulture, $"A playfield is {Columns * Rows} characters, not {characters.Length}."),
                 nameof(characters));
         }
 
@@ -31,46 +33,60 @@ public sealed class PlayfieldModel
     }
 
     /// <summary>Gets the columns the level is drawn in.</summary>
-    public static int Columns => 32;
+    public static int Columns
+        => 32;
 
     /// <summary>Gets the rows the level is drawn in.</summary>
-    public static int Rows => 25;
+    public static int Rows
+        => 25;
 
     /// <summary>Gets the screen code of a cell with nothing in it.</summary>
-    public static byte Space => 0x20;
+    public static byte Space
+        => 0x20;
 
     /// <summary>Gets the screen code the level's own tile is drawn with.</summary>
-    public static byte LevelTile => 0x15;
+    public static byte LevelTile
+        => 0x15;
 
-    /// <summary>Gets the screen code of a solid block, which a wiped cell becomes (<c>$47F8</c>).</summary>
-    public static byte Block => 0xFF;
+    /// <summary>Gets the screen code of a solid block, which a wiped cell becomes (<c language="text">$47F8</c>).</summary>
+    public static byte Block
+        => 0xFF;
 
     /// <summary>Gets the colour RAM of a wiped row.</summary>
-    public static int WipedColourRam => 0x0B;
+    public static int WipedColourRam
+        => 0x0B;
 
     /// <summary>Gets the first of the tile edge and shadow characters.</summary>
-    public static byte FirstTileEdge => 0x0A;
+    public static byte FirstTileEdge
+        => 0x0A;
 
     /// <summary>Gets how many of those there are.</summary>
-    public static int TileEdgeCount => 6;
+    public static int TileEdgeCount
+        => 6;
 
-    /// <summary>Gets the colour RAM of the super bonus room's own characters (<c>$3621</c>).</summary>
-    public static int SuperRoomColourRam => 0x09;
+    /// <summary>Gets the colour RAM of the super bonus room's own characters (<c language="text">$3621</c>).</summary>
+    public static int SuperRoomColourRam
+        => 0x09;
 
-    /// <summary>Gets the first of the super bonus room's own characters, <c>$60</c>-<c>$7F</c>, from <c>$A660</c>.</summary>
-    public static byte FirstSuperRoomCharacter => 0x60;
+    /// <summary>Gets the first of the super bonus room's own characters, <c language="text">$60</c>-<c language="text">$7F</c>, from <c language="text">$A660</c>.</summary>
+    public static byte FirstSuperRoomCharacter
+        => 0x60;
 
-    /// <summary>Gets the first of the super bonus room's wall characters, <c>$10</c>-<c>$14</c>: <c>$60</c>-<c>$64</c> again.</summary>
-    public static byte FirstSuperRoomWall => 0x10;
+    /// <summary>Gets the first of the super bonus room's wall characters, <c language="text">$10</c>-<c language="text">$14</c>: <c language="text">$60</c>-<c language="text">$64</c> again.</summary>
+    public static byte FirstSuperRoomWall
+        => 0x10;
 
-    /// <summary>Gets the top-left of the 2x2 blocks of item art the super bonus room puts in its top corners (<c>$370C</c>).</summary>
-    public static byte SuperRoomBlock => 0x46;
+    /// <summary>Gets the top-left of the 2x2 blocks of item art the super bonus room puts in its top corners (<c language="text">$370C</c>).</summary>
+    public static byte SuperRoomBlock
+        => 0x46;
 
     /// <summary>Gets which block of the item art those are.</summary>
-    public static int SuperRoomBlockArt => 0x2A;
+    public static int SuperRoomBlockArt
+        => 0x2A;
 
     /// <summary>Gets the colour RAM of those blocks.</summary>
-    public static int SuperRoomBlockColourRam => 0x0F;
+    public static int SuperRoomBlockColourRam
+        => 0x0F;
 
     /// <summary>Gets which of the hundred tiles is this level's, counted from zero.</summary>
     public int Tile { get; }
@@ -93,7 +109,7 @@ public sealed class PlayfieldModel
     /// <summary>Gets the screen row the level is drawn down to, not including it.</summary>
     public int EndRow { get; private init; } = Rows;
 
-    /// <summary>Gets how many rows, from the bottom, the special item of type 8 has wiped (<c>$2E15</c>).</summary>
+    /// <summary>Gets how many rows, from the bottom, the special item of type 8 has wiped (<c language="text">$2E15</c>).</summary>
     public int WipedRows { get; private init; }
 
     /// <summary>Gets the HURRY UP! text on the level, or none.</summary>
@@ -114,29 +130,31 @@ public sealed class PlayfieldModel
 
     /// <summary>
     /// Gets the same level with its bottom rows wiped: in the 28 cells inside the walls everything but the level's tile
-    /// (<c>$10</c> to <c>$1E</c>) is a solid block, and the colour RAM is <see cref="WipedColourRam"/>.
+    /// (<c language="text">$10</c> to <c language="text">$1E</c>) is a solid block, and the colour RAM is <see cref="WipedColourRam"/>.
     /// </summary>
     /// <param name="rows">How many rows, from the bottom.</param>
     /// <returns>The new model.</returns>
-    public PlayfieldModel Wiped(int rows) => new(Tile, Colours, _characters) { SuperRoom = SuperRoom, WipedRows = rows, Hurry = Hurry };
+    public PlayfieldModel Wiped(int rows)
+        => new(Tile, Colours, _characters) { SuperRoom = SuperRoom, WipedRows = rows, Hurry = Hurry };
 
     /// <summary>Gets the same level with the HURRY UP! text on it, or without.</summary>
     /// <param name="hurry">The text, or none.</param>
     /// <returns>The new model, or this one when the text is as it was.</returns>
-    public PlayfieldModel WithHurry(HurryText? hurry) => hurry == Hurry
-        ? this
-        : new(Tile, Colours, _characters) { SuperRoom = SuperRoom, WipedRows = WipedRows, Hurry = hurry };
+    public PlayfieldModel WithHurry(HurryText? hurry)
+        => hurry == Hurry ? this : new(Tile, Colours, _characters) { SuperRoom = SuperRoom, WipedRows = WipedRows, Hurry = hurry };
 
     /// <summary>Whether a row of the level is wiped.</summary>
     /// <param name="row">The row, 0 being the topmost.</param>
     /// <returns>Whether it is.</returns>
-    public bool IsWiped(int row) => row >= Rows - WipedRows;
+    public bool IsWiped(int row)
+        => row >= Rows - WipedRows;
 
     /// <summary>Whether a cell of the level is wiped: one of the 28 inside the walls, on a wiped row.</summary>
     /// <param name="column">The column, 0 being the level's leftmost.</param>
     /// <param name="row">The row, 0 being the topmost.</param>
     /// <returns>Whether it is.</returns>
-    public bool IsWiped(int column, int row) => IsWiped(row) && column is >= WipeFirstColumn and <= WipeLastColumn;
+    public bool IsWiped(int column, int row)
+        => IsWiped(row) && column is >= WipeFirstColumn and <= WipeLastColumn;
 
     /// <summary>Gets the same level moved up or down the screen and drawn on some of its rows, as the scroll to the next level does.</summary>
     /// <param name="shift">How many rows down the level is drawn, negative being up.</param>
@@ -157,7 +175,8 @@ public sealed class PlayfieldModel
     /// <summary>Gets the row of the level drawn on a screen row: past its edges, the edge row.</summary>
     /// <param name="screenRow">The screen row.</param>
     /// <returns>The level's row.</returns>
-    public int SourceRow(int screenRow) => Math.Clamp(screenRow - Shift, 0, Rows - 1);
+    public int SourceRow(int screenRow)
+        => Math.Clamp(screenRow - Shift, 0, Rows - 1);
 
     /// <summary>Gets the screen code at one cell of the level.</summary>
     /// <param name="column">The column, 0 being the level's leftmost.</param>

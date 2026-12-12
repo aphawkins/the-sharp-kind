@@ -24,7 +24,7 @@ public class MissionJumpTests
     public void EachStageReachesItsBriefing(int stage, string expectedConstrictor, string expectedThargoid)
     {
         using HeadlessGameHarness harness = new();
-        harness.Run(3, [new(1, ConsoleKey.N, KeyScriptAction.Tap), new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap)]);
+        _ = harness.Run(3, [new(1, ConsoleKey.N, KeyScriptAction.Tap), new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap)]);
 
         MissionJump.To(harness.Game.State, new PlanetController(harness.Game.State), stage);
 
@@ -37,7 +37,7 @@ public class MissionJumpTests
     public void CountCoversEveryStage()
     {
         using HeadlessGameHarness harness = new();
-        harness.Run(3, [new(1, ConsoleKey.N, KeyScriptAction.Tap), new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap)]);
+        _ = harness.Run(3, [new(1, ConsoleKey.N, KeyScriptAction.Tap), new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap)]);
 
         // Cycling Count times from any starting point must come back round
         // rather than falling off the end into the default branch.
@@ -54,13 +54,13 @@ public class MissionJumpTests
     {
         using EnvironmentVariableScope jump = EnvironmentVariableScope.Set(MissionJump.EnvVar, "1");
         using HeadlessGameHarness harness = new();
-        harness.Run(3, [new(1, ConsoleKey.N, KeyScriptAction.Tap), new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap)]);
+        _ = harness.Run(3, [new(1, ConsoleKey.N, KeyScriptAction.Tap), new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap)]);
 
         // Docked, so nothing else claims M either: whether the press
         // survives the tick is exactly whether the cheat swallowed it.
         Assert.True(harness.Game.State.IsDocked);
         harness.Keyboard.KeyDown(ConsoleKey.M, ConsoleModifiers.None);
-        harness.Step([]);
+        _ = harness.Step([]);
 
         Assert.True(harness.Keyboard.IsPressed(ConsoleKey.M));
     }

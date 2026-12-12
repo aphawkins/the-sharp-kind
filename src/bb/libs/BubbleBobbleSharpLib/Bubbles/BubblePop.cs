@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Enemies;
 using BubbleBobbleSharpLib.Items;
 using BubbleBobbleSharpLib.Players;
@@ -75,11 +76,11 @@ internal sealed class BubblePop
     private const int GridReturn = 0x13;
     private const byte GridMask = 0xF8;
 
-    private static readonly byte[] s_baronSide = [0x02, 0x00];
+    private static readonly byte[] BaronSide = [0x02, 0x00];
 
-    private static readonly byte[] s_letterBits = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20];
+    private static readonly byte[] LetterBits = [0x01, 0x02, 0x04, 0x08, 0x10, 0x20];
 
-    private static readonly byte[] s_chainScores = [0x05, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80];
+    private static readonly byte[] ChainScores = [0x05, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80];
 
     private readonly ObjectTable _objects;
     private readonly EntityTable _entities;
@@ -118,20 +119,26 @@ internal sealed class BubblePop
         _water = water;
     }
 
-    internal Span<byte> Chain => _chain;
+    internal Span<byte> Chain
+        => _chain;
 
-    internal Span<byte> Drawn => _drawn;
+    internal Span<byte> Drawn
+        => _drawn;
 
-    internal Span<byte> DrawnSubY => _drawnSubY;
+    internal Span<byte> DrawnSubY
+        => _drawnSubY;
 
     // The place each slot was drawn at, which the movers change later in the same pass: the picture is the one
     // made here, at the start of the pass, and shows until the next.
-    internal Span<byte> DrawnColumn => _drawnColumn;
+    internal Span<byte> DrawnColumn
+        => _drawnColumn;
 
-    internal Span<byte> DrawnRow => _drawnRow;
+    internal Span<byte> DrawnRow
+        => _drawnRow;
 
     // Each slot's colour RAM byte, which is the level's own for everything but the fruit.
-    internal Span<byte> DrawnColour => _drawnColour;
+    internal Span<byte> DrawnColour
+        => _drawnColour;
 
     // The block of item art the fruit is drawn from ($4230, loaded by $3517 from the round's food).
     internal byte FruitArt { get; set; }
@@ -154,9 +161,13 @@ internal sealed class BubblePop
         }
     }
 
-    private static int Turn(int turn, int turns, byte type) => turn < turns
-        ? turn
-        : throw new NotSupportedException($"a shot of type ${type:X2} with $A9C4 {turn} reads past its table");
+    private static int Turn(int turn, int turns, byte type)
+        => turn < turns
+            ? turn
+            : throw new NotSupportedException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"a shot of type ${type:X2} with $A9C4 {turn} reads past its table"));
 
     private void Step(int slot)
     {
@@ -226,9 +237,11 @@ internal sealed class BubblePop
             ? _objects.Slot(slot).SubX
             : throw new NotSupportedException($"a fire drop with $A9C4 {_objects.Slot(slot).SubX} reads past its table");
 
-    private byte Entry(byte type, int slot) => (byte)((type * 2) + _objects.Slot(slot).SubX);
+    private byte Entry(byte type, int slot)
+        => (byte)((type * 2) + _objects.Slot(slot).SubX);
 
-    private byte PopFrame(int frameBase, int slot) => (byte)(PopFrameBase + frameBase + _objects.Slot(slot).SubX);
+    private byte PopFrame(int frameBase, int slot)
+        => (byte)(PopFrameBase + frameBase + _objects.Slot(slot).SubX);
 
     private int? Shot(byte type, int slot)
     {
@@ -242,7 +255,7 @@ internal sealed class BubblePop
             ThrownType => ThrownCell,
             ThunderType => BoltCell,
             ThunderShotType => ShotCell + Turn(turn, ShotTurns, type),
-            _ when Baron.Is(type) => BaronCell + s_baronSide[slot] + ((Counter >> 1) & 0x01),
+            _ when Baron.Is(type) => BaronCell + BaronSide[slot] + ((Counter >> 1) & 0x01),
             _ => null,
         };
     }
@@ -396,12 +409,12 @@ internal sealed class BubblePop
             letter++;
         }
 
-        if (letter == 0 && (_players.ExtendLetters[player] & s_letterBits[0]) != 0)
+        if (letter == 0 && (_players.ExtendLetters[player] & LetterBits[0]) != 0)
         {
             letter = 3;
         }
 
-        _players.ExtendLetters[player] |= s_letterBits[letter];
+        _players.ExtendLetters[player] |= LetterBits[letter];
     }
 
     private void Score(int player)
@@ -414,6 +427,6 @@ internal sealed class BubblePop
         }
 
         _chain[player] = 0;
-        _scores.Add(Scores.Last(player) - 1, s_chainScores[count]);
+        _scores.Add(Scores.Last(player) - 1, ChainScores[count]);
     }
 }

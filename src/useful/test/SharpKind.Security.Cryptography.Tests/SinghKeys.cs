@@ -31,9 +31,9 @@ internal static class SinghKeys
     /// Gets Fermat's marginal note, which is the key text of stage 5. The letters are counted, not the words.
     /// </summary>
     internal const string Stage5KeyText =
-        "Cubem autem in duos cubos, aut quadratoquadratum in duos quadratoquadratos, et generaliter nullam " +
-            "in infinitum ultra quadratum potestatem in duos eiusdem nominis fas est dividere. " +
-            "Cuius rei demonstrationem mirabilem sane detexi hanc marginis exiguitas non caperet.";
+        "Cubem autem in duos cubos, aut quadratoquadratum in duos quadratoquadratos, et generaliter nullam "
+            + "in infinitum ultra quadratum potestatem in duos eiusdem nominis fas est dividere. "
+            + "Cuius rei demonstrationem mirabilem sane detexi hanc marginis exiguitas non caperet.";
 
     /// <summary>
     /// Gets the stage 6 keyword, which is the key square read row by row: NKEVI RHCTO GBALU PDMFS ZQWXY.

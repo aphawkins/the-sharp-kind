@@ -36,8 +36,8 @@ public sealed class SpriteView8BitTests
     private const int FloorRow = 24;
 
     // A multicolour sprite: twelve entry numbers across in the sheet, 24 pixels on screen, 21 rows.
-    private static readonly Vector2 s_sourceSize = new(12, 21);
-    private static readonly Vector2 s_screenSize = new(24, 21);
+    private static readonly Vector2 SourceSize = new(12, 21);
+    private static readonly Vector2 ScreenSize = new(24, 21);
 
     [Fact]
     public void DrawsOneSpriteAtThePositionThePlayersBytesName()
@@ -47,8 +47,8 @@ public sealed class SpriteView8BitTests
         (_, Vector2 position, Vector2 size, _, Vector2 sourceSize) = Assert.Single(graphics.ImageParts);
 
         Assert.Equal(new(SpawnX - OriginX, SpawnY - OriginY), position);
-        Assert.Equal(s_screenSize, size);
-        Assert.Equal(s_sourceSize, sourceSize);
+        Assert.Equal(ScreenSize, size);
+        Assert.Equal(SourceSize, sourceSize);
     }
 
     // A player at the position a life starts from stands with their feet on the floor: the sprite's
@@ -82,7 +82,8 @@ public sealed class SpriteView8BitTests
 
     // A slot whose bit in $D015 is clear is not drawn, whatever its registers hold.
     [Fact]
-    public void DrawsNothingForADisabledSlot() => Assert.Empty(Draw(Model(state: [0x00, 0x00])).ImageParts);
+    public void DrawsNothingForADisabledSlot()
+        => Assert.Empty(Draw(Model(state: [0x00, 0x00])).ImageParts);
 
     // Both players, each from the sheet painted in their own colour. $1805 walks the slots downwards,
     // so player two is written first and player one over it.
@@ -94,7 +95,8 @@ public sealed class SpriteView8BitTests
         Assert.Equal(2, graphics.ImageParts.Count);
         Assert.Equal(
             ["SpritesGame.Colour3", "SpritesGame.Colour5"],
-            graphics.ImageParts.Select(x => x.ImageType));
+            graphics.ImageParts.Select(x => x.ImageType),
+            StringComparer.Ordinal);
         Assert.Equal(
             [PlayerTwoX - OriginX, SpawnX - OriginX],
             graphics.ImageParts.Select(x => x.Position.X));
@@ -133,7 +135,8 @@ public sealed class SpriteView8BitTests
 
         Assert.Equal(
             ["SpritesGame.Colour12", "SpritesGame.Colour5"],
-            graphics.ImageParts.Select(x => x.ImageType));
+            graphics.ImageParts.Select(x => x.ImageType),
+            StringComparer.Ordinal);
         Assert.Equal(new(0x1C * 12, 0), graphics.ImageParts[0].SourcePosition);
         Assert.Equal(new(0, 0), graphics.ImageParts[1].SourcePosition);
     }
@@ -199,7 +202,8 @@ public sealed class SpriteView8BitTests
 
     // The two sprites of a melon or a diamond that the block's sprite pointers name are beyond the sheet, and draw nothing.
     [Fact]
-    public void DrawsNoGiantBonusWhenThereIsNone() => Assert.Empty(Draw(BonusModel(-1)).ImageParts);
+    public void DrawsNoGiantBonusWhenThereIsNone()
+        => Assert.Empty(Draw(BonusModel(-1)).ImageParts);
 
     // $7D00: a sprite the game built is drawn from its bytes, three to a row, four multicolour pixels to a byte: 01 the first
     // shared colour (2), 10 the sprite's own and 11 the second shared colour (1). Expanded, it is twice the size.
@@ -234,7 +238,7 @@ public sealed class SpriteView8BitTests
         Assert.Equal(new(0x78 - OriginX, 0x7C - OriginY), position);
         Assert.Equal(new(width, height), size);
         Assert.Equal(Vector2.Zero, sourcePosition);
-        Assert.Equal(s_sourceSize, sourceSize);
+        Assert.Equal(SourceSize, sourceSize);
         Assert.Equal(0u, bitmap.GetPixel(0, 0).Argb >> 24);
         Assert.Equal(TestSurface.Colour(2), bitmap.GetPixel(1, 0));
         Assert.Equal(TestSurface.Colour(EnemyColour), bitmap.GetPixel(2, 0));

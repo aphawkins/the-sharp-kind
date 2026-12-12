@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharp.Abstractions.Views;
 using BubbleBobbleSharpLib.Levels;
 using BubbleBobbleSharpLib.Tests.Oracle;
@@ -32,7 +33,7 @@ public sealed class LevelScrollOracleTests
     private const int FirstColumn = 2;
     private const int EndColumn = 30;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
 
     [Fact]
     public void EveryRowOfTheScrollIsTheGames()
@@ -56,7 +57,7 @@ public sealed class LevelScrollOracleTests
             splits.Add(machine.Peek(Split));
         }
 
-        LevelScroll scroll = new(Playfield.Build(s_levels.Level(1)), Sidebars.Select(s_levels.Level(1)), s_levels.Level(2));
+        LevelScroll scroll = new(Playfield.Build(Levels.Level(1)), Sidebars.Select(Levels.Level(1)), Levels.Level(2));
 
         for (int rows = 0; rows <= LevelScroll.Steps; rows += 2)
         {
@@ -95,23 +96,28 @@ public sealed class LevelScrollOracleTests
 
                 if (game is OldTile or 0x15)
                 {
-                    Assert.True(game == OldTile == (row < scroll.Split), $"{rows} rows: row {row} is the other level's");
+                    Assert.True(
+                        game == OldTile == (row < scroll.Split),
+                        string.Create(CultureInfo.InvariantCulture, $"{rows} rows: row {row} is the other level's"));
                 }
 
                 byte expected = game == OldTile ? PlayfieldModel.LevelTile : game;
 
                 Assert.True(
                     expected == shown.Character(column, sourceRow),
-                    $"{rows} rows: row {row}, column {column} is ${game:X2}, the port ${shown.Character(column, sourceRow):X2}");
+                    string.Create(
+                        CultureInfo.InvariantCulture,
+                        $"{rows} rows: row {row}, column {column} is ${game:X2}, the port ${shown.Character(column, sourceRow):X2}"));
             }
         }
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

@@ -53,7 +53,7 @@ public class LoadCommanderControllerTests
         Type(controller, keyboard, "NOSUCHCOMMANDER");
         PressEnter(controller, keyboard);
 
-        Assert.NotEqual(string.Empty, controller.BuildModel().ErrorMessage);
+        Assert.NotEqual(string.Empty, controller.BuildModel().ErrorMessage, StringComparer.Ordinal);
         Assert.NotEqual(Screen.CommanderStatus, gameState.CurrentScreen);
     }
 
@@ -64,7 +64,7 @@ public class LoadCommanderControllerTests
 
         // A save is only loadable if written from a real commander; clear the name it would prefill with.
         save.GetLastSave();
-        save.SaveCommander("MAX");
+        _ = save.SaveCommander("MAX");
         gameState.Cmdr.Name = string.Empty;
         controller.Reset();
 

@@ -33,7 +33,8 @@ internal sealed class PlayerJoin
 
     // $049D holds a jump to $052A until a join takes the credits below zero, which turns it into an rts
     // (a new game, $0997, puts the jump back). That join, and any later one in the same call, still goes ahead.
-    private bool Closed => (sbyte)_players.Credits < 0;
+    private bool Closed
+        => (sbyte)_players.Credits < 0;
 
     internal void Update(ReadOnlySpan<byte> ports)
     {

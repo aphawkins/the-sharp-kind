@@ -143,7 +143,8 @@ internal sealed class ObjectAi
         }
     }
 
-    private static byte Corner(byte cell, byte origin) => unchecked((byte)((cell << 3) + origin + ((cell >> 5) & 0x01)));
+    private static byte Corner(byte cell, byte origin)
+        => unchecked((byte)((cell << 3) + origin + ((cell >> 5) & 0x01)));
 
     // The cell at a linear offset from an object's own, in the map's forty-byte rows.
     private static bool SolidAt(SolidMap map, int origin, int offset)

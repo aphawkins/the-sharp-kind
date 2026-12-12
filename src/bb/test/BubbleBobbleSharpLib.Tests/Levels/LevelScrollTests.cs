@@ -11,7 +11,7 @@ namespace BubbleBobbleSharpLib.Tests.Levels;
 
 public sealed class LevelScrollTests
 {
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -102,5 +102,5 @@ public sealed class LevelScrollTests
     }
 
     private static LevelScroll Scroll()
-        => new(Playfield.Build(s_levels.Level(1)), Sidebars.Select(s_levels.Level(1)), s_levels.Level(2));
+        => new(Playfield.Build(Levels.Level(1)), Sidebars.Select(Levels.Level(1)), Levels.Level(2));
 }

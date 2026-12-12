@@ -35,10 +35,12 @@ public sealed class EnigmaPlugboard : IEnigmaPlugboard
     }
 
     /// <inheritdoc />
-    public int SubstitutionCount => _reflectorSettings.SubstitutionCount / 2;
+    public int SubstitutionCount
+        => _reflectorSettings.SubstitutionCount / 2;
 
     /// <inheritdoc />
-    public char GetSubstitution(char letter) => _reflectorSettings.GetSubstitution(letter);
+    public char GetSubstitution(char letter)
+        => _reflectorSettings.GetSubstitution(letter);
 
     /// <inheritdoc />
     public IReadOnlyDictionary<char, char> Substitutions()
@@ -52,8 +54,8 @@ public sealed class EnigmaPlugboard : IEnigmaPlugboard
                 continue;
             }
 
-            if (pairsToAdd.TryGetValue(_reflectorSettings.Substitutions[i], out char _)
-                && pairsToAdd[_reflectorSettings.Substitutions[i]] == _characterSet[i])
+            if (pairsToAdd.TryGetValue(_reflectorSettings.Substitutions[i], out char paired)
+                && paired == _characterSet[i])
             {
                 continue;
             }

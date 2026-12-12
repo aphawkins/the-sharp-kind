@@ -35,7 +35,7 @@ public class RailFenceSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(keyString);
         using SymmetricAlgorithm cipher = new RailFenceSymmetric();
-        Assert.Throws<ArgumentOutOfRangeException>("key", () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentOutOfRangeException>("key", () => cipher.Key = key);
     }
 
     [Fact]

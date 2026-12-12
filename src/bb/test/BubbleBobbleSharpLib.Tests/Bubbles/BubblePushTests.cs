@@ -149,7 +149,7 @@ public sealed class BubblePushTests
         objects.Slot(Slot).Row = 0x40;
         entities.Slot(2).X = 0x01;
 
-        Assert.Throws<NotSupportedException>(() => new BubblePush(entities, objects).Update(Open()));
+        _ = Assert.Throws<NotSupportedException>(() => new BubblePush(entities, objects).Update(Open()));
     }
 
     private static (EntityTable Entities, ObjectTable Objects) Rig(byte frame, byte playerX, byte bubbleX, byte subX)
@@ -171,9 +171,11 @@ public sealed class BubblePushTests
         return (entities, objects);
     }
 
-    private static SolidMap Open() => SolidMap.Build(Level(), []);
+    private static SolidMap Open()
+        => SolidMap.Build(Level(), []);
 
-    private static SolidMap Solid(int row, int column) => SolidMap.Build(Level((row, column)), []);
+    private static SolidMap Solid(int row, int column)
+        => SolidMap.Build(Level((row, column)), []);
 
     // SolidMap puts the level's own rows below a solid ceiling, so a map row is one more than the line.
     private static Level Level(params (int Row, int Column)[] cells)

@@ -24,7 +24,8 @@ internal sealed class QuitController : IScreenController
         _view = view;
     }
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
@@ -55,5 +56,6 @@ internal sealed class QuitController : IScreenController
     }
 
     // Exposed for tests.
-    internal static QuitModel BuildModel() => new("GAME OPTIONS", "QUIT GAME (Y/N)?");
+    internal static QuitModel BuildModel()
+        => new("GAME OPTIONS", "QUIT GAME (Y/N)?");
 }

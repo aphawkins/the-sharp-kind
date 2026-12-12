@@ -24,7 +24,8 @@ internal sealed class Voice
 
     internal int Key { get; private set; }
 
-    internal int ExclusiveClass => _parameters.ExclusiveClass;
+    internal int ExclusiveClass
+        => _parameters.ExclusiveClass;
 
     // When the voice started, to steal the oldest first.
     internal long StartOrder { get; private set; }
@@ -34,7 +35,8 @@ internal sealed class Voice
     // Note-off arrived while the sustain pedal was down.
     internal bool IsHeld { get; set; }
 
-    internal bool IsFinished => HasEnded || _envelope.IsFinished;
+    internal bool IsFinished
+        => HasEnded || _envelope.IsFinished;
 
     // The sample ran out, or the voice was stopped.
     private bool HasEnded { get; set; } = true;

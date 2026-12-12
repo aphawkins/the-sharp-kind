@@ -30,7 +30,7 @@ internal static class MissionLoader
     /// a public class implementing <see cref="IMission"/> with a constructor
     /// taking no arguments, and says nothing about MEF.
     /// </summary>
-    private static readonly ConventionBuilder s_conventions = BuildConventions();
+    private static readonly ConventionBuilder Conventions = BuildConventions();
 
     /// <summary>
     /// Loads every mission in the plugin folder. Having no plugins is the
@@ -74,7 +74,7 @@ internal static class MissionLoader
         }
 
         using CompositionHost host = new ContainerConfiguration()
-            .WithAssemblies(assemblies, s_conventions)
+            .WithAssemblies(assemblies, Conventions)
             .CreateContainer();
 
         IMission[] missions = [.. host.GetExports<IMission>()];
@@ -86,7 +86,7 @@ internal static class MissionLoader
     private static ConventionBuilder BuildConventions()
     {
         ConventionBuilder conventions = new();
-        conventions.ForTypesDerivedFrom<IMission>().Export<IMission>();
+        _ = conventions.ForTypesDerivedFrom<IMission>().Export<IMission>();
 
         return conventions;
     }

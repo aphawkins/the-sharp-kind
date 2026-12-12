@@ -88,7 +88,7 @@ public sealed class MissionLoaderTests : IDisposable
         IReadOnlyList<IMission> missions = MissionLoader.LoadFrom(_baseDirectory, NullLogger.Instance);
 
         // Assert
-        Assert.Single(missions);
+        _ = Assert.Single(missions);
     }
 
     [Fact]
@@ -127,7 +127,8 @@ public sealed class MissionLoaderTests : IDisposable
         }
     }
 
-    private string PluginFolder() => Path.Combine(_baseDirectory, MissionLoader.FolderName);
+    private string PluginFolder()
+        => Path.Combine(_baseDirectory, MissionLoader.FolderName);
 
     private void GivenPlugin()
     {
@@ -137,14 +138,19 @@ public sealed class MissionLoaderTests : IDisposable
 
     private sealed class DockedContext : IMissionContext
     {
-        public int CombatScore => 0;
+        public int CombatScore
+            => 0;
 
-        public int GalaxyNumber => 0;
+        public int GalaxyNumber
+            => 0;
 
-        public int CurrentPlanetNumber => 0;
+        public int CurrentPlanetNumber
+            => 0;
 
-        public bool IsDocked => true;
+        public bool IsDocked
+            => true;
 
-        public string? StageOf(string missionName) => null;
+        public string? StageOf(string missionName)
+            => null;
     }
 }

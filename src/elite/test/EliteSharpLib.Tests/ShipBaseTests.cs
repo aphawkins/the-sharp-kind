@@ -496,8 +496,8 @@ public class ShipBaseTests
         ship.Draw();
 
         // Assert
-        Assert.Single(draw.DrawnShadedPolygons);
-        (Vector2[] _, float[] decalDepths, FastColor _, float _) = Assert.Single(draw.DrawnPolygons);
+        _ = Assert.Single(draw.DrawnShadedPolygons);
+        (_, float[] decalDepths, _, _) = Assert.Single(draw.DrawnPolygons);
         Assert.All(decalDepths, d => Assert.InRange(d, 990f, 999.9f));
     }
 

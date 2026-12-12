@@ -69,7 +69,7 @@ public sealed class GiantBubbleOracleTests
         Rig rig = new(capture, enabled);
         int waited = rig.Giant.Start();
 
-        Assert.True(waited >= 21, $"{waited} frames");
+        Assert.True(waited >= 21, string.Create(CultureInfo.InvariantCulture, $"{waited} frames"));
         rig.AssertMatches(capture, machine.PeekVic(SpriteEnable), scenario.ToString(CultureInfo.InvariantCulture));
         Assert.Equal(capture.After[Phase], rig.Giant.Phase);
         Assert.Equal(0x46, capture.After[Type]);
@@ -115,7 +115,9 @@ public sealed class GiantBubbleOracleTests
 
         Assert.True(
             tally.Moves > 15 && tally.Caught > 1 && tally.Free > 1 && tally.Exits == 1,
-            $"{tally.Moves} moves, {tally.Caught} caught, {tally.Free} free, {tally.Exits} exits");
+            string.Create(
+                CultureInfo.InvariantCulture,
+                $"{tally.Moves} moves, {tally.Caught} caught, {tally.Free} free, {tally.Exits} exits"));
     }
 
     // The slots and enemies the sweep's cells will meet, by the pass it is on: an intervention.
@@ -227,12 +229,16 @@ public sealed class GiantBubbleOracleTests
             string expectedObjects = RamImage.Objects(capture.After);
             string actualObjects = RamImage.Objects(_objects);
 
-            Assert.True(expectedObjects == actualObjects, $"{context}: {RamImage.Difference(expectedObjects, actualObjects)}");
+            Assert.True(
+                string.Equals(expectedObjects, actualObjects, StringComparison.Ordinal),
+                $"{context}: {RamImage.Difference(expectedObjects, actualObjects)}");
 
             string expected = RamImage.Entities(capture.After);
             string actual = RamImage.Entities(_entities);
 
-            Assert.True(expected == actual, $"{context}: {RamImage.EntityDifference(expected, actual)}");
+            Assert.True(
+                string.Equals(expected, actual, StringComparison.Ordinal),
+                $"{context}: {RamImage.EntityDifference(expected, actual)}");
             Assert.Equal(spriteEnable, _entities.SpriteEnable);
         }
     }

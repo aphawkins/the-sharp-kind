@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using Xunit;
@@ -10,7 +11,8 @@ namespace SharpKind.Security.Cryptography.Streams.Tests;
 
 public class CaesarSymmetricTests
 {
-    public static TheoryData<string, string, int> Data => new()
+    public static TheoryData<string, string, int> Data
+        => new()
     {
         { "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", 0 },
         { "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "DEFGHIJKLMNOPQRSTUVWXYZABC", 3 },
@@ -22,7 +24,7 @@ public class CaesarSymmetricTests
     [InlineData(1)]
     public void Ctor(int rightShift)
     {
-        byte[] key = Encoding.Unicode.GetBytes($"{rightShift}");
+        byte[] key = Encoding.Unicode.GetBytes(string.Create(CultureInfo.InvariantCulture, $"{rightShift}"));
         using SymmetricAlgorithm cipher = new CaesarSymmetric();
         Assert.Equal(key, cipher.Key);
         Assert.Equal([], cipher.IV);
@@ -34,7 +36,7 @@ public class CaesarSymmetricTests
     [InlineData(25)]
     public void KeyInRange(int rightShift)
     {
-        byte[] key = Encoding.Unicode.GetBytes($"{rightShift}");
+        byte[] key = Encoding.Unicode.GetBytes(string.Create(CultureInfo.InvariantCulture, $"{rightShift}"));
         using SymmetricAlgorithm cipher = new CaesarSymmetric
         {
             Key = key,
@@ -51,7 +53,7 @@ public class CaesarSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(rightShift);
         using SymmetricAlgorithm cipher = new CaesarSymmetric();
-        Assert.Throws<ArgumentOutOfRangeException>("key", () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentOutOfRangeException>("key", () => cipher.Key = key);
     }
 
     [Theory]
@@ -63,7 +65,7 @@ public class CaesarSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(rightShift);
         using SymmetricAlgorithm cipher = new CaesarSymmetric();
-        Assert.Throws<ArgumentException>("key", () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentException>("key", () => cipher.Key = key);
     }
 
     [Theory]
@@ -73,7 +75,7 @@ public class CaesarSymmetricTests
     {
         using SymmetricAlgorithm cipher = new CaesarSymmetric
         {
-            Key = Encoding.Unicode.GetBytes($"{rightShift}"),
+            Key = Encoding.Unicode.GetBytes(string.Create(CultureInfo.InvariantCulture, $"{rightShift}")),
         };
         Assert.Equal(plaintext, CipherMethods.SymmetricTransform(cipher, CipherTransformMode.Decrypt, ciphertext));
     }
@@ -85,7 +87,7 @@ public class CaesarSymmetricTests
     {
         using SymmetricAlgorithm cipher = new CaesarSymmetric
         {
-            Key = Encoding.Unicode.GetBytes($"{rightShift}"),
+            Key = Encoding.Unicode.GetBytes(string.Create(CultureInfo.InvariantCulture, $"{rightShift}")),
         };
         Assert.Equal(ciphertext, CipherMethods.SymmetricTransform(cipher, CipherTransformMode.Encrypt, plaintext));
     }
@@ -117,7 +119,7 @@ public class CaesarSymmetricTests
         {
             cipher.GenerateKey();
             keyString = Encoding.Unicode.GetString(cipher.Key);
-            Assert.True(int.TryParse(keyString, out int key));
+            Assert.True(int.TryParse(keyString, CultureInfo.InvariantCulture, out int key));
             Assert.True(key is >= 0 and < 26);
         }
     }

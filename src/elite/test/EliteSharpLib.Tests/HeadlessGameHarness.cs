@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -19,7 +19,7 @@ namespace EliteSharpLib.Tests;
 internal sealed class HeadlessGameHarness : HeadlessGameHarnessBase<GameStateSummary>
 {
     // Loaded once and shared: a rendition holds no state, and loading it per harness reloads its assembly for every test.
-    private static readonly InstalledRenditions s_renditions =
+    private static readonly InstalledRenditions Renditions =
         EliteServiceCollectionExtensions.LoadRendition("16-bit", NullLoggerFactory.Instance);
 
     private readonly ServiceProvider _provider;
@@ -36,43 +36,43 @@ internal sealed class HeadlessGameHarness : HeadlessGameHarnessBase<GameStateSum
         float updatesPerSecond = GameClock.StepsPerSecond,
         int? renderSeed = null)
         : base(
-            width ?? s_renditions.Chosen.ScreenWidth,
-            height ?? s_renditions.Chosen.ScreenHeight,
+            width ?? Renditions.Chosen.ScreenWidth,
+            height ?? Renditions.Chosen.ScreenHeight,
             TestAssets.Locator())
     {
         FakeAbstraction abstraction = new(
             Graphics,
-            new(width ?? s_renditions.Chosen.ScreenWidth, height ?? s_renditions.Chosen.ScreenHeight));
+            new(width ?? Renditions.Chosen.ScreenWidth, height ?? Renditions.Chosen.ScreenHeight));
         Keyboard = (FakeKeyboard)abstraction.Keyboard;
 
         _configDirectory = Path.Combine(Path.GetTempPath(), "EliteHeadlessHarness_" + Guid.NewGuid().ToString("N"));
 
         ServiceCollection services = new();
-        services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
-        services.AddSingleton<IAbstraction>(abstraction);
-        services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Graphics);
-        services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Layout);
-        services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Sound);
-        services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Keyboard);
-        services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Gamepad);
-        services.AddSingleton(_ => TestAssets.Locator());
-        services.AddEliteConfig(_configDirectory);
-        services.AddEliteControls(_configDirectory);
-        services.AddEliteMain(s_renditions);
+        _ = services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
+        _ = services.AddSingleton<IAbstraction>(abstraction);
+        _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Graphics);
+        _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Layout);
+        _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Sound);
+        _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Keyboard);
+        _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Gamepad);
+        _ = services.AddSingleton(_ => TestAssets.Locator());
+        _ = services.AddEliteConfig(_configDirectory);
+        _ = services.AddEliteControls(_configDirectory);
+        _ = services.AddEliteMain(Renditions);
 
         // After AddEliteMain, so this wins: the container resolves the last
         // registration for a service type, and AddEliteCore registered
         // Random.Shared.
         if (randomSeed is int seed)
         {
-            services.AddSingleton(new Random(seed));
+            _ = services.AddSingleton(new Random(seed));
         }
 
         // Left alone by default so the trace reproducibility test can catch drawing that reaches
         // the simulation again. A caller comparing pixels needs it fixed, since the starfield draws from it.
         if (renderSeed is int render)
         {
-            services.AddSingleton(new RenderRandom(new Random(render)));
+            _ = services.AddSingleton(new RenderRandom(new Random(render)));
         }
 
         _provider = services.BuildServiceProvider();
@@ -84,10 +84,11 @@ internal sealed class HeadlessGameHarness : HeadlessGameHarnessBase<GameStateSum
 
     public EliteMain Game { get; }
 
-    public override GameStateSummary State => new(
-        Game.State.CurrentScreen,
-        Game.State.IsDocked,
-        Game.State.IsGameOver);
+    public override GameStateSummary State
+        => new(
+            Game.State.CurrentScreen,
+            Game.State.IsDocked,
+            Game.State.IsGameOver);
 
     // For asserting on parts of the real composition that EliteMain does not
     // reach through - the mission registry, until the missions are wired in.
@@ -95,9 +96,11 @@ internal sealed class HeadlessGameHarness : HeadlessGameHarnessBase<GameStateSum
         where T : notnull
         => _provider.GetRequiredService<T>();
 
-    protected override void UpdateGame() => Game.Update();
+    protected override void UpdateGame()
+        => Game.Update();
 
-    protected override void DrawGame() => Game.Draw();
+    protected override void DrawGame()
+        => Game.Draw();
 
     protected override void Dispose(bool disposing)
     {

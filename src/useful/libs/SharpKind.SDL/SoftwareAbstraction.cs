@@ -27,7 +27,7 @@ public sealed unsafe class SoftwareAbstraction : IAbstraction, IDisposable
     private bool _isDisposed;
 
     public SoftwareAbstraction(int screenWidth, int screenHeight, string title)
-        : this(screenWidth, screenHeight, title, null)
+        : this(screenWidth, screenHeight, title, logger: null)
     {
     }
 
@@ -82,7 +82,7 @@ public sealed unsafe class SoftwareAbstraction : IAbstraction, IDisposable
         // Magnifying must duplicate pixels rather than blend them: SDL's
         // default is linear, which would show a filtered image instead of
         // the tier's own.
-        SDLGuard.Execute(() => SDL_SetTextureScaleMode(
+        _ = SDLGuard.Execute(() => SDL_SetTextureScaleMode(
             (SDL_Texture*)_frameTexture,
             SDL_ScaleMode.SDL_SCALEMODE_NEAREST));
 
@@ -117,7 +117,8 @@ public sealed unsafe class SoftwareAbstraction : IAbstraction, IDisposable
 
     public IGamepad Gamepad { get; }
 
-    private SDL_Renderer* NativeRenderer => (SDL_Renderer*)(nint)_renderer;
+    private SDL_Renderer* NativeRenderer
+        => (SDL_Renderer*)(nint)_renderer;
 
     public void Dispose()
     {
@@ -156,13 +157,13 @@ public sealed unsafe class SoftwareAbstraction : IAbstraction, IDisposable
 
     private void SoftwareScreenUpdate(FastBitmap bitmap)
     {
-        SDLGuard.Execute(() => SDL_UpdateTexture(
+        _ = SDLGuard.Execute(() => SDL_UpdateTexture(
             (SDL_Texture*)_frameTexture,
-            null,
+            rect: null,
             bitmap.BitmapHandle,
             bitmap.Width * 4));
 
-        SDLGuard.Execute(() =>
+        _ = SDLGuard.Execute(() =>
         {
             SDL_FRect dest = new()
             {
@@ -172,9 +173,9 @@ public sealed unsafe class SoftwareAbstraction : IAbstraction, IDisposable
                 h = bitmap.Height,
             };
 
-            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)_frameTexture, null, &dest);
+            return SDL_RenderTexture(NativeRenderer, (SDL_Texture*)_frameTexture, srcrect: null, &dest);
         });
 
-        SDLGuard.Execute(() => SDL_RenderPresent(NativeRenderer));
+        _ = SDLGuard.Execute(() => SDL_RenderPresent(NativeRenderer));
     }
 }

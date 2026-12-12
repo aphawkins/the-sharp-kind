@@ -25,7 +25,7 @@ internal sealed class PlayerJump
     private const int FloorRowMiddle = 0x52;
     private const int FloorRowRight = 0x53;
 
-    private static readonly byte[] s_arc =
+    private static readonly byte[] Arc =
     [
         0x00, 0x01, 0x01, 0x02, 0x02, 0x02, 0x03, 0x03,
         0x03, 0x03, 0x03, 0x04, 0x04, 0x04, 0x04, 0x04,
@@ -70,7 +70,7 @@ internal sealed class PlayerJump
     {
         _entities.Slot(player).RiseCounter = unchecked((byte)(rise - 1));
 
-        byte y = unchecked((byte)(_entities.Slot(player).Y - s_arc[rise]));
+        byte y = unchecked((byte)(_entities.Slot(player).Y - Arc[rise]));
 
         if (y < TopWrap)
         {
@@ -99,7 +99,7 @@ internal sealed class PlayerJump
 
         _entities.Slot(player).FallCounter = unchecked((byte)(fall + 1));
 
-        byte y = unchecked((byte)(_entities.Slot(player).Y + s_arc[fall]));
+        byte y = unchecked((byte)(_entities.Slot(player).Y + Arc[fall]));
 
         if (y >= BottomWrap)
         {

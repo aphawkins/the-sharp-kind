@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -136,14 +136,16 @@ public sealed class EliteMain : IGame, IGameApp
                 new HudLayer(this)));
     }
 
-    public bool IsRunning => !State.ExitGame;
+    public bool IsRunning
+        => !State.ExitGame;
 
     // Exposed (GameState itself stays internal) for headless test harnesses observing
     // screen/docked/game-over state without a rendered frame.
     internal GameState State { get; }
 
     // Read rather than fixed: the commander's fps setting decides how much game time an update is worth.
-    private float SecondsPerUpdate => 1f / State.Config.Engine.Graphics.Fps;
+    private float SecondsPerUpdate
+        => 1f / State.Config.Engine.Graphics.Fps;
 
     // Simulate and compose at the same configured rate: every rate the game logic was written
     // with is expressed per second, not per update, so it plays the same at any rate.
@@ -345,9 +347,9 @@ public sealed class EliteMain : IGame, IGameApp
     private void HandleMissionJumpKeys()
     {
         // Ctrl first, and held not pressed: testing M first would eat the bare M that fires a missile.
-        if (!MissionJump.IsEnabled ||
-            !_keyboard.IsHeld(ConsoleModifiers.Control) ||
-            !_keyboard.IsPressed(ConsoleKey.M))
+        if (!MissionJump.IsEnabled
+            || !_keyboard.IsHeld(ConsoleModifiers.Control)
+            || !_keyboard.IsPressed(ConsoleKey.M))
         {
             return;
         }
@@ -452,7 +454,8 @@ public sealed class EliteMain : IGame, IGameApp
     // Layer 0, the backdrop. Always furthest, always the window region.
     private sealed class StarsLayer(EliteMain game) : ILayerDrawer
     {
-        public void Draw() => game._stars.Draw();
+        public void Draw()
+            => game._stars.Draw();
     }
 
     // Layer 1, the universe: ships, sun, planet, and the break pattern - seen through the canopy like the rest.

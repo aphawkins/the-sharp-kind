@@ -90,7 +90,7 @@ public sealed class LevelTimerTests
         timer.Seconds = 0;
         timer.Frames = 1;
 
-        timer.Advance();
+        _ = timer.Advance();
 
         Assert.Equal(0xFF, timer.Seconds);
     }

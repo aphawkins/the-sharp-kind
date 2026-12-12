@@ -33,7 +33,8 @@ public sealed class BubblePopOracleTests
     private const int Counter = 0x597F;
     private const int Random = 0x26;
 
-    public static TheoryData<byte, byte, byte, byte, byte, byte> Scenes() => new()
+    public static TheoryData<byte, byte, byte, byte, byte, byte> Scenes()
+        => new()
     {
         // held, type, player, column, row, water
         { 0x06, 0x34, 0, 10, 10, 0 },
@@ -68,58 +69,12 @@ public sealed class BubblePopOracleTests
                 300_000,
                 m => Place(m, held, type, player, column, row, water, frame));
 
-            ObjectTable objects = new();
-            EntityTable entities = new();
-            PlayerTable players = new();
-            Scores scores = new();
-            BbRandom random = new(new ScriptedRandomSource(capture.Timer.Select(b => (int)b)))
-            {
-                Low = capture.Before[Random],
-                High = capture.Before[Random + 1],
-            };
-
-            RamImage.Load(capture.Before, objects);
-            RamImage.Load(capture.Before, entities);
-            WaterFlow flow = new(entities, random) { Mask = capture.Before[Water] };
-            capture.Before.AsSpan(Columns, Cells).CopyTo(flow.Columns);
-            capture.Before.AsSpan(Rows, Cells).CopyTo(flow.Rows);
-
-            BubblePop pop = new(objects, entities, players, new(entities, scores, random), scores, flow)
-            {
-                Counter = capture.Before[Counter],
-            };
-
-            for (int p = 0; p < PlayerTable.Capacity; p++)
-            {
-                players.ExtendLetters[p] = capture.Before[Letters + p];
-                pop.Chain[p] = capture.Before[Chains + p];
-            }
-
-            for (int i = 0; i < 6; i++)
-            {
-                scores.Add(i, capture.Before[ScoreBytes + i]);
-            }
-
-            pop.Update();
+            Port port = Load(capture);
+            port.Pop.Update();
 
             string context = $"held ${held:X2} type ${type:X2} player {player} at {column},{row} water ${water:X2} frame {frame}";
-            string expected = RamImage.Objects(capture.After);
-            string actual = RamImage.Objects(objects);
 
-            Assert.True(expected == actual, $"{context}: {RamImage.Difference(expected, actual)}");
-
-            expected = RamImage.Entities(capture.After);
-            actual = RamImage.Entities(entities);
-
-            Assert.True(expected == actual, $"{context}: {RamImage.EntityDifference(expected, actual)}");
-            Assert.Equal(capture.After[Water], flow.Mask);
-            Assert.Equal(Convert.ToHexString(capture.After, Columns, Cells), Convert.ToHexString(flow.Columns.ToArray()));
-            Assert.Equal(Convert.ToHexString(capture.After, Rows, Cells), Convert.ToHexString(flow.Rows.ToArray()));
-            Assert.Equal(capture.After[Letters], players.ExtendLetters[0]);
-            Assert.Equal(capture.After[Letters + 1], players.ExtendLetters[1]);
-            Assert.Equal(Convert.ToHexString(capture.After, ScoreBytes, 6), Convert.ToHexString(scores.Bytes.ToArray()));
-            Assert.Equal(capture.After[Random], random.Low);
-            Assert.Equal(capture.After[Counter], pop.Counter);
+            AssertMatches(capture, port, context);
         }
     }
 
@@ -144,4 +99,77 @@ public sealed class BubblePopOracleTests
         machine.Poke(Water, water);
         machine.Poke(0x8520 + player, frame);
     }
+
+    // The port's side of a scene, loaded with the bytes the game started from.
+    private static Port Load(Capture capture)
+    {
+        ObjectTable objects = new();
+        EntityTable entities = new();
+        PlayerTable players = new();
+        Scores scores = new();
+        BbRandom random = new(new ScriptedRandomSource(capture.Timer.Select(b => (int)b)))
+        {
+            Low = capture.Before[Random],
+            High = capture.Before[Random + 1],
+        };
+
+        RamImage.Load(capture.Before, objects);
+        RamImage.Load(capture.Before, entities);
+        WaterFlow flow = new(entities, random) { Mask = capture.Before[Water] };
+        capture.Before.AsSpan(Columns, Cells).CopyTo(flow.Columns);
+        capture.Before.AsSpan(Rows, Cells).CopyTo(flow.Rows);
+
+        BubblePop pop = new(objects, entities, players, new(entities, scores, random), scores, flow)
+        {
+            Counter = capture.Before[Counter],
+        };
+
+        for (int p = 0; p < PlayerTable.Capacity; p++)
+        {
+            players.ExtendLetters[p] = capture.Before[Letters + p];
+            pop.Chain[p] = capture.Before[Chains + p];
+        }
+
+        for (int i = 0; i < 6; i++)
+        {
+            scores.Add(i, capture.Before[ScoreBytes + i]);
+        }
+
+        return new(objects, entities, players, scores, random, flow, pop);
+    }
+
+    private static void AssertMatches(Capture capture, Port port, string context)
+    {
+        (ObjectTable objects, EntityTable entities, PlayerTable players, Scores scores, _, _, _) = port;
+        (_, _, _, _, BbRandom random, WaterFlow flow, BubblePop pop) = port;
+
+        string expected = RamImage.Objects(capture.After);
+        string actual = RamImage.Objects(objects);
+
+        Assert.True(string.Equals(expected, actual, StringComparison.Ordinal), $"{context}: {RamImage.Difference(expected, actual)}");
+
+        expected = RamImage.Entities(capture.After);
+        actual = RamImage.Entities(entities);
+
+        Assert.True(
+            string.Equals(expected, actual, StringComparison.Ordinal),
+            $"{context}: {RamImage.EntityDifference(expected, actual)}");
+        Assert.Equal(capture.After[Water], flow.Mask);
+        Assert.Equal(Convert.ToHexString(capture.After, Columns, Cells), Convert.ToHexString(flow.Columns.ToArray()));
+        Assert.Equal(Convert.ToHexString(capture.After, Rows, Cells), Convert.ToHexString(flow.Rows.ToArray()));
+        Assert.Equal(capture.After[Letters], players.ExtendLetters[0]);
+        Assert.Equal(capture.After[Letters + 1], players.ExtendLetters[1]);
+        Assert.Equal(Convert.ToHexString(capture.After, ScoreBytes, 6), Convert.ToHexString(scores.Bytes.ToArray()));
+        Assert.Equal(capture.After[Random], random.Low);
+        Assert.Equal(capture.After[Counter], pop.Counter);
+    }
+
+    private sealed record Port(
+        ObjectTable Objects,
+        EntityTable Entities,
+        PlayerTable Players,
+        Scores Scores,
+        BbRandom Rng,
+        WaterFlow Flow,
+        BubblePop Pop);
 }

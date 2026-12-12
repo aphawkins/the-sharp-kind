@@ -68,11 +68,11 @@ internal sealed class DiagonalMover
 
         if ((heading & LeftBit) != 0)
         {
-            StepLeft(slot, moved, map, false);
+            StepLeft(slot, moved, map, faces: false);
         }
         else
         {
-            StepRight(slot, moved, map, false);
+            StepRight(slot, moved, map, faces: false);
         }
 
         Animate(slot);
@@ -94,7 +94,7 @@ internal sealed class DiagonalMover
             }
             else
             {
-                StepLeft(slot, moved, map, true);
+                StepLeft(slot, moved, map, faces: true);
             }
         }
         else if (facing >= FacingLeft)
@@ -103,7 +103,7 @@ internal sealed class DiagonalMover
         }
         else
         {
-            StepRight(slot, moved, map, true);
+            StepRight(slot, moved, map, faces: true);
         }
 
         EntityAnimation.Step(_entities, slot);
@@ -230,7 +230,8 @@ internal sealed class DiagonalMover
     private void MoveVertically(int slot, byte step)
         => _entities.Slot(slot).Y = unchecked((byte)(_entities.Slot(slot).Y + step));
 
-    private void TurnVertically(int slot) => _entities.Slot(slot).Heading ^= TurnUpOrDown;
+    private void TurnVertically(int slot)
+        => _entities.Slot(slot).Heading ^= TurnUpOrDown;
 
     private void TurnAcrossWay(int slot, bool faces)
     {

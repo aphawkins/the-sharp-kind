@@ -22,7 +22,7 @@ public sealed class PlanetRendererTests
     private const float Radius = 100;
 
     // A real palette: the fake answers every name with the same colour, which would make land and sea come out uniform.
-    private static readonly Palette s_palette = new(new Dictionary<string, FastColor>(StringComparer.Ordinal)
+    private static readonly Palette Palette = new(new Dictionary<string, FastColor>(StringComparer.Ordinal)
     {
         ["White"] = new(0xFFFFFFFFu),
         ["Green"] = new(0xFF00FF00u),
@@ -51,7 +51,7 @@ public sealed class PlanetRendererTests
         graphics.Verify(x => x.DrawCircleFilled(
             It.IsAny<Vector2>(),
             It.IsAny<float>(),
-            It.Is<FastColor>(c => c == s_palette["Green"])));
+            It.Is<FastColor>(c => c == Palette["Green"])));
     }
 
     [Fact]
@@ -164,17 +164,19 @@ public sealed class PlanetRendererTests
     public void FractalDiffersBetweenSeeds()
         => Assert.NotEqual(FractalPixels(seed: 12345), FractalPixels(seed: 54321));
 
-    private static PlanetView View() => View(Matrix4x4.Identity);
+    private static PlanetView View()
+        => View(Matrix4x4.Identity);
 
-    private static PlanetView View(Matrix4x4 orientation) => new(new(256, 256), Radius, orientation, 1);
+    private static PlanetView View(Matrix4x4 orientation)
+        => new(new(256, 256), Radius, orientation, 1);
 
     // Built through the rendition, exactly as the game builds it.
     private static IPlanetRenderer Renderer(Mock<IGraphics> graphics, PlanetStyle style, bool hasCrater = false, int seed = 1)
     {
         Mock<IViewSurface> surface = new();
-        surface.SetupGet(x => x.Graphics).Returns(graphics.Object);
-        surface.SetupGet(x => x.Layout).Returns(new ViewLayout(512, 512, 128, 2));
-        surface.SetupGet(x => x.Palette).Returns(s_palette);
+        _ = surface.SetupGet(x => x.Graphics).Returns(graphics.Object);
+        _ = surface.SetupGet(x => x.Layout).Returns(new ViewLayout(512, 512, 128, 2));
+        _ = surface.SetupGet(x => x.Palette).Returns(Palette);
 
         Random random = new(seed);
 
@@ -188,7 +190,7 @@ public sealed class PlanetRendererTests
     {
         List<(Vector2, FastColor)> painted = [];
         Mock<IGraphics> graphics = new();
-        graphics
+        _ = graphics
             .Setup(x => x.DrawPixel(It.IsAny<Vector2>(), It.IsAny<FastColor>()))
             .Callback<Vector2, FastColor>((position, colour) => painted.Add((position, colour)));
 

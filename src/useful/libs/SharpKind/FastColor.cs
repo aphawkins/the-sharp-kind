@@ -1,7 +1,11 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.InteropServices;
+
 namespace SharpKind;
 
+[StructLayout(LayoutKind.Sequential)]
 public readonly struct FastColor : IEquatable<FastColor>
 {
     public FastColor(uint argbColor)
@@ -34,11 +38,14 @@ public readonly struct FastColor : IEquatable<FastColor>
 
     public byte R { get; }
 
-    public static bool operator !=(in FastColor left, in FastColor right) => !(left == right);
+    public static bool operator !=(in FastColor left, in FastColor right)
+        => !(left == right);
 
-    public static bool operator ==(in FastColor left, in FastColor right) => left.Argb == right.Argb;
+    public static bool operator ==(in FastColor left, in FastColor right)
+        => left.Argb == right.Argb;
 
-    public static FastColor FromUInt32(uint argbColor) => new(argbColor);
+    public static FastColor FromUInt32(uint argbColor)
+        => new(argbColor);
 
     // Source-over composite onto an opaque destination; result is always opaque since a framebuffer is.
     public static FastColor Blend(in FastColor source, in FastColor destination)
@@ -53,15 +60,20 @@ public readonly struct FastColor : IEquatable<FastColor>
                 BlendChannel(source.B, destination.B, source.A)),
         };
 
-    public static uint ToUInt32(in FastColor color) => color.Argb;
+    public static uint ToUInt32(in FastColor color)
+        => color.Argb;
 
-    public override bool Equals(object? obj) => obj is FastColor other && Equals(other);
+    public override bool Equals([NotNullWhen(true)] object? obj)
+        => obj is FastColor other && Equals(other);
 
-    public bool Equals(FastColor other) => this == other;
+    public bool Equals(FastColor other)
+        => this == other;
 
-    public override int GetHashCode() => Argb.GetHashCode();
+    public override int GetHashCode()
+        => Argb.GetHashCode();
 
-    public override string ToString() => $"0x{Argb:X}";
+    public override string ToString()
+        => $"0x{Argb:X}";
 
     private static byte BlendChannel(byte source, byte destination, byte alpha)
     {

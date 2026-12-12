@@ -83,6 +83,6 @@ public class ImageReaderTests
         using TempImageFile file = TempImageFile.From([0x47, 0x49, 0x46, 0x38, 0x39, 0x61]);
 
         // Act / Assert
-        Assert.Throws<SharpKindException>(() => ImageReader.Read(file.Path));
+        _ = Assert.Throws<SharpKindException>(() => ImageReader.Read(file.Path));
     }
 }

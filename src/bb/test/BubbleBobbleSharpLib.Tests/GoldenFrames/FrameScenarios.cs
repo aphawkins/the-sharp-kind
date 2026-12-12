@@ -13,10 +13,10 @@ internal static class FrameScenarios
 {
     private const int Seed = 1986;
 
-    private static readonly int[] s_ticks = [2, 60, 200];
+    private static readonly int[] Ticks = [2, 60, 200];
 
     // Right for two seconds with a jump every second, then the fire key held to blow bubbles, then left.
-    private static readonly IReadOnlyList<KeyScriptEvent> s_script = KeyScriptParser.Parse(
+    private static readonly IReadOnlyList<KeyScriptEvent> Script = KeyScriptParser.Parse(
         """
         0 hold RightArrow
         20 tap Spacebar
@@ -31,10 +31,11 @@ internal static class FrameScenarios
 
     internal static IReadOnlyList<FrameScenario> All { get; } = [.. Enumerable.Range(1, 100).Select(Level)];
 
-    internal static FrameScenario Level(int number) => new(
-        string.Create(CultureInfo.InvariantCulture, $"level-{number:D3}"),
-        number,
-        Seed,
-        s_script,
-        s_ticks);
+    internal static FrameScenario Level(int number)
+        => new(
+            string.Create(CultureInfo.InvariantCulture, $"level-{number:D3}"),
+            number,
+            Seed,
+            Script,
+            Ticks);
 }

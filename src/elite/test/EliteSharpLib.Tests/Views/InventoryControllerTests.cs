@@ -161,9 +161,11 @@ public class InventoryControllerTests
 
     private sealed class FakeBaseView : IBaseView
     {
-        public SharpKind.Graphics.IGraphics Graphics => throw new NotSupportedException();
+        public SharpKind.Graphics.IGraphics Graphics
+            => throw new NotSupportedException();
 
-        public ViewLayout Layout => throw new NotSupportedException();
+        public ViewLayout Layout
+            => throw new NotSupportedException();
 
         public void DrawFps(int fps)
         {

@@ -2,6 +2,7 @@
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
+using System.Globalization;
 using System.Numerics;
 using SharpKind;
 using SharpKind.Assets;
@@ -62,7 +63,9 @@ public class BackdropRendererTests
         float groundLine = FindSkyToGroundBoundary(frame, palette);
         Assert.True(
             Math.Abs(groundLine - projected.Y) <= 3,
-            $"Ground line at y={groundLine} but the track projects the ground plane to y={projected.Y}.");
+            string.Create(
+                CultureInfo.InvariantCulture,
+                $"Ground line at y={groundLine} but the track projects the ground plane to y={projected.Y}."));
     }
 
     // Finds the sky/ground fill boundary: the topmost ground pixel in a

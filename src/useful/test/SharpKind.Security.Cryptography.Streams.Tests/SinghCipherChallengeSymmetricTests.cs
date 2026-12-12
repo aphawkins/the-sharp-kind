@@ -12,7 +12,7 @@ namespace SharpKind.Security.Cryptography.Streams.Tests;
 
 /// <summary>
 /// Simon Singh's 'The Code Book' cipher challenge, through the stream (<see cref="SymmetricAlgorithm"/>) ciphers.
-/// See <c>SinghCipherChallengeTests</c> for the plain ciphers, and stages 9 and 10, which use .NET's DES and RSA maths.
+/// See <c language="csharp">SinghCipherChallengeTests</c> for the plain ciphers, and stages 9 and 10, which use .NET's DES and RSA maths.
 /// </summary>
 public class SinghCipherChallengeSymmetricTests
 {
@@ -59,7 +59,7 @@ public class SinghCipherChallengeSymmetricTests
 
         const string plaintext = SinghPlaintexts.Stage8;
 
-        using SymmetricAlgorithm target = new EnigmaSymmetric()
+        using SymmetricAlgorithm target = new EnigmaSymmetric
         {
             Key = Encoding.Unicode.GetBytes(keyString),
             IV = Encoding.Unicode.GetBytes(initVector),

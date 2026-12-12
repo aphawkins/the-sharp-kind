@@ -43,7 +43,7 @@ public sealed class ItemView8BitGoldenTests
     private const int ScreenTop = 91;
     private const int Block = 16;
 
-    private static readonly string s_rendition = Path.Combine(
+    private static readonly string Rendition = Path.Combine(
         AppContext.BaseDirectory, "Renditions", "BubbleBobbleSharp.Renditions.EightBit");
 
     // $4E/$50 and the four cells: 42 44 over 43 45, the characters in column order, every cell $x9.
@@ -63,9 +63,9 @@ public sealed class ItemView8BitGoldenTests
     {
         string[] expected = Capture()[^Block..];
         RecordingGraphics graphics = new(320, 200);
-        AssetSet assets = AssetSet.Load(AssetLocator.CreateFrom(s_rendition, "8-bit"));
+        AssetSet assets = AssetSet.Load(AssetLocator.CreateFrom(Rendition, "8-bit"));
         graphics.SetImage("ItemChars", assets.Images["ItemChars"]);
-        BbViewSurface surface = new(graphics, new ScreenLayout(320, 200), AssetLocator.CreateFrom(s_rendition, "8-bit"));
+        BbViewSurface surface = new(graphics, new ScreenLayout(320, 200), AssetLocator.CreateFrom(Rendition, "8-bit"));
 
         new EightBitRendition().CreateItemView(surface).Draw(new ItemsModel(
             [FoodType, 0x8F], [Column, 21], [Row, 7], [FoodArt, 0x12], [FoodColour, 0x0D], LevelColours));
@@ -105,6 +105,7 @@ public sealed class ItemView8BitGoldenTests
         return '?';
     }
 
-    private static string[] Capture() => File.ReadAllLines(
-        Path.Combine(AppContext.BaseDirectory, "Views", "Captures", "items-level-1.txt"));
+    private static string[] Capture()
+        => File.ReadAllLines(
+            Path.Combine(AppContext.BaseDirectory, "Views", "Captures", "items-level-1.txt"));
 }

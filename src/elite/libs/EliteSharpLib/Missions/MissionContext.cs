@@ -19,10 +19,12 @@ internal sealed class MissionContext(GameState gameState, PlanetController plane
     private int _planetNumber = -1;
 
     /// <inheritdoc/>
-    public int CombatScore => gameState.Cmdr.Score;
+    public int CombatScore
+        => gameState.Cmdr.Score;
 
     /// <inheritdoc/>
-    public int GalaxyNumber => gameState.Cmdr.GalaxyNumber;
+    public int GalaxyNumber
+        => gameState.Cmdr.GalaxyNumber;
 
     /// <summary>
     /// Gets the system the commander is at, by the number the galaxy gives it.
@@ -55,10 +57,12 @@ internal sealed class MissionContext(GameState gameState, PlanetController plane
     }
 
     /// <inheritdoc/>
-    public bool IsDocked => gameState.IsDocked;
+    public bool IsDocked
+        => gameState.IsDocked;
 
     /// <inheritdoc/>
-    public string? StageOf(string missionName) => gameState.Cmdr.Missions.StageOf(missionName);
+    public string? StageOf(string missionName)
+        => gameState.Cmdr.Missions.StageOf(missionName);
 
     private static bool IsSameSeed(GalaxySeed left, GalaxySeed right)
         => left.A == right.A

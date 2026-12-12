@@ -3,6 +3,7 @@
 // Elite (C) I.Bell & D.Braben 1984.
 
 using System.Numerics;
+using System.Runtime.InteropServices;
 
 namespace EliteSharp.Abstractions.Views;
 
@@ -10,4 +11,5 @@ namespace EliteSharp.Abstractions.Views;
 /// One planet blob on the short range chart, in screen space.
 /// <paramref name="Size"/> is the original's radius, already scaled.
 /// </summary>
+[StructLayout(LayoutKind.Sequential)]
 public readonly record struct ShortRangeChartPlanet(Vector2 Position, float Size);

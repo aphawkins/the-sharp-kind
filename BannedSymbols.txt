@@ -1,0 +1,5 @@
+P:System.DateTime.Now;Use TimeProvider, so tests can control time.
+P:System.DateTime.UtcNow;Use TimeProvider, so tests can control time.
+P:System.DateTime.Today;Use TimeProvider, so tests can control time.
+P:System.DateTimeOffset.Now;Use TimeProvider, so tests can control time.
+P:System.DateTimeOffset.UtcNow;Use TimeProvider, so tests can control time.

@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Text;
 using System.Text.Json;
@@ -15,60 +15,28 @@ public class AssetLocatorTests
         string tempRoot = Path.Combine(Path.GetTempPath(), "SharpKind.Assets.Tests", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(tempRoot);
         string assetsRoot = Path.Combine(tempRoot, "Assets");
-        Directory.CreateDirectory(assetsRoot);
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "Palette"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "Fonts"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "Images"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "Music"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "SFX"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "Models"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "SoundFonts"));
+        CreateAssetFolders(assetsRoot);
 
         string manifestPath = Path.Combine(assetsRoot, "AssetManifest.json");
 
-        object manifestObject = new
+        object fonts = new
         {
-            Palette = "palette.png",
-            Fonts = new
+            Bitmap = new Dictionary<string, object>(StringComparer.Ordinal)
             {
-                Bitmap = new Dictionary<string, object>
-                {
-                    { "Arial", new { File = "arial.png", CellWidth = 8, CellHeight = 8, Columns = 16 } },
-                    { "Vera", new { File = "vera.png", CellWidth = 8, CellHeight = 8, Columns = 16 } },
-                },
-                Fon = new Dictionary<string, object>
-                {
-                    { "Terminal", new { File = "terminal.fon", PixelHeight = 10 } },
-                },
-                TrueType = new Dictionary<string, object>
-                {
-                    { "Roboto", new { File = "roboto.ttf", PointSize = 14 } },
-                },
+                { "Arial", new { File = "arial.png", CellWidth = 8, CellHeight = 8, Columns = 16 } },
+                { "Vera", new { File = "vera.png", CellWidth = 8, CellHeight = 8, Columns = 16 } },
             },
-            Images = new Dictionary<string, string>
+            Fon = new Dictionary<string, object>(StringComparer.Ordinal)
             {
-                { "Logo", "logo.png" },
+                { "Terminal", new { File = "terminal.fon", PixelHeight = 10 } },
             },
-            Music = new Dictionary<string, string>
+            TrueType = new Dictionary<string, object>(StringComparer.Ordinal)
             {
-                { "Theme", "theme.mp3" },
-            },
-            Sfx = new Dictionary<string, string>
-            {
-                { "Click", "click.wav" },
-            },
-            Models = new Dictionary<string, string>
-            {
-                { "Ship", "ship.model" },
-            },
-            SoundFonts = new Dictionary<string, string>
-            {
-                { "Fontella", "fontella.sf2" },
+                { "Roboto", new { File = "roboto.ttf", PointSize = 14 } },
             },
         };
 
-        string manifestJson = JsonSerializer.Serialize(manifestObject);
-        File.WriteAllText(manifestPath, manifestJson);
+        WriteManifest(manifestPath, fonts);
 
         try
         {
@@ -81,66 +49,12 @@ public class AssetLocatorTests
             string expectedPalette = Path.Combine(assetsRoot, "Palette", "palette.png");
             Assert.Equal(expectedPalette, locator.PalettePath);
 
-            // Assert - the sheets
-            IDictionary<string, BitmapFontAsset> fontBitmaps = locator.FontBitmaps;
-            Assert.Equal(2, fontBitmaps.Count);
-            Assert.Equal(Path.Combine(assetsRoot, "Fonts", "arial.png"), fontBitmaps["Arial"].Path);
-            Assert.Equal(Path.Combine(assetsRoot, "Fonts", "vera.png"), fontBitmaps["Vera"].Path);
-
-            // Assert - the .fon strikes
-            IDictionary<string, FonFontAsset> fontFons = locator.FontFons;
-            Assert.Single(fontFons);
-            Assert.Equal(Path.Combine(assetsRoot, "Fonts", "terminal.fon"), fontFons["Terminal"].Path);
-            Assert.Equal(10, fontFons["Terminal"].PixelHeight);
-
-            // Assert - the TrueType faces
-            IDictionary<string, TrueTypeFontAsset> fontTrueTypes = locator.FontTrueTypes;
-            Assert.Single(fontTrueTypes);
-            Assert.Equal(Path.Combine(assetsRoot, "Fonts", "roboto.ttf"), fontTrueTypes["Roboto"].Path);
-            Assert.Equal(14, fontTrueTypes["Roboto"].PointSize);
-
-            // Assert - Images
-            IDictionary<string, string> imagePaths = locator.ImagePaths;
-            Assert.Single(imagePaths);
-            Assert.Equal(Path.Combine(assetsRoot, "Images", "logo.png"), imagePaths["Logo"]);
-
-            // Assert - Music
-            IDictionary<string, string> musicPaths = locator.MusicPaths;
-            Assert.Single(musicPaths);
-            Assert.Equal(Path.Combine(assetsRoot, "Music", "theme.mp3"), musicPaths["Theme"]);
-
-            // Assert - Sfx
-            IDictionary<string, string> sfxPaths = locator.SfxPaths;
-            Assert.Single(sfxPaths);
-            Assert.Equal(Path.Combine(assetsRoot, "SFX", "click.wav"), sfxPaths["Click"]);
-
-            // Assert - Models
-            IDictionary<string, string> modelPaths = locator.ModelPaths;
-            Assert.Single(modelPaths);
-            Assert.Equal(Path.Combine(assetsRoot, "Models", "ship.model"), modelPaths["Ship"]);
-
-            // Assert - SoundFonts
-            IDictionary<string, string> soundFontPaths = locator.SoundFontPaths;
-            Assert.Single(soundFontPaths);
-            Assert.Equal(Path.Combine(assetsRoot, "SoundFonts", "fontella.sf2"), soundFontPaths["Fontella"]);
+            AssertFonts(locator, assetsRoot);
+            AssertPaths(locator, assetsRoot);
         }
         finally
         {
-            try
-            {
-                if (Directory.Exists(tempRoot))
-                {
-                    Directory.Delete(tempRoot, true);
-                }
-            }
-            catch (IOException)
-            {
-                // Best-effort cleanup; swallow exceptions to avoid masking test results.
-            }
-            catch (UnauthorizedAccessException)
-            {
-                // Best-effort cleanup; swallow exceptions to avoid masking test results.
-            }
+            Delete(tempRoot);
         }
     }
 
@@ -163,7 +77,7 @@ public class AssetLocatorTests
         try
         {
             // Act & Assert
-            Assert.Throws<SharpKindException>(AssetLocator.Create);
+            _ = Assert.Throws<SharpKindException>(AssetLocator.Create);
         }
         finally
         {
@@ -171,7 +85,7 @@ public class AssetLocatorTests
             {
                 if (Directory.Exists(assetsRoot))
                 {
-                    Directory.Delete(assetsRoot, true);
+                    Directory.Delete(assetsRoot, recursive: true);
                 }
             }
             catch (IOException)
@@ -192,7 +106,7 @@ public class AssetLocatorTests
         Stream? nullStream = null;
 
         // Act & Assert
-        Assert.Throws<ArgumentNullException>(() => AssetLocator.Create(nullStream!, "ignored"));
+        _ = Assert.Throws<ArgumentNullException>(() => AssetLocator.Create(nullStream!, "ignored"));
     }
 
     [Fact]
@@ -207,13 +121,13 @@ public class AssetLocatorTests
         try
         {
             using MemoryStream ms = new();
-            using StreamWriter sw = new(ms, Encoding.UTF8, 1024, true);
+            using StreamWriter sw = new(ms, Encoding.UTF8, 1024, leaveOpen: true);
             sw.Write("{ invalid json");
             sw.Flush();
             ms.Position = 0;
 
             // Act & Assert
-            Assert.Throws<SharpKindException>(() => AssetLocator.Create(ms, tempRoot));
+            _ = Assert.Throws<SharpKindException>(() => AssetLocator.Create(ms, tempRoot));
         }
         finally
         {
@@ -221,7 +135,7 @@ public class AssetLocatorTests
             {
                 if (Directory.Exists(tempRoot))
                 {
-                    Directory.Delete(tempRoot, true);
+                    Directory.Delete(tempRoot, recursive: true);
                 }
             }
             catch (IOException)
@@ -247,13 +161,13 @@ public class AssetLocatorTests
         try
         {
             using MemoryStream ms = new();
-            using StreamWriter sw = new(ms, Encoding.UTF8, 1024, true);
+            using StreamWriter sw = new(ms, Encoding.UTF8, 1024, leaveOpen: true);
             sw.Write("null");
             sw.Flush();
             ms.Position = 0;
 
             // Act & Assert
-            Assert.Throws<SharpKindException>(() => AssetLocator.Create(ms, tempRoot));
+            _ = Assert.Throws<SharpKindException>(() => AssetLocator.Create(ms, tempRoot));
         }
         finally
         {
@@ -261,7 +175,7 @@ public class AssetLocatorTests
             {
                 if (Directory.Exists(tempRoot))
                 {
-                    Directory.Delete(tempRoot, true);
+                    Directory.Delete(tempRoot, recursive: true);
                 }
             }
             catch (IOException)
@@ -284,7 +198,7 @@ public class AssetLocatorTests
         {
             Font = new
             {
-                Bitmap = new Dictionary<string, object>
+                Bitmap = new Dictionary<string, object>(StringComparer.Ordinal)
                 {
                     { "Small", new { File = "font1.bmp", CellWidth = 8, CellHeight = 8, Columns = 16 } },
                 },
@@ -307,55 +221,23 @@ public class AssetLocatorTests
         // Arrange
         string baseDir = Path.GetDirectoryName(AppContext.BaseDirectory) ?? string.Empty;
         string assetsRoot = Path.Combine(baseDir, "Assets");
-        Directory.CreateDirectory(assetsRoot);
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "Palette"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "Fonts"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "Images"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "Music"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "SFX"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "Models"));
-        Directory.CreateDirectory(Path.Combine(assetsRoot, "SoundFonts"));
+        CreateAssetFolders(assetsRoot);
 
         string manifestPath = Path.Combine(assetsRoot, "AssetManifest.json");
 
-        object manifestObject = new
+        object fonts = new
         {
-            Palette = "palette.png",
-            Fonts = new
+            Bitmap = new Dictionary<string, object>(StringComparer.Ordinal)
             {
-                Bitmap = new Dictionary<string, object>
-                {
-                    { "Arial", new { File = "arial.png", CellWidth = 8, CellHeight = 8, Columns = 16 } },
-                },
-                TrueType = new Dictionary<string, object>
-                {
-                    { "Roboto", new { File = "roboto.ttf", PointSize = 14 } },
-                },
+                { "Arial", new { File = "arial.png", CellWidth = 8, CellHeight = 8, Columns = 16 } },
             },
-            Images = new Dictionary<string, string>
+            TrueType = new Dictionary<string, object>(StringComparer.Ordinal)
             {
-                { "Logo", "logo.png" },
-            },
-            Music = new Dictionary<string, string>
-            {
-                { "Theme", "theme.mp3" },
-            },
-            Sfx = new Dictionary<string, string>
-            {
-                { "Click", "click.wav" },
-            },
-            Models = new Dictionary<string, string>
-            {
-                { "Ship", "ship.model" },
-            },
-            SoundFonts = new Dictionary<string, string>
-            {
-                { "Fontella", "fontella.sf2" },
+                { "Roboto", new { File = "roboto.ttf", PointSize = 14 } },
             },
         };
 
-        string manifestJson = JsonSerializer.Serialize(manifestObject);
-        File.WriteAllText(manifestPath, manifestJson);
+        WriteManifest(manifestPath, fonts);
 
         try
         {
@@ -364,36 +246,128 @@ public class AssetLocatorTests
 
             // Assert - simple sanity checks
             Assert.Equal(Path.Combine(assetsRoot, "Palette", "palette.png"), locator.PalettePath);
-            Assert.Single(locator.FontBitmaps);
-            Assert.Single(locator.FontTrueTypes);
-            Assert.Single(locator.ImagePaths);
-            Assert.Single(locator.MusicPaths);
-            Assert.Single(locator.SfxPaths);
-            Assert.Single(locator.ModelPaths);
-            Assert.Single(locator.SoundFontPaths);
+            _ = Assert.Single(locator.FontBitmaps);
+            _ = Assert.Single(locator.FontTrueTypes);
+            _ = Assert.Single(locator.ImagePaths);
+            _ = Assert.Single(locator.MusicPaths);
+            _ = Assert.Single(locator.SfxPaths);
+            _ = Assert.Single(locator.ModelPaths);
+            _ = Assert.Single(locator.SoundFontPaths);
         }
         finally
         {
-            try
-            {
-                if (File.Exists(manifestPath))
-                {
-                    File.Delete(manifestPath);
-                }
+            Delete(assetsRoot);
+        }
+    }
 
-                if (Directory.Exists(assetsRoot))
-                {
-                    Directory.Delete(assetsRoot, true);
-                }
-            }
-            catch (IOException)
+    private static void CreateAssetFolders(string assetsRoot)
+    {
+        Directory.CreateDirectory(assetsRoot);
+
+        foreach (string folder in (string[])["Palette", "Fonts", "Images", "Music", "SFX", "Models", "SoundFonts"])
+        {
+            Directory.CreateDirectory(Path.Combine(assetsRoot, folder));
+        }
+    }
+
+    // One file of each kind, with whichever fonts the test is about.
+    private static void WriteManifest(string manifestPath, object fonts)
+    {
+        object manifest = new
+        {
+            Palette = "palette.png",
+            Fonts = fonts,
+            Images = new Dictionary<string, string>(StringComparer.Ordinal)
             {
-                // ignore cleanup errors
-            }
-            catch (UnauthorizedAccessException)
+                { "Logo", "logo.png" },
+            },
+            Music = new Dictionary<string, string>(StringComparer.Ordinal)
             {
-                // ignore cleanup errors
+                { "Theme", "theme.mp3" },
+            },
+            Sfx = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "Click", "click.wav" },
+            },
+            Models = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "Ship", "ship.model" },
+            },
+            SoundFonts = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "Fontella", "fontella.sf2" },
+            },
+        };
+
+        File.WriteAllText(manifestPath, JsonSerializer.Serialize(manifest));
+    }
+
+    private static void AssertFonts(AssetLocator locator, string assetsRoot)
+    {
+        // Assert - the sheets
+        IDictionary<string, BitmapFontAsset> fontBitmaps = locator.FontBitmaps;
+        Assert.Equal(2, fontBitmaps.Count);
+        Assert.Equal(Path.Combine(assetsRoot, "Fonts", "arial.png"), fontBitmaps["Arial"].Path);
+        Assert.Equal(Path.Combine(assetsRoot, "Fonts", "vera.png"), fontBitmaps["Vera"].Path);
+
+        // Assert - the .fon strikes
+        IDictionary<string, FonFontAsset> fontFons = locator.FontFons;
+        _ = Assert.Single(fontFons);
+        Assert.Equal(Path.Combine(assetsRoot, "Fonts", "terminal.fon"), fontFons["Terminal"].Path);
+        Assert.Equal(10, fontFons["Terminal"].PixelHeight);
+
+        // Assert - the TrueType faces
+        IDictionary<string, TrueTypeFontAsset> fontTrueTypes = locator.FontTrueTypes;
+        _ = Assert.Single(fontTrueTypes);
+        Assert.Equal(Path.Combine(assetsRoot, "Fonts", "roboto.ttf"), fontTrueTypes["Roboto"].Path);
+        Assert.Equal(14, fontTrueTypes["Roboto"].PointSize);
+    }
+
+    private static void AssertPaths(AssetLocator locator, string assetsRoot)
+    {
+        // Assert - Images
+        IDictionary<string, string> imagePaths = locator.ImagePaths;
+        _ = Assert.Single(imagePaths);
+        Assert.Equal(Path.Combine(assetsRoot, "Images", "logo.png"), imagePaths["Logo"]);
+
+        // Assert - Music
+        IDictionary<string, string> musicPaths = locator.MusicPaths;
+        _ = Assert.Single(musicPaths);
+        Assert.Equal(Path.Combine(assetsRoot, "Music", "theme.mp3"), musicPaths["Theme"]);
+
+        // Assert - Sfx
+        IDictionary<string, string> sfxPaths = locator.SfxPaths;
+        _ = Assert.Single(sfxPaths);
+        Assert.Equal(Path.Combine(assetsRoot, "SFX", "click.wav"), sfxPaths["Click"]);
+
+        // Assert - Models
+        IDictionary<string, string> modelPaths = locator.ModelPaths;
+        _ = Assert.Single(modelPaths);
+        Assert.Equal(Path.Combine(assetsRoot, "Models", "ship.model"), modelPaths["Ship"]);
+
+        // Assert - SoundFonts
+        IDictionary<string, string> soundFontPaths = locator.SoundFontPaths;
+        _ = Assert.Single(soundFontPaths);
+        Assert.Equal(Path.Combine(assetsRoot, "SoundFonts", "fontella.sf2"), soundFontPaths["Fontella"]);
+    }
+
+    // Best-effort cleanup: a failure here must not hide the test result.
+    private static void Delete(string directory)
+    {
+        try
+        {
+            if (Directory.Exists(directory))
+            {
+                Directory.Delete(directory, recursive: true);
             }
+        }
+        catch (IOException)
+        {
+            // ignore cleanup errors
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // ignore cleanup errors
         }
     }
 }

@@ -48,13 +48,18 @@ public sealed record ViewLayout(float ScreenWidth, float ScreenHeight, float Con
 
     public float ViewportTop { get; }
 
-    public float ViewportWidth => ScreenWidth;
+    public float ViewportWidth
+        => ScreenWidth;
 
-    public float ViewportHeight => ScreenHeight - ConsoleHeight;
+    public float ViewportHeight
+        => ScreenHeight - ConsoleHeight;
 
-    public float ViewportRight => ViewportWidth - 1;
+    public float ViewportRight
+        => ViewportWidth - 1;
 
-    public float ViewportBottom => ViewportHeight - 1;
+    public float ViewportBottom
+        => ViewportHeight - 1;
 
-    public Vector2 ViewportCentre => new(ViewportWidth / 2, ViewportHeight / 2);
+    public Vector2 ViewportCentre
+        => new(ViewportWidth / 2, ViewportHeight / 2);
 }

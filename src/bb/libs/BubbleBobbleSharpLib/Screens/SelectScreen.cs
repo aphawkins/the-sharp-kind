@@ -27,12 +27,12 @@ internal sealed class SelectScreen : IGameScreen
     private const byte BothDragons = 0x03;
     private const byte FirstPointer = 0x60;
 
-    private static readonly int[] s_rows = [8, 11];
-    private static readonly int[] s_colours = [5, 3];
+    private static readonly int[] Rows = [8, 11];
+    private static readonly int[] Colours = [5, 3];
 
-    private static readonly byte[] s_dragonX = [0x68, 0x68, 0, 0, 0, 0, 0, 0];
-    private static readonly byte[] s_dragonY = [0x65, 0x7D, 0, 0, 0, 0, 0, 0];
-    private static readonly byte[] s_dragonColours = [0x05, 0x03, 0, 0, 0, 0, 0, 0];
+    private static readonly byte[] DragonX = [0x68, 0x68, 0, 0, 0, 0, 0, 0];
+    private static readonly byte[] DragonY = [0x65, 0x7D, 0, 0, 0, 0, 0, 0];
+    private static readonly byte[] DragonColours = [0x05, 0x03, 0, 0, 0, 0, 0, 0];
 
     private readonly IRandomSource _random;
     private readonly Func<bool> _one;
@@ -93,7 +93,8 @@ internal sealed class SelectScreen : IGameScreen
     internal static SpriteModel Dragons { get; } = BuildDragons();
 
     // $A5A0, $0885: new stars each time the screen is shown.
-    public void Reset() => _stars = Starfield.Scatter(_random, new(Text) { Rules = Rules }).Stars;
+    public void Reset()
+        => _stars = Starfield.Scatter(_random, new(Text) { Rules = Rules }).Stars;
 
     // $F0CC-$F0E3: 1 is checked first.
     public void Update()
@@ -124,8 +125,8 @@ internal sealed class SelectScreen : IGameScreen
 
         for (int player = 0; player < scores.Length; player++)
         {
-            lines.Add(new(ScoreColumn, s_rows[player], s_colours[player], scores[player]));
-            lines.Add(new(RoundColumn, s_rows[player], s_colours[player], Round(rounds[player])));
+            lines.Add(new(ScoreColumn, Rows[player], Colours[player], scores[player]));
+            lines.Add(new(RoundColumn, Rows[player], Colours[player], Round(rounds[player])));
         }
 
         lines.Add(new(TopColumn, TopRow, TopColour, hud.HighScore));
@@ -135,7 +136,8 @@ internal sealed class SelectScreen : IGameScreen
     }
 
     // $F0AE: a round is kept as the level before it, and shown as at least two digits.
-    private static string Round(byte round) => (round + 1).ToString("D2", CultureInfo.InvariantCulture);
+    private static string Round(byte round)
+        => (round + 1).ToString("D2", CultureInfo.InvariantCulture);
 
     private static SpriteModel BuildDragons()
     {
@@ -144,6 +146,6 @@ internal sealed class SelectScreen : IGameScreen
 
         Array.Fill(pointers, FirstPointer);
 
-        return new(none, s_dragonX, s_dragonY, none, pointers, s_dragonColours, none, BothDragons);
+        return new(none, DragonX, DragonY, none, pointers, DragonColours, none, BothDragons);
     }
 }

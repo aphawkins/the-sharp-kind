@@ -18,7 +18,7 @@ namespace EliteSharpLib.Views;
 /// </summary>
 internal sealed class CreditsController : IScreenController
 {
-    private static readonly IReadOnlyList<string> s_credits =
+    private static readonly IReadOnlyList<string> Credits =
     [
         "The Sharp Kind - A Hawkins",
         "The New Kind - C Pinder",
@@ -37,7 +37,8 @@ internal sealed class CreditsController : IScreenController
         _view = view;
     }
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
@@ -56,7 +57,8 @@ internal sealed class CreditsController : IScreenController
     }
 
     // Exposed for tests: the version and the names shown.
-    internal static CreditsModel BuildModel() => new(
-        $"Version: {typeof(CreditsController).Assembly.GetName().Version}",
-        s_credits);
+    internal static CreditsModel BuildModel()
+        => new(
+            $"Version: {typeof(CreditsController).Assembly.GetName().Version}",
+            Credits);
 }

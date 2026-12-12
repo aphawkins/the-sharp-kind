@@ -67,7 +67,7 @@ public sealed class RenditionLoaderTests : IDisposable
         GivenPacks(SixteenBitAssembly);
 
         // Act & Assert
-        Assert.Throws<InvalidOperationException>(
+        _ = Assert.Throws<InvalidOperationException>(
             () => RenditionLoader.LoadFrom(_baseDirectory, "8-bit", NullLogger.Instance));
     }
 
@@ -108,7 +108,8 @@ public sealed class RenditionLoaderTests : IDisposable
         }
     }
 
-    private string PluginFolder() => Path.Combine(_baseDirectory, RenditionLoader.FolderName);
+    private string PluginFolder()
+        => Path.Combine(_baseDirectory, RenditionLoader.FolderName);
 
     private void GivenPacks(params string[] assemblies)
     {

@@ -13,15 +13,20 @@ internal sealed class Zone
     private readonly short[] _values = new short[GeneratorCount];
     private readonly bool[] _set = new bool[GeneratorCount];
 
-    internal int KeyLow => _values[(int)GeneratorType.KeyRange] & 0xFF;
+    internal int KeyLow
+        => _values[(int)GeneratorType.KeyRange] & 0xFF;
 
-    internal int KeyHigh => (_values[(int)GeneratorType.KeyRange] >> 8) & 0xFF;
+    internal int KeyHigh
+        => (_values[(int)GeneratorType.KeyRange] >> 8) & 0xFF;
 
-    internal int VelocityLow => _values[(int)GeneratorType.VelRange] & 0xFF;
+    internal int VelocityLow
+        => _values[(int)GeneratorType.VelRange] & 0xFF;
 
-    internal int VelocityHigh => (_values[(int)GeneratorType.VelRange] >> 8) & 0xFF;
+    internal int VelocityHigh
+        => (_values[(int)GeneratorType.VelRange] >> 8) & 0xFF;
 
-    internal short this[GeneratorType type] => _values[(int)type];
+    internal short this[GeneratorType type]
+        => _values[(int)type];
 
     // An instrument zone starts from the SoundFont defaults: its values are absolute.
     internal static Zone InstrumentDefaults()
@@ -48,7 +53,8 @@ internal sealed class Zone
         return zone;
     }
 
-    internal bool IsSet(GeneratorType type) => _set[(int)type];
+    internal bool IsSet(GeneratorType type)
+        => _set[(int)type];
 
     internal bool Contains(int key, int velocity)
         => key >= KeyLow && key <= KeyHigh && velocity >= VelocityLow && velocity <= VelocityHigh;

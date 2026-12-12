@@ -1,5 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Runtime.InteropServices;
+
 namespace SharpKind.UI;
 
 /// <summary>
@@ -19,4 +21,5 @@ namespace SharpKind.UI;
 /// Which end of the text sits on the column. <see cref="TextAlignment.Centre"/>
 /// centres it on the column.
 /// </param>
+[StructLayout(LayoutKind.Sequential)]
 public readonly record struct TableColumn(float OffsetX, TextAlignment Alignment);

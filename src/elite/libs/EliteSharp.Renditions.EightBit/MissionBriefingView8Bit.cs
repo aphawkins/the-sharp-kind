@@ -49,7 +49,8 @@ internal sealed class MissionBriefingView8Bit : BaseView8Bit, IMissionBriefingVi
         _colorYellow = surface.Palette["Yellow"];
     }
 
-    public Vector4 ShipLocation => new(330, 80, 700, 0);
+    public Vector4 ShipLocation
+        => new(330, 80, 700, 0);
 
     public void Draw(MissionBriefingModel model)
     {

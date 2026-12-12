@@ -8,11 +8,14 @@ namespace EliteSharpLib.Lasers;
 
 internal sealed class LaserNone : ILaser
 {
-    public string Name => "None";
+    public string Name
+        => "None";
 
-    public int Strength => 0;
+    public int Strength
+        => 0;
 
     public int Temperature { get; set; }
 
-    public LaserType Type => LaserType.None;
+    public LaserType Type
+        => LaserType.None;
 }

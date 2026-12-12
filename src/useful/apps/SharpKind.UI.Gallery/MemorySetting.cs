@@ -11,9 +11,11 @@ namespace SharpKind.UI.Gallery;
 /// <param name="values">The values it can take, in cycling order.</param>
 internal sealed class MemorySetting(string name, params string[] values) : ISetting
 {
-    public string Name => name;
+    public string Name
+        => name;
 
-    public IReadOnlyList<string> Values => values;
+    public IReadOnlyList<string> Values
+        => values;
 
     public int SelectedIndex { get; set; }
 }

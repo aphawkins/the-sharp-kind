@@ -10,7 +10,8 @@ namespace SharpKind.Security.Cryptography.Streams.Tests;
 
 public class AtbashSymmetricTests
 {
-    public static TheoryData<string, string> Data => new()
+    public static TheoryData<string, string> Data
+        => new()
     {
         { "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "ZYXWVUTSRQPONMLKJIHGFEDCBA" },
         { ">?@ [\\]", ">?@ [\\]" },

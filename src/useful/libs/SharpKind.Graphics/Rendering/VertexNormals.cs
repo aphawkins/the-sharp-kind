@@ -7,7 +7,7 @@ namespace SharpKind.Graphics.Rendering;
 /// <summary>
 /// Per-corner normals derived from a model that carries only per-face ones -
 /// what a Gouraud fill interpolates between, and the one thing the
-/// <c>.obj</c> assets cannot express. A vertex takes the average of the faces
+/// <c language="text">.obj</c> assets cannot express. A vertex takes the average of the faces
 /// meeting there, so a curve drawn as facets shades as a curve.
 /// </summary>
 /// <remarks>
@@ -27,7 +27,8 @@ public static class VertexNormals
     /// to keep a cube's 90-degree corners hard while letting the many-sided
     /// hulls (which step through far smaller angles) round off.
     /// </summary>
-    public static float CreaseAngleDegrees => 45f;
+    public static float CreaseAngleDegrees
+        => 45f;
 
     private static float CreaseCosine { get; } = MathF.Cos(CreaseAngleDegrees * MathF.PI / 180f);
 

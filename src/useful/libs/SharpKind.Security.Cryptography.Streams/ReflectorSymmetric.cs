@@ -22,7 +22,7 @@ public sealed class ReflectorSymmetric : ClassicalSymmetricAlgorithm
     /// <summary>
     /// The encoding used by this cipher.
     /// </summary>
-    private static readonly Encoding s_encoding = new UnicodeEncoding(false, false);
+    private static readonly Encoding Encoding = new UnicodeEncoding(bigEndian: false, byteOrderMark: false);
 
     private Reflector _algorithm = new(new ReflectorSettings());
 
@@ -36,7 +36,7 @@ public sealed class ReflectorSymmetric : ClassicalSymmetricAlgorithm
             key.Append([.. _algorithm.Settings.CharacterSet])
                 .Append(KeySeparator)
                 .Append([.. _algorithm.Settings.Substitutions]);
-            return s_encoding.GetBytes(key.ToString());
+            return Encoding.GetBytes(key.ToString());
         }
 
         set
@@ -44,7 +44,7 @@ public sealed class ReflectorSymmetric : ClassicalSymmetricAlgorithm
             try
             {
                 (IList<char> characterSet, IList<char> substitutions) = ParseKey(value);
-                _algorithm = new Reflector(new ReflectorSettings() { CharacterSet = characterSet, Substitutions = substitutions });
+                _algorithm = new Reflector(new ReflectorSettings { CharacterSet = characterSet, Substitutions = substitutions });
             }
             catch (ArgumentException ex)
             {
@@ -56,7 +56,8 @@ public sealed class ReflectorSymmetric : ClassicalSymmetricAlgorithm
     }
 
     /// <inheritdoc />
-    private protected override ICipher Cipher => _algorithm;
+    private protected override ICipher Cipher
+        => _algorithm;
 
     /// <inheritdoc />
     public override void GenerateKey()
@@ -76,7 +77,7 @@ public sealed class ReflectorSymmetric : ClassicalSymmetricAlgorithm
             throw new ArgumentException("Invalid format.", nameof(key));
         }
 
-        string keyString = s_encoding.GetString(key);
+        string keyString = Encoding.GetString(key);
 
         string[] parts = keyString.Split([KeySeparator], StringSplitOptions.None);
 

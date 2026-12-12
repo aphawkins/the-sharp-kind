@@ -66,14 +66,18 @@ public class EnigmaTests
         Enigma cipher = new(new EnigmaSettings());
         cipher.GenerateSettings();
 
-        List<char> generated = [.. EnigmaRotors.RotorPositions
-            .Select(position => cipher.Settings.Rotors[position].CurrentSetting)];
+        List<char> generated = [
+            .. EnigmaRotors.RotorPositions
+                .Select(position => cipher.Settings.Rotors[position].CurrentSetting),
+        ];
 
         string ciphertext = cipher.Encrypt("HELLOWORLD");
         cipher.Reset();
 
-        List<char> afterReset = [.. EnigmaRotors.RotorPositions
-            .Select(position => cipher.Settings.Rotors[position].CurrentSetting)];
+        List<char> afterReset = [
+            .. EnigmaRotors.RotorPositions
+                .Select(position => cipher.Settings.Rotors[position].CurrentSetting),
+        ];
 
         Assert.Equal(generated, afterReset);
         Assert.Equal("HELLOWORLD", cipher.Decrypt(ciphertext));
@@ -98,56 +102,14 @@ public class EnigmaTests
         // Plug pairs: AV BS CG DL FU HZ IN KM OW RX
         // Message key: BLA
         // Final key: BRS
-        IEnigmaReflector reflector = new EnigmaReflector() { ReflectorNumber = EnigmaReflectorNumber.B };
+        IEnigmaReflector reflector = new EnigmaReflector { ReflectorNumber = EnigmaReflectorNumber.B };
 
-        EnigmaRotors rotors = new()
-        {
-            Rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>()
-            {
-                {
-                    EnigmaRotorPosition.Fastest,
-                    new EnigmaRotor()
-                    {
-                        RotorNumber = EnigmaRotorNumber.V,
-                        RingPosition = 12,
-                        CurrentSetting = 'A',
-                    }
-                },
-                {
-                    EnigmaRotorPosition.Second,
-                    new EnigmaRotor()
-                    {
-                        RotorNumber = EnigmaRotorNumber.IV,
-                        RingPosition = 21,
-                        CurrentSetting = 'L',
-                    }
-                },
-                {
-                    EnigmaRotorPosition.Third,
-                    new EnigmaRotor()
-                    {
-                        RotorNumber = EnigmaRotorNumber.II,
-                        RingPosition = 2,
-                        CurrentSetting = 'B',
-                    }
-                },
-            },
-        };
+        EnigmaRotors rotors = CreateRotors(
+            (EnigmaRotorNumber.V, 12, 'A'),
+            (EnigmaRotorNumber.IV, 21, 'L'),
+            (EnigmaRotorNumber.II, 2, 'B'));
 
-        IList<EnigmaPlugboardPair> plugs = new List<EnigmaPlugboardPair>
-        {
-            { new EnigmaPlugboardPair() { From = 'A', To = 'V' } },
-            { new EnigmaPlugboardPair() { From = 'B', To = 'S' } },
-            { new EnigmaPlugboardPair() { From = 'C', To = 'G' } },
-            { new EnigmaPlugboardPair() { From = 'D', To = 'L' } },
-            { new EnigmaPlugboardPair() { From = 'F', To = 'U' } },
-            { new EnigmaPlugboardPair() { From = 'H', To = 'Z' } },
-            { new EnigmaPlugboardPair() { From = 'I', To = 'N' } },
-            { new EnigmaPlugboardPair() { From = 'K', To = 'M' } },
-            { new EnigmaPlugboardPair() { From = 'O', To = 'W' } },
-            { new EnigmaPlugboardPair() { From = 'R', To = 'X' } },
-        };
-        IEnigmaPlugboard plugboard = new EnigmaPlugboard(plugs);
+        IEnigmaPlugboard plugboard = CreatePlugboard("AV BS CG DL FU HZ IN KM OW RX");
 
         string plaintext = new StringBuilder()
             .Append("AUFKL XABTE ILUNG XVONX KURTI ")
@@ -159,7 +121,7 @@ public class EnigmaTests
             .Append("ETRET ENXAN GRIFF XINFX RGTX")
             .ToString();
 
-        IEnigmaSettings settings = new EnigmaSettings() { Reflector = reflector, Rotors = rotors, Plugboard = plugboard };
+        IEnigmaSettings settings = new EnigmaSettings { Reflector = reflector, Rotors = rotors, Plugboard = plugboard };
         Enigma cipher = new(settings);
         string newPlaintext = cipher.Decrypt(ciphertext);
         Assert.Equal(plaintext, newPlaintext);
@@ -186,53 +148,14 @@ public class EnigmaTests
         // Plug pairs: PO ML IU KJ NH YT
         // Message key: KJS
         // Final key: KPG
-        IEnigmaReflector reflector = new EnigmaReflector() { ReflectorNumber = EnigmaReflectorNumber.B };
+        IEnigmaReflector reflector = new EnigmaReflector { ReflectorNumber = EnigmaReflectorNumber.B };
 
-        EnigmaRotors rotors = new()
-        {
-            Rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>()
-            {
-                {
-                    EnigmaRotorPosition.Fastest,
-                    new EnigmaRotor()
-                    {
-                        RotorNumber = EnigmaRotorNumber.I,
-                        RingPosition = 2,
-                        CurrentSetting = 'S',
-                    }
-                },
-                {
-                    EnigmaRotorPosition.Second,
-                    new EnigmaRotor()
-                    {
-                        RotorNumber = EnigmaRotorNumber.V,
-                        RingPosition = 15,
-                        CurrentSetting = 'J',
-                    }
-                },
-                {
-                    EnigmaRotorPosition.Third,
-                    new EnigmaRotor()
-                    {
-                        RotorNumber = EnigmaRotorNumber.II,
-                        RingPosition = 23,
-                        CurrentSetting = 'K',
-                    }
-                },
-            },
-        };
+        EnigmaRotors rotors = CreateRotors(
+            (EnigmaRotorNumber.I, 2, 'S'),
+            (EnigmaRotorNumber.V, 15, 'J'),
+            (EnigmaRotorNumber.II, 23, 'K'));
 
-        IList<EnigmaPlugboardPair> plugs = new List<EnigmaPlugboardPair>()
-        {
-            { new EnigmaPlugboardPair() { From = 'P', To = 'O' } },
-            { new EnigmaPlugboardPair() { From = 'M', To = 'L' } },
-            { new EnigmaPlugboardPair() { From = 'I', To = 'U' } },
-            { new EnigmaPlugboardPair() { From = 'K', To = 'J' } },
-            { new EnigmaPlugboardPair() { From = 'N', To = 'H' } },
-            { new EnigmaPlugboardPair() { From = 'Y', To = 'T' } },
-        };
-
-        IEnigmaPlugboard plugboard = new EnigmaPlugboard(plugs);
+        IEnigmaPlugboard plugboard = CreatePlugboard("PO ML IU KJ NH YT");
 
         string plaintext = new StringBuilder()
             .Append("THEENIGMACIPHERWASAFIELDCIPHER")
@@ -243,7 +166,7 @@ public class EnigmaTests
             .Append("IMILARCIPHERMACHINES")
             .ToString();
 
-        IEnigmaSettings settings = new EnigmaSettings() { Reflector = reflector, Rotors = rotors, Plugboard = plugboard };
+        IEnigmaSettings settings = new EnigmaSettings { Reflector = reflector, Rotors = rotors, Plugboard = plugboard };
         Enigma cipher = new(settings);
         string newPlaintext = cipher.Decrypt(ciphertext);
         Assert.Equal(plaintext, newPlaintext);
@@ -251,4 +174,27 @@ public class EnigmaTests
         Assert.Equal('P', rotors[EnigmaRotorPosition.Second].CurrentSetting);
         Assert.Equal('K', rotors[EnigmaRotorPosition.Third].CurrentSetting);
     }
+
+    private static EnigmaRotors CreateRotors(
+        (EnigmaRotorNumber Number, int Ring, char Setting) fastest,
+        (EnigmaRotorNumber Number, int Ring, char Setting) second,
+        (EnigmaRotorNumber Number, int Ring, char Setting) third)
+    {
+        static IEnigmaRotor Rotor((EnigmaRotorNumber Number, int Ring, char Setting) rotor)
+            => new EnigmaRotor { RotorNumber = rotor.Number, RingPosition = rotor.Ring, CurrentSetting = rotor.Setting };
+
+        return new()
+        {
+            Rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>
+            {
+                { EnigmaRotorPosition.Fastest, Rotor(fastest) },
+                { EnigmaRotorPosition.Second, Rotor(second) },
+                { EnigmaRotorPosition.Third, Rotor(third) },
+            },
+        };
+    }
+
+    // Pairs as written on the key sheet, such as "AV BS".
+    private static EnigmaPlugboard CreatePlugboard(string pairs)
+        => new([.. pairs.Split(' ').Select(pair => new EnigmaPlugboardPair { From = pair[0], To = pair[1] })]);
 }

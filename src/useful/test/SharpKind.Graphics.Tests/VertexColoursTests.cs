@@ -6,21 +6,21 @@ namespace SharpKind.Graphics.Tests;
 
 public class VertexColoursTests
 {
-    private static readonly FastColor s_black = new(255, 0, 0, 0);
-    private static readonly FastColor s_white = new(255, 255, 255, 255);
+    private static readonly FastColor Black = new(255, 0, 0, 0);
+    private static readonly FastColor White = new(255, 255, 255, 255);
 
     [Fact]
     public void LerpAtTheEndsIsTheEnds()
     {
-        Assert.Equal(s_black, VertexColours.Lerp(s_black, s_white, 0f));
-        Assert.Equal(s_white, VertexColours.Lerp(s_black, s_white, 1f));
+        Assert.Equal(Black, VertexColours.Lerp(Black, White, 0f));
+        Assert.Equal(White, VertexColours.Lerp(Black, White, 1f));
     }
 
     // Away from zero, so a channel does not round one way here and the other
     // when a rendition quantises it.
     [Fact]
     public void LerpHalfwayRoundsAwayFromZero()
-        => Assert.Equal(new FastColor(255, 128, 128, 128), VertexColours.Lerp(s_black, s_white, 0.5f));
+        => Assert.Equal(new FastColor(255, 128, 128, 128), VertexColours.Lerp(Black, White, 0.5f));
 
     [Fact]
     public void LerpBlendsEachChannelIndependently()
@@ -45,14 +45,15 @@ public class VertexColoursTests
     }
 
     [Fact]
-    public void MeanOfNoCornersIsDefault() => Assert.Equal(default, VertexColours.Mean([]));
+    public void MeanOfNoCornersIsDefault()
+        => Assert.Equal(default, VertexColours.Mean([]));
 
     // A flat colour is quantised once before it is submitted, so a face
     // standing down to one has to arrive the same way.
     [Fact]
     public void FlattenQuantisesWhenTheQuantiserAnswersPerFace()
     {
-        FastColor flat = VertexColours.Flatten([s_black, s_white], new ChannelGridQuantiser(1));
+        FastColor flat = VertexColours.Flatten([Black, White], new ChannelGridQuantiser(1));
 
         Assert.Equal(new ChannelGridQuantiser(1).Quantise(new(255, 128, 128, 128), 0, 0), flat);
     }
@@ -62,12 +63,12 @@ public class VertexColoursTests
     [Fact]
     public void FlattenLeavesADitherToTheFill()
     {
-        FastColor flat = VertexColours.Flatten([s_black, s_white], new OrderedDitherQuantiser(new ChannelGridQuantiser(1)));
+        FastColor flat = VertexColours.Flatten([Black, White], new OrderedDitherQuantiser(new ChannelGridQuantiser(1)));
 
         Assert.Equal(new FastColor(255, 128, 128, 128), flat);
     }
 
     [Fact]
     public void FlattenWithNoQuantiserIsJustTheMean()
-        => Assert.Equal(new FastColor(255, 128, 128, 128), VertexColours.Flatten([s_black, s_white], quantiser: null));
+        => Assert.Equal(new FastColor(255, 128, 128, 128), VertexColours.Flatten([Black, White], quantiser: null));
 }

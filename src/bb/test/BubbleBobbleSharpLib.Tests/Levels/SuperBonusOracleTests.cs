@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Enemies;
 using BubbleBobbleSharpLib.Items;
 using BubbleBobbleSharpLib.Levels;
@@ -51,7 +52,7 @@ public sealed class SuperBonusOracleTests
         string expected = RamImage.Entities(capture.After);
         string actual = RamImage.Entities(entities);
 
-        Assert.True(expected == actual, RamImage.EntityDifference(expected, actual));
+        Assert.True(string.Equals(expected, actual, StringComparison.Ordinal), RamImage.EntityDifference(expected, actual));
         Assert.Equal(0x15, entities.Slot(2).State);
     }
 
@@ -104,18 +105,17 @@ public sealed class SuperBonusOracleTests
             string expected = RamImage.Entities(capture.After);
             string actual = RamImage.Entities(entities);
 
-            Assert.True(expected == actual, $"turn {turn}: {RamImage.EntityDifference(expected, actual)}");
+            Assert.True(
+                string.Equals(expected, actual, StringComparison.Ordinal),
+                string.Create(CultureInfo.InvariantCulture, $"turn {turn}: {RamImage.EntityDifference(expected, actual)}"));
 
-            for (int i = 0; i < 6; i++)
-            {
-                Assert.Equal(capture.After[ScoreBytes + i], scores.Bytes[i]);
-            }
+            Assert.Equal(capture.After.AsSpan(ScoreBytes, 6).ToArray(), scores.Bytes[..6].ToArray());
 
             turns++;
             taken += capture.After[0xB2 + 2] == 0 ? 1 : 0;
         }
 
-        Assert.True(turns > 30 && taken == 1, $"{turns} turns, {taken} taken");
+        Assert.True(turns > 30 && taken == 1, string.Create(CultureInfo.InvariantCulture, $"{turns} turns, {taken} taken"));
     }
 
     // The effect made a bonus due, and the level made empty: the game clears it on its next pass.
@@ -127,7 +127,7 @@ public sealed class SuperBonusOracleTests
 
         byte music = machine.Peek(0x05AD);
         machine.Poke(0x05AD, 0x60);
-        machine.Invoke(effect, 0, 0, 100_000);
+        _ = machine.Invoke(effect, 0, 0, 100_000);
         machine.Poke(0x05AD, music);
 
         for (int slot = 2; slot < 8; slot++)
@@ -152,18 +152,21 @@ public sealed class SuperBonusOracleTests
         machine.Poke(0xC2, (byte)(machine.Peek(0xC4) + 4));
     }
 
-    private static LevelStore Levels() => LevelStore.Read(Asset("levels.json"));
+    private static LevelStore Levels()
+        => LevelStore.Read(Asset("levels.json"));
 
-    private static ZoneStore Zones() => ZoneStore.Read(Asset("zones.json"));
+    private static ZoneStore Zones()
+        => ZoneStore.Read(Asset("zones.json"));
 
     private static LevelItems Items(EntityTable entities)
         => new(entities, new Scores(), new ItemEffects(new PlayerTable(), entities), new(new ScriptedRandomSource([])));
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

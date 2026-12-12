@@ -11,7 +11,8 @@ namespace StuntCarRacerSharpLib.Cars;
 public sealed partial class OpponentPhysics
 {
     // Adjust a per-piece required speed value (used by the draw bridge animation).
-    internal void SetSpeedValue(int piece, byte value) => _speedValueOverrides[piece] = value;
+    internal void SetSpeedValue(int piece, byte value)
+        => _speedValueOverrides[piece] = value;
 
     // Original Opponent_Speed_Value: re-rolled only when the piece changes. Draw bridge pieces are overridden by the bridge animation.
     internal int SpeedValue(int piece)
@@ -44,7 +45,7 @@ public sealed partial class OpponentPhysics
 
     private void CalculateDistancesBetweenPlayers()
     {
-        if (_distancesAroundRoad == null)
+        if (_distancesAroundRoad is null)
         {
             _distancesAroundRoad = new int[_track.NumPieces];
             int d = 0;
@@ -157,9 +158,9 @@ public sealed partial class OpponentPhysics
     // aside for the player.
     private void HandleCollided(ref bool farAway)
     {
-        if ((s_attributes[OpponentId] & DrivesNearEdge) != 0 &&
-            !_player.OpponentBehindPlayer &&
-            (_smallestDistanceBetweenPlayers & 0xff) >= 14)
+        if ((Attributes[OpponentId] & DrivesNearEdge) != 0
+            && !_player.OpponentBehindPlayer
+            && (_smallestDistanceBetweenPlayers & 0xff) >= 14)
         {
             farAway = true;
             return;
@@ -172,7 +173,7 @@ public sealed partial class OpponentPhysics
     // Nothing nearby, so head for this opponent's usual side of the road.
     private void DriveAtOwnSideOfRoad()
     {
-        int side = (s_attributes[OpponentId] & DrivesNearEdge) != 0 ? 110 : 64;
+        int side = (Attributes[OpponentId] & DrivesNearEdge) != 0 ? 110 : 64;
 
         if ((OpponentId & 1) != 0)
         {
@@ -200,7 +201,7 @@ public sealed partial class OpponentPhysics
         int d = _smallestDistanceBetweenPlayers & 0xff;
         if (d < 50)
         {
-            if ((s_attributes[OpponentId] & ObstructsPlayer) != 0)
+            if ((Attributes[OpponentId] & ObstructsPlayer) != 0)
             {
                 // put opponent at same position as player
                 _suggestedRoadXPosition = _player.RearWheelSurfaceX;
@@ -213,7 +214,7 @@ public sealed partial class OpponentPhysics
             return;
         }
 
-        if (d >= 200 || (s_attributes[OpponentId] & PushPlayer) == 0)
+        if (d >= 200 || (Attributes[OpponentId] & PushPlayer) == 0)
         {
             farAway = true;
             return;

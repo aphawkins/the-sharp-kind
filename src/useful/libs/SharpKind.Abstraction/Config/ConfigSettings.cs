@@ -4,7 +4,7 @@ namespace SharpKind.Abstraction.Config;
 
 /// <summary>
 /// The part of a game's config file that is the same for every game: the schema
-/// version and the shared engine settings under <c>engine</c>. It is separate
+/// version and the shared engine settings under <c language="csharp">engine</c>. It is separate
 /// from <see cref="ConfigSettings{TGameSettings}"/> so code that only wants the
 /// engine half - the composition root sizing a window before it knows what game
 /// it is starting, say - can name a type without knowing the game's own

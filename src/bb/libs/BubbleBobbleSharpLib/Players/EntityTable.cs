@@ -31,10 +31,12 @@ internal sealed class EntityTable : IRowTails
     // `$D017` and `$D01D`, which the game only ever writes together: the sprites drawn twice the size, a bit a slot.
     internal byte SpriteExpand { get; set; }
 
-    public bool Solid(int row, int index) => (Tail(row, index) & 0x80) != 0;
+    public bool Solid(int row, int index)
+        => (Tail(row, index) & 0x80) != 0;
 
     // One slot as a whole, for code that works on a single entity.
-    internal EntitySlot Slot(int slot) => _slots[slot];
+    internal EntitySlot Slot(int slot)
+        => _slots[slot];
 
     // Every slot's byte of one field, as it stands.
     internal byte[] Snapshot(SlotField<EntitySlot> field)
@@ -83,29 +85,30 @@ internal sealed class EntityTable : IRowTails
         }
     }
 
-    private byte Tail(int row, int index) => row switch
-    {
-        0 => _slots[index].Frame,
-        1 => _slots[index].Colour,
-        3 => _slots[index].SpriteBase,
-        4 => _slots[index].Mode,
-        5 => _slots[index].Heading,
-        6 => _slots[index].AnimationTimer,
-        7 => _slots[index].HoldTimer,
-        8 => _slots[index].TurnTimer,
-        9 => _slots[index].TurnInterval,
-        11 => _slots[index].LeapFlag,
-        12 => _slots[index].ClimbFlag,
-        13 => _slots[index].FlashTimer,
-        14 => _slots[index].FrameCount,
-        15 => _slots[index].FrameMask,
-        16 => _slots[index].RiseCounter,
-        17 => _slots[index].FallCounter,
-        18 => _slots[index].GroundState,
-        19 => _slots[index].BubbleTimer,
-        20 => _slots[index].LeftFlag,
-        21 => _slots[index].RightFlag,
-        22 => _slots[index].AttackTimer,
-        _ => 0,
-    };
+    private byte Tail(int row, int index)
+        => row switch
+        {
+            0 => _slots[index].Frame,
+            1 => _slots[index].Colour,
+            3 => _slots[index].SpriteBase,
+            4 => _slots[index].Mode,
+            5 => _slots[index].Heading,
+            6 => _slots[index].AnimationTimer,
+            7 => _slots[index].HoldTimer,
+            8 => _slots[index].TurnTimer,
+            9 => _slots[index].TurnInterval,
+            11 => _slots[index].LeapFlag,
+            12 => _slots[index].ClimbFlag,
+            13 => _slots[index].FlashTimer,
+            14 => _slots[index].FrameCount,
+            15 => _slots[index].FrameMask,
+            16 => _slots[index].RiseCounter,
+            17 => _slots[index].FallCounter,
+            18 => _slots[index].GroundState,
+            19 => _slots[index].BubbleTimer,
+            20 => _slots[index].LeftFlag,
+            21 => _slots[index].RightFlag,
+            22 => _slots[index].AttackTimer,
+            _ => 0,
+        };
 }

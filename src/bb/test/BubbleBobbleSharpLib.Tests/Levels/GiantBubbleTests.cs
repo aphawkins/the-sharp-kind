@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Items;
 using BubbleBobbleSharpLib.Levels;
 using SharpKind;
@@ -14,7 +15,7 @@ public sealed class GiantBubbleTests
 {
     private const byte Idle = 0xFF;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -22,7 +23,7 @@ public sealed class GiantBubbleTests
         "Levels",
         "levels.json"));
 
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -31,7 +32,8 @@ public sealed class GiantBubbleTests
         "zones.json"));
 
     [Fact]
-    public void TheWorldTakesTheEffect() => Assert.True(WorldEffects.Handles(7));
+    public void TheWorldTakesTheEffect()
+        => Assert.True(WorldEffects.Handles(7));
 
     [Fact]
     public void OrdersTwoToFiveSweeps()
@@ -88,7 +90,7 @@ public sealed class GiantBubbleTests
         Assert.Equal(2, starts);
         Assert.Equal(0, loop.Giant.Sweeps);
         Assert.Equal(0, loop.Giant.Phase);
-        Assert.True(shown >= 30, $"{shown} passes with the giant in view");
+        Assert.True(shown >= 30, string.Create(CultureInfo.InvariantCulture, $"{shown} passes with the giant in view"));
     }
 
     [Fact]
@@ -98,7 +100,7 @@ public sealed class GiantBubbleTests
 
         loop.Giant.Sweeps = 3;
         loop.Giant.Phase = 4;
-        loop.Start(s_levels.Level(2), s_zones.Zones(2), 2, next: true);
+        loop.Start(Levels.Level(2), Zones.Zones(2), 2, next: true);
 
         Assert.Equal(0, loop.Giant.Sweeps);
         Assert.Equal(0, loop.Giant.Phase);
@@ -107,7 +109,7 @@ public sealed class GiantBubbleTests
     private static GameLoop Start(int seed)
     {
         GameLoop loop = new(new(new RandomSource(new Random(seed))), 1);
-        loop.Start(s_levels.Level(1), s_zones.Zones(1), 1);
+        loop.Start(Levels.Level(1), Zones.Zones(1), 1);
         return loop;
     }
 }

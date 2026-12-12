@@ -38,7 +38,8 @@ public sealed class Label(IGraphics graphics, ControlStyle style, ISetting setti
     /// <summary>
     /// Gets the text this label draws.
     /// </summary>
-    public string Text => Setting.Name;
+    public string Text
+        => Setting.Name;
 
     /// <summary>
     /// Draws the label at its current position, in its current state.

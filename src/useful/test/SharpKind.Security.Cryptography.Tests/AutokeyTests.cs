@@ -12,7 +12,7 @@ public class AutokeyTests
     [InlineData("ABC", "ABD", "")] // An empty keyword primes the key with "A"
     public void EncryptDecrypt(string plaintext, string ciphertext, string keyword)
     {
-        Autokey cipher = new(new VigenereSettings() { Keyword = keyword });
+        Autokey cipher = new(new VigenereSettings { Keyword = keyword });
         Assert.Equal(ciphertext, cipher.Encrypt(plaintext));
         Assert.Equal(plaintext, cipher.Decrypt(ciphertext));
     }
@@ -30,7 +30,7 @@ public class AutokeyTests
             keywords[i] = cipher.Settings.Keyword;
         }
 
-        Assert.True(keywords.Distinct().Count() > 1);
+        Assert.True(keywords.Distinct(StringComparer.Ordinal).Skip(1).Any());
     }
 
     [Fact]

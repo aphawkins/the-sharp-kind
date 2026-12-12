@@ -108,5 +108,6 @@ internal sealed class RoomView8Bit : IView<RoomModel>
         }
     }
 
-    private FastColor Colour(int index) => _surface.Palette[index.ToString(CultureInfo.InvariantCulture)];
+    private FastColor Colour(int index)
+        => _surface.Palette[index.ToString(CultureInfo.InvariantCulture)];
 }

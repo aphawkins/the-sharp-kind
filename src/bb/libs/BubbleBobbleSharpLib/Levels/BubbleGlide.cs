@@ -22,7 +22,7 @@ internal sealed class BubbleGlide
     private const byte FirstPointer = 0x60;
 
     // `$E52C`: the players' dragons in bubbles are green and blue.
-    private static readonly byte[] s_colours = [0x05, 0x03, 0, 0, 0, 0, 0, 0];
+    private static readonly byte[] Colours = [0x05, 0x03, 0, 0, 0, 0, 0, 0];
 
     private readonly byte[] _x = new byte[Players];
     private readonly byte[] _y = new byte[Players];
@@ -61,7 +61,7 @@ internal sealed class BubbleGlide
 
         Array.Fill(pointers, FirstPointer);
 
-        return new(none, x, y, none, pointers, s_colours, none, players) { TransitFrame = frame };
+        return new(none, x, y, none, pointers, Colours, none, players) { TransitFrame = frame };
     }
 
     // $0746: the IRQ turns the bubbles' frame every eight frames.
@@ -125,7 +125,8 @@ internal sealed class BubbleGlide
         return Points >= length;
     }
 
-    internal void Pass() => Points += PointsPerPass;
+    internal void Pass()
+        => Points += PointsPerPass;
 
     internal SpriteModel Sprites(EntityTable entities)
     {

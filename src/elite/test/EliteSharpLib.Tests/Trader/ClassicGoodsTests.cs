@@ -15,7 +15,8 @@ namespace EliteSharpLib.Tests.Trader;
 /// </summary>
 public class ClassicGoodsTests
 {
-    private static IReadOnlyList<Good> Goods => new ClassicGoodsSet().Goods;
+    private static IReadOnlyList<Good> Goods
+        => new ClassicGoodsSet().Goods;
 
     [Fact]
     public void TheGoodsAreTheClassicSeventeenInOrder()
@@ -27,7 +28,7 @@ public class ClassicGoodsTests
             "Minerals", "Gold", "Platinum", "GemStones", "AlienItems",
         ];
 
-        Assert.Equal(expected, Goods.Select(good => good.Id));
+        Assert.Equal(expected, Goods.Select(good => good.Id), StringComparer.Ordinal);
     }
 
     // Pins the canister loot to the classic first eight goods, Food through Computers.
@@ -40,14 +41,15 @@ public class ClassicGoodsTests
             "LiquorWines", "Luxuries", "Narcotics", "Computers",
         ];
 
-        Assert.Equal(expected, Goods.Where(good => good.IsDroppedByShips).Select(good => good.Id));
+        Assert.Equal(expected, Goods.Where(good => good.IsDroppedByShips).Select(good => good.Id), StringComparer.Ordinal);
     }
 
     [Fact]
     public void OnlyAlienItemsAreNeverSoldByAStation()
         => Assert.Equal(
             ["AlienItems"],
-            Goods.Where(good => !good.IsSoldByStations).Select(good => good.Id));
+            Goods.Where(good => !good.IsSoldByStations).Select(good => good.Id),
+            StringComparer.Ordinal);
 
     [Fact]
     public void SlavesAndNarcoticsWeighDoubleAndFirearmsSingle()
@@ -71,7 +73,8 @@ public class ClassicGoodsTests
     public void OnlyTheMetalsAndTheGemStonesStayOutOfTheHold()
         => Assert.Equal(
             ["Gold", "Platinum", "GemStones"],
-            Goods.Where(good => !good.FillsHold).Select(good => good.Id));
+            Goods.Where(good => !good.FillsHold).Select(good => good.Id),
+            StringComparer.Ordinal);
 
     // Pins Commander Max's hold: everything a station sells that is not contraband.
     [Fact]
@@ -87,7 +90,7 @@ public class ClassicGoodsTests
             .Where(item => item.Value > 0)
             .Select(item => item.Key);
 
-        Assert.Equal(expected, carried);
+        Assert.Equal(expected, carried, StringComparer.Ordinal);
     }
 
     [Fact]

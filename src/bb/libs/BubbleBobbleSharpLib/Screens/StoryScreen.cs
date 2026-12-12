@@ -21,8 +21,8 @@ internal sealed class StoryScreen : IGameScreen
     // A pass is two frames of the C64's.
     private const int FramesPerPass = 2;
 
-    private static readonly byte[] s_x = [0x74, 0xE4, 0, 0, 0, 0, 0, 0];
-    private static readonly byte[] s_y = [0x83, 0x83, 0, 0, 0, 0, 0, 0];
+    private static readonly byte[] X = [0x74, 0xE4, 0, 0, 0, 0, 0, 0];
+    private static readonly byte[] Y = [0x83, 0x83, 0, 0, 0, 0, 0, 0];
 
     private readonly IRandomSource _random;
     private readonly Action _songs;
@@ -80,5 +80,5 @@ internal sealed class StoryScreen : IGameScreen
 
     // $090E turns the split on before $0918's wait, so the IRQ turns the bubbles' frame every eight frames ($0746).
     internal static SpriteModel Dragons(int passes)
-        => BubbleGlide.Bubbles(BothPlayers, s_x, s_y, BubbleGlide.BubbleFrame(passes * FramesPerPass));
+        => BubbleGlide.Bubbles(BothPlayers, X, Y, BubbleGlide.BubbleFrame(passes * FramesPerPass));
 }

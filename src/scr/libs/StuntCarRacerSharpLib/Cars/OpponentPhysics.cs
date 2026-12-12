@@ -1,7 +1,8 @@
-﻿// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
+// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
+using System.Runtime.InteropServices;
 using SharpKind;
 using StuntCarRacerSharpLib.Tracks;
 
@@ -26,7 +27,7 @@ public sealed partial class OpponentPhysics
     private const int DrivesNearEdge = 8;
     private const int PushPlayer = 32;
 
-    private static readonly string[] s_names =
+    private static readonly string[] Names =
     [
         "Hot Rod",
         "Whizz Kid",
@@ -41,7 +42,7 @@ public sealed partial class OpponentPhysics
         "Road Hog",
     ];
 
-    private static readonly byte[] s_attributes =
+    private static readonly byte[] Attributes =
     [
         PushPlayer | ObstructsPlayer, // Hot Rod
         PushPlayer, // Whizz Kid
@@ -145,7 +146,8 @@ public sealed partial class OpponentPhysics
 
     public int OpponentId { get; private set; } = -1;
 
-    public string Name => OpponentId >= 0 ? s_names[OpponentId] : string.Empty;
+    public string Name
+        => OpponentId >= 0 ? Names[OpponentId] : string.Empty;
 
     public int CurrentPiece { get; private set; }
 
@@ -172,13 +174,17 @@ public sealed partial class OpponentPhysics
 
     public bool ShadowVisible { get; private set; }
 
-    public Coord3D ShadowRearLeft => Shadow(_shadowRearLeft);
+    public Coord3D ShadowRearLeft
+        => Shadow(_shadowRearLeft);
 
-    public Coord3D ShadowRearRight => Shadow(_shadowRearRight);
+    public Coord3D ShadowRearRight
+        => Shadow(_shadowRearRight);
 
-    public Coord3D ShadowFrontLeft => Shadow(_shadowFrontLeft);
+    public Coord3D ShadowFrontLeft
+        => Shadow(_shadowFrontLeft);
 
-    public Coord3D ShadowFrontRight => Shadow(_shadowFrontRight);
+    public Coord3D ShadowFrontRight
+        => Shadow(_shadowFrontRight);
 
     // Set for one frame when the car-to-car collision sound should play.
     internal bool HitCarSoundTriggered { get; private set; }
@@ -187,7 +193,8 @@ public sealed partial class OpponentPhysics
     // `opponentsID = NO_OPPONENT` when M returns to the track menu
     // (`StuntCarRacer.cpp:1731-1741`), which is what stops the opponent
     // being drawn there.
-    public void Clear() => OpponentId = -1;
+    public void Clear()
+        => OpponentId = -1;
 
     // Start a new race: reset and place the opponent at the start piece.
     public void StartRace()
@@ -236,7 +243,8 @@ public sealed partial class OpponentPhysics
     }
 
     // One frame of opponent behaviour (original OpponentBehaviour).
-    public void Update() => Update(false);
+    public void Update()
+        => Update(paused: false);
 
     public void Update(bool paused)
     {
@@ -375,10 +383,16 @@ public sealed partial class OpponentPhysics
         return y >> 9;
     }
 
+    private static int CalculateShadowSpan(int spanX, int xd, int yd, int zd)
+    {
+        double baseWidth = Math.Sqrt(((double)xd * xd) + ((double)zd * zd));
+        double slopeWidth = Math.Sqrt((baseWidth * baseWidth) + ((double)yd * yd));
+        return slopeWidth < 1 ? spanX : (int)(spanX * baseWidth / slopeWidth);
+    }
+
     private void CalculateRoadWheelPositions()
     {
         int piece = CurrentPiece;
-        bool drawShadow = true;
 
         // rear wheel position
         int distance = _distanceIntoSection - 64;
@@ -399,11 +413,38 @@ public sealed partial class OpponentPhysics
         SurfaceCorners corners = GetSurfaceCorners(piece, segment);
 
         // don't draw the opponent's shadow on black road segments
-        if (_track.Pieces[piece].RoadColours[segment] == Track.ScrBaseColour)
+        bool drawShadow = _track.Pieces[piece].RoadColours[segment] != Track.ScrBaseColour;
+
+        (int leftSideX, int leftSideZ, int rightSideX, int rightSideZ) = CalculateRearSides(corners, distance);
+
+        // half the x distance that the opponent's rear wheels span
+        int heightIndex = Math.Abs(_actualHeight[RearLeft] - _actualHeight[RearRight]) >> 4;
+        if (heightIndex >= OpponentData.XSpans.Length)
         {
-            drawShadow = false;
+            heightIndex = OpponentData.XSpans.Length - 1;
         }
 
+        int spanX = OpponentData.XSpans[heightIndex];
+
+        // shadow spans are reduced to account for the greater width of
+        // sloped segments
+        int xd = rightSideX - leftSideX;
+        int zd = rightSideZ - leftSideZ;
+        int shadowSpanX = CalculateShadowSpan(spanX, xd, (corners.Y3 - corners.Y2) / 4, zd);
+
+        PlaceRearWheels(corners, new(leftSideX, 0, leftSideZ), new(xd, 0, zd), spanX, shadowSpanX, distance & 0xff);
+
+        // position rear coordinates within the world
+        OffsetRearWheels(piece);
+        PlaceFrontWheels();
+
+        bool frontOnRoad = PlaceFrontHeights(piece, distance, spanX, shadowSpanX);
+
+        ShadowVisible = drawShadow && frontOnRoad;
+    }
+
+    private (int LeftX, int LeftZ, int RightX, int RightZ) CalculateRearSides(in SurfaceCorners corners, int distance)
+    {
         // calculate segment left side x,z at the rear wheel distance
         int surfacePosition = CalcSurfacePosition(out bool nextSegment, distance, _steeringShift[0]);
         int leftSideX;
@@ -436,25 +477,22 @@ public sealed partial class OpponentPhysics
             rightSideZ = corners.Z4 + ((surfacePosition * (corners.Z4 - corners.Z3)) >> 8);
         }
 
-        // half the x distance that the opponent's rear wheels span
-        int heightIndex = Math.Abs(_actualHeight[RearLeft] - _actualHeight[RearRight]) >> 4;
-        if (heightIndex >= OpponentData.XSpans.Length)
-        {
-            heightIndex = OpponentData.XSpans.Length - 1;
-        }
+        return (leftSideX, leftSideZ, rightSideX, rightSideZ);
+    }
 
-        int spanX = OpponentData.XSpans[heightIndex];
-
-        // shadow spans are reduced to account for the greater width of
-        // sloped segments
-        int xd = rightSideX - leftSideX;
-        int yd = (corners.Y3 - corners.Y2) / 4;
-        int zd = rightSideZ - leftSideZ;
-        double baseWidth = Math.Sqrt(((double)xd * xd) + ((double)zd * zd));
-        double slopeWidth = Math.Sqrt((baseWidth * baseWidth) + ((double)yd * yd));
-        int shadowSpanX = slopeWidth < 1 ? spanX : (int)(spanX * baseWidth / slopeWidth);
-
-        int sz = distance & 0xff; // z position of rear wheels
+    // The rear road and shadow coordinates, relative to the piece. side is the left edge point and width the step to the right one.
+    private void PlaceRearWheels(
+        in SurfaceCorners corners,
+        Coord3D side,
+        Coord3D width,
+        int spanX,
+        int shadowSpanX,
+        int sz)
+    {
+        int leftSideX = side.X;
+        int leftSideZ = side.Z;
+        int xd = width.X;
+        int zd = width.Z;
 
         // rear left road coordinate
         int sx = _roadXPosition - spanX;
@@ -483,15 +521,20 @@ public sealed partial class OpponentPhysics
             leftSideX + ((sx * xd) >> 8),
             RoadWheelHeight(corners, sx, sz),
             leftSideZ + ((sx * zd) >> 8));
+    }
 
-        // position rear coordinates within the world
+    private void OffsetRearWheels(int piece)
+    {
         int pieceX = _track.Pieces[piece].CubeX << (Track.CubeSizeLog2 - Track.LogPrecision);
         int pieceZ = _track.Pieces[piece].CubeZ << (Track.CubeSizeLog2 - Track.LogPrecision);
         _rearLeftRoadPos = _rearLeftRoadPos with { X = _rearLeftRoadPos.X + pieceX, Z = _rearLeftRoadPos.Z + pieceZ };
         _rearRightRoadPos = _rearRightRoadPos with { X = _rearRightRoadPos.X + pieceX, Z = _rearRightRoadPos.Z + pieceZ };
         _shadowRearLeft = _shadowRearLeft with { X = _shadowRearLeft.X + pieceX, Z = _shadowRearLeft.Z + pieceZ };
         _shadowRearRight = _shadowRearRight with { X = _shadowRearRight.X + pieceX, Z = _shadowRearRight.Z + pieceZ };
+    }
 
+    private void PlaceFrontWheels()
+    {
         // front wheels: car length is 1.5 times width
         int diff = _rearRightRoadPos.X - _rearLeftRoadPos.X;
         int xdiff = diff + (diff >> 1);
@@ -506,7 +549,11 @@ public sealed partial class OpponentPhysics
         zdiff = diff + (diff >> 1);
         _shadowFrontLeft = new(_shadowRearLeft.X - zdiff, 0, _shadowRearLeft.Z + xdiff);
         _shadowFrontRight = new(_shadowRearRight.X - zdiff, 0, _shadowRearRight.Z + xdiff);
+    }
 
+    // The front y coordinates. False if the front is over a black segment, which takes no shadow.
+    private bool PlaceFrontHeights(int piece, int distance, int spanX, int shadowSpanX)
+    {
         // add 128 to get z of the opponent's front
         distance += 128;
         if (distance >= _track.Pieces[piece].NumSegments * 256)
@@ -521,15 +568,10 @@ public sealed partial class OpponentPhysics
         }
 
         // fetch the 4 surface coords surrounding the front wheels
-        segment = distance >> 8;
-        corners = GetSurfaceCorners(piece, segment);
-        if (_track.Pieces[piece].RoadColours[segment] == Track.ScrBaseColour)
-        {
-            drawShadow = false;
-        }
-
-        sz = distance & 0xff;
-        sx = _roadXPosition & 0xff;
+        int segment = distance >> 8;
+        SurfaceCorners corners = GetSurfaceCorners(piece, segment);
+        int sz = distance & 0xff;
+        int sx = _roadXPosition & 0xff;
 
         _frontRoadPosY = RoadWheelHeight(corners, sx, sz);
 
@@ -545,7 +587,7 @@ public sealed partial class OpponentPhysics
         sx = _roadXPosition + shadowSpanX;
         _shadowFrontRight = _shadowFrontRight with { Y = RoadWheelHeight(corners, sx, sz) };
 
-        ShadowVisible = drawShadow;
+        return _track.Pieces[piece].RoadColours[segment] != Track.ScrBaseColour;
     }
 
     private SurfaceCorners GetSurfaceCorners(int piece, int segment)
@@ -604,6 +646,24 @@ public sealed partial class OpponentPhysics
 
     private void UpdateActualWheelHeights()
     {
+        CalculateWheelAccelerations();
+
+        // randomly make the opponent do a wheelie (if they have that attribute)
+        if ((Attributes[OpponentId] & Wheelie) != 0)
+        {
+            // if the front of the car isn't moving much vertically
+            int i = _ySpeed[Front] | _yAcceleration[Front];
+            if ((i & 0xfffc) == 0 && (_randomSource.NextInt() & 0xf) == 0)
+            {
+                _ySpeed[Front] = 160; // make the opponent do a wheelie
+            }
+        }
+
+        MoveWheels();
+    }
+
+    private void CalculateWheelAccelerations()
+    {
         _smallestDifference = -32768;
 
         // increase collision when on a curve
@@ -642,18 +702,10 @@ public sealed partial class OpponentPhysics
         _yAcceleration[RearLeft] = (totalDiff + newRearLeftDifference + (newRearLeftDifference << 2)) >> 3;
         _yAcceleration[RearRight] = (totalDiff + newRearRightDifference + (newRearRightDifference << 2)) >> 3;
         _yAcceleration[Front] = (totalDiff + newFrontDifference + (newFrontDifference << 2)) >> 3;
+    }
 
-        // randomly make the opponent do a wheelie (if they have that attribute)
-        if ((s_attributes[OpponentId] & Wheelie) != 0)
-        {
-            // if the front of the car isn't moving much vertically
-            int i = _ySpeed[Front] | _yAcceleration[Front];
-            if ((i & 0xfffc) == 0 && (_randomSource.NextInt() & 0xf) == 0)
-            {
-                _ySpeed[Front] = 160; // make the opponent do a wheelie
-            }
-        }
-
+    private void MoveWheels()
+    {
         // update wheel y speeds and heights
         for (int wheel = 0; wheel < NumWheels; wheel++)
         {
@@ -667,11 +719,11 @@ public sealed partial class OpponentPhysics
         if (diff < 0)
         {
             // use rear right wheel (because this is higher than rear left)
-            LimitWheels(368, RearRight, Front);
+            _ = LimitWheels(368, RearRight, Front);
         }
         else
         {
-            LimitWheels(368, RearLeft, Front);
+            _ = LimitWheels(368, RearLeft, Front);
         }
     }
 
@@ -806,9 +858,9 @@ public sealed partial class OpponentPhysics
             index &= 0xf;
             _steeringAdjust = OpponentData.SteeringTable[index];
         }
-        else if (!_player.OpponentBehindPlayer &&
-            (_track.Pieces[CurrentPiece].Type & 0x80) == 0 &&
-            (_lastPieceType & 0x80) != 0)
+        else if (!_player.OpponentBehindPlayer
+            && (_track.Pieces[CurrentPiece].Type & 0x80) == 0
+            && (_lastPieceType & 0x80) != 0)
         {
             // just left a curved piece onto a straight
             _steeringTableShift = (_lastPieceType & 0x40) != 0 ? 16 : 8;
@@ -959,6 +1011,7 @@ public sealed partial class OpponentPhysics
         return d < 0 ? -adjust : adjust;
     }
 
+    [StructLayout(LayoutKind.Sequential)]
     private readonly record struct SurfaceCorners(
         int X1,
         int Y1,

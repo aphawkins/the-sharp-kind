@@ -1,5 +1,8 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
+using System.Runtime.InteropServices;
+
 namespace SharpKind.Audio.Midi;
 
 // A Standard MIDI File (format 0 or 1, ticks per quarter note), its tracks merged into one list of channel messages timed
@@ -26,13 +29,14 @@ internal sealed class MidiFile
     // In samples: the end of the last track.
     internal int Length { get; }
 
-    internal static MidiFile Read(string path) => Parse(File.ReadAllBytes(path), path);
+    internal static MidiFile Read(string path)
+        => Parse(File.ReadAllBytes(path), path);
 
     internal static MidiFile Parse(byte[] data, string name)
     {
         Reader reader = new(data, name);
 
-        if (reader.Ascii4() != "MThd")
+        if (!string.Equals(reader.Ascii4(), "MThd", StringComparison.Ordinal))
         {
             throw new SharpKindException($"'{name}' is not a MIDI file.");
         }
@@ -45,7 +49,10 @@ internal sealed class MidiFile
 
         if (format > 1)
         {
-            throw new SharpKindException($"'{name}' is a format {format} MIDI file; only formats 0 and 1 are supported.");
+            throw new SharpKindException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"'{name}' is a format {format} MIDI file; only formats 0 and 1 are supported."));
         }
 
         if ((division & 0x8000) != 0 || division == 0)
@@ -58,7 +65,7 @@ internal sealed class MidiFile
         {
             string id = reader.Ascii4();
             int end = reader.Int32() + reader.Position;
-            if (id == "MTrk")
+            if (string.Equals(id, "MTrk", StringComparison.Ordinal))
             {
                 ReadTrack(reader, end, raw);
             }
@@ -146,7 +153,7 @@ internal sealed class MidiFile
         {
             seconds += (e.Tick - lastTick) * tempo / (1_000_000.0 * division);
             lastTick = e.Tick;
-            int sample = (int)Math.Round(seconds * SoftwareSound.SampleRate);
+            int sample = (int)Math.Round(seconds * SoftwareSound.SampleRate, MidpointRounding.ToEven);
             length = Math.Max(length, sample);
 
             switch (e.Kind)
@@ -164,6 +171,7 @@ internal sealed class MidiFile
     }
 
     // For a tempo event, Status holds the tempo in microseconds per quarter note.
+    [StructLayout(LayoutKind.Sequential)]
     private readonly record struct RawEvent(long Tick, EventKind Kind, int Status, int Data1, int Data2);
 
     // Reads big-endian values, and turns running off the end of the file into a SharpKindException.
@@ -173,16 +181,20 @@ internal sealed class MidiFile
 
         internal int Position { get; set; }
 
-        internal bool AtEnd => Position + 8 > data.Length;
+        internal bool AtEnd
+            => Position + 8 > data.Length;
 
         internal int Byte()
             => Position < data.Length ? data[Position++] : throw new SharpKindException($"'{Name}' is truncated.");
 
-        internal int Int16() => (Byte() << 8) | Byte();
+        internal int Int16()
+            => (Byte() << 8) | Byte();
 
-        internal int Int32() => (Int16() << 16) | Int16();
+        internal int Int32()
+            => (Int16() << 16) | Int16();
 
-        internal string Ascii4() => new([(char)Byte(), (char)Byte(), (char)Byte(), (char)Byte()]);
+        internal string Ascii4()
+            => new([(char)Byte(), (char)Byte(), (char)Byte(), (char)Byte()]);
 
         internal int VariableLength()
         {

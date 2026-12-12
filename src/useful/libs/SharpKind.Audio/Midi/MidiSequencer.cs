@@ -12,7 +12,8 @@ internal sealed class MidiSequencer(MidiFile file, Synthesizer synthesizer, bool
     internal Synthesizer Synthesizer { get; } = synthesizer;
 
     // Every event has been sent and the file's length has passed; voices may still be ringing.
-    internal bool EndOfSequence => !repeat && _next >= file.Events.Count && _position >= file.Length;
+    internal bool EndOfSequence
+        => !repeat && _next >= file.Events.Count && _position >= file.Length;
 
     internal void Render(Span<float> stereo)
     {

@@ -10,7 +10,8 @@ namespace SharpKind.Security.Cryptography.Streams.Tests;
 
 public class MonoAlphabeticSymmetricTests
 {
-    public static TheoryData<string, string, string> Data => new()
+    public static TheoryData<string, string, string> Data
+        => new()
     {
         { "ABC|BAC", "ABC", "BAC" },
         { "ABCD|BADC", "ABCD", "BADC" },
@@ -41,7 +42,7 @@ public class MonoAlphabeticSymmetricTests
         byte[] keyBytes = Encoding.Unicode.GetBytes(value);
         using SymmetricAlgorithm symmetric = new MonoAlphabeticSymmetric();
 
-        Assert.Throws<ArgumentException>(nameof(value), () => symmetric.Key = keyBytes);
+        _ = Assert.Throws<ArgumentException>(nameof(value), () => symmetric.Key = keyBytes);
     }
 
     [Theory]

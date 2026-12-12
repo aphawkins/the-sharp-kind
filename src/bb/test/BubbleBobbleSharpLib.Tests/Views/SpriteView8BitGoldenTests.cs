@@ -46,7 +46,7 @@ public sealed class SpriteView8BitGoldenTests
     private const int OriginX = 24;
     private const int OriginY = 50;
 
-    private static readonly string s_rendition = Path.Combine(
+    private static readonly string Rendition = Path.Combine(
         AppContext.BaseDirectory, "Renditions", "BubbleBobbleSharp.Renditions.EightBit");
 
     [Fact]
@@ -87,9 +87,9 @@ public sealed class SpriteView8BitGoldenTests
         foreach (Case @case in Cases())
         {
             RecordingGraphics graphics = new(320, 200);
-            AssetSet assets = AssetSet.Load(AssetLocator.CreateFrom(s_rendition, "8-bit"));
+            AssetSet assets = AssetSet.Load(AssetLocator.CreateFrom(Rendition, "8-bit"));
             graphics.SetImage("SpritesGame", assets.Images["SpritesGame"]);
-            BbViewSurface surface = new(graphics, new ScreenLayout(320, 200), AssetLocator.CreateFrom(s_rendition, "8-bit"));
+            BbViewSurface surface = new(graphics, new ScreenLayout(320, 200), AssetLocator.CreateFrom(Rendition, "8-bit"));
 
             new EightBitRendition().CreateSpriteView(surface).Draw(Model(@case));
 
@@ -100,7 +100,9 @@ public sealed class SpriteView8BitGoldenTests
             }
 
             (string sheet, Vector2 position, _, Vector2 source, _) = Assert.Single(graphics.ImageParts);
-            Assert.True(new Vector2(@case.X - OriginX, @case.Y - OriginY) == position, $"{@case.Name}: drawn at {position}");
+            Assert.True(
+                new Vector2(@case.X - OriginX, @case.Y - OriginY) == position,
+                string.Create(CultureInfo.InvariantCulture, $"{@case.Name}: drawn at {position}"));
 
             FastBitmap painted = graphics.Image(sheet);
             for (int y = 0; y < Height; y++)
@@ -112,7 +114,7 @@ public sealed class SpriteView8BitGoldenTests
                     {
                         Assert.True(
                             @case.Pixels[y][x] == Index(surface.Palette, argb),
-                            $"{@case.Name}: pixel {x},{y}");
+                            string.Create(CultureInfo.InvariantCulture, $"{@case.Name}: pixel {x},{y}"));
                     }
                 }
             }
@@ -185,7 +187,8 @@ public sealed class SpriteView8BitGoldenTests
         return cases;
     }
 
-    private static byte Hex(string text) => byte.Parse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+    private static byte Hex(string text)
+        => byte.Parse(text, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
 
     private sealed record Case(
         string Name,
@@ -204,6 +207,7 @@ public sealed class SpriteView8BitGoldenTests
         byte Pointer,
         string[] Pixels)
     {
-        public bool Enabled => (Enable & (1 << Slot)) != 0;
+        public bool Enabled
+            => (Enable & (1 << Slot)) != 0;
     }
 }

@@ -1,5 +1,8 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+
 namespace SharpKind.Security.Cryptography;
 
 /// <summary>
@@ -40,7 +43,7 @@ public sealed record HomophonicSettings : IHomophonicSettings
             throw new ArgumentException("There must be at least one plaintext character.", nameof(homophones));
         }
 
-        HashSet<string> used = [];
+        HashSet<string> used = [with(StringComparer.Ordinal)];
         int length = 0;
 
         foreach ((char plain, IReadOnlyList<string> symbols) in homophones)
@@ -61,7 +64,9 @@ public sealed record HomophonicSettings : IHomophonicSettings
                     || !used.Add(symbol))
                 {
                     throw new ArgumentException(
-                        $"Homophone '{symbol}' must be unique, upper case, without white space, {length} long.",
+                        string.Create(
+                            CultureInfo.InvariantCulture,
+                            $"Homophone '{symbol}' must be unique, upper case, without white space, {length} long."),
                         nameof(homophones));
                 }
             }
@@ -78,7 +83,7 @@ public sealed record HomophonicSettings : IHomophonicSettings
     public IReadOnlyDictionary<char, IReadOnlyList<string>> Homophones { get; }
 
     /// <inheritdoc />
-    public bool Equals(HomophonicSettings? other)
+    public bool Equals([NotNullWhen(true)] HomophonicSettings? other)
         => other is not null
             && Homophones.Count == other.Homophones.Count
             && Homophones.All(pair => other.Homophones.TryGetValue(pair.Key, out IReadOnlyList<string>? symbols)

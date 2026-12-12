@@ -12,7 +12,7 @@ namespace EliteSharpLib.Tests.Trader;
 // A goods set must give every id as a usable key, and every wrecked-ship drop must exist in it.
 public class GoodsRegistryTests
 {
-    private static readonly Good[] s_shipDrops =
+    private static readonly Good[] ShipDrops =
     [
         MakeGood("Alloys"),
         MakeGood("Slaves"),
@@ -43,7 +43,7 @@ public class GoodsRegistryTests
     [Fact]
     public void RejectsASetThatNamesAGoodTwice()
     {
-        FakeSet set = new("Doubled", [.. s_shipDrops, MakeGood("Slaves")]);
+        FakeSet set = new("Doubled", [.. ShipDrops, MakeGood("Slaves")]);
 
         InvalidOperationException ex = Assert.Throws<InvalidOperationException>(
             () => new GoodsRegistry(set, NullLogger<GoodsRegistry>.Instance));
@@ -54,13 +54,13 @@ public class GoodsRegistryTests
     [Fact]
     public void RejectsASetWithABlankId()
     {
-        FakeSet set = new("Blank", [.. s_shipDrops, MakeGood("  ")]);
+        FakeSet set = new("Blank", [.. ShipDrops, MakeGood("  ")]);
 
-        Assert.Throws<InvalidOperationException>(() => new GoodsRegistry(set, NullLogger<GoodsRegistry>.Instance));
+        _ = Assert.Throws<InvalidOperationException>(() => new GoodsRegistry(set, NullLogger<GoodsRegistry>.Instance));
     }
 
     private static Good MakeGood(string id)
-        => new(id, id, 1.0f, 0, 1, 1, "t", true, 0, true, 0, false);
+        => new(id, id, 1.0f, 0, 1, 1, "t", FillsHold: true, 0, IsSoldByStations: true, 0, IsDroppedByShips: false);
 
     private sealed record FakeSet(string Name, IReadOnlyList<Good> Goods) : IGoodsSet;
 }

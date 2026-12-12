@@ -24,7 +24,7 @@ internal static class EnigmaPlugboardGenerator
             {
                 usedLetters.Add(fromLetter);
                 usedLetters.Add(toLetter);
-                pairs.Add(new EnigmaPlugboardPair() { From = fromLetter, To = toLetter });
+                pairs.Add(new EnigmaPlugboardPair { From = fromLetter, To = toLetter });
             }
         }
 

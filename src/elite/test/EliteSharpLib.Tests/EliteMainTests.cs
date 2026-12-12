@@ -21,17 +21,17 @@ public class EliteMainTests
         try
         {
             ServiceCollection services = new();
-            services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
-            services.AddSingleton<IAbstraction>(_ => new FakeAbstraction());
-            services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Graphics);
-            services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Layout);
-            services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Sound);
-            services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Keyboard);
-            services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Gamepad);
-            services.AddSingleton(_ => TestAssets.Locator());
-            services.AddEliteConfig(configDirectory);
-            services.AddEliteControls(configDirectory);
-            services.AddEliteMain(EliteServiceCollectionExtensions.LoadRendition("16-bit", NullLoggerFactory.Instance));
+            _ = services.AddSingleton<ILoggerFactory>(NullLoggerFactory.Instance);
+            _ = services.AddSingleton<IAbstraction>(_ => new FakeAbstraction());
+            _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Graphics);
+            _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Layout);
+            _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Sound);
+            _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Keyboard);
+            _ = services.AddSingleton(sp => sp.GetRequiredService<IAbstraction>().Gamepad);
+            _ = services.AddSingleton(_ => TestAssets.Locator());
+            _ = services.AddEliteConfig(configDirectory);
+            _ = services.AddEliteControls(configDirectory);
+            _ = services.AddEliteMain(EliteServiceCollectionExtensions.LoadRendition("16-bit", NullLoggerFactory.Instance));
 
             using ServiceProvider provider = services.BuildServiceProvider();
 

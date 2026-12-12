@@ -15,7 +15,8 @@ public static class EnigmaReferenceVectors
     /// <summary>
     /// Gets the reflector, wheels, rings, plugs, start, plaintext and ciphertext of each machine.
     /// </summary>
-    public static TheoryData<string, string, string, string, string, string, string> Vectors => new()
+    public static TheoryData<string, string, string, string, string, string, string> Vectors { get; } =
+        new()
     {
         // Middle rotor II starts on its notch
         {

@@ -35,23 +35,25 @@ public sealed record ControlStyle(
     /// selected state just drew.
     /// </summary>
     /// <returns>This style with transparent backgrounds throughout.</returns>
-    public ControlStyle WithoutBackground() => new(
-        FontType,
-        ControlColors.TextOnly(Colors(ControlState.Normal).Text),
-        ControlColors.TextOnly(Colors(ControlState.Selected).Text),
-        ControlColors.TextOnly(Colors(ControlState.Disabled).Text),
-        ControlColors.TextOnly(Colors(ControlState.SelectedDisabled).Text));
+    public ControlStyle WithoutBackground()
+        => new(
+            FontType,
+            ControlColors.TextOnly(Colors(ControlState.Normal).Text),
+            ControlColors.TextOnly(Colors(ControlState.Selected).Text),
+            ControlColors.TextOnly(Colors(ControlState.Disabled).Text),
+            ControlColors.TextOnly(Colors(ControlState.SelectedDisabled).Text));
 
     /// <summary>
     /// The colours for a given state.
     /// </summary>
     /// <param name="state">Which of the control's looks is being drawn.</param>
     /// <returns>That state's background and text colours.</returns>
-    public ControlColors Colors(ControlState state) => state switch
-    {
-        ControlState.Selected => Selected,
-        ControlState.Disabled => Disabled,
-        ControlState.SelectedDisabled => SelectedDisabled ?? new(Selected.Background, Disabled.Text),
-        _ => Normal,
-    };
+    public ControlColors Colors(ControlState state)
+        => state switch
+        {
+            ControlState.Selected => Selected,
+            ControlState.Disabled => Disabled,
+            ControlState.SelectedDisabled => SelectedDisabled ?? new(Selected.Background, Disabled.Text),
+            _ => Normal,
+        };
 }

@@ -78,11 +78,14 @@ internal sealed class MarketController : IScreenController
     }
 
     // Exposed for tests: which row the cursor is on, and the good it names.
-    internal int HighlightedRow => _rows.SelectedIndex;
+    internal int HighlightedRow
+        => _rows.SelectedIndex;
 
-    internal StockItem HighlightedStock => _trade.StockMarket[_rows.SelectedIndex];
+    internal StockItem HighlightedStock
+        => _trade.StockMarket[_rows.SelectedIndex];
 
-    internal int FirstVisibleRow => _rows.FirstVisible;
+    internal int FirstVisibleRow
+        => _rows.FirstVisible;
 
     public void Draw()
     {
@@ -124,7 +127,8 @@ internal sealed class MarketController : IScreenController
         }
     }
 
-    public void Reset() => _rows.SelectedIndex = 0;
+    public void Reset()
+        => _rows.SelectedIndex = 0;
 
     public void Update()
     {
@@ -157,7 +161,8 @@ internal sealed class MarketController : IScreenController
     /// </summary>
     private sealed class MarketRowCells(StockItem stock) : IRowCells
     {
-        public IReadOnlyList<string> Cells => BuildCells();
+        public IReadOnlyList<string> Cells
+            => BuildCells();
 
         // A quantity of nothing is a dash with no unit: "-t" would read as a tonne of something.
         private string[] BuildCells()
@@ -182,9 +187,11 @@ internal sealed class MarketController : IScreenController
     // A binding rather than a string, so the label can't be left stale after a trade.
     private sealed class CreditsText(Trade trade) : ISetting
     {
-        public string Name => $"{trade.Credits:N1} Credits";
+        public string Name
+            => string.Create(CultureInfo.InvariantCulture, $"{trade.Credits:N1} Credits");
 
-        public IReadOnlyList<string> Values => [];
+        public IReadOnlyList<string> Values
+            => [];
 
         public int SelectedIndex { get; set; }
     }

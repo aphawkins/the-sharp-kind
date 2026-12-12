@@ -37,11 +37,14 @@ public sealed class ExtendView8BitTests
         RecordingGraphics graphics = Draw(ExtendScreen.Fruit);
 
         Assert.Equal(Blocks + 1, graphics.ImageParts.Count(x => x.ImageType.StartsWith("ItemChars.Extend", StringComparison.Ordinal)));
-        Assert.Equal(56, graphics.ImageParts.Count(x => x.ImageType == "LevelTiles.Extend.Recoloured"));
+        Assert.Equal(
+            56,
+            graphics.ImageParts.Count(x => string.Equals(x.ImageType, "LevelTiles.Extend.Recoloured", StringComparison.Ordinal)));
         Assert.Equal(
             [new(80, 88), new(96, 88), new(112, 88), new(128, 88), new(144, 88), new(160, 88)],
-            graphics.ImageParts.Where(x => x.ImageType == "ExtendChars.Extend.Recoloured").Select(x => x.Position));
-        Assert.Equal(["PLAYER 2", "GETS"], graphics.LeftTexts.Select(x => x.Text));
+            graphics.ImageParts.Where(x => string.Equals(x.ImageType, "ExtendChars.Extend.Recoloured", StringComparison.Ordinal))
+                .Select(x => x.Position));
+        Assert.Equal(["PLAYER 2", "GETS"], graphics.LeftTexts.Select(x => x.Text), StringComparer.Ordinal);
     }
 
     [Fact]

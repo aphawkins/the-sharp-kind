@@ -48,7 +48,7 @@ public sealed class MissionStages
             throw new ArgumentException("A stage name is a save-file key, so it cannot be blank.", nameof(names));
         }
 
-        if (declared.Distinct(StringComparer.Ordinal).Count() != declared.Length)
+        if (declared.Distinct(StringComparer.Ordinal).Take(declared.Length + 1).Count() != declared.Length)
         {
             throw new ArgumentException("Two stages with one name are one stage the save file cannot tell apart.", nameof(names));
         }
@@ -67,7 +67,8 @@ public sealed class MissionStages
     /// Gets the stage a commander who has never met this mission is in, which
     /// is the first declared.
     /// </summary>
-    public string NotStarted => Names[0];
+    public string NotStarted
+        => Names[0];
 
     /// <summary>
     /// Where a stage sits in the order, so that the game can tell one stage
@@ -75,7 +76,8 @@ public sealed class MissionStages
     /// </summary>
     /// <param name="stage">The stage name to look up.</param>
     /// <returns>Its position, counted from 0, or -1 if this mission has no such stage.</returns>
-    public int IndexOf(string stage) => Names.IndexOf(stage, 0, Names.Length, StringComparer.Ordinal);
+    public int IndexOf(string stage)
+        => Names.IndexOf(stage, 0, Names.Length, StringComparer.Ordinal);
 
     /// <summary>
     /// Builds a move that the commander is not told about - a kill claimed
@@ -88,7 +90,7 @@ public sealed class MissionStages
     /// Either stage is not this mission's, or the move does not go forwards.
     /// </exception>
     public MissionStep Step(string currentStage, string nextStage)
-        => Step(currentStage, nextStage, null, null);
+        => Step(currentStage, nextStage, briefing: null, award: null);
 
     /// <summary>
     /// Builds a move that puts a message on screen and pays nothing.
@@ -101,7 +103,7 @@ public sealed class MissionStages
     /// Either stage is not this mission's, or the move does not go forwards.
     /// </exception>
     public MissionStep Step(string currentStage, string nextStage, MissionBriefing briefing)
-        => Step(currentStage, nextStage, briefing, null);
+        => Step(currentStage, nextStage, briefing, award: null);
 
     /// <summary>
     /// Builds the mission's answer to the game: move from the stage the

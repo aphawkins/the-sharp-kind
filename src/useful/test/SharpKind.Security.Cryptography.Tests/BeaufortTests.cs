@@ -12,7 +12,7 @@ public class BeaufortTests
     [InlineData("ABC", "AZY", "")] // An empty keyword behaves like "A"
     public void EncryptDecrypt(string plaintext, string ciphertext, string keyword)
     {
-        Beaufort cipher = new(new VigenereSettings() { Keyword = keyword });
+        Beaufort cipher = new(new VigenereSettings { Keyword = keyword });
         Assert.Equal(ciphertext, cipher.Encrypt(plaintext));
         Assert.Equal(plaintext, cipher.Decrypt(ciphertext));
     }
@@ -20,7 +20,7 @@ public class BeaufortTests
     [Fact]
     public void IsReciprocal()
     {
-        Beaufort cipher = new(new VigenereSettings() { Keyword = "KEY" });
+        Beaufort cipher = new(new VigenereSettings { Keyword = "KEY" });
         Assert.Equal(cipher.Encrypt("SECRET"), cipher.Decrypt("SECRET"));
     }
 
@@ -37,7 +37,7 @@ public class BeaufortTests
             keywords[i] = cipher.Settings.Keyword;
         }
 
-        Assert.True(keywords.Distinct().Count() > 1);
+        Assert.True(keywords.Distinct(StringComparer.Ordinal).Skip(1).Any());
     }
 
     [Fact]

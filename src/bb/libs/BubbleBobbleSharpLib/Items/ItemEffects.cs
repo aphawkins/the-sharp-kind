@@ -16,7 +16,7 @@ internal sealed class ItemEffects
     private const byte FinalFlash = 0xFE;
     private const byte ThunderShots = 0x12;
 
-    private static readonly ushort[] s_handlers =
+    private static readonly ushort[] Handlers =
     [
         0x7FF3, 0x348A, 0x3495, 0x2DAB, 0x2DB2, 0x2DCD, 0xA64D, 0xA653, 0x2DD7, 0x2DBE, 0x2DC7, 0x2ECC,
         0x2F5F, 0x2F62, 0x2F65, 0x2F68, 0x2F7D, 0x2F83, 0x2F89, 0x3620, 0x7FA4, 0x348D, 0x7FA7, 0x3498,
@@ -90,7 +90,7 @@ internal sealed class ItemEffects
                 _players.BossBlow[player]--;
                 break;
             default:
-                Untranslated?.Invoke(type, s_handlers[type]);
+                Untranslated?.Invoke(type, Handlers[type]);
                 break;
         }
     }
@@ -102,7 +102,8 @@ internal sealed class ItemEffects
         Kind(player);
     }
 
-    private void Reload(int player) => _players.BlowReload[player] = FastReload;
+    private void Reload(int player)
+        => _players.BlowReload[player] = FastReload;
 
     private void Travel(int player)
     {
@@ -110,5 +111,6 @@ internal sealed class ItemEffects
         _players.BlowVariant[player] = FastVariant;
     }
 
-    private void Kind(int player) => _players.BlowType[player] = CandyType;
+    private void Kind(int player)
+        => _players.BlowType[player] = CandyType;
 }

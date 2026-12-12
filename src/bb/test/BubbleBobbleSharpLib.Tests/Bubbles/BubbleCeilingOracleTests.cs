@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Tests.Oracle;
 using Xunit;
 
@@ -42,14 +43,14 @@ public sealed class BubbleCeilingOracleTests
             machine.RunTo(Rebb64Machine.Pass, 985_248L * 5);
 
             // Off the entry, or the next RunTo stops where it is.
-            machine.Step();
+            _ = machine.Step();
             path.Add(machine.Peek(Type + Slot) == 0 ? (byte)0 : machine.Peek(Y + Slot));
         }
 
         int first = path.IndexOf(Low);
 
         Assert.True(first >= 0, "the bubble never reached the ceiling");
-        Assert.True(first < Settled, $"the bubble reached the ceiling late, at pass {first}");
+        Assert.True(first < Settled, string.Create(CultureInfo.InvariantCulture, $"the bubble reached the ceiling late, at pass {first}"));
 
         for (int pass = first + 1; pass < Passes; pass++)
         {

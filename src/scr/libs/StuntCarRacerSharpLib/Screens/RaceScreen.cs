@@ -1,4 +1,4 @@
-﻿// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
+// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
@@ -58,41 +58,9 @@ internal sealed class RaceScreen : IGameScreen, ILayerDrawer
 
     public void Update()
     {
-        // 'P' pauses, 'O' resumes, as the remake does (StuntCarRacer.cpp:1743-1749); two keys rather than a toggle, so repeats are harmless.
-        if (_keyboard.IsPressed(ConsoleKey.P))
+        if (!HandleControls())
         {
-            _paused = true;
-        }
-
-        if (_keyboard.IsPressed(ConsoleKey.O))
-        {
-            _paused = false;
-        }
-
-        // Start toggles pause (the pad has no spare button for a second key); IsPressed is one-shot so holding it can't flip every tick.
-        if (_gamepad.IsPressed(GamepadButton.Start))
-        {
-            _paused = !_paused;
-        }
-
-        // 'M' abandons the race, as the remake does (StuntCarRacer.cpp:1731-1741); the menu screen's Reset clears the opponent and engine sound.
-        if (_keyboard.IsPressed(ConsoleKey.M) || _gamepad.IsPressed(GamepadButton.Back))
-        {
-            _screens.Set(GameMode.TrackMenu);
             return;
-        }
-
-        // Backspace swaps to a chase camera (StuntCarRacer.cpp:1727-1729; debug-only there, but this port ships debug keys unconditionally).
-        // Sits ahead of the paused return, so the view can change while the race is frozen.
-        if (_keyboard.IsPressed(ConsoleKey.Backspace))
-        {
-            _race.OutsideView = !_race.OutsideView;
-        }
-
-        // 'R' turns the car around to recover (StuntCarRacer.cpp:1039-1045); accepted even while paused, so it sits ahead of the paused return.
-        if (_keyboard.IsPressed(ConsoleKey.R))
-        {
-            _race.Car.TurnAround();
         }
 
         if (_paused)
@@ -119,6 +87,61 @@ internal sealed class RaceScreen : IGameScreen, ILayerDrawer
             return;
         }
 
+        RunPhysicsFrame();
+    }
+
+    public void Draw()
+        => _layers.Draw();
+
+    // Explicit so it can't be mistaken for Draw() above, which draws the whole frame not just the HUD overlay.
+    void ILayerDrawer.Draw()
+        => _race.DrawHud(gameOver: false);
+
+    // The one-shot keys. False once the race has been abandoned.
+    private bool HandleControls()
+    {
+        // 'P' pauses, 'O' resumes, as the remake does (StuntCarRacer.cpp:1743-1749); two keys rather than a toggle, so repeats are harmless.
+        if (_keyboard.IsPressed(ConsoleKey.P))
+        {
+            _paused = true;
+        }
+
+        if (_keyboard.IsPressed(ConsoleKey.O))
+        {
+            _paused = false;
+        }
+
+        // Start toggles pause (the pad has no spare button for a second key); IsPressed is one-shot so holding it can't flip every tick.
+        if (_gamepad.IsPressed(GamepadButton.Start))
+        {
+            _paused = !_paused;
+        }
+
+        // 'M' abandons the race, as the remake does (StuntCarRacer.cpp:1731-1741); the menu screen's Reset clears the opponent and engine sound.
+        if (_keyboard.IsPressed(ConsoleKey.M) || _gamepad.IsPressed(GamepadButton.Back))
+        {
+            _screens.Set(GameMode.TrackMenu);
+            return false;
+        }
+
+        // Backspace swaps to a chase camera (StuntCarRacer.cpp:1727-1729; debug-only there, but this port ships debug keys unconditionally).
+        // Sits ahead of the paused return, so the view can change while the race is frozen.
+        if (_keyboard.IsPressed(ConsoleKey.Backspace))
+        {
+            _race.OutsideView = !_race.OutsideView;
+        }
+
+        // 'R' turns the car around to recover (StuntCarRacer.cpp:1039-1045); accepted even while paused, so it sits ahead of the paused return.
+        if (_keyboard.IsPressed(ConsoleKey.R))
+        {
+            _race.Car.TurnAround();
+        }
+
+        return true;
+    }
+
+    private void RunPhysicsFrame()
+    {
         // One physics frame of the race (every FrameGap ticks). F6 skips CarBehaviour outright to freeze the player; F7 freezes the
         // opponent inside its own update, which still tracks distance between the cars (StuntCarRacer.cpp:1056-1071, Opponent_Behaviour.cpp:376-383).
         _race.FrameMoved = true;
@@ -144,11 +167,6 @@ internal sealed class RaceScreen : IGameScreen, ILayerDrawer
 
         _race.UpdateSounds();
     }
-
-    public void Draw() => _layers.Draw();
-
-    // Explicit so it can't be mistaken for Draw() above, which draws the whole frame not just the HUD overlay.
-    void ILayerDrawer.Draw() => _race.DrawHud(gameOver: false);
 
     // ptitSeb's stuntcarremake mapping: arrows steer, Up accelerate, Down brake, Space boost.
     // IsHeld not IsPressed: these are continuous per-tick controls, not one-shot menu actions.

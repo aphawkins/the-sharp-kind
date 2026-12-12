@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -248,36 +248,46 @@ internal sealed class PlayerShip
     /// the controls; how far that moves the ship this update is a fact about
     /// the clock, and the ship is where the two meet.
     /// </remarks>
-    internal void DecreasePitch() => Pitch = Math.Clamp(Pitch - _clock.Ticks, -MaxPitch, MaxPitch);
+    internal void DecreasePitch()
+        => Pitch = Math.Clamp(Pitch - _clock.Ticks, -MaxPitch, MaxPitch);
 
     /// <summary>
     /// Drain the energy banks. The amount is in the original's 0-255 units, so
     /// it is scaled down to the fraction <see cref="Energy"/> holds.
     /// </summary>
-    internal void DecreaseEnergy(float amount) => Energy += amount * EnergyStep;
+    internal void DecreaseEnergy(float amount)
+        => Energy += amount * EnergyStep;
 
     /// <inheritdoc cref="DecreasePitch"/>
-    internal void DecreaseRoll() => Roll = Math.Clamp(Roll - _clock.Ticks, -MaxRoll, MaxRoll);
+    internal void DecreaseRoll()
+        => Roll = Math.Clamp(Roll - _clock.Ticks, -MaxRoll, MaxRoll);
 
     /// <inheritdoc cref="DecreasePitch"/>
-    internal void DecreaseYaw() => Yaw = Math.Clamp(Yaw - _clock.Ticks, -MaxYaw, MaxYaw);
+    internal void DecreaseYaw()
+        => Yaw = Math.Clamp(Yaw - _clock.Ticks, -MaxYaw, MaxYaw);
 
     /// <inheritdoc cref="DecreasePitch"/>
-    internal void DecreaseSpeed() => Speed = Math.Clamp(Speed - _clock.Ticks, 0, MaxSpeed);
+    internal void DecreaseSpeed()
+        => Speed = Math.Clamp(Speed - _clock.Ticks, 0, MaxSpeed);
 
     /// <inheritdoc cref="DecreasePitch"/>
-    internal void IncreasePitch() => Pitch = Math.Clamp(Pitch + _clock.Ticks, -MaxPitch, MaxPitch);
+    internal void IncreasePitch()
+        => Pitch = Math.Clamp(Pitch + _clock.Ticks, -MaxPitch, MaxPitch);
 
     /// <inheritdoc cref="DecreasePitch"/>
-    internal void IncreaseRoll() => Roll = Math.Clamp(Roll + _clock.Ticks, -MaxRoll, MaxRoll);
+    internal void IncreaseRoll()
+        => Roll = Math.Clamp(Roll + _clock.Ticks, -MaxRoll, MaxRoll);
 
     /// <inheritdoc cref="DecreasePitch"/>
-    internal void IncreaseYaw() => Yaw = Math.Clamp(Yaw + _clock.Ticks, -MaxYaw, MaxYaw);
+    internal void IncreaseYaw()
+        => Yaw = Math.Clamp(Yaw + _clock.Ticks, -MaxYaw, MaxYaw);
 
     /// <inheritdoc cref="DecreasePitch"/>
-    internal void IncreaseSpeed() => Speed = Math.Clamp(Speed + _clock.Ticks, 0, MaxSpeed);
+    internal void IncreaseSpeed()
+        => Speed = Math.Clamp(Speed + _clock.Ticks, 0, MaxSpeed);
 
-    internal bool IsEnergyLow() => Energy < LowEnergy;
+    internal bool IsEnergyLow()
+        => Energy < LowEnergy;
 
     /// <summary>
     /// Let the stick centre itself, a tick's worth at a time.

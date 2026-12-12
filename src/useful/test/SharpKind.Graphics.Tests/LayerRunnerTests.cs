@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Numerics;
 using SharpKind.Graphics.Fakes;
@@ -125,8 +125,8 @@ public class LayerRunnerTests
     [Fact]
     public void TheRunnerNeedsGraphicsAndALayerList()
     {
-        Assert.Throws<ArgumentNullException>(() => new LayerRunner(null!));
-        Assert.Throws<ArgumentNullException>(() => new LayerRunner(new RecordingGraphics(), null!));
+        _ = Assert.Throws<ArgumentNullException>(() => new LayerRunner(null!));
+        _ = Assert.Throws<ArgumentNullException>(() => new LayerRunner(new RecordingGraphics(), null!));
     }
 
     // Records what the graphics had already been asked to do at the moment
@@ -146,7 +146,8 @@ public class LayerRunnerTests
 
     private sealed class NamedLayer(string name, List<string> order) : ILayerDrawer
     {
-        public void Draw() => order.Add(name);
+        public void Draw()
+            => order.Add(name);
     }
 
     private sealed class SilentLayer : ILayerDrawer

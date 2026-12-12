@@ -11,7 +11,7 @@ public class VertexNormalsTests
 
     // Two triangles sharing the edge 1-2, so points 1 and 2 are the only ones
     // where two faces meet.
-    private static readonly IList<int>[] s_sharedEdge = [[0, 1, 2], [1, 2, 3]];
+    private static readonly IList<int>[] SharedEdge = [[0, 1, 2], [1, 2, 3]];
 
     [Fact]
     public void EachFaceGetsOneNormalPerCorner()
@@ -31,7 +31,7 @@ public class VertexNormalsTests
         Vector3 a = UnitAt(0);
         Vector3 b = UnitAt(90);
 
-        Vector3[][] normals = VertexNormals.Build(s_sharedEdge, [a, b]);
+        Vector3[][] normals = VertexNormals.Build(SharedEdge, [a, b]);
 
         Assert.All(normals[0], n => AssertAlmostEqual(a, n));
         Assert.All(normals[1], n => AssertAlmostEqual(b, n));
@@ -44,7 +44,7 @@ public class VertexNormalsTests
         Vector3 b = UnitAt(30);
         Vector3 averaged = Vector3.Normalize(a + b);
 
-        Vector3[][] normals = VertexNormals.Build(s_sharedEdge, [a, b]);
+        Vector3[][] normals = VertexNormals.Build(SharedEdge, [a, b]);
 
         // Point 0 belongs to the first face alone, point 3 to the second.
         AssertAlmostEqual(a, normals[0][0]);
@@ -65,7 +65,7 @@ public class VertexNormalsTests
         Vector3 a = UnitAt(0);
         Vector3 b = UnitAt(degrees);
 
-        Vector3[][] normals = VertexNormals.Build(s_sharedEdge, [a, b]);
+        Vector3[][] normals = VertexNormals.Build(SharedEdge, [a, b]);
 
         Assert.Equal(expectSmoothed, normals[0][1] != a);
     }
@@ -92,17 +92,18 @@ public class VertexNormalsTests
     {
         Vector3 a = UnitAt(0);
 
-        Vector3[][] normals = VertexNormals.Build(s_sharedEdge, [a, -a]);
+        Vector3[][] normals = VertexNormals.Build(SharedEdge, [a, -a]);
 
         Assert.All(normals[0], n => AssertAlmostEqual(a, n));
     }
 
     [Fact]
-    public void AModelWithNoFacesHasNoNormals() => Assert.Empty(VertexNormals.Build([], []));
+    public void AModelWithNoFacesHasNoNormals()
+        => Assert.Empty(VertexNormals.Build([], []));
 
     [Fact]
     public void EveryFaceNeedsANormal()
-        => Assert.Throws<ArgumentException>(() => VertexNormals.Build(s_sharedEdge, [UnitAt(0)]));
+        => Assert.Throws<ArgumentException>(() => VertexNormals.Build(SharedEdge, [UnitAt(0)]));
 
     // A unit vector in the XZ plane, turned the given angle off -Z.
     private static Vector3 UnitAt(float degrees)

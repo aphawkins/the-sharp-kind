@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -20,8 +20,8 @@ internal static class FrameRecorder
 
         // Same reason as TraceRecorder: a frame must show the commander the game ships with, not the one the machine asks for.
         using EnvironmentVariableScope commander =
-            EnvironmentVariableScope.Set(SaveFile.DebugCommanderEnvVar, null);
-        using EnvironmentVariableScope yaw = EnvironmentVariableScope.Set(DebugYaw.EnvVar, null);
+            EnvironmentVariableScope.Set(SaveFile.DebugCommanderEnvVar, value: null);
+        using EnvironmentVariableScope yaw = EnvironmentVariableScope.Set(DebugYaw.EnvVar, value: null);
 
         // Unlike the traces, this pins the drawing's stream too: a frame hash can't compare against a committed one if stars move each run.
         using HeadlessGameHarness harness = new(
@@ -33,7 +33,7 @@ internal static class FrameRecorder
 
         for (int tick = 0; tick <= last; tick++)
         {
-            harness.Step(scenario.Script);
+            _ = harness.Step(scenario.Script);
 
             if (scenario.FrameTicks.Contains(tick))
             {

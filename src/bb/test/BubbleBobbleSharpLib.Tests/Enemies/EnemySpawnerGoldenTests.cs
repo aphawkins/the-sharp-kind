@@ -28,7 +28,7 @@ public sealed class EnemySpawnerGoldenTests
 {
     private const int EnemyBase = 2;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -38,7 +38,7 @@ public sealed class EnemySpawnerGoldenTests
 
     // Slot by slot from slot 2: $B2, $BA, $C2, $8520, $8548, $8598, $85E8, $8638, $8750, $8778, and
     // then $8660, which is the random one. $8688 read the same as $8660 in every slot.
-    private static readonly Dictionary<int, byte[][]> s_captures = new()
+    private static readonly Dictionary<int, byte[][]> Captures = new()
     {
         [1] =
         [
@@ -73,9 +73,9 @@ public sealed class EnemySpawnerGoldenTests
         // A zero draw leaves each turn timer at its table's value, the bottom of its range.
         EnemySpawner spawner = new(entities, new(new FakeRandomSource { RandomValue = 0 }));
 
-        spawner.Spawn(s_levels.Level(number).Enemies);
+        spawner.Spawn(Levels.Level(number).Enemies);
 
-        byte[][] capture = s_captures[number];
+        byte[][] capture = Captures[number];
         Assert.Equal(capture.Length, entities.EnemyCount);
 
         for (int i = 0; i < capture.Length; i++)

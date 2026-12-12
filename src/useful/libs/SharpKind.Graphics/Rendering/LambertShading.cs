@@ -27,7 +27,8 @@ public sealed class LambertShading(Vector3 lightDirection, float ambient) : ISha
     {
     }
 
-    public static float DefaultAmbient => 0.35f;
+    public static float DefaultAmbient
+        => 0.35f;
 
     // Over the camera's shoulder and slightly to the left, the flight-sim convention. Camera-space, matching the normals it meets.
     public static Vector3 DefaultLightDirection { get; } = Vector3.Normalize(new(-0.4f, 0.5f, -1f));

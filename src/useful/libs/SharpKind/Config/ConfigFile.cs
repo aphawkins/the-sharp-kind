@@ -11,10 +11,10 @@ namespace SharpKind.Config;
 
 /// <summary>
 /// Reads and writes a JSON-backed settings file of type <typeparamref name="T"/> from a
-/// user-data directory. A missing file starts from <c>new T()</c>; a file that holds
+/// user-data directory. A missing file starts from <c language="csharp">new T()</c>; a file that holds
 /// values which cannot be honoured keeps everything that can be, with only the offending
 /// entries reset. Whenever the file on disk is about to be replaced by something other
-/// than what it held, the original is kept alongside it as <c>&lt;name&gt;.bad</c>.
+/// than what it held, the original is kept alongside it as <c language="text">&lt;name&gt;.bad</c>.
 /// </summary>
 /// <typeparam name="T">The settings type. Must be default-constructible so a missing or unreadable file can fall back to defaults.</typeparam>
 public sealed class ConfigFile<T> : IConfigWriter<T>
@@ -27,17 +27,19 @@ public sealed class ConfigFile<T> : IConfigWriter<T>
     private readonly JsonSerializerOptions _writeOptions = new()
     {
         WriteIndented = true,
+        RespectNullableAnnotations = false,
+        RespectRequiredConstructorParameters = false,
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         Converters = { new JsonStringEnumConverter() },
     };
 
     public ConfigFile(string baseDirectory, string configFileName)
-        : this(baseDirectory, configFileName, null, null)
+        : this(baseDirectory, configFileName, repair: null, logger: null)
     {
     }
 
     public ConfigFile(string baseDirectory, string configFileName, Func<T, bool>? repair)
-        : this(baseDirectory, configFileName, repair, null)
+        : this(baseDirectory, configFileName, repair, logger: null)
     {
     }
 
@@ -67,9 +69,11 @@ public sealed class ConfigFile<T> : IConfigWriter<T>
 
     public string BaseDirectory { get; }
 
-    private string ConfigPath => Path.Combine(BaseDirectory, _configFileName);
+    private string ConfigPath
+        => Path.Combine(BaseDirectory, _configFileName);
 
-    private string BackupPath => ConfigPath + ".bad";
+    private string BackupPath
+        => ConfigPath + ".bad";
 
     /// <summary>
     /// Write the config file.

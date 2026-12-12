@@ -24,7 +24,8 @@ public sealed class Enigma : ICipher
     }
 
     /// <inheritdoc />
-    public string CipherName => "Enigma M3";
+    public string CipherName
+        => "Enigma M3";
 
     /// <summary>
     /// Gets settings.
@@ -32,10 +33,12 @@ public sealed class Enigma : ICipher
     public IEnigmaSettings Settings { get; private set; }
 
     /// <inheritdoc />
-    public override string ToString() => CipherName;
+    public override string ToString()
+        => CipherName;
 
     /// <inheritdoc />
-    public string Decrypt(string ciphertext) => Encrypt(ciphertext);
+    public string Decrypt(string ciphertext)
+        => Encrypt(ciphertext);
 
     /// <summary>
     /// Encrypts a plaintext string.

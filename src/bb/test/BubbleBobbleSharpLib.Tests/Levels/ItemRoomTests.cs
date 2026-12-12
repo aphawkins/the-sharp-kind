@@ -15,14 +15,14 @@ public sealed class ItemRoomTests
 {
     private const byte Idle = 0xFF;
 
-    private static readonly string s_assets = Path.Combine(
+    private static readonly string Assets = Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
         "Assets");
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(s_assets, "Levels", "levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Path.Combine(s_assets, "Levels", "zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(Assets, "Levels", "levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Path.Combine(Assets, "Levels", "zones.json"));
 
     [Theory]
     [InlineData(16, 0x3F, 0x0D)]
@@ -88,8 +88,8 @@ public sealed class ItemRoomTests
 
         Assert.Equal(ItemRoom.Stage.Results, loop.Room.Phase);
         Assert.Equal(items, loop.Room.Counts[0]);
-        Assert.Contains(loop.Room.Lines, line => line.Text == "PERFECT");
-        Assert.Contains(loop.Room.Lines, line => line.Text == "100000");
+        Assert.Contains(loop.Room.Lines, line => string.Equals(line.Text, "PERFECT", StringComparison.Ordinal));
+        Assert.Contains(loop.Room.Lines, line => string.Equals(line.Text, "100000", StringComparison.Ordinal));
 
         // 50 for each item, and 100,000 for being the one that took the most.
         Assert.NotEqual(before, loop.Scores.Bytes.ToArray());
@@ -117,14 +117,14 @@ public sealed class ItemRoomTests
         loop.Pass([Idle, Idle]);
 
         Assert.Equal(ItemRoom.Stage.Results, loop.Room.Phase);
-        Assert.DoesNotContain(loop.Room.Lines, line => line.Text == "PERFECT");
+        Assert.DoesNotContain(loop.Room.Lines, line => string.Equals(line.Text, "PERFECT", StringComparison.Ordinal));
     }
 
     // Player 1 reaches the special item, on level 1 at the first pass, which makes its effect happen.
     private static GameLoop Take(int type)
     {
         GameLoop loop = new(new(new RandomSource(new Random(1))), 1);
-        loop.Start(s_levels.Level(1), s_zones.Zones(1), 1);
+        loop.Start(Levels.Level(1), Zones.Zones(1), 1);
 
         loop.Items.Type[1] = (byte)type;
         loop.Items.X[1] = loop.Entities.Slot(0).X;

@@ -9,7 +9,8 @@ internal sealed class MidiMusicStream(MidiFile file, SoundFont soundFont, bool r
 {
     private readonly MidiSequencer _sequencer = new(file, new Synthesizer(soundFont), repeat);
 
-    public void Render(Span<float> buffer) => _sequencer.Render(buffer);
+    public void Render(Span<float> buffer)
+        => _sequencer.Render(buffer);
 
     // The synthesizer holds no unmanaged resources.
     public void Dispose()

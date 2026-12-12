@@ -33,7 +33,7 @@ public class BookCipherSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(value);
         using SymmetricAlgorithm cipher = new BookCipherSymmetric();
-        Assert.Throws<ArgumentException>(nameof(value), () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentException>(nameof(value), () => cipher.Key = key);
     }
 
     [Fact]

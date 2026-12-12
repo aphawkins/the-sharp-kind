@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using System.Text.Json;
 
 namespace SharpKind.Graphics;
@@ -18,14 +19,17 @@ public sealed class SpriteAtlas
         _sprites = new(sprites, StringComparer.Ordinal);
     }
 
-    public IReadOnlyCollection<string> Names => _sprites.Keys;
+    public IReadOnlyCollection<string> Names
+        => _sprites.Keys;
 
-    public int Count => _sprites.Count;
+    public int Count
+        => _sprites.Count;
 
     public static SpriteAtlas Read(string path)
     {
         Dictionary<string, SpriteEntry> entries =
-            JsonSerializer.Deserialize<Dictionary<string, SpriteEntry>>(File.ReadAllText(path)) ?? [];
+            JsonSerializer.Deserialize<Dictionary<string, SpriteEntry>>(File.ReadAllText(path))
+                ?? [with(StringComparer.Ordinal)];
 
         return new(entries.ToDictionary(
             x => x.Key,
@@ -41,7 +45,9 @@ public sealed class SpriteAtlas
         if (cellWidth <= 0 || cellHeight <= 0 || columns <= 0 || rows <= 0)
         {
             throw new SharpKindException(
-                $"A {columns}x{rows} grid of {cellWidth}x{cellHeight} cells describes no sprites.");
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"A {columns}x{rows} grid of {cellWidth}x{cellHeight} cells describes no sprites."));
         }
 
         Dictionary<string, SpriteRect> sprites = [with(StringComparer.Ordinal)];
@@ -51,15 +57,18 @@ public sealed class SpriteAtlas
             int column = index % columns;
             int row = index / columns;
 
-            sprites[$"{prefix}-{index}"] = new(column * cellWidth, row * cellHeight, cellWidth, cellHeight);
+            sprites[string.Create(CultureInfo.InvariantCulture, $"{prefix}-{index}")] =
+                new(column * cellWidth, row * cellHeight, cellWidth, cellHeight);
         }
 
         return new(sprites);
     }
 
     public SpriteRect Sprite(string name)
-        => _sprites.TryGetValue(name, out SpriteRect rect) ? rect
+        => _sprites.TryGetValue(name, out SpriteRect rect)
+            ? rect
             : throw new SharpKindException($"The sprite atlas has no sprite named '{name}'.");
 
-    public bool Has(string name) => _sprites.ContainsKey(name);
+    public bool Has(string name)
+        => _sprites.ContainsKey(name);
 }

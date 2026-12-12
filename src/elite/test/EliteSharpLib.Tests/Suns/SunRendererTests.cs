@@ -20,7 +20,7 @@ public sealed class SunRendererTests
 
     // A real palette rather than the fake one, which answers every name with
     // the same colour - the banded sun would come out flat.
-    private static readonly Palette s_palette = new(new Dictionary<string, FastColor>(StringComparer.Ordinal)
+    private static readonly Palette Palette = new(new Dictionary<string, FastColor>(StringComparer.Ordinal)
     {
         ["White"] = new(0xFFFFFFFFu),
         ["LightYellow"] = new(0xFFFFFFBBu),
@@ -43,7 +43,7 @@ public sealed class SunRendererTests
         graphics.Verify(x => x.DrawCircleFilled(
             It.IsAny<Vector2>(),
             It.IsAny<float>(),
-            It.Is<FastColor>(c => c == s_palette["White"])));
+            It.Is<FastColor>(c => c == Palette["White"])));
     }
 
     [Fact]
@@ -61,7 +61,7 @@ public sealed class SunRendererTests
             x => x.DrawLine(
                 It.IsAny<Vector2>(),
                 It.IsAny<Vector2>(),
-                It.Is<FastColor>(c => c == s_palette["White"])),
+                It.Is<FastColor>(c => c == Palette["White"])),
             Times.AtLeastOnce);
     }
 
@@ -85,7 +85,7 @@ public sealed class SunRendererTests
         // the bands collapsed to one colour the sun would be a flat disc.
         HashSet<FastColor> painted = [];
         Mock<IGraphics> graphics = new();
-        graphics
+        _ = graphics
             .Setup(x => x.DrawPixel(It.IsAny<Vector2>(), It.IsAny<FastColor>()))
             .Callback<Vector2, FastColor>((_, colour) => painted.Add(colour));
 
@@ -100,9 +100,9 @@ public sealed class SunRendererTests
     private static ISunRenderer Renderer(Mock<IGraphics> graphics, SunStyle style)
     {
         Mock<IViewSurface> surface = new();
-        surface.SetupGet(x => x.Graphics).Returns(graphics.Object);
-        surface.SetupGet(x => x.Layout).Returns(new ViewLayout(512, 512, 128, 2));
-        surface.SetupGet(x => x.Palette).Returns(s_palette);
+        _ = surface.SetupGet(x => x.Graphics).Returns(graphics.Object);
+        _ = surface.SetupGet(x => x.Layout).Returns(new ViewLayout(512, 512, 128, 2));
+        _ = surface.SetupGet(x => x.Palette).Returns(Palette);
 
         Random random = new(0);
 

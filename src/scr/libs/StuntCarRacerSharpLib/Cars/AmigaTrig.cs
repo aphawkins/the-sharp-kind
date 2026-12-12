@@ -20,11 +20,13 @@ internal static class AmigaTrig
     internal const int Degrees90 = Track.MaxAngle / 4;
 
     // Table extends past 360 degrees to make use of the sine/cosine overlap.
-    private static readonly short[] s_sinCos = CreateSinCosTable();
+    private static readonly short[] SinCos = CreateSinCosTable();
 
-    internal static short Sin(int angle) => s_sinCos[angle];
+    internal static short Sin(int angle)
+        => SinCos[angle];
 
-    internal static short Cos(int angle) => s_sinCos[angle + Degrees90];
+    internal static short Cos(int angle)
+        => SinCos[angle + Degrees90];
 
     private static short[] CreateSinCosTable()
     {

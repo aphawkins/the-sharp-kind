@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharp.Abstractions.Views;
 using EliteSharpLib.Fakes;
@@ -44,7 +45,7 @@ public class BreakPatternTests
 
         foreach ((_, float radius, _) in graphics.Circles)
         {
-            Assert.True(radius > 0, $"A ring has radius {radius}.");
+            Assert.True(radius > 0, string.Create(CultureInfo.InvariantCulture, $"A ring has radius {radius}."));
         }
 
         // The widest ring passes through the bottom-right pixel, so it fills the corners.

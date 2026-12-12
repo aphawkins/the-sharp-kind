@@ -6,7 +6,7 @@ namespace SharpKind.Security.Cryptography;
 
 /// <summary>
 /// The homophonic substitution cipher. The key is entries separated by '|'. Each entry is a
-/// plaintext character, a ':', then its homophones separated by ','. For example <c>A:M,B|B:A| :X</c>.
+/// plaintext character, a ':', then its homophones separated by ','. For example <c language="csharp">A:M,B|B:A| :X</c>.
 /// Plaintext characters cannot be ':' or '|', and homophones cannot hold ',' or '|'.
 /// </summary>
 public sealed class HomophonicSymmetric : ClassicalSymmetricAlgorithm
@@ -15,7 +15,7 @@ public sealed class HomophonicSymmetric : ClassicalSymmetricAlgorithm
     private const char PlainSeparator = ':';
     private const char SymbolSeparator = ',';
 
-    private static readonly Encoding s_encoding = new UnicodeEncoding(false, false);
+    private static readonly Encoding Encoding = new UnicodeEncoding(bigEndian: false, byteOrderMark: false);
 
     private Homophonic _algorithm = new(new HomophonicSettings());
 
@@ -28,7 +28,7 @@ public sealed class HomophonicSymmetric : ClassicalSymmetricAlgorithm
                 .OrderBy(static pair => pair.Key)
                 .Select(static pair => $"{pair.Key}{PlainSeparator}{string.Join(SymbolSeparator, pair.Value)}");
 
-            return s_encoding.GetBytes(string.Join(EntrySeparator, entries));
+            return Encoding.GetBytes(string.Join(EntrySeparator, entries));
         }
 
         set
@@ -37,7 +37,7 @@ public sealed class HomophonicSymmetric : ClassicalSymmetricAlgorithm
 
             try
             {
-                _algorithm = new Homophonic(new HomophonicSettings(ParseKey(s_encoding.GetString(value))));
+                _algorithm = new Homophonic(new HomophonicSettings(ParseKey(Encoding.GetString(value))));
             }
             catch (ArgumentException ex)
             {
@@ -49,10 +49,12 @@ public sealed class HomophonicSymmetric : ClassicalSymmetricAlgorithm
     }
 
     /// <inheritdoc />
-    private protected override ICipher Cipher => _algorithm;
+    private protected override ICipher Cipher
+        => _algorithm;
 
     /// <inheritdoc />
-    private protected override bool NeedsWholeMessage => true;
+    private protected override bool NeedsWholeMessage
+        => true;
 
     /// <inheritdoc />
     /// <remarks>Shuffles the homophones between the plaintext characters.</remarks>

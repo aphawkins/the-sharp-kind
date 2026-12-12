@@ -63,7 +63,8 @@ internal sealed class Intro1Controller : IScreenController
         ],
         "Load New Commander (Y/N)?");
 
-    public void Draw() => _view.Draw(Model);
+    public void Draw()
+        => _view.Draw(Model);
 
     public void HandleInput()
     {
@@ -93,7 +94,7 @@ internal sealed class Intro1Controller : IScreenController
             LogMessages.FailedToCreateShip(_logger, "CobraMk3");
         }
 
-        _audio.PlayMusic(nameof(MusicType.EliteTheme), true);
+        _audio.PlayMusic(nameof(MusicType.EliteTheme), loop: true);
     }
 
     public void Update()

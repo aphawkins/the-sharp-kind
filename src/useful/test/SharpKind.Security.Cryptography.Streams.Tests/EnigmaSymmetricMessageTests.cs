@@ -53,7 +53,7 @@ public class EnigmaSymmetricMessageTests
 
         string ciphertext = CipherMethods.SymmetricTransform(enigma, CipherTransformMode.Encrypt, Plaintext);
 
-        Assert.NotEqual(Plaintext, ciphertext);
+        Assert.NotEqual(Plaintext, ciphertext, StringComparer.Ordinal);
         Assert.Equal(Plaintext, CipherMethods.SymmetricTransform(enigma, CipherTransformMode.Decrypt, ciphertext));
     }
 
@@ -64,7 +64,7 @@ public class EnigmaSymmetricMessageTests
 
         _ = CipherMethods.SymmetricTransform(enigma, CipherTransformMode.Encrypt, "ABC");
 
-        Assert.NotEqual(Start, Encoding.Unicode.GetString(enigma.IV));
+        Assert.NotEqual(Start, Encoding.Unicode.GetString(enigma.IV), StringComparer.Ordinal);
 
         using SymmetricAlgorithm fresh = Create(Key, Start);
         string expected = CipherMethods.SymmetricTransform(fresh, CipherTransformMode.Encrypt, Plaintext);

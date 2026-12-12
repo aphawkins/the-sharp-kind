@@ -18,15 +18,18 @@ internal sealed class ScreenWipe(Action finish) : IGameHold
 
     private int _frames = Frames;
 
-    public bool Paused => false;
+    public bool Paused
+        => false;
 
-    public int? Border => null;
+    public int? Border
+        => null;
 
     // How many rows, from the bottom, are wiped.
     internal int Wiped { get; private set; }
 
     // Whether the wipe is still going up the screen, which nothing else is drawn on until it is over.
-    internal bool Wiping => _frames < Frames;
+    internal bool Wiping
+        => _frames < Frames;
 
     public bool Frame()
     {
@@ -39,7 +42,8 @@ internal sealed class ScreenWipe(Action finish) : IGameHold
         return true;
     }
 
-    public void Pass() => Wiped = _frames / FramesPerRow;
+    public void Pass()
+        => Wiped = _frames / FramesPerRow;
 
     public byte Finish(byte counter)
     {

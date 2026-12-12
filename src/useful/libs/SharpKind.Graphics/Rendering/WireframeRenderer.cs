@@ -78,7 +78,8 @@ public sealed class WireframeRenderer : IPolygonRenderer
     }
 
     // Ids are 1-based: 0 means "no surface", which never matches.
-    private static int SurfaceId(int polyIndex) => polyIndex + 1;
+    private static int SurfaceId(int polyIndex)
+        => polyIndex + 1;
 
     private void DrawOutline(Vector2[] points, float[] depths, int surfaceId)
     {

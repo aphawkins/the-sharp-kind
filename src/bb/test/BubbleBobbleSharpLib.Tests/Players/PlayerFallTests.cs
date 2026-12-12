@@ -1,4 +1,4 @@
-﻿// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
+// 'Bubble Bobble - The Sharp Kind' - Andy Hawkins 2026.
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
@@ -175,11 +175,14 @@ public sealed class PlayerFallTests
         return (entities, new(entities, new(entities, TestBlow.Of(entities))));
     }
 
-    private static SolidMap Open() => SolidMap.Build(Level(), []);
+    private static SolidMap Open()
+        => SolidMap.Build(Level(), []);
 
-    private static SolidMap Floor() => Solid((FloorRow, FloorColumn));
+    private static SolidMap Floor()
+        => Solid((FloorRow, FloorColumn));
 
-    private static SolidMap Solid(params (int Row, int Column)[] cells) => SolidMap.Build(Level(cells), []);
+    private static SolidMap Solid(params (int Row, int Column)[] cells)
+        => SolidMap.Build(Level(cells), []);
 
     private static Level Level(params (int Row, int Column)[] cells)
     {

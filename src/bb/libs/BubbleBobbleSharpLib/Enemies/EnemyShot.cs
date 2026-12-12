@@ -60,7 +60,8 @@ internal sealed class EnemyShot
         _random = random;
     }
 
-    internal bool Booked(int slot) => (_entities.Slot(slot).BubbleTimer & 0x80) == 0;
+    internal bool Booked(int slot)
+        => (_entities.Slot(slot).BubbleTimer & 0x80) == 0;
 
     internal void Aim(int slot, int target)
     {
@@ -140,7 +141,8 @@ internal sealed class EnemyShot
         _objects.Slot(shot).Type = Load(slot, shot, booked);
     }
 
-    private static byte Cell(byte position, byte edge) => (byte)(unchecked((byte)(position - edge)) >> 3);
+    private static byte Cell(byte position, byte edge)
+        => (byte)(unchecked((byte)(position - edge)) >> 3);
 
     private bool Facing(int slot, int target)
     {

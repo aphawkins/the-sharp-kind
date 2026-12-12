@@ -33,12 +33,13 @@ internal sealed class SaveCommanderController : IScreenController
         _view = view;
     }
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
-        if (_keyboard.IsPressed(ConsoleKey.Backspace) &&
-            !string.IsNullOrEmpty(_name))
+        if (_keyboard.IsPressed(ConsoleKey.Backspace)
+            && !string.IsNullOrEmpty(_name))
         {
             _name = _name[..^1];
         }

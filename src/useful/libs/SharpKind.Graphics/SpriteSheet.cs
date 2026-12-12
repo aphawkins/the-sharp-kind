@@ -55,7 +55,9 @@ public sealed class SpriteSheet
         if (outside.Length > 0)
         {
             throw new SharpKindException(
-                $"{outside.Length} sprite(s) fall outside the {width}x{height} sheet: {string.Join(", ", outside)}.");
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"{outside.Length} sprite(s) fall outside the {width}x{height} sheet: {string.Join(", ", outside)}."));
         }
     }
 
@@ -67,7 +69,8 @@ public sealed class SpriteSheet
             || rect.X + rect.Width > width
             || rect.Y + rect.Height > height;
 
-    private static string Describe(in SpriteRect rect) => string.Create(
-        CultureInfo.InvariantCulture,
-        $"({rect.X},{rect.Y} {rect.Width}x{rect.Height})");
+    private static string Describe(in SpriteRect rect)
+        => string.Create(
+            CultureInfo.InvariantCulture,
+            $"({rect.X},{rect.Y} {rect.Width}x{rect.Height})");
 }

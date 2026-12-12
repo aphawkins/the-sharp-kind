@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Levels;
 using BubbleBobbleSharpLib.Tests.Oracle;
 using Xunit;
@@ -53,7 +54,7 @@ public sealed class HurryUpOracleTests
 
         EndRig rig = new();
         List<(int Frame, Song Song)> played = [];
-        List<string> shown = [Shown(null)];
+        List<string> shown = [Shown(hold: null)];
         int frame = 0;
         rig.End.Play = song => played.Add((frame, song));
         rig.Timer.Seconds = 0;
@@ -67,10 +68,10 @@ public sealed class HurryUpOracleTests
         {
             shown.Add(Shown(hold));
             frame++;
-            rig.Timer.Advance();
+            _ = rig.Timer.Advance();
         }
 
-        hold.Finish(0);
+        _ = hold.Finish(0);
 
         Assert.Equal([(15, HurryUpTune), (101, LevelCompleteTune)], game.Asked);
         Assert.Equal(86, game.TuneEnd - game.Asked[0].Frame);
@@ -125,7 +126,7 @@ public sealed class HurryUpOracleTests
                 Underlay(machine);
             }
 
-            machine.Step();
+            _ = machine.Step();
             Assert.True(machine.Cycles < limit, "The scroll did not return.");
         }
 
@@ -153,7 +154,9 @@ public sealed class HurryUpOracleTests
     }
 
     private static string Shown(LevelEnd.HurryHold? hold)
-        => hold?.Row is int row ? $"row {row} colour {hold.ColourRam:X2} backed {hold.Backed}" : "none";
+        => hold?.Row is int row
+            ? string.Create(CultureInfo.InvariantCulture, $"row {row} colour {hold.ColourRam:X2} backed {hold.Backed}")
+            : "none";
 
     // The row with screen codes $37-$3F in columns 12-20, its colour RAM, and whether the characters were last given the backed
     // letters.
@@ -169,7 +172,9 @@ public sealed class HurryUpOracleTests
 
         int offset = strip & 0x3FF;
 
-        return $"row {offset / 40} colour {machine.PeekColour(offset) & 0x0F:X2} backed {backed}";
+        return string.Create(
+            CultureInfo.InvariantCulture,
+            $"row {offset / 40} colour {machine.PeekColour(offset) & 0x0F:X2} backed {backed}");
     }
 
     // Where the strip is in the RAM, on a screen that starts on a 1 KB boundary, or -1.
@@ -202,7 +207,8 @@ public sealed class HurryUpOracleTests
     }
 
     // The IRQs since the scroll's call, by their frame counter.
-    private static int Irqs(Rebb64Machine machine, byte counter) => (byte)(machine.Peek(Counter) - counter);
+    private static int Irqs(Rebb64Machine machine, byte counter)
+        => (byte)(machine.Peek(Counter) - counter);
 
     private static void RunTo(Rebb64Machine machine, int pc)
     {
@@ -210,7 +216,7 @@ public sealed class HurryUpOracleTests
 
         while (machine.Cpu.PC != pc)
         {
-            machine.Step();
+            _ = machine.Step();
             Assert.True(machine.Cycles < limit, $"The game did not reach ${pc:X4}.");
         }
     }

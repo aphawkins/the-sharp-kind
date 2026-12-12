@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Numerics;
 using SharpKind.Graphics.Rendering;
@@ -61,11 +61,14 @@ public sealed class RecordingGraphics(float screenWidth = 0, float screenHeight 
     // fake to something laying out against the screen passes this alongside.
     public ScreenLayout Layout { get; } = new(screenWidth, screenHeight);
 
-    public void Clear() => ClearCount++;
+    public void Clear()
+        => ClearCount++;
 
-    public void ClearDepth() => ClearDepthCount++;
+    public void ClearDepth()
+        => ClearDepthCount++;
 
-    public void FlushDepth() => FlushDepthCount++;
+    public void FlushDepth()
+        => FlushDepthCount++;
 
     public void DrawCircle(Vector2 centre, float radius, FastColor color)
         => Circles.Add((centre, radius, color));
@@ -85,14 +88,17 @@ public sealed class RecordingGraphics(float screenWidth = 0, float screenHeight 
     public void DrawImagePart(string imageType, Vector2 position, Vector2 size, Vector2 sourcePosition, Vector2 sourceSize)
         => ImageParts.Add((imageType, position, size, sourcePosition, sourceSize));
 
-    public Vector2 ImageSize(string imageType) => Vector2.Zero;
+    public Vector2 ImageSize(string imageType)
+        => Vector2.Zero;
 
     // Named images the test put there itself, and the ones the game made for
     // itself while it drew - a recoloured sheet, say, which a test wants to
     // read back rather than watch go past.
-    public FastBitmap Image(string imageType) => Images[imageType];
+    public FastBitmap Image(string imageType)
+        => Images[imageType];
 
-    public void SetImage(string imageType, FastBitmap image) => Images[imageType] = image;
+    public void SetImage(string imageType, FastBitmap image)
+        => Images[imageType] = image;
 
     public void DrawLine(Vector2 lineStart, Vector2 lineEnd, FastColor color)
         => Lines.Add((lineStart, lineEnd, color));
@@ -174,12 +180,15 @@ public sealed class RecordingGraphics(float screenWidth = 0, float screenHeight 
     {
     }
 
-    public void ScreenUpdate() => ScreenUpdateCount++;
+    public void ScreenUpdate()
+        => ScreenUpdateCount++;
 
-    public void SaveScreen(string path) => SavedScreenPaths.Add(path);
+    public void SaveScreen(string path)
+        => SavedScreenPaths.Add(path);
 
     public void SetClipRegion(Vector2 position, float width, float height)
         => ClipRegions.Add((position, width, height));
 
-    public void SetTranslation(Vector2 offset) => Translations.Add(offset);
+    public void SetTranslation(Vector2 offset)
+        => Translations.Add(offset);
 }

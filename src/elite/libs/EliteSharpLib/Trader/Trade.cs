@@ -57,7 +57,8 @@ internal sealed class Trade
     /// </summary>
     /// <param name="id">The good's <see cref="Good.Id"/>.</param>
     /// <returns>That good's current standing.</returns>
-    internal StockItem this[string id] => _byId[id];
+    internal StockItem this[string id]
+        => _byId[id];
 
     internal void BuyStock(StockItem stock)
     {

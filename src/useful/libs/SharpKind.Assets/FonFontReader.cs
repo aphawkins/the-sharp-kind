@@ -1,6 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Buffers.Binary;
+using System.Globalization;
 
 namespace SharpKind.Assets;
 
@@ -53,7 +54,9 @@ public static class FonFontReader
     public static FonFont Read(string path, int pixelHeight)
         => pixelHeight <= 0
             ? throw new SharpKindException(
-                $"'{path}' was asked for a strike {pixelHeight}px high; a font has to be asked for a real size.")
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"'{path}' was asked for a strike {pixelHeight}px high; a font has to be asked for a real size."))
             : Read(File.ReadAllBytes(path), path, pixelHeight);
 
     /// <summary>
@@ -140,7 +143,9 @@ public static class FonFontReader
         if (version is not (Fnt2 or Fnt3))
         {
             throw new SharpKindException(
-                $"'{path}' holds a version {version >> 8}.{version & 0xFF} font; only 2.0 and 3.0 carry a character table.");
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"'{path}' holds a version {version >> 8}.{version & 0xFF} font; only 2.0 and 3.0 carry a character table."));
         }
 
         int height = ReadUInt16(file, start + PixelHeightPosition, path);

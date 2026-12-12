@@ -15,7 +15,7 @@ public class KeyScriptPlayerTests
         player.BeforeUpdate();
         Assert.True(keyboard.IsHeld(ConsoleKey.S));
 
-        player.AfterUpdate();
+        _ = player.AfterUpdate();
         Assert.False(keyboard.IsHeld(ConsoleKey.S));
     }
 
@@ -31,17 +31,17 @@ public class KeyScriptPlayerTests
             ]);
 
         player.BeforeUpdate();
-        player.AfterUpdate();
+        _ = player.AfterUpdate();
         Assert.True(keyboard.IsHeld(ConsoleKey.UpArrow));
         Assert.Equal(1, player.Tick);
 
         player.BeforeUpdate();
-        player.AfterUpdate();
+        _ = player.AfterUpdate();
         Assert.True(keyboard.IsHeld(ConsoleKey.UpArrow));
 
         player.BeforeUpdate();
         Assert.False(keyboard.IsHeld(ConsoleKey.UpArrow));
-        player.AfterUpdate();
+        _ = player.AfterUpdate();
     }
 
     [Fact]

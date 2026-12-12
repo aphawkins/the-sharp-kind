@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Numerics;
 using SharpKind.Graphics.Rendering;
@@ -15,9 +15,9 @@ public sealed partial class SoftwareGraphics
         FastColor[] vertexColors,
         IColourQuantiser? quantiser)
     {
-        if (points == null
-            || depths == null
-            || vertexColors == null
+        if (points is null
+            || depths is null
+            || vertexColors is null
             || depths.Length < points.Length
             || vertexColors.Length < points.Length)
         {
@@ -65,22 +65,8 @@ public sealed partial class SoftwareGraphics
         FastColor cb = colorB;
         FastColor cc = colorC;
 
-        // Sort the points so that a.Y <= b.Y <= c.Y, keeping each depth and
-        // colour paired with its point
-        if (b.Y < a.Y)
-        {
-            (a, b, za, zb, ca, cb) = (b, a, zb, za, cb, ca);
-        }
-
-        if (c.Y < a.Y)
-        {
-            (a, c, za, zc, ca, cc) = (c, a, zc, za, cc, ca);
-        }
-
-        if (c.Y < b.Y)
-        {
-            (b, c, zb, zc, cb, cc) = (c, b, zc, zb, cc, cb);
-        }
+        // Sort the corners so that a.Y <= b.Y <= c.Y.
+        ((a, (za, ca)), (b, (zb, cb)), (c, (zc, cc))) = TriangleSort.ByY((a, (za, ca)), (b, (zb, cb)), (c, (zc, cc)));
 
         float ia = 1f / za;
         float ib = 1f / zb;
@@ -130,7 +116,8 @@ public sealed partial class SoftwareGraphics
     }
 
     // Same rounding as VertexColours.Lerp: t is clamped, so the result never leaves the range the two ends span.
-    private static byte Channel(byte from, float range, float t) => (byte)(from + (range * t) + 0.5f);
+    private static byte Channel(byte from, float range, float t)
+        => (byte)(from + (range * t) + 0.5f);
 
     // Unlike the flat span, the quantiser is asked at every pixel: a blended colour differs per
     // pixel, so there's no one answer the caller could resolve for the whole face beforehand.
@@ -166,7 +153,7 @@ public sealed partial class SoftwareGraphics
                     Channel(colour0.G, greenRange, t),
                     Channel(colour0.B, blueRange, t));
 
-                StorePixel(x, y, quantiser == null ? colour : quantiser.Quantise(colour, x, y));
+                StorePixel(x, y, quantiser is null ? colour : quantiser.Quantise(colour, x, y));
             }
         }
     }

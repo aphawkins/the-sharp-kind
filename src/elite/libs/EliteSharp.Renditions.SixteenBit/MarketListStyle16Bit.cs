@@ -77,5 +77,6 @@ internal static class MarketListStyle16Bit
     }
 
     // Offset is from the row's left edge, which starts inside the viewport, not the text margin.
-    private static TableColumn Cell(float x, TextAlignment alignment) => new(x - RowsLeft, alignment);
+    private static TableColumn Cell(float x, TextAlignment alignment)
+        => new(x - RowsLeft, alignment);
 }

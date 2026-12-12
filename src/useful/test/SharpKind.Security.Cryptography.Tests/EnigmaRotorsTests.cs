@@ -19,7 +19,7 @@ public class EnigmaRotorsTests
     public void CurrentSettingInvalid()
     {
         EnigmaRotors settings = new();
-        Assert.Throws<ArgumentOutOfRangeException>(() => settings[EnigmaRotorPosition.Fastest].CurrentSetting = 'Å');
+        _ = Assert.Throws<ArgumentOutOfRangeException>(() => settings[EnigmaRotorPosition.Fastest].CurrentSetting = 'Å');
     }
 
     [Fact]
@@ -59,7 +59,7 @@ public class EnigmaRotorsTests
     public void RingPositionInvalid()
     {
         EnigmaRotors settings = new();
-        Assert.Throws<ArgumentOutOfRangeException>(() => settings[EnigmaRotorPosition.Fastest].RingPosition = 'Å');
+        _ = Assert.Throws<ArgumentOutOfRangeException>(() => settings[EnigmaRotorPosition.Fastest].RingPosition = 'Å');
     }
 
     [Fact]
@@ -67,11 +67,11 @@ public class EnigmaRotorsTests
     {
         EnigmaRotors settings = new()
         {
-            Rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>()
+            Rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>
             {
-                { EnigmaRotorPosition.Fastest, new EnigmaRotor() { RotorNumber = EnigmaRotorNumber.IV } },
-                { EnigmaRotorPosition.Second, new EnigmaRotor() { RotorNumber = EnigmaRotorNumber.II } },
-                { EnigmaRotorPosition.Third, new EnigmaRotor() { RotorNumber = EnigmaRotorNumber.III } },
+                { EnigmaRotorPosition.Fastest, new EnigmaRotor { RotorNumber = EnigmaRotorNumber.IV } },
+                { EnigmaRotorPosition.Second, new EnigmaRotor { RotorNumber = EnigmaRotorNumber.II } },
+                { EnigmaRotorPosition.Third, new EnigmaRotor { RotorNumber = EnigmaRotorNumber.III } },
             },
         };
 
@@ -90,16 +90,17 @@ public class EnigmaRotorsTests
     }
 
     [Fact]
-    public void RotorOrderInvalid() => Assert.Throws<ArgumentException>(
-        () => new EnigmaRotors()
-        {
-            Rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>()
-                    {
-                        { EnigmaRotorPosition.Fastest, new EnigmaRotor() { RotorNumber = EnigmaRotorNumber.IV } },
-                        { EnigmaRotorPosition.Second, new EnigmaRotor() { RotorNumber = EnigmaRotorNumber.IV } },
-                        { EnigmaRotorPosition.Third, new EnigmaRotor() { RotorNumber = EnigmaRotorNumber.III } },
-                    },
-        });
+    public void RotorOrderInvalid()
+        => Assert.Throws<ArgumentException>(
+            () => new EnigmaRotors
+            {
+                Rotors = new Dictionary<EnigmaRotorPosition, IEnigmaRotor>
+                            {
+                                { EnigmaRotorPosition.Fastest, new EnigmaRotor { RotorNumber = EnigmaRotorNumber.IV } },
+                                { EnigmaRotorPosition.Second, new EnigmaRotor { RotorNumber = EnigmaRotorNumber.IV } },
+                                { EnigmaRotorPosition.Third, new EnigmaRotor { RotorNumber = EnigmaRotorNumber.III } },
+                            },
+            });
 
     [Fact]
     public void RotorPositionsDefaults()

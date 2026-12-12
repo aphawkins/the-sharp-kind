@@ -21,7 +21,8 @@ internal sealed class FrameRateRun : IDisposable
     internal HeadlessGameHarness Harness { get; }
 
     // The speeds recorded by SampleSpeed, in the order they were taken.
-    internal IReadOnlyList<float> Speeds => _speeds;
+    internal IReadOnlyList<float> Speeds
+        => _speeds;
 
     public void Dispose()
     {
@@ -37,5 +38,6 @@ internal sealed class FrameRateRun : IDisposable
     internal void RunTo(int update, IReadOnlyList<KeyScriptEvent> script)
         => Harness.Run(Math.Max(0, update - Harness.Tick), script);
 
-    internal void SampleSpeed() => _speeds.Add(Harness.Resolve<PlayerShip>().Speed);
+    internal void SampleSpeed()
+        => _speeds.Add(Harness.Resolve<PlayerShip>().Speed);
 }

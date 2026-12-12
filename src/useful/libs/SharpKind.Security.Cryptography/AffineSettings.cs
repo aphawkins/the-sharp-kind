@@ -10,7 +10,8 @@ public sealed record AffineSettings : IAffineSettings
     /// <summary>
     /// Initializes a new instance of the <see cref="AffineSettings"/> class.
     /// </summary>
-    public AffineSettings() => Multiplier = 1;
+    public AffineSettings()
+        => Multiplier = 1;
 
     /// <summary>
     /// Gets the multipliers that are coprime with 26, and so can be undone.

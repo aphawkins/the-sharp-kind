@@ -23,10 +23,10 @@ internal sealed class LevelEnd
     private const byte FirstBaronType = 0x2E;
     private const byte BaronFoodSeed = 0xFF;
 
-    private static readonly byte[] s_spawnColour = [0x05, 0x03];
+    private static readonly byte[] SpawnColours = [0x05, 0x03];
 
-    private static readonly byte[] s_spawnColumn = [0x02, 0x1B];
-    private static readonly byte[] s_spawnRow = [0x05, 0x19];
+    private static readonly byte[] SpawnColumn = [0x02, 0x1B];
+    private static readonly byte[] SpawnRow = [0x05, 0x19];
 
     private readonly LevelTimer _timer;
     private readonly EntityTable _entities;
@@ -61,7 +61,8 @@ internal sealed class LevelEnd
         _round = round ?? new();
     }
 
-    internal static ReadOnlySpan<byte> SpawnColour => s_spawnColour;
+    internal static ReadOnlySpan<byte> SpawnColour
+        => SpawnColours;
 
     // $21: the level is over, and $0A6A takes the game on to the next.
     internal byte Complete { get; private set; }
@@ -93,7 +94,8 @@ internal sealed class LevelEnd
     }
 
     // $32E9's `dec $21` (`ExtendBonus`): the level is over, whatever the enemies say.
-    internal void Skip() => Complete--;
+    internal void Skip()
+        => Complete--;
 
     // $15E4-$15FA.
     internal void Update()
@@ -147,9 +149,9 @@ internal sealed class LevelEnd
             _objects.Slot(slot).Variant = 0;
             _objects.Slot(slot).EnemyType = 0;
 
-            column[slot] = s_spawnColumn[_random.Next() & 1];
+            column[slot] = SpawnColumn[_random.Next() & 1];
             _objects.Slot(slot).Column = column[slot];
-            row[slot] = s_spawnRow[_random.Next() & 1];
+            row[slot] = SpawnRow[_random.Next() & 1];
             _objects.Slot(slot).Row = row[slot];
 
             if (_entities.Slot(slot).State != 0)
@@ -197,7 +199,7 @@ internal sealed class LevelEnd
 
             _entities.Slot(player).State = PlayerFrame.PlayingState;
             _entities.Slot(player).FlashTimer = SavedFlash[player];
-            _entities.Slot(player).Colour = s_spawnColour[player];
+            _entities.Slot(player).Colour = SpawnColours[player];
         }
 
         Complete++;
@@ -235,19 +237,22 @@ internal sealed class LevelEnd
 
         private int _frames;
 
-        public bool Paused => true;
+        public bool Paused
+            => true;
 
         // The screen row the text is on, or none before it is drawn and once `$3BD8` has put the level back.
-        public int? Row => _frames switch
-        {
-            >= 2 and < TuneFrame => FirstRow + 2 - _frames,
-            >= TuneFrame and <= HeldFrame => TuneRow,
-            > HeldFrame and <= HeldFrame + TuneRow => HeldFrame + TuneRow - _frames,
-            _ => null,
-        };
+        public int? Row
+            => _frames switch
+            {
+                >= 2 and < TuneFrame => FirstRow + 2 - _frames,
+                >= TuneFrame and <= HeldFrame => TuneRow,
+                > HeldFrame and <= HeldFrame + TuneRow => HeldFrame + TuneRow - _frames,
+                _ => null,
+            };
 
         // Row 11's text is cleared around its letters to black (`$3B8B`).
-        public bool Backed => _frames is >= TuneFrame and <= HeldFrame;
+        public bool Backed
+            => _frames is >= TuneFrame and <= HeldFrame;
 
         // The text's colour RAM: white (`$3B39`), and at row 11 grey EOR 3 eight frames at a time (`$3B9A`), grey last. The
         // flashes start a frame after the tune does, which music_start takes.
@@ -261,7 +266,8 @@ internal sealed class LevelEnd
             }
         }
 
-        public int? Border => null;
+        public int? Border
+            => null;
 
         public bool Frame()
         {
@@ -315,9 +321,11 @@ internal sealed class LevelEnd
         private int _frames;
         private int _asked;
 
-        public bool Paused => true;
+        public bool Paused
+            => true;
 
-        public int? Border => null;
+        public int? Border
+            => null;
 
         public bool Frame()
         {

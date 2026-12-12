@@ -7,8 +7,8 @@ namespace EliteSharpLib.Ships;
 /// <summary>
 /// The goods that a destroyed ship or a piece of space junk leaves behind. Each
 /// is named by the ship it comes from - the Alloy, the Escape Capsule, the
-/// Rock Splinter and the Tharglet - as that row's <c>scoopedType</c> in
-/// <c>ships.json</c>. Gathered here so
+/// Rock Splinter and the Tharglet - as that row's <c language="csharp">scoopedType</c> in
+/// <c language="text">ships.json</c>. Gathered here so
 /// a goods set can be checked at startup for providing all four: a set that
 /// does not is one where scooping a wreck would ask for cargo that does not
 /// exist.

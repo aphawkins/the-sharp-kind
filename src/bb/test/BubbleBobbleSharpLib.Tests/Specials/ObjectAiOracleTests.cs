@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Bubbles;
 using BubbleBobbleSharpLib.Enemies;
 using BubbleBobbleSharpLib.Items;
@@ -43,10 +44,11 @@ public sealed class ObjectAiOracleTests
     private const int StripStart = 0x1319;
     private const int StripReturn = 0x0A1C;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Asset("levels.json"));
-    private static readonly ZoneStore s_zones = ZoneStore.Read(Asset("zones.json"));
+    private static readonly LevelStore Levels = LevelStore.Read(Asset("levels.json"));
+    private static readonly ZoneStore Zones = ZoneStore.Read(Asset("zones.json"));
 
-    public static TheoryData<string, byte, byte, byte, byte> Scenes() => new()
+    public static TheoryData<string, byte, byte, byte, byte> Scenes()
+        => new()
     {
         // name, type, direction, column, row
         { "fire drop", 0x24, 0x00, 10, 6 },
@@ -73,7 +75,7 @@ public sealed class ObjectAiOracleTests
     {
         Assert.SkipUnless(Rebb64Machine.Available, "rebb64-raw.prg is not available.");
 
-        SolidMap map = SolidMap.Build(s_levels.Level(1), s_zones.Zones(1), new EntityTable());
+        SolidMap map = SolidMap.Build(Levels.Level(1), Zones.Zones(1), new EntityTable());
         Rebb64Machine machine = new();
         machine.StartOnePlayer();
 
@@ -93,7 +95,7 @@ public sealed class ObjectAiOracleTests
 
             Capture walk = machine.Bracket(WalkStart, WalkReturn, 300_000);
             CompareWalk(walk, map, name, pass);
-            moved += RamImage.Objects(walk.Before) == RamImage.Objects(walk.After) ? 0 : 1;
+            moved += string.Equals(RamImage.Objects(walk.Before), RamImage.Objects(walk.After), StringComparison.Ordinal) ? 0 : 1;
 
             lit += Enumerable.Range(0, FireStrips.Capacity).Any(s => machine.Peek(Timers + s) < 0x80) ? 1 : 0;
         }
@@ -198,7 +200,9 @@ public sealed class ObjectAiOracleTests
         string expected = RamImage.Entities(capture.After);
         string actual = RamImage.Entities(entities);
 
-        Assert.True(expected == actual, $"{name}, pass {pass}: {RamImage.EntityDifference(expected, actual)}");
+        Assert.True(
+            string.Equals(expected, actual, StringComparison.Ordinal),
+            string.Create(CultureInfo.InvariantCulture, $"{name}, pass {pass}: {RamImage.EntityDifference(expected, actual)}"));
         Assert.Equal(capture.After[Random], random.Low);
     }
 
@@ -240,12 +244,16 @@ public sealed class ObjectAiOracleTests
         string expected = RamImage.Objects(capture.After);
         string actual = RamImage.Objects(objects);
 
-        Assert.True(expected == actual, $"{name}, pass {pass}: {RamImage.Difference(expected, actual)}");
+        Assert.True(
+            string.Equals(expected, actual, StringComparison.Ordinal),
+            string.Create(CultureInfo.InvariantCulture, $"{name}, pass {pass}: {RamImage.Difference(expected, actual)}"));
 
         expected = RamImage.Entities(capture.After);
         actual = RamImage.Entities(entities);
 
-        Assert.True(expected == actual, $"{name}, pass {pass}: {RamImage.EntityDifference(expected, actual)}");
+        Assert.True(
+            string.Equals(expected, actual, StringComparison.Ordinal),
+            string.Create(CultureInfo.InvariantCulture, $"{name}, pass {pass}: {RamImage.EntityDifference(expected, actual)}"));
         AssertStrips(capture, fire, name, pass);
         Assert.Equal(capture.After[Random], random.Low);
         Assert.Equal(capture.After[Random + 1], random.High);
@@ -269,14 +277,17 @@ public sealed class ObjectAiOracleTests
         string game = Convert.ToHexString(capture.After, Columns, 4 * FireStrips.Capacity);
         string port = Convert.ToHexString([.. fire.Columns, .. fire.Rows, .. fire.Lengths, .. fire.Timers]);
 
-        Assert.True(game == port, $"{name}, pass {pass}: strips game {game}, port {port}");
+        Assert.True(
+            string.Equals(game, port, StringComparison.Ordinal),
+            string.Create(CultureInfo.InvariantCulture, $"{name}, pass {pass}: strips game {game}, port {port}"));
     }
 
-    private static string Asset(string name) => Path.Combine(
-        AppContext.BaseDirectory,
-        "Renditions",
-        "BubbleBobbleSharp.Renditions.EightBit",
-        "Assets",
-        "Levels",
-        name);
+    private static string Asset(string name)
+        => Path.Combine(
+            AppContext.BaseDirectory,
+            "Renditions",
+            "BubbleBobbleSharp.Renditions.EightBit",
+            "Assets",
+            "Levels",
+            name);
 }

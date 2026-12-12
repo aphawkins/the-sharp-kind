@@ -10,13 +10,6 @@ public sealed unsafe class SDLRenderer(SDLWindow window) : IDisposable
     private readonly nint _renderer = SDLGuard.Execute(() => (nint)SDL_CreateRenderer((SDL_Window*)(nint)window, (byte*)null));
     private bool _isDisposed;
 
-    // override finalizer only if 'Dispose(bool disposing)' has code to free unmanaged resources
-    ~SDLRenderer()
-    {
-        // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
-        Dispose(disposing: false);
-    }
-
     public static implicit operator nint(SDLRenderer renderer)
     {
         ArgumentNullException.ThrowIfNull(renderer);
@@ -26,12 +19,16 @@ public sealed unsafe class SDLRenderer(SDLWindow window) : IDisposable
 
     public void Dispose()
     {
-        // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
-        Dispose(disposing: true);
-        GC.SuppressFinalize(this);
+        if (!_isDisposed)
+        {
+            _isDisposed = true;
+
+            SDL_DestroyRenderer((SDL_Renderer*)_renderer);
+        }
     }
 
-    public nint ToIntPtr() => _renderer;
+    public nint ToIntPtr()
+        => _renderer;
 
     /// <summary>
     /// Fixes the coordinate space every draw call is expressed in, so a
@@ -48,21 +45,4 @@ public sealed unsafe class SDLRenderer(SDLWindow window) : IDisposable
             screenWidth,
             screenHeight,
             SDL_RendererLogicalPresentation.SDL_LOGICAL_PRESENTATION_INTEGER_SCALE));
-
-    private void Dispose(bool disposing)
-    {
-        if (!_isDisposed)
-        {
-            _isDisposed = true;
-
-            if (disposing)
-            {
-                // dispose managed state (managed objects)
-            }
-
-            // free unmanaged resources (unmanaged objects) and override finalizer
-            // set large fields to null
-            SDL_DestroyRenderer((SDL_Renderer*)_renderer);
-        }
-    }
 }

@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -115,11 +115,12 @@ internal sealed class Pilot
         if (!IsAutoPilotOn)
         {
             IsAutoPilotOn = true;
-            _audio.PlayMusic(nameof(MusicType.BlueDanube), true);
+            _audio.PlayMusic(nameof(MusicType.BlueDanube), loop: true);
         }
     }
 
-    internal void Reset() => IsAutoPilotOn = false;
+    internal void Reset()
+        => IsAutoPilotOn = false;
 
     /// <summary>
     /// Fly to a given point in space.
@@ -149,7 +150,7 @@ internal sealed class Pilot
 
         if (direction < -0.861)
         {
-            ship.RotX = (dir < 0) ? 7 : -7;
+            ship.RotX = dir < 0 ? 7 : -7;
             ship.RotZ = 0;
             return;
         }
@@ -176,8 +177,8 @@ internal sealed class Pilot
     private static bool IsLinedUpWithDockingBay(IShip ship, Vector4 vec)
     {
         ship.RotZ = 1;
-        if (((vec.X >= 0) && (vec.Y >= 0)) ||
-            ((vec.X < 0) && (vec.Y < 0)))
+        if (((vec.X >= 0) && (vec.Y >= 0))
+            || ((vec.X < 0) && (vec.Y < 0)))
         {
             ship.RotZ = -ship.RotZ;
         }
@@ -191,7 +192,7 @@ internal sealed class Pilot
 
         if (MathF.Abs(vec.Y) > 0.002436f)
         {
-            ship.RotX = (vec.Y < 0) ? -1 : 1;
+            ship.RotX = vec.Y < 0 ? -1 : 1;
         }
 
         if (MathF.Abs(vec.Y) >= 0.0625f)
@@ -213,7 +214,7 @@ internal sealed class Pilot
 
         if ((MathF.Abs(dir) * 2) >= rat2)
         {
-            ship.RotX = (dir < 0) ? rat : -rat;
+            ship.RotX = dir < 0 ? rat : -rat;
         }
 
         if (MathF.Abs(ship.RotZ) >= 16)
@@ -226,7 +227,7 @@ internal sealed class Pilot
 
         if ((MathF.Abs(dir) * 2) >= rat2)
         {
-            ship.RotZ = (dir < 0) ? rat : -rat;
+            ship.RotZ = dir < 0 ? rat : -rat;
 
             if (ship.RotX < 0)
             {
@@ -325,7 +326,7 @@ internal sealed class Pilot
         Vector4 vec = VectorMaths.UnitVector(diff);
         ship.RotX = 0;
 
-        if (ship.Id == ObjectIds.None && !IsLinedUpWithDockingBay(ship, vec))
+        if (string.Equals(ship.Id, ObjectIds.None, StringComparison.Ordinal) && !IsLinedUpWithDockingBay(ship, vec))
         {
             // still edging into line with the slot, so hold station this tick
             return;
@@ -351,7 +352,7 @@ internal sealed class Pilot
     /// </summary>
     private void FlyToPlanet(IShip ship)
     {
-        if (_universe.Planet == null)
+        if (_universe.Planet is null)
         {
             return;
         }

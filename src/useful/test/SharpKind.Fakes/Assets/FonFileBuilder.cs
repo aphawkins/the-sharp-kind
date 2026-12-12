@@ -140,7 +140,8 @@ public static class FonFileBuilder
         return packed;
     }
 
-    private static int Align(int position) => (position + Alignment - 1) / Alignment * Alignment;
+    private static int Align(int position)
+        => (position + Alignment - 1) / Alignment * Alignment;
 
     private static void WriteUInt16(byte[] bytes, int position, ushort value)
         => BinaryPrimitives.WriteUInt16LittleEndian(bytes.AsSpan(position), value);

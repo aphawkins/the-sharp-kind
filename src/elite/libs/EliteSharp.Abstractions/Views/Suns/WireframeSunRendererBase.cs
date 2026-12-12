@@ -27,5 +27,6 @@ public abstract class WireframeSunRendererBase : ISunRenderer
     /// </summary>
     protected abstract FastColor Colour { get; }
 
-    public void Draw(SunView sun) => _surface.Graphics.DrawCircleFilled(sun.Centre, sun.Radius, Colour);
+    public void Draw(SunView sun)
+        => _surface.Graphics.DrawCircleFilled(sun.Centre, sun.Radius, Colour);
 }

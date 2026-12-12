@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharpLib.Levels;
 using BubbleBobbleSharpLib.Players;
 using BubbleBobbleSharpLib.Tests.Oracle;
@@ -72,27 +73,14 @@ public sealed class BossFightOracleTests
 
             Capture capture = machine.Invoke(0x1D84, 0, 0, 100_000);
 
-            GameLoop loop = new(new(new RandomSource(new Random(1))), 2);
-            RamImage.Load(capture.Before, loop.Entities);
-            loop.Boss.Begin(BossFight.Level);
-            loop.Boss.Appear();
-            loop.Boss.X = x;
-            loop.Boss.Y = y;
-            loop.Boss.Frame = frame;
-            loop.Boss.Direction = direction;
-            loop.Entities.Slot(2).FlashTimer = angry;
+            GameLoop loop = Load(capture, x, y, frame, direction, angry);
             loop.Boss.Move();
 
-            string where = $"trial {trial}: boss ({x:X2},{y:X2}) frame {frame:X2} direction {direction:X2} angry {angry:X2}";
+            string where = string.Create(
+                CultureInfo.InvariantCulture,
+                $"trial {trial}: boss ({x:X2},{y:X2}) frame {frame:X2} direction {direction:X2} angry {angry:X2}");
 
-            Assert.True(capture.After[X] == loop.Boss.X, $"{where}: X {capture.After[X]:X2} v {loop.Boss.X:X2}");
-            Assert.True(capture.After[Y] == loop.Boss.Y, $"{where}: Y {capture.After[Y]:X2} v {loop.Boss.Y:X2}");
-            Assert.True(capture.After[Frame] == loop.Boss.Frame, $"{where}: frame");
-            Assert.True(capture.After[Direction] == loop.Boss.Direction, $"{where}: direction");
-            Assert.True(capture.After[Colour] == loop.Boss.Colour, $"{where}: colour");
-            Assert.True(capture.After[0xB2] == loop.Entities.Slot(0).State, $"{where}: player 1's state");
-            Assert.True(capture.After[0xB3] == loop.Entities.Slot(1).State, $"{where}: player 2's state");
-            Assert.True(capture.After[Active] != 0 == loop.Boss.Active, $"{where}: active");
+            AssertBoss(capture.After, loop, where);
         }
     }
 
@@ -149,7 +137,7 @@ public sealed class BossFightOracleTests
 
                 loop.Boss.Hit();
 
-                Compare(machine, capture, loop, $"trial {trial} pass {pass}");
+                Compare(machine, capture, loop, string.Create(CultureInfo.InvariantCulture, $"trial {trial} pass {pass}"));
             }
         }
     }
@@ -175,8 +163,37 @@ public sealed class BossFightOracleTests
 
         for (int slot = 0; slot < 0x12; slot++)
         {
-            Assert.True(capture.After[0xCA + slot] == loop.Objects.Slot(slot).Type, $"{where}: bolt {slot}");
+            Assert.True(
+                capture.After[0xCA + slot] == loop.Objects.Slot(slot).Type,
+                string.Create(CultureInfo.InvariantCulture, $"{where}: bolt {slot}"));
         }
+    }
+
+    private static GameLoop Load(Capture capture, byte x, byte y, byte frame, byte direction, byte angry)
+    {
+        GameLoop loop = new(new(new RandomSource(new Random(1))), 2);
+        RamImage.Load(capture.Before, loop.Entities);
+        loop.Boss.Begin(BossFight.Level);
+        loop.Boss.Appear();
+        loop.Boss.X = x;
+        loop.Boss.Y = y;
+        loop.Boss.Frame = frame;
+        loop.Boss.Direction = direction;
+        loop.Entities.Slot(2).FlashTimer = angry;
+
+        return loop;
+    }
+
+    private static void AssertBoss(byte[] after, GameLoop loop, string where)
+    {
+        Assert.True(after[X] == loop.Boss.X, $"{where}: X {after[X]:X2} v {loop.Boss.X:X2}");
+        Assert.True(after[Y] == loop.Boss.Y, $"{where}: Y {after[Y]:X2} v {loop.Boss.Y:X2}");
+        Assert.True(after[Frame] == loop.Boss.Frame, $"{where}: frame");
+        Assert.True(after[Direction] == loop.Boss.Direction, $"{where}: direction");
+        Assert.True(after[Colour] == loop.Boss.Colour, $"{where}: colour");
+        Assert.True(after[0xB2] == loop.Entities.Slot(0).State, $"{where}: player 1's state");
+        Assert.True(after[0xB3] == loop.Entities.Slot(1).State, $"{where}: player 2's state");
+        Assert.True(after[Active] != 0 == loop.Boss.Active, $"{where}: active");
     }
 
     // A repeatable run of numbers (an LCG), for places and counts.

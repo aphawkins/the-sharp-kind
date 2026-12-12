@@ -5,14 +5,14 @@ using System.Text;
 namespace SharpKind.Security.Cryptography;
 
 /// <summary>
-/// The ADFGVX style cipher. The key is <c>labels|square|keyword</c>, so the square cannot hold a '|'.
+/// The ADFGVX style cipher. The key is <c language="csharp">labels|square|keyword</c>, so the square cannot hold a '|'.
 /// </summary>
 public sealed class AdfgvxSymmetric : ClassicalSymmetricAlgorithm
 {
     private const int KeyParts = 3;
     private const char KeySeparator = '|';
 
-    private static readonly Encoding s_encoding = new UnicodeEncoding(false, false);
+    private static readonly Encoding Encoding = new UnicodeEncoding(bigEndian: false, byteOrderMark: false);
 
     private Adfgvx _algorithm = new(new AdfgvxSettings());
 
@@ -22,14 +22,14 @@ public sealed class AdfgvxSymmetric : ClassicalSymmetricAlgorithm
         get
         {
             IAdfgvxSettings settings = _algorithm.Settings;
-            return s_encoding.GetBytes($"{settings.Labels}{KeySeparator}{settings.Square}{KeySeparator}{settings.Keyword}");
+            return Encoding.GetBytes($"{settings.Labels}{KeySeparator}{settings.Square}{KeySeparator}{settings.Keyword}");
         }
 
         set
         {
             ArgumentNullException.ThrowIfNull(value);
 
-            string[] parts = s_encoding.GetString(value).Split(KeySeparator);
+            string[] parts = Encoding.GetString(value).Split(KeySeparator);
 
             try
             {
@@ -47,10 +47,12 @@ public sealed class AdfgvxSymmetric : ClassicalSymmetricAlgorithm
     }
 
     /// <inheritdoc />
-    private protected override ICipher Cipher => _algorithm;
+    private protected override ICipher Cipher
+        => _algorithm;
 
     /// <inheritdoc />
-    private protected override bool NeedsWholeMessage => true;
+    private protected override bool NeedsWholeMessage
+        => true;
 
     /// <inheritdoc />
     /// <remarks>Shuffles the square and picks a random keyword of the same length. The labels stay the same.</remarks>

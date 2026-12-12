@@ -77,7 +77,8 @@ public abstract class UIControl
     /// <summary>
     /// Gets this control's colours for the state it is currently in.
     /// </summary>
-    protected ControlColors Colors => Style.Colors(State);
+    protected ControlColors Colors
+        => Style.Colors(State);
 
     /// <summary>
     /// Draws the control at its current position, in its current state.

@@ -1,6 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Buffers.Binary;
+using System.Globalization;
 using System.IO.Compression;
 
 namespace SharpKind.Graphics;
@@ -20,9 +21,11 @@ public static class PngReader
     private const byte GreyscaleAlpha = 4;
     private const byte TruecolourAlpha = 6;
 
-    private static ReadOnlySpan<byte> Signature => [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+    private static ReadOnlySpan<byte> Signature
+        => [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
 
-    public static FastBitmap Read(string path) => Decode(File.ReadAllBytes(path));
+    public static FastBitmap Read(string path)
+        => Decode(File.ReadAllBytes(path));
 
     internal static bool IsPng(byte[] bytes)
         => bytes.Length >= SignatureLength && bytes.AsSpan(0, SignatureLength).SequenceEqual(Signature);
@@ -34,14 +37,43 @@ public static class PngReader
             throw new SharpKindException("Identifier is incorrect: not a PNG file.");
         }
 
-        int width = 0;
-        int height = 0;
-        byte bitDepth = 0;
-        byte colourType = 0;
-        uint[] palette = [];
-        byte[] paletteAlpha = [];
-        int[] colourKey = [];
-        using MemoryStream compressed = new();
+        using PngChunks chunks = ReadChunks(bytes);
+
+        if (chunks.Width == 0)
+        {
+            throw new SharpKindException("PNG is missing its IHDR chunk.");
+        }
+
+        int channels = ChannelCount(chunks.ColourType);
+        ValidateBitDepth(chunks.ColourType, chunks.BitDepth);
+
+        if (chunks.ColourType == Indexed && chunks.Palette.Length == 0)
+        {
+            throw new SharpKindException("Indexed PNG is missing its PLTE chunk.");
+        }
+
+        int bitsPerPixel = channels * chunks.BitDepth;
+        int stride = ((chunks.Width * bitsPerPixel) + 7) / 8;
+        byte[] raw = Inflate(chunks.Compressed, chunks.Height * (stride + 1));
+        Unfilter(raw, chunks.Height, stride, Math.Max(1, bitsPerPixel / 8));
+
+        uint[] pixels = ToPixels(
+            raw,
+            chunks.Width,
+            chunks.Height,
+            stride,
+            chunks.BitDepth,
+            chunks.ColourType,
+            chunks.Palette,
+            chunks.PaletteAlpha,
+            chunks.ColourKey);
+
+        return new(chunks.Width, chunks.Height, pixels);
+    }
+
+    private static PngChunks ReadChunks(byte[] bytes)
+    {
+        PngChunks chunks = new();
 
         int position = SignatureLength;
         while (position + ChunkHeaderLength <= bytes.Length)
@@ -57,19 +89,19 @@ public static class PngReader
 
             if (chunkType.SequenceEqual("IHDR"u8))
             {
-                (width, height, bitDepth, colourType) = ReadHeader(bytes, data, length);
+                (chunks.Width, chunks.Height, chunks.BitDepth, chunks.ColourType) = ReadHeader(bytes, data, length);
             }
             else if (chunkType.SequenceEqual("PLTE"u8))
             {
-                palette = ReadPalette(bytes, data, length);
+                chunks.Palette = ReadPalette(bytes, data, length);
             }
             else if (chunkType.SequenceEqual("tRNS"u8))
             {
-                (paletteAlpha, colourKey) = ReadTransparency(bytes, data, length, colourType);
+                (chunks.PaletteAlpha, chunks.ColourKey) = ReadTransparency(bytes, data, length, chunks.ColourType);
             }
             else if (chunkType.SequenceEqual("IDAT"u8))
             {
-                compressed.Write(bytes, data, length);
+                chunks.Compressed.Write(bytes, data, length);
             }
             else if (chunkType.SequenceEqual("IEND"u8))
             {
@@ -79,25 +111,7 @@ public static class PngReader
             position = data + length + ChunkCrcLength;
         }
 
-        if (width == 0)
-        {
-            throw new SharpKindException("PNG is missing its IHDR chunk.");
-        }
-
-        int channels = ChannelCount(colourType);
-        ValidateBitDepth(colourType, bitDepth);
-
-        if (colourType == Indexed && palette.Length == 0)
-        {
-            throw new SharpKindException("Indexed PNG is missing its PLTE chunk.");
-        }
-
-        int bitsPerPixel = channels * bitDepth;
-        int stride = ((width * bitsPerPixel) + 7) / 8;
-        byte[] raw = Inflate(compressed, height * (stride + 1));
-        Unfilter(raw, height, stride, Math.Max(1, bitsPerPixel / 8));
-
-        return new(width, height, ToPixels(raw, width, height, stride, bitDepth, colourType, palette, paletteAlpha, colourKey));
+        return chunks;
     }
 
     private static (int Width, int Height, byte BitDepth, byte ColourType) ReadHeader(byte[] bytes, int data, int length)
@@ -118,7 +132,7 @@ public static class PngReader
     {
         if (width <= 0 || height <= 0)
         {
-            throw new SharpKindException($"Invalid PNG dimensions: {width}x{height}.");
+            throw new SharpKindException(string.Create(CultureInfo.InvariantCulture, $"Invalid PNG dimensions: {width}x{height}."));
         }
 
         if (compression != 0 || filter != 0)
@@ -163,14 +177,15 @@ public static class PngReader
             _ => ([], []),
         };
 
-    private static int ChannelCount(byte colourType) => colourType switch
-    {
-        Greyscale or Indexed => 1,
-        GreyscaleAlpha => 2,
-        Truecolour => 3,
-        TruecolourAlpha => 4,
-        _ => throw new SharpKindException($"Unsupported PNG colour type: {colourType}."),
-    };
+    private static int ChannelCount(byte colourType)
+        => colourType switch
+        {
+            Greyscale or Indexed => 1,
+            GreyscaleAlpha => 2,
+            Truecolour => 3,
+            TruecolourAlpha => 4,
+            _ => throw new SharpKindException($"Unsupported PNG colour type: {colourType}."),
+        };
 
     private static void ValidateBitDepth(byte colourType, byte bitDepth)
     {
@@ -232,15 +247,16 @@ public static class PngReader
         }
     }
 
-    private static byte Reconstruct(byte filter, byte filtered, int left, int above, int aboveLeft) => filter switch
-    {
-        0 => filtered,
-        1 => (byte)(filtered + left),
-        2 => (byte)(filtered + above),
-        3 => (byte)(filtered + ((left + above) / 2)),
-        4 => (byte)(filtered + Paeth(left, above, aboveLeft)),
-        _ => throw new SharpKindException($"Unknown PNG filter type: {filter}."),
-    };
+    private static byte Reconstruct(byte filter, byte filtered, int left, int above, int aboveLeft)
+        => filter switch
+        {
+            0 => filtered,
+            1 => (byte)(filtered + left),
+            2 => (byte)(filtered + above),
+            3 => (byte)(filtered + ((left + above) / 2)),
+            4 => (byte)(filtered + Paeth(left, above, aboveLeft)),
+            _ => throw new SharpKindException($"Unknown PNG filter type: {filter}."),
+        };
 
     private static int Paeth(int left, int above, int aboveLeft)
     {
@@ -319,13 +335,14 @@ public static class PngReader
 
     // Spreads a sub-byte sample across the full 0-255 range, so 1-bit white
     // reads as 255 rather than 1.
-    private static byte Scale(int sample, byte bitDepth) => bitDepth switch
-    {
-        8 or 16 => (byte)sample,
-        4 => (byte)(sample * 17),
-        2 => (byte)(sample * 85),
-        _ => (byte)(sample * 255),
-    };
+    private static byte Scale(int sample, byte bitDepth)
+        => bitDepth switch
+        {
+            8 or 16 => (byte)sample,
+            4 => (byte)(sample * 17),
+            2 => (byte)(sample * 85),
+            _ => (byte)(sample * 255),
+        };
 
     private static uint Grey(int sample, byte bitDepth, int[] colourKey)
     {
@@ -352,13 +369,17 @@ public static class PngReader
 
     // tRNS keys are always stored as 16-bit values; Sample truncates 16-bit
     // samples to their high byte, so the key has to be truncated to match.
-    private static int KeyFor(int key, byte bitDepth) => bitDepth == 16 ? key >> 8 : key;
+    private static int KeyFor(int key, byte bitDepth)
+        => bitDepth == 16 ? key >> 8 : key;
 
     private static uint Palettised(int index, uint[] palette, byte[] paletteAlpha)
     {
         if (index >= palette.Length)
         {
-            throw new SharpKindException($"PNG {nameof(palette)} index {index} is outside its {palette.Length} entries.");
+            throw new SharpKindException(
+                string.Create(
+                    CultureInfo.InvariantCulture,
+                    $"PNG {nameof(palette)} index {index} is outside its {palette.Length} entries."));
         }
 
         uint entry = palette[index];
@@ -368,8 +389,32 @@ public static class PngReader
             : entry;
     }
 
-    private static uint Argb(byte alpha, byte grey) => Argb(alpha, grey, grey, grey);
+    private static uint Argb(byte alpha, byte grey)
+        => Argb(alpha, grey, grey, grey);
 
     private static uint Argb(byte alpha, byte red, byte green, byte blue)
         => ((uint)alpha << 24) | ((uint)red << 16) | ((uint)green << 8) | blue;
+
+    // What the chunks of one file held, gathered before any of it is decoded.
+    private sealed class PngChunks : IDisposable
+    {
+        public int Width { get; set; }
+
+        public int Height { get; set; }
+
+        public byte BitDepth { get; set; }
+
+        public byte ColourType { get; set; }
+
+        public uint[] Palette { get; set; } = [];
+
+        public byte[] PaletteAlpha { get; set; } = [];
+
+        public int[] ColourKey { get; set; } = [];
+
+        public MemoryStream Compressed { get; } = new();
+
+        public void Dispose()
+            => Compressed.Dispose();
+    }
 }

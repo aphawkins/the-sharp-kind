@@ -22,7 +22,7 @@ public sealed class MonoAlphabeticSymmetric : ClassicalSymmetricAlgorithm
     /// <summary>
     /// The encoding used by this cipher.
     /// </summary>
-    private static readonly Encoding s_encoding = new UnicodeEncoding(false, false);
+    private static readonly Encoding Encoding = new UnicodeEncoding(bigEndian: false, byteOrderMark: false);
 
     private MonoAlphabetic _algorithm = new(new MonoAlphabeticSettings());
 
@@ -36,7 +36,7 @@ public sealed class MonoAlphabeticSymmetric : ClassicalSymmetricAlgorithm
             key.Append(KeySeparator)
                 .Append(_algorithm.Settings.Substitutions);
 
-            return s_encoding.GetBytes(key.ToString());
+            return Encoding.GetBytes(key.ToString());
         }
 
         set
@@ -46,7 +46,7 @@ public sealed class MonoAlphabeticSymmetric : ClassicalSymmetricAlgorithm
             {
                 key = ParseKey(value);
 
-                _algorithm = new MonoAlphabetic(new MonoAlphabeticSettings()
+                _algorithm = new MonoAlphabetic(new MonoAlphabeticSettings
                 {
                     CharacterSet = key.CharacterSet,
                     Substitutions = key.Substitutions,
@@ -62,7 +62,8 @@ public sealed class MonoAlphabeticSymmetric : ClassicalSymmetricAlgorithm
     }
 
     /// <inheritdoc />
-    private protected override ICipher Cipher => _algorithm;
+    private protected override ICipher Cipher
+        => _algorithm;
 
     /// <inheritdoc />
     public override void GenerateKey()
@@ -82,7 +83,7 @@ public sealed class MonoAlphabeticSymmetric : ClassicalSymmetricAlgorithm
             throw new ArgumentException("Invalid format.", nameof(key));
         }
 
-        string keyString = s_encoding.GetString(key);
+        string keyString = Encoding.GetString(key);
 
         string[] parts = keyString.Split([KeySeparator], StringSplitOptions.None);
 

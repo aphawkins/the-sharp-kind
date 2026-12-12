@@ -27,7 +27,7 @@ public sealed class ScoreAddGoldenTests
     private const int ScoreP1 = 0xE641;
     private const int ScoreP2 = 0xE646;
 
-    private static readonly string[] s_files =
+    private static readonly string[] Files =
     [
         "score-add-game1p.txt",
         "score-add-game2p.txt",
@@ -39,7 +39,7 @@ public sealed class ScoreAddGoldenTests
     {
         TheoryData<string, int> lines = [];
 
-        foreach (string file in s_files)
+        foreach (string file in Files)
         {
             for (int i = 0; i < Capture(file).Count; i++)
             {
@@ -63,7 +63,7 @@ public sealed class ScoreAddGoldenTests
     [Fact]
     public void AChangedByteInTheCaptureFails()
     {
-        ArcadeCapture capture = Capture(s_files[0])[0];
+        ArcadeCapture capture = Capture(Files[0])[0];
         byte[] actual = Replay(capture);
 
         foreach ((int address, _, _) in capture.Ram)
@@ -88,5 +88,6 @@ public sealed class ScoreAddGoldenTests
         return memory;
     }
 
-    private static List<ArcadeCapture> Capture(string file) => ArcadeCapture.Read("Items", "Captures", file);
+    private static List<ArcadeCapture> Capture(string file)
+        => ArcadeCapture.Read("Items", "Captures", file);
 }

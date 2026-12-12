@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using BenchmarkDotNet.Attributes;
 
@@ -10,11 +10,10 @@ public class KeyboardBenchmarks
 {
     private const int EventBatchSize = 8;
 
-    private TestInput _input = null!;
-    private SoftwareKeyboard _keyboard = null!;
+    private readonly TestInput _input;
+    private readonly SoftwareKeyboard _keyboard;
 
-    [GlobalSetup]
-    public void GlobalSetup()
+    public KeyboardBenchmarks()
     {
         _input = new TestInput();
         _keyboard = new SoftwareKeyboard(_input);
@@ -29,7 +28,8 @@ public class KeyboardBenchmarks
     }
 
     [Benchmark]
-    public void KeyDown() => _keyboard.KeyDown(ConsoleKey.A, ConsoleModifiers.None);
+    public void KeyDown()
+        => _keyboard.KeyDown(ConsoleKey.A, ConsoleModifiers.None);
 
     [Benchmark]
     public void KeyUp()
@@ -60,11 +60,13 @@ public class KeyboardBenchmarks
     }
 
     [Benchmark]
-    public void ClearPressed() => _keyboard.ClearPressed();
+    public void ClearPressed()
+        => _keyboard.ClearPressed();
 
     // TestInput will produce no events by default
     [Benchmark]
-    public void PollNoEvents() => _keyboard.Poll();
+    public void PollNoEvents()
+        => _keyboard.Poll();
 
     [Benchmark]
     public void PollWithEvents()
@@ -81,7 +83,8 @@ public class KeyboardBenchmarks
         private readonly Queue<Action<IKeyboardSink>> _events = new();
         private IKeyboardSink? _registered;
 
-        public void Register(IKeyboardSink keyboard) => _registered = keyboard;
+        public void Register(IKeyboardSink keyboard)
+            => _registered = keyboard;
 
         // The keyboard benchmarks drive no gamepad.
         public void Register(IGamepadSink gamepad)
@@ -108,7 +111,8 @@ public class KeyboardBenchmarks
             }
         }
 
-        public void Reset() => _events.Clear();
+        public void Reset()
+            => _events.Clear();
 
         // Called by SoftwareKeyboard.Poll(); this method must be fast and deterministic.
         public void Poll()

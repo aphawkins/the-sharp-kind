@@ -45,7 +45,8 @@ internal sealed class SlotPop
     }
 
     // `$1B02`: one update of the objects while the game waits, which is a frame.
-    internal void Update() => _pop.Update();
+    internal void Update()
+        => _pop.Update();
 
     // Whether both slots are free.
     internal bool Free()

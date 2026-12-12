@@ -37,7 +37,8 @@ public abstract class StarfieldRendererBase : IStarfieldRenderer
     /// original's flat look; a rendition can dim it instead to soften a
     /// growing star's edge rather than block it out in solid colour.
     /// </summary>
-    protected virtual FastColor HaloColour => Colour;
+    protected virtual FastColor HaloColour
+        => Colour;
 
     /// <summary>
     /// Gets the distance a star has to be inside to be drawn a pixel wider.

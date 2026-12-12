@@ -28,13 +28,13 @@ public sealed class ControllerBindings
     /// game's name for it. Populated in place by the reader, which is why
     /// these have no setter.
     /// </summary>
-    public Dictionary<string, AxisBinding> Axes { get; } = [];
+    public IDictionary<string, AxisBinding> Axes { get; } = new Dictionary<string, AxisBinding>(StringComparer.Ordinal);
 
     /// <inheritdoc cref="Axes"/>
-    public Dictionary<string, string> Buttons { get; } = [];
+    public IDictionary<string, string> Buttons { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
     /// <inheritdoc cref="Axes"/>
-    public Dictionary<string, string> Triggers { get; } = [];
+    public IDictionary<string, string> Triggers { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
     /// <inheritdoc cref="ControlBindings.Repair{TAction, TAxis}"/>
     public bool Repair<TAction, TAxis>()
@@ -66,7 +66,7 @@ public sealed class ControllerBindings
         return repaired || triggersDropped;
     }
 
-    private static bool Drop<T>(Dictionary<string, T> bindings, Func<string, bool> valid)
+    private static bool Drop<T>(IDictionary<string, T> bindings, Func<string, bool> valid)
     {
         bool dropped = false;
 
@@ -82,7 +82,7 @@ public sealed class ControllerBindings
         return dropped;
     }
 
-    private static bool DropValues(Dictionary<string, string> bindings, Func<string, bool> valid)
+    private static bool DropValues(IDictionary<string, string> bindings, Func<string, bool> valid)
     {
         bool dropped = false;
 

@@ -11,7 +11,7 @@ public class AudioControllerTests
     {
         // Arrange
         FakeSound sound = new();
-        AudioController audio = new(sound, new Dictionary<string, SfxSample> { { "Smash", new(2) } }, new());
+        AudioController audio = new(sound, new Dictionary<string, SfxSample>(StringComparer.Ordinal) { { "Smash", new(2) } }, new());
 
         // Act
         audio.PlayEffect("Smash");
@@ -26,7 +26,7 @@ public class AudioControllerTests
     {
         // Arrange
         FakeSound sound = new();
-        AudioController audio = new(sound, new Dictionary<string, SfxSample>(), new());
+        AudioController audio = new(sound, new Dictionary<string, SfxSample>(StringComparer.Ordinal), new());
 
         // Act
         audio.PlayEffect("Missing");
@@ -40,7 +40,7 @@ public class AudioControllerTests
     {
         // Arrange
         FakeSound sound = new();
-        AudioController audio = new(sound, new Dictionary<string, SfxSample> { { "Smash", new(2) } }, new());
+        AudioController audio = new(sound, new Dictionary<string, SfxSample>(StringComparer.Ordinal) { { "Smash", new(2) } }, new());
 
         // Act
         audio.PlayEffect("Smash");
@@ -61,7 +61,7 @@ public class AudioControllerTests
         SfxSample shared = new(2);
         AudioController audio = new(
             sound,
-            new Dictionary<string, SfxSample> { { "OffRoad", shared }, { "Wreck", shared } },
+            new Dictionary<string, SfxSample>(StringComparer.Ordinal) { { "OffRoad", shared }, { "Wreck", shared } },
             new());
 
         // Act
@@ -81,7 +81,7 @@ public class AudioControllerTests
         SfxSample shared = new(2);
         AudioController audio = new(
             sound,
-            new Dictionary<string, SfxSample> { { "OffRoad", shared }, { "Wreck", shared } },
+            new Dictionary<string, SfxSample>(StringComparer.Ordinal) { { "OffRoad", shared }, { "Wreck", shared } },
             new());
 
         // Act & Assert: one update must not tick the shared cooldown twice
@@ -100,7 +100,8 @@ public class AudioControllerTests
     {
         // Arrange
         FakeSound sound = new();
-        AudioController audio = new(sound, new Dictionary<string, SfxSample> { { "Smash", new(2, volume: 0.5f, pan: -1f) } }, new());
+        Dictionary<string, SfxSample> effects = new(StringComparer.Ordinal) { { "Smash", new(2, volume: 0.5f, pan: -1f) } };
+        AudioController audio = new(sound, effects, new());
 
         // Act
         audio.PlayEffect("Smash");
@@ -116,7 +117,8 @@ public class AudioControllerTests
     {
         // Arrange
         FakeSound sound = new();
-        AudioController audio = new(sound, new Dictionary<string, SfxSample> { { "Creak", new(2, volume: 1f, pan: 1f) } }, new());
+        Dictionary<string, SfxSample> effects = new(StringComparer.Ordinal) { { "Creak", new(2, volume: 1f, pan: 1f) } };
+        AudioController audio = new(sound, effects, new());
 
         // Act
         audio.PlayEffect("Creak", 0.25f, 2.0);
@@ -134,7 +136,7 @@ public class AudioControllerTests
         FakeSound sound = new();
         AudioController audio = new(
             sound,
-            new Dictionary<string, SfxSample> { { "Smash", new(2) } },
+            new Dictionary<string, SfxSample>(StringComparer.Ordinal) { { "Smash", new(2) } },
             new() { EffectsOn = false });
 
         // Act
@@ -149,7 +151,7 @@ public class AudioControllerTests
     {
         // Arrange
         FakeSound sound = new();
-        AudioController audio = new(sound, new Dictionary<string, SfxSample>(), new() { MusicOn = false });
+        AudioController audio = new(sound, new Dictionary<string, SfxSample>(StringComparer.Ordinal), new() { MusicOn = false });
 
         // Act
         audio.PlayMusic("Theme", loop: true);
@@ -164,7 +166,7 @@ public class AudioControllerTests
     {
         // Arrange
         FakeSound sound = new();
-        AudioController audio = new(sound, new Dictionary<string, SfxSample>(), new() { MusicOn = false });
+        AudioController audio = new(sound, new Dictionary<string, SfxSample>(StringComparer.Ordinal), new() { MusicOn = false });
 
         // Act
         audio.StopMusic();
@@ -178,7 +180,7 @@ public class AudioControllerTests
     {
         // Arrange
         FakeSound sound = new();
-        AudioController audio = new(sound, new Dictionary<string, SfxSample>(), new() { MusicOn = true });
+        AudioController audio = new(sound, new Dictionary<string, SfxSample>(StringComparer.Ordinal), new() { MusicOn = true });
 
         // Act
         audio.PlayMusic("Theme", loop: true);
@@ -194,7 +196,7 @@ public class AudioControllerTests
     {
         // Four quarter-ticks make a tick: a two-tick sample is still running after seven and lapses on the eighth.
         FakeSound sound = new();
-        AudioController audio = new(sound, new Dictionary<string, SfxSample> { { "Smash", new(2) } }, new());
+        AudioController audio = new(sound, new Dictionary<string, SfxSample>(StringComparer.Ordinal) { { "Smash", new(2) } }, new());
 
         audio.PlayEffect("Smash");
         for (int update = 0; update < 7; update++)

@@ -28,7 +28,8 @@ public sealed class PaletteQuantiser : IColourQuantiser
         LevelGap = MeanNeighbourGap(_entries);
     }
 
-    public int Period => 1;
+    public int Period
+        => 1;
 
     // A hand-picked palette has no even spacing to read off, so this averages distance to the nearest neighbour, converted to a gap per channel.
     public float LevelGap { get; }

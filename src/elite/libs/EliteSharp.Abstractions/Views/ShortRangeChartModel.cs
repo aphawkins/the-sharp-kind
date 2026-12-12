@@ -13,7 +13,7 @@ namespace EliteSharp.Abstractions.Views;
 /// screen space. The chart's row packing decides which planets get a name at
 /// all, and it packs against text rows, so the layout cannot be deferred to
 /// the view without splitting the packing in two - and the blob sizes depend
-/// on <c>GameState.CarryFlag</c>, which only moves when a name wins a free
+/// on <c language="csharp">GameState.CarryFlag</c>, which only moves when a name wins a free
 /// row. The controller therefore lays out against the tier's metrics and
 /// hands the view finished positions, keeping that quirk in one place.
 /// </para>

@@ -1,6 +1,7 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Numerics;
+using System.Runtime.InteropServices;
 
 namespace SharpKind.Graphics;
 
@@ -10,18 +11,19 @@ namespace SharpKind.Graphics;
 /// transforming it face by face.
 /// <para>
 /// The side planes are the projection read backwards: a point is inside the
-/// left edge when <c>Centre.X + (Focus * x / z) &gt;= left</c>, and
+/// left edge when <c language="csharp">Centre.X + (Focus * x / z) &gt;= left</c>, and
 /// multiplying through by z turns that into a plane through the camera
 /// origin. The near and far planes are the depth range - near is where the
 /// perspective divide stops meaning anything, far is however distant the
 /// caller stops caring.
 /// </para>
 /// <para>
-/// Inside a plane is <c>Plane.DotCoordinate &gt;= 0</c>, and the normals are
+/// Inside a plane is <c language="csharp">Plane.DotCoordinate &gt;= 0</c>, and the normals are
 /// unit length, so that value is a signed distance and a sphere's radius
 /// compares against it directly.
 /// </para>
 /// </summary>
+[StructLayout(LayoutKind.Sequential)]
 public readonly record struct ViewFrustum(Plane Near, Plane Far, Plane Left, Plane Right, Plane Top, Plane Bottom)
 {
     /// <summary>

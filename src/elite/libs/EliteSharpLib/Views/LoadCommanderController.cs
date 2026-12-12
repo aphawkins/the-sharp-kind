@@ -30,12 +30,13 @@ internal sealed class LoadCommanderController : IScreenController
         _view = view;
     }
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
-        if (_keyboard.IsPressed(ConsoleKey.Backspace) &&
-            !string.IsNullOrEmpty(_name))
+        if (_keyboard.IsPressed(ConsoleKey.Backspace)
+            && !string.IsNullOrEmpty(_name))
         {
             _name = _name[..^1];
         }
@@ -75,5 +76,6 @@ internal sealed class LoadCommanderController : IScreenController
 
     // Exposed for tests: the typed name and why the last attempt failed. The reason comes from
     // the save file, e.g. "Bad Fuel", so a commander can act on it rather than a generic error.
-    internal LoadCommanderModel BuildModel() => new(_name, _isLoaded ? string.Empty : _save.LastLoadError);
+    internal LoadCommanderModel BuildModel()
+        => new(_name, _isLoaded ? string.Empty : _save.LastLoadError);
 }

@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Diagnostics.CodeAnalysis;
 using SharpKind.UI;
 
 namespace EliteSharpLib.Config;
@@ -29,9 +30,15 @@ internal sealed class NumberSetting(
     Func<int> get,
     Action<int> set) : ISetting
 {
-    public string Name => name;
+    public string Name
+        => name;
 
-    public IReadOnlyList<string> Values => [.. values().Select(format)];
+    [SuppressMessage(
+        "Major Code Smell",
+        "S2365",
+        Justification = "The numbers offered can change, and ISetting asks for a property.")]
+    public IReadOnlyList<string> Values
+        => [.. values().Select(format)];
 
     /// <summary>
     /// Gets or sets the selected number's place in the list. A stored number

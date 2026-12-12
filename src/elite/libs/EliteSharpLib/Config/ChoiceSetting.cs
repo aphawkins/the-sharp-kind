@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -32,9 +32,11 @@ internal sealed class ChoiceSetting(
     {
     }
 
-    public string Name => name;
+    public string Name
+        => name;
 
-    public IReadOnlyList<string> Values => values();
+    public IReadOnlyList<string> Values
+        => values();
 
     /// <summary>
     /// Gets or sets the selected value's place in the list. The stored value

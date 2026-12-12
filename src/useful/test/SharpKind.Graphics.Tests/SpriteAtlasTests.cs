@@ -28,7 +28,7 @@ public class SpriteAtlasTests
     [Fact]
     public void KnowsWhichNamesItHas()
     {
-        SpriteAtlas atlas = new(new Dictionary<string, SpriteRect> { ["one"] = new(0, 0, 8, 8) });
+        SpriteAtlas atlas = new(new Dictionary<string, SpriteRect>(StringComparer.Ordinal) { ["one"] = new(0, 0, 8, 8) });
 
         Assert.True(atlas.Has("one"));
         Assert.False(atlas.Has("One"));
@@ -60,7 +60,7 @@ public class SpriteAtlasTests
     [Fact]
     public void NamesTheSpriteItCannotFind()
     {
-        SpriteAtlas atlas = new(new Dictionary<string, SpriteRect> { ["one"] = new(0, 0, 8, 8) });
+        SpriteAtlas atlas = new(new Dictionary<string, SpriteRect>(StringComparer.Ordinal) { ["one"] = new(0, 0, 8, 8) });
 
         SharpKindException ex = Assert.Throws<SharpKindException>(() => atlas.Sprite("two"));
 

@@ -183,7 +183,8 @@ public sealed class BubblePopGoldenTests
         return [.. out1];
     }
 
-    private static int At(int address, int slot) => Region + address - 0x8520 + slot;
+    private static int At(int address, int slot)
+        => Region + address - 0x8520 + slot;
 
     // The CIA bytes behind a kill's three draws: the first two chosen by the low bits $1A6F kept,
     // the third by $26 as it was left, and the whole checked against $27.
@@ -244,14 +245,19 @@ public sealed class BubblePopGoldenTests
     {
         private readonly Queue<int> _bytes = new(bytes);
 
-        public int NextInt() => throw new NotSupportedException();
+        public int NextInt()
+            => throw new NotSupportedException();
 
-        public int Random(int toExclusive) => _bytes.Dequeue();
+        public int Random(int toExclusive)
+            => _bytes.Dequeue();
 
-        public int Random(int fromInclusive, int toExclusive) => throw new NotSupportedException();
+        public int Random(int fromInclusive, int toExclusive)
+            => throw new NotSupportedException();
 
-        public bool TrueOrFalse() => throw new NotSupportedException();
+        public bool TrueOrFalse()
+            => throw new NotSupportedException();
 
-        public int GaussianRandom(int min, int max) => throw new NotSupportedException();
+        public int GaussianRandom(int min, int max)
+            => throw new NotSupportedException();
     }
 }

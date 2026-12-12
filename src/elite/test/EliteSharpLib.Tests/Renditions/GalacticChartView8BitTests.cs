@@ -16,17 +16,17 @@ public class GalacticChartView8BitTests
 {
     private const float Fuel = 7;
 
-    private static readonly FastColor s_orange = new(0xFFFF8000u);
+    private static readonly FastColor Orange = new(0xFFFF8000u);
 
-    private static readonly Palette s_palette = new(new Dictionary<string, FastColor>(StringComparer.Ordinal)
+    private static readonly Palette Palette = new(new Dictionary<string, FastColor>(StringComparer.Ordinal)
     {
         ["Green"] = new(0xFF00FF00u),
-        ["Orange"] = s_orange,
+        ["Orange"] = Orange,
         ["White"] = new(0xFFFFFFFFu),
         ["Yellow"] = new(0xFFFFFF00u),
     });
 
-    private static readonly Vector2 s_docked = new(100, 100);
+    private static readonly Vector2 Docked = new(100, 100);
 
     // A planet at the edge of the fuel range, straight across or straight down, lies on the ring.
     // A light year is 2.5 units of D and 5 of B, so the chart must plot B at half D's scale.
@@ -36,12 +36,12 @@ public class GalacticChartView8BitTests
     public void TheFuelCirclePassesThroughAPlanetAtTheEdgeOfTheRange(float dx, float dy)
     {
         RecordingGraphics graphics = new(320, 256);
-        Vector2 edge = s_docked + new Vector2(dx, dy);
+        Vector2 edge = Docked + new Vector2(dx, dy);
 
-        CreateView(graphics).Draw(new("GALACTIC CHART 1", [], s_docked, Fuel, edge, string.Empty, string.Empty));
+        CreateView(graphics).Draw(new("GALACTIC CHART 1", [], Docked, Fuel, edge, string.Empty, string.Empty));
 
         // The cross is drawn centred on the edge planet's screen position.
-        (Vector2 start, Vector2 end, _) = graphics.Lines.First(line => line.Colour == s_orange);
+        (Vector2 start, Vector2 end, _) = graphics.Lines.First(line => line.Colour == Orange);
         Vector2 planet = (start + end) / 2;
         (Vector2 centre, float radius, _) = Assert.Single(graphics.Circles);
 
@@ -51,9 +51,9 @@ public class GalacticChartView8BitTests
     private static GalacticChartView8Bit CreateView(RecordingGraphics graphics)
     {
         Mock<IViewSurface> surface = new();
-        surface.SetupGet(x => x.Graphics).Returns(graphics);
-        surface.SetupGet(x => x.Layout).Returns(new ViewLayout(320, 256, 0, 1));
-        surface.SetupGet(x => x.Palette).Returns(s_palette);
+        _ = surface.SetupGet(x => x.Graphics).Returns(graphics);
+        _ = surface.SetupGet(x => x.Layout).Returns(new ViewLayout(320, 256, 0, 1));
+        _ = surface.SetupGet(x => x.Palette).Returns(Palette);
 
         return new GalacticChartView8Bit(surface.Object);
     }

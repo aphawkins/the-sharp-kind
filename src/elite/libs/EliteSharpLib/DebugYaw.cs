@@ -27,5 +27,6 @@ internal static class DebugYaw
     /// <summary>
     /// Gets a value indicating whether <see cref="EnvVar"/> is set.
     /// </summary>
-    internal static bool IsEnabled => Environment.GetEnvironmentVariable(EnvVar) is not null;
+    internal static bool IsEnabled
+        => Environment.GetEnvironmentVariable(EnvVar) is not null;
 }

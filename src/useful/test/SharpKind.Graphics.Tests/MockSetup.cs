@@ -8,5 +8,6 @@ namespace SharpKind.Graphics.Tests;
 
 internal static class MockSetup
 {
-    internal static Mock<IGraphics> MockGraphics() => new();
+    internal static Mock<IGraphics> MockGraphics()
+        => new();
 }

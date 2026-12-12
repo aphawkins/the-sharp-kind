@@ -60,7 +60,7 @@ public sealed class HudModelTests
     {
         byte[] score = new byte[bytes];
 
-        Assert.Throws<ArgumentException>(
+        _ = Assert.Throws<ArgumentException>(
             () => new HudModel(score, new byte[HudModel.ScoreBytes], new byte[HudModel.ScoreBytes], 3, 3, 9));
     }
 

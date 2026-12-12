@@ -35,7 +35,7 @@ public class PlayfairSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(keyword);
         using SymmetricAlgorithm cipher = new PlayfairSymmetric();
-        Assert.Throws<ArgumentException>("value", () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentException>("value", () => cipher.Key = key);
     }
 
     [Fact]

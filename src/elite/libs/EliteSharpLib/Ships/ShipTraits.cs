@@ -6,13 +6,13 @@ namespace EliteSharpLib.Ships;
 
 /// <summary>
 /// What a thing in space is, as against what it is currently doing. These are
-/// the facts the old <c>ShipType</c> enum stated by where a ship sat in its
+/// the facts the old <c language="csharp">ShipType</c> enum stated by where a ship sat in its
 /// numbering - "above a Rock Splinter", "above zero" - and which a row in the
 /// ship table states outright now.
 /// <para>
 /// Deliberately not part of <see cref="ShipProperties"/>: those are the ship's
 /// mood and are assigned wholesale in a dozen places (an angered pack hunter
-/// becomes <c>Angry</c> and nothing else), so a fact about what a ship *is*
+/// becomes <c language="csharp">Angry</c> and nothing else), so a fact about what a ship *is*
 /// would not survive being provoked. A trait is set when the object is built
 /// and never again.
 /// </para>

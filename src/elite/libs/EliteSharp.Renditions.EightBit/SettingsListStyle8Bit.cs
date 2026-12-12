@@ -59,5 +59,6 @@ internal static class SettingsListStyle8Bit
             SnapToCell: EightBitGrid.CharacterWidth);
     }
 
-    private static float Row(IViewSurface surface, int row) => EightBitGrid.Of(surface).Row(row);
+    private static float Row(IViewSurface surface, int row)
+        => EightBitGrid.Of(surface).Row(row);
 }

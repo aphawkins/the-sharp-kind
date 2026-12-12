@@ -13,7 +13,7 @@ internal sealed class ClassicalSymmetricTransform : ICryptoTransform
 {
     private const int CharSize = 2;
     private readonly CipherTransformMode _transformMode;
-    private readonly Encoding _encoding = new UnicodeEncoding(false, false);
+    private readonly Encoding _encoding = new UnicodeEncoding(bigEndian: false, byteOrderMark: false);
     private readonly Decoder _decoder;
 
     internal ClassicalSymmetricTransform(ICipher cipher, CipherTransformMode transformMode)
@@ -23,16 +23,20 @@ internal sealed class ClassicalSymmetricTransform : ICryptoTransform
         Cipher = cipher;
     }
 
-    public bool CanReuseTransform => true;
+    public bool CanReuseTransform
+        => true;
 
-    public bool CanTransformMultipleBlocks => false;
+    public bool CanTransformMultipleBlocks
+        => false;
 
-    public int InputBlockSize => CharSize;
+    public int InputBlockSize
+        => CharSize;
 
     /// <summary>
     /// Gets the output block size, which is room for a surrogate pair.
     /// </summary>
-    public int OutputBlockSize => CharSize * 2;
+    public int OutputBlockSize
+        => CharSize * 2;
 
     public ICipher Cipher { get; }
 

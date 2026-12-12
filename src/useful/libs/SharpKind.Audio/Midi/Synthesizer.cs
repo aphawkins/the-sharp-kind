@@ -32,9 +32,11 @@ internal sealed class Synthesizer
         }
     }
 
-    internal int ActiveVoiceCount => _voices.Count(v => !v.IsFinished);
+    internal int ActiveVoiceCount
+        => _voices.Count(v => !v.IsFinished);
 
-    internal MidiChannel Channel(int channel) => _channels[channel];
+    internal MidiChannel Channel(int channel)
+        => _channels[channel];
 
     // A channel message: the command is the status byte's high nibble (0x80 note off ... 0xE0 pitch bend).
     internal void ProcessMessage(int channel, int command, int data1, int data2)

@@ -7,7 +7,7 @@ namespace SharpKind.Abstraction.Config;
 
 /// <summary>
 /// The engine's graphics settings, stored under the config file's
-/// <c>engine.graphics</c> element.
+/// <c language="csharp">engine.graphics</c> element.
 /// </summary>
 public sealed class GraphicsConfigSettings
 {

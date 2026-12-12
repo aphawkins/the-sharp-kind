@@ -40,6 +40,8 @@ public class EnigmaPlugboardTests
     /// Turns a space separated list of plugs, e.g. "AB CD", into plugboard pairs.
     /// </summary>
     private static List<EnigmaPlugboardPair> ParsePairs(string pairs)
-        => [.. pairs.Split(' ', StringSplitOptions.RemoveEmptyEntries)
-            .Select(pair => new EnigmaPlugboardPair { From = pair[0], To = pair[1] })];
+        => [
+            .. pairs.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                .Select(pair => new EnigmaPlugboardPair { From = pair[0], To = pair[1] }),
+        ];
 }

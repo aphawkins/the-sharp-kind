@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using System.Text;
 
 namespace SharpKind.Emulation.Sid;
@@ -10,7 +11,8 @@ public sealed class PsidFile
     private const int MinimumHeader = 0x76;
     private const int NameLength = 32;
 
-    private PsidFile(byte[] data) => Data = data;
+    private PsidFile(byte[] data)
+        => Data = data;
 
     public string Name { get; private init; } = string.Empty;
 
@@ -46,7 +48,7 @@ public sealed class PsidFile
 
         string magic = Encoding.ASCII.GetString(bytes, 0, 4);
 
-        if (magic != "PSID")
+        if (!string.Equals(magic, "PSID", StringComparison.Ordinal))
         {
             throw new SharpKindException($"The file is a '{magic}', not a PSID, which is not supported.");
         }
@@ -71,7 +73,7 @@ public sealed class PsidFile
 
         if (songs < 1 || start < 1 || start > songs)
         {
-            throw new SharpKindException($"The PSID has {songs} songs and starts at {start}.");
+            throw new SharpKindException(string.Create(CultureInfo.InvariantCulture, $"The PSID has {songs} songs and starts at {start}."));
         }
 
         int from = dataOffset;
@@ -95,7 +97,8 @@ public sealed class PsidFile
         };
     }
 
-    private static int Word(byte[] bytes, int offset) => (bytes[offset] << 8) | bytes[offset + 1];
+    private static int Word(byte[] bytes, int offset)
+        => (bytes[offset] << 8) | bytes[offset + 1];
 
     private static string Text(byte[] bytes, int offset)
     {

@@ -2,6 +2,7 @@
 // 'rebb64' - github.com/zaidka/rebb64.
 // Bubble Bobble (C) Taito 1986. C64 conversion by Software Creations 1987.
 
+using System.Globalization;
 using BubbleBobbleSharp.Abstractions.Views;
 using BubbleBobbleSharpLib.Items;
 using BubbleBobbleSharpLib.Levels;
@@ -73,7 +74,9 @@ public sealed class SuperBonusRoomOracleTests
                 byte character = machine.Peek(0x5400 + (row * 40) + column);
                 bool platform = character is >= 0x10 and < 0x1E;
 
-                Assert.True(map[row, column] == platform, $"row {row}, column {column}: ${character:X2}");
+                Assert.True(
+                    map[row, column] == platform,
+                    string.Create(CultureInfo.InvariantCulture, $"row {row}, column {column}: ${character:X2}"));
             }
         }
     }
@@ -98,7 +101,7 @@ public sealed class SuperBonusRoomOracleTests
             {
                 Assert.True(
                     machine.Peek(0x5400 + (row * 40) + column) == picture.Character(column, row),
-                    $"row {row}, column {column}");
+                    string.Create(CultureInfo.InvariantCulture, $"row {row}, column {column}"));
             }
         }
 
@@ -285,14 +288,14 @@ public sealed class SuperBonusRoomOracleTests
         if (from == Turn)
         {
             // The hook has had its turn: away from the door, the port's frame is the collection alone.
-            room.Frame();
+            _ = room.Frame();
         }
         else if (from == Hook)
         {
             // The collection is bracketed out: with no player in play, the port's frame is the hook alone.
             byte state = entities.Slot(0).State;
             entities.Slot(0).State = 0;
-            room.Frame();
+            _ = room.Frame();
             entities.Slot(0).State = state;
         }
 

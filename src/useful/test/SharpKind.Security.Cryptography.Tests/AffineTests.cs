@@ -12,7 +12,7 @@ public class AffineTests
     [InlineData("ABC", "DEF", 1, 3)] // A multiplier of one is a Caesar shift
     public void EncryptDecrypt(string plaintext, string ciphertext, int multiplier, int shift)
     {
-        Affine cipher = new(new AffineSettings() { Multiplier = multiplier, Shift = shift });
+        Affine cipher = new(new AffineSettings { Multiplier = multiplier, Shift = shift });
         Assert.Equal(ciphertext, cipher.Encrypt(plaintext));
         Assert.Equal(plaintext, cipher.Decrypt(ciphertext));
     }
@@ -25,13 +25,13 @@ public class AffineTests
     public void MultiplierNotCoprime(int multiplier)
         => Assert.Throws<ArgumentOutOfRangeException>(
             "Multiplier",
-            () => new AffineSettings() { Multiplier = multiplier });
+            () => new AffineSettings { Multiplier = multiplier });
 
     [Theory]
     [InlineData(-1)]
     [InlineData(26)]
     public void ShiftOutOfRange(int shift)
-        => Assert.Throws<ArgumentOutOfRangeException>("Shift", () => new AffineSettings() { Shift = shift });
+        => Assert.Throws<ArgumentOutOfRangeException>("Shift", () => new AffineSettings { Shift = shift });
 
     [Fact]
     public void GenerateSettings()
@@ -46,7 +46,7 @@ public class AffineTests
             keys[i] = (cipher.Settings.Multiplier, cipher.Settings.Shift);
         }
 
-        Assert.True(keys.Distinct().Count() > 1);
+        Assert.True(keys.Distinct().Skip(1).Any());
         Assert.All(keys, key => Assert.Contains(key.Item1, AffineSettings.ValidMultipliers));
     }
 

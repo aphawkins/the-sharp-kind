@@ -7,7 +7,7 @@ public class SpriteSheetTests
     [Fact]
     public void AcceptsRectanglesInsideTheSheet()
     {
-        SpriteAtlas atlas = new(new Dictionary<string, SpriteRect>
+        SpriteAtlas atlas = new(new Dictionary<string, SpriteRect>(StringComparer.Ordinal)
         {
             ["top-left"] = new(0, 0, 16, 16),
             ["bottom-right"] = new(48, 48, 16, 16),
@@ -28,7 +28,7 @@ public class SpriteSheetTests
     [InlineData(0, 0, 16, 0)]
     public void RejectsRectanglesOutsideTheSheet(int x, int y, int width, int height)
     {
-        SpriteAtlas atlas = new(new Dictionary<string, SpriteRect> { ["stray"] = new(x, y, width, height) });
+        SpriteAtlas atlas = new(new Dictionary<string, SpriteRect>(StringComparer.Ordinal) { ["stray"] = new(x, y, width, height) });
 
         SharpKindException ex = Assert.Throws<SharpKindException>(() => new SpriteSheet("Atlas", atlas, new(64, 64)));
 
@@ -39,7 +39,7 @@ public class SpriteSheetTests
     [Fact]
     public void ReportsEveryOffenderAtOnce()
     {
-        SpriteAtlas atlas = new(new Dictionary<string, SpriteRect>
+        SpriteAtlas atlas = new(new Dictionary<string, SpriteRect>(StringComparer.Ordinal)
         {
             ["good"] = new(0, 0, 8, 8),
             ["wide"] = new(60, 0, 8, 8),

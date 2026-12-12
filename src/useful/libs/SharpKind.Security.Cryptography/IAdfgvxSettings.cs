@@ -13,7 +13,7 @@ public interface IAdfgvxSettings
     public string Labels { get; }
 
     /// <summary>
-    /// Gets the square, row by row. It holds <c>Labels.Length</c> squared distinct characters, and is case sensitive.
+    /// Gets the square, row by row. It holds <c language="csharp">Labels.Length</c> squared distinct characters, and is case sensitive.
     /// </summary>
     public string Square { get; }
 

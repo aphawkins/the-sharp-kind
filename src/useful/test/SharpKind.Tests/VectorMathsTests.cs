@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Numerics;
 using SharpKind.Maths;
@@ -117,15 +117,15 @@ public class VectorMathsTests
         Vector4 resultRow2 = result.GetRow(2);
 
         bool anyDifferent =
-            Math.Abs(resultRow0.X - row0.X) > Tolerance ||
-                Math.Abs(resultRow0.Y - row0.Y) > Tolerance ||
-                Math.Abs(resultRow0.Z - row0.Z) > Tolerance ||
-                Math.Abs(resultRow1.X - row1.X) > Tolerance ||
-                Math.Abs(resultRow1.Y - row1.Y) > Tolerance ||
-                Math.Abs(resultRow1.Z - row1.Z) > Tolerance ||
-                Math.Abs(resultRow2.X - row2.X) > Tolerance ||
-                Math.Abs(resultRow2.Y - row2.Y) > Tolerance ||
-                Math.Abs(resultRow2.Z - row2.Z) > Tolerance;
+            Math.Abs(resultRow0.X - row0.X) > Tolerance
+                || Math.Abs(resultRow0.Y - row0.Y) > Tolerance
+                || Math.Abs(resultRow0.Z - row0.Z) > Tolerance
+                || Math.Abs(resultRow1.X - row1.X) > Tolerance
+                || Math.Abs(resultRow1.Y - row1.Y) > Tolerance
+                || Math.Abs(resultRow1.Z - row1.Z) > Tolerance
+                || Math.Abs(resultRow2.X - row2.X) > Tolerance
+                || Math.Abs(resultRow2.Y - row2.Y) > Tolerance
+                || Math.Abs(resultRow2.Z - row2.Z) > Tolerance;
 
         Assert.True(anyDifferent, "RotateVector should modify the vectors when angles are non-zero.");
     }

@@ -7,7 +7,7 @@ namespace SharpKind.Fakes.Audio;
 // Minimal in-test fake implementation of ISound that counts what was played.
 public sealed class FakeSound : ISound
 {
-    private readonly Dictionary<string, int> _playCounts = [];
+    private readonly Dictionary<string, int> _playCounts = [with(StringComparer.Ordinal)];
 
     public int PlayLoopCount { get; private set; }
 
@@ -25,9 +25,11 @@ public sealed class FakeSound : ISound
 
     public int StopMusicCount { get; private set; }
 
-    public int PlayCount(string sfxType) => _playCounts.GetValueOrDefault(sfxType);
+    public int PlayCount(string sfxType)
+        => _playCounts.GetValueOrDefault(sfxType);
 
-    public void Play(string musicType, bool repeat) => PlayMusicCount++;
+    public void Play(string musicType, bool repeat)
+        => PlayMusicCount++;
 
     public void Play(string sfxType, float volume, float pan, double pitch)
     {
@@ -37,7 +39,8 @@ public sealed class FakeSound : ISound
         LastPitch = pitch;
     }
 
-    public void StopMusic() => StopMusicCount++;
+    public void StopMusic()
+        => StopMusicCount++;
 
     public void PlayLoop(string sfxType, double pitch)
     {
@@ -45,5 +48,6 @@ public sealed class FakeSound : ISound
         LastLoopSample = sfxType;
     }
 
-    public void StopLoop() => StopLoopCount++;
+    public void StopLoop()
+        => StopLoopCount++;
 }

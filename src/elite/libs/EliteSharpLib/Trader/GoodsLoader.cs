@@ -32,7 +32,7 @@ internal static class GoodsLoader
     /// </summary>
     internal const string FolderName = "Goods";
 
-    private static readonly ConventionBuilder s_conventions = BuildConventions();
+    private static readonly ConventionBuilder Conventions = BuildConventions();
 
     /// <summary>
     /// Loads the one goods set in the plugin folder.
@@ -72,7 +72,7 @@ internal static class GoodsLoader
         if (assemblies.Count > 0)
         {
             using CompositionHost host = new ContainerConfiguration()
-                .WithAssemblies(assemblies, s_conventions)
+                .WithAssemblies(assemblies, Conventions)
                 .CreateContainer();
 
             sets = [.. host.GetExports<IGoodsSet>()];
@@ -98,7 +98,7 @@ internal static class GoodsLoader
     private static ConventionBuilder BuildConventions()
     {
         ConventionBuilder conventions = new();
-        conventions.ForTypesDerivedFrom<IGoodsSet>().Export<IGoodsSet>();
+        _ = conventions.ForTypesDerivedFrom<IGoodsSet>().Export<IGoodsSet>();
 
         return conventions;
     }

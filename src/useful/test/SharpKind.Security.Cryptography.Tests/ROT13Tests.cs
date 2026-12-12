@@ -6,7 +6,8 @@ namespace SharpKind.Security.Cryptography.Tests;
 
 public class ROT13Tests
 {
-    public static TheoryData<string, string> Data => new()
+    public static TheoryData<string, string> Data
+        => new()
     {
         { "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "NOPQRSTUVWXYZABCDEFGHIJKLM" },
         { ">?@ [\\]", ">?@ [\\]" },

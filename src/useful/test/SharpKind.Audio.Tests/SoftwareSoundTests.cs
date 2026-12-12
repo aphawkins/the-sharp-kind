@@ -1,5 +1,6 @@
 // 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
+using System.Globalization;
 using System.Text;
 using SharpKind.Assets;
 using SharpKind.Fakes.Assets;
@@ -22,8 +23,8 @@ public sealed class SoftwareSoundTests(SoftwareSoundTests.AudioAssetFixture fixt
         sound.Render(buffer);
 
         (float rms, float maxAbs) = Measure(buffer);
-        Assert.True(rms > 0.05f, $"RMS was {rms}");
-        Assert.True(maxAbs > 0.1f, $"MaxAbs was {maxAbs}");
+        Assert.True(rms > 0.05f, string.Create(CultureInfo.InvariantCulture, $"RMS was {rms}"));
+        Assert.True(maxAbs > 0.1f, string.Create(CultureInfo.InvariantCulture, $"MaxAbs was {maxAbs}"));
     }
 
     [Fact]
@@ -36,8 +37,8 @@ public sealed class SoftwareSoundTests(SoftwareSoundTests.AudioAssetFixture fixt
         sound.Render(buffer);
 
         (float rms, float maxAbs) = Measure(buffer);
-        Assert.True(rms > 0.001f, $"RMS was {rms}");
-        Assert.True(maxAbs > 0.005f, $"MaxAbs was {maxAbs}");
+        Assert.True(rms > 0.001f, string.Create(CultureInfo.InvariantCulture, $"RMS was {rms}"));
+        Assert.True(maxAbs > 0.005f, string.Create(CultureInfo.InvariantCulture, $"MaxAbs was {maxAbs}"));
     }
 
     [Fact]
@@ -56,8 +57,8 @@ public sealed class SoftwareSoundTests(SoftwareSoundTests.AudioAssetFixture fixt
         (float midiRms, _) = Measure(midiBuffer);
         (float wavRms, _) = Measure(wavBuffer);
 
-        Assert.True(midiRms > 0.001f, $"midi RMS was {midiRms}");
-        Assert.True(wavRms > 0.05f, $"wav RMS was {wavRms}");
+        Assert.True(midiRms > 0.001f, string.Create(CultureInfo.InvariantCulture, $"midi RMS was {midiRms}"));
+        Assert.True(wavRms > 0.05f, string.Create(CultureInfo.InvariantCulture, $"wav RMS was {wavRms}"));
     }
 
     [Fact]
@@ -70,7 +71,7 @@ public sealed class SoftwareSoundTests(SoftwareSoundTests.AudioAssetFixture fixt
         sound.Render(buffer);
 
         (float rms, _) = Measure(buffer);
-        Assert.True(rms > 0.001f, $"RMS was {rms}");
+        Assert.True(rms > 0.001f, string.Create(CultureInfo.InvariantCulture, $"RMS was {rms}"));
     }
 
     [Fact]
@@ -83,8 +84,8 @@ public sealed class SoftwareSoundTests(SoftwareSoundTests.AudioAssetFixture fixt
         sound.Render(buffer);
 
         (float rms, float maxAbs) = Measure(buffer);
-        Assert.True(rms > 0.05f, $"RMS was {rms}");
-        Assert.True(maxAbs > 0.1f, $"MaxAbs was {maxAbs}");
+        Assert.True(rms > 0.05f, string.Create(CultureInfo.InvariantCulture, $"RMS was {rms}"));
+        Assert.True(maxAbs > 0.1f, string.Create(CultureInfo.InvariantCulture, $"MaxAbs was {maxAbs}"));
     }
 
     [Fact]
@@ -97,7 +98,7 @@ public sealed class SoftwareSoundTests(SoftwareSoundTests.AudioAssetFixture fixt
         sound.Render(buffer);
 
         (float rms, _) = Measure(buffer.AsSpan(buffer.Length / 2));
-        Assert.True(rms > 0.05f, $"RMS was {rms}");
+        Assert.True(rms > 0.05f, string.Create(CultureInfo.InvariantCulture, $"RMS was {rms}"));
     }
 
     [Fact]
@@ -140,8 +141,8 @@ public sealed class SoftwareSoundTests(SoftwareSoundTests.AudioAssetFixture fixt
         sound.Render(buffer);
 
         (float tailRms, float tailMaxAbs) = Measure(buffer.AsSpan(SoftwareSound.SampleRate * SoftwareSound.Channels / 2));
-        Assert.True(tailRms > 0.05f, $"Tail RMS was {tailRms}");
-        Assert.True(tailMaxAbs > 0.1f, $"Tail MaxAbs was {tailMaxAbs}");
+        Assert.True(tailRms > 0.05f, string.Create(CultureInfo.InvariantCulture, $"Tail RMS was {tailRms}"));
+        Assert.True(tailMaxAbs > 0.1f, string.Create(CultureInfo.InvariantCulture, $"Tail MaxAbs was {tailMaxAbs}"));
     }
 
     [Fact]
@@ -177,7 +178,7 @@ public sealed class SoftwareSoundTests(SoftwareSoundTests.AudioAssetFixture fixt
 
         Assert.True(
             fastCrossings > slowCrossings * 1.5,
-            $"slow crossings={slowCrossings}, fast crossings={fastCrossings}");
+            string.Create(CultureInfo.InvariantCulture, $"slow crossings={slowCrossings}, fast crossings={fastCrossings}"));
     }
 
     [Fact]
@@ -252,7 +253,7 @@ public sealed class SoftwareSoundTests(SoftwareSoundTests.AudioAssetFixture fixt
         Assert.Equal(bufferSixteen, bufferSeventeen);
 
         (float rms, _) = Measure(bufferSixteen);
-        Assert.True(rms > 0f, $"RMS was {rms}");
+        Assert.True(rms > 0f, string.Create(CultureInfo.InvariantCulture, $"RMS was {rms}"));
     }
 
     private static (float Rms, float MaxAbs) Measure(in ReadOnlySpan<float> buffer)

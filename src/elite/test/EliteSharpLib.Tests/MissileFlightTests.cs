@@ -2,6 +2,7 @@
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharpLib.Conflict;
 using EliteSharpLib.Ships;
@@ -17,7 +18,7 @@ public class MissileFlightTests
 {
     // Flying into the intro and out of the station, which every test here
     // starts from.
-    private static readonly KeyScriptEvent[] s_launch =
+    private static readonly KeyScriptEvent[] Launch =
     [
         new(1, ConsoleKey.N, KeyScriptAction.Tap),
         new(2, ConsoleKey.Spacebar, KeyScriptAction.Tap),
@@ -28,7 +29,7 @@ public class MissileFlightTests
     public void AnArmedMissileLocksOntoAShipInTheCrosshairs()
     {
         using HeadlessGameHarness harness = new();
-        harness.Run(4, s_launch);
+        _ = harness.Run(4, Launch);
 
         Universe universe = harness.Resolve<Universe>();
         Combat combat = harness.Resolve<Combat>();
@@ -43,17 +44,19 @@ public class MissileFlightTests
         // in to set the target.
         for (int tick = 0; tick < 20 && combat.MissileTarget is null; tick++)
         {
-            harness.Step([]);
+            _ = harness.Step([]);
         }
 
-        Assert.True(combat.MissileTarget is not null, $"never locked; enemy at {enemy.Location}");
+        Assert.True(
+            combat.MissileTarget is not null,
+            string.Create(CultureInfo.InvariantCulture, $"never locked; enemy at {enemy.Location}"));
     }
 
     [Fact]
     public void AFiredMissileReachesItsTargetAndDetonates()
     {
         using HeadlessGameHarness harness = new();
-        harness.Run(4, s_launch);
+        _ = harness.Run(4, Launch);
 
         Universe universe = harness.Resolve<Universe>();
         Combat combat = harness.Resolve<Combat>();
@@ -67,19 +70,22 @@ public class MissileFlightTests
 
         combat.FireMissile();
 
-        IShip? missile = universe.GetAllObjects().OfType<IShip>().FirstOrDefault(o => o.Id == ObjectIds.Missile);
+        IShip? missile = universe.GetAllObjects().OfType<IShip>().FirstOrDefault(
+            o => string.Equals(o.Id, ObjectIds.Missile, StringComparison.Ordinal));
         Assert.NotNull(missile);
 
         float closest = float.MaxValue;
         for (int tick = 0; tick < 200 && !enemy.Flags.HasFlag(ShipProperties.Dead); tick++)
         {
-            harness.Step([]);
+            _ = harness.Step([]);
             closest = MathF.Min(closest, (missile.Location - enemy.Location).Length());
         }
 
         Assert.True(
             enemy.Flags.HasFlag(ShipProperties.Dead),
-            $"missile never detonated; closest approach was {closest}, missile at {missile.Location}");
+            string.Create(
+                CultureInfo.InvariantCulture,
+                $"missile never detonated; closest approach was {closest}, missile at {missile.Location}"));
     }
 
     // Close enough is a box, not a sphere: each axis within 256. (200, 200, 200) is 346 away, so a distance test would let it slip by.
@@ -87,7 +93,7 @@ public class MissileFlightTests
     public void AMissileDetonatesInTheCornersOfItsBoxNotJustInsideASphere()
     {
         using HeadlessGameHarness harness = new();
-        harness.Run(4, s_launch);
+        _ = harness.Run(4, Launch);
 
         Universe universe = harness.Resolve<Universe>();
         Combat combat = harness.Resolve<Combat>();
@@ -100,13 +106,14 @@ public class MissileFlightTests
         Assert.NotNull(combat.MissileTarget);
         combat.FireMissile();
 
-        IShip? missile = universe.GetAllObjects().OfType<IShip>().FirstOrDefault(o => o.Id == ObjectIds.Missile);
+        IShip? missile = universe.GetAllObjects().OfType<IShip>().FirstOrDefault(
+            o => string.Equals(o.Id, ObjectIds.Missile, StringComparison.Ordinal));
         Assert.NotNull(missile);
 
         // Park the pair a box-corner apart and let one tick's tactics run.
         missile.Velocity = 0;
         enemy.Location = missile.Location + new Vector4(200, 200, 200, 0);
-        harness.Step([]);
+        _ = harness.Step([]);
 
         Assert.True(enemy.Flags.HasFlag(ShipProperties.Dead));
     }

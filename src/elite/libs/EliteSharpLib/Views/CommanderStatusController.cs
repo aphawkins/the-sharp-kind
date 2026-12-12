@@ -1,7 +1,8 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using EliteSharp.Abstractions.Ships;
 using EliteSharp.Abstractions.Views;
 using EliteSharpLib.Equipment;
@@ -17,7 +18,7 @@ namespace EliteSharpLib.Views;
 /// </summary>
 internal sealed class CommanderStatusController : IScreenController
 {
-    private static readonly string[] s_conditionText =
+    private static readonly string[] ConditionText =
     [
         "Docked",
         "Green",
@@ -25,7 +26,7 @@ internal sealed class CommanderStatusController : IScreenController
         "Red",
     ];
 
-    private static readonly (int Score, string Title)[] s_ratings =
+    private static readonly (int Score, string Title)[] Ratings =
     [
         new(0x0000, "Harmless"),
         new(0x0008, "Mostly Harmless"),
@@ -61,7 +62,8 @@ internal sealed class CommanderStatusController : IScreenController
         _view = view;
     }
 
-    public void Draw() => _view.Draw(BuildModel());
+    public void Draw()
+        => _view.Draw(BuildModel());
 
     public void HandleInput()
     {
@@ -87,9 +89,9 @@ internal sealed class CommanderStatusController : IScreenController
             $"COMMANDER {_gameState.Cmdr.Name}",
             presentSystem,
             _planet.NamePlanet(_gameState.HyperspacePlanet).CapitaliseFirstLetter(),
-            s_conditionText[CurrentCondition()],
-            $"{_ship.Fuel:N1} Light Years",
-            $"{_trade.Credits:N1} Credits",
+            ConditionText[CurrentCondition()],
+            string.Create(CultureInfo.InvariantCulture, $"{_ship.Fuel:N1} Light Years"),
+            string.Create(CultureInfo.InvariantCulture, $"{_trade.Credits:N1} Credits"),
             LegalStatusBand.For(_gameState.Cmdr.LegalStatus),
             CurrentRating(),
             [.. EquipmentFitted()]);
@@ -99,7 +101,7 @@ internal sealed class CommanderStatusController : IScreenController
     private string CurrentRating()
     {
         string rating = string.Empty;
-        foreach ((int score, string title) in s_ratings)
+        foreach ((int score, string title) in Ratings)
         {
             if (_gameState.Cmdr.Score >= score)
             {
@@ -110,7 +112,7 @@ internal sealed class CommanderStatusController : IScreenController
         return rating;
     }
 
-    // Docked / Green / Yellow / Red, as an index into s_conditionText.
+    // Docked / Green / Yellow / Red, as an index into ConditionText.
     private int CurrentCondition()
     {
         if (_gameState.IsDocked)
@@ -123,7 +125,10 @@ internal sealed class CommanderStatusController : IScreenController
         foreach (IObject obj in _universe.GetAllObjects())
         {
             // Matches the original: a missile, or above a Rock Splinter but below the Dodec.
-            if (obj.Id == ObjectIds.Missile
+            if (string.Equals(
+                obj.Id,
+                ObjectIds.Missile,
+                StringComparison.Ordinal)
                 || (obj.Traits.HasFlag(ShipTraits.Crewed) && !obj.Flags.HasFlag(ShipProperties.Station)))
             {
                 condition = 2;

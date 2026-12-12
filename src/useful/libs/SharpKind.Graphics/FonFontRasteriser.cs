@@ -13,9 +13,9 @@ namespace SharpKind.Graphics;
 /// </summary>
 public sealed class FonFontRasteriser : IFontRasteriser
 {
-    private readonly Dictionary<string, FonFont> _fonts;
+    private readonly IDictionary<string, FonFont> _fonts;
 
-    public FonFontRasteriser(Dictionary<string, FonFont> fonts)
+    public FonFontRasteriser(IDictionary<string, FonFont> fonts)
     {
         ArgumentNullException.ThrowIfNull(fonts);
 
@@ -78,5 +78,6 @@ public sealed class FonFontRasteriser : IFontRasteriser
 
     // A character the strike doesn't cover leaves a gap, not a substitute glyph - inventing one would hide that
     // a fuller font is needed. Gap width is a space where the strike has one, else the widest glyph.
-    private static int MissingWidth(FonFont font) => font.Glyph(' ')?.Width ?? font.MaxWidth;
+    private static int MissingWidth(FonFont font)
+        => font.Glyph(' ')?.Width ?? font.MaxWidth;
 }

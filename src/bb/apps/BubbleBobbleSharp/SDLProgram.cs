@@ -39,16 +39,16 @@ internal static class SDLProgram
         engine.WindowScale = ResolveWindowScale(renditions, engine.WindowScale);
 
         ServiceCollection services = new();
-        services.AddGameEngine(
+        _ = services.AddGameEngine(
             engine,
             renditions.Chosen.ScreenWidth,
             renditions.Chosen.ScreenHeight,
             Title,
             loggerFactory);
-        services.AddBbConfig(userDataPath);
-        services.AddBbRenditionAssets(renditions);
-        services.AddBbRandom();
-        services.AddBbMain();
+        _ = services.AddBbConfig(userDataPath);
+        _ = services.AddBbRenditionAssets(renditions);
+        _ = services.AddBbRandom();
+        _ = services.AddBbMain();
 
         return services;
     }

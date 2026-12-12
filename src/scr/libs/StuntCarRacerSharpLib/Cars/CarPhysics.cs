@@ -1,4 +1,4 @@
-﻿// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
+// 'Stunt Car Racer - The Sharp Kind' - Andy Hawkins 2026.
 // 'Stunt Car Racer Remake' - sourceforge.net/projects/stuntcarremake.
 // Stunt Car Racer (C) Geoff Crammond / MicroStyle / MicroProse 1989.
 
@@ -66,7 +66,7 @@ public sealed partial class CarPhysics
 
     // Used to convert a sin value (0-255) into a cosine value; 128 entries
     // indexed by sin/2. See the original Cosine_Conversion_Table.
-    private static readonly int[] s_cosineConversion =
+    private static readonly int[] CosineConversion =
     [
         0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
         0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe, 0xfe,
@@ -253,19 +253,25 @@ public sealed partial class CarPhysics
     }
 
     // Render-space outputs (as output by the original CarBehaviour).
-    public int X => PlayerX;
+    public int X
+        => PlayerX;
 
-    public int Y => -(PlayerY * LocalYFactor);
+    public int Y
+        => -(PlayerY * LocalYFactor);
 
-    public int Z => PlayerZ;
+    public int Z
+        => PlayerZ;
 
     // X and Z angles are reversed because the drawing code rotates around
     // x and z in the opposite direction to the physics.
-    public int XAngle => -PlayerXAngle & (Track.MaxAngle - 1);
+    public int XAngle
+        => -PlayerXAngle & (Track.MaxAngle - 1);
 
-    public int YAngle => PlayerYAngle & (Track.MaxAngle - 1);
+    public int YAngle
+        => PlayerYAngle & (Track.MaxAngle - 1);
 
-    public int ZAngle => -PlayerZAngle & (Track.MaxAngle - 1);
+    public int ZAngle
+        => -PlayerZAngle & (Track.MaxAngle - 1);
 
     public bool TouchingRoad { get; private set; }
 
@@ -273,7 +279,8 @@ public sealed partial class CarPhysics
 
     // True while a crane is lifting/swinging/dangling the car back over the
     // track after it went off for too long.
-    public bool OnChains => _chainCountdown != 0;
+    public bool OnChains
+        => _chainCountdown != 0;
 
     // True while the car is dangling on chains waiting for the player to
     // press boost/fire to be released (drives a HUD prompt).
@@ -311,7 +318,8 @@ public sealed partial class CarPhysics
 
     public int NewDamage { get; private set; }
 
-    public bool Wrecked => _wreckWheelHeightReduction != 0;
+    public bool Wrecked
+        => _wreckWheelHeightReduction != 0;
 
     // Original CalculateDisplaySpeed with ptitSeb's remake fix: dead zone raised to "< 0x1100" and
     // rescaled by 200/128 to fill the cockpit gauge (full at 240, matching HudRenderer's speed bar).
@@ -335,16 +343,20 @@ public sealed partial class CarPhysics
     internal int SmashHoles { get; private set; }
 
     // Front wheel animation frame (0-5), for the cockpit display.
-    internal int LeftWheelFrame => (LeftWheelAngle >> 16) % 6;
+    internal int LeftWheelFrame
+        => (LeftWheelAngle >> 16) % 6;
 
-    internal int RightWheelFrame => (RightWheelAngle >> 16) % 6;
+    internal int RightWheelFrame
+        => (RightWheelAngle >> 16) % 6;
 
     // Suspension compression, in cockpit display pixels (the original
     // old_leftwheel/old_rightwheel): how far the wheel sprite rises into
     // the wheel well.
-    internal int LeftWheelBounce => _frontLeftAmountBelowRoad >> 6;
+    internal int LeftWheelBounce
+        => _frontLeftAmountBelowRoad >> 6;
 
-    internal int RightWheelBounce => _frontRightAmountBelowRoad >> 6;
+    internal int RightWheelBounce
+        => _frontRightAmountBelowRoad >> 6;
 
     // Player position in PC StuntCarRacerSharp format where X and Z equal the render
     // outputs. PlayerY is in Amiga format, positive upwards.
@@ -377,11 +389,14 @@ public sealed partial class CarPhysics
 
     // Road surface height under each wheel, in track units - keeps the renderer's car from
     // sinking through the road when suspension bottoms out. An off-road wheel reports OffRoadHeight, far below the car.
-    internal int FrontLeftRoadY => _frontLeftRoadHeight >> RoadHeightToTrackY;
+    internal int FrontLeftRoadY
+        => _frontLeftRoadHeight >> RoadHeightToTrackY;
 
-    internal int FrontRightRoadY => _frontRightRoadHeight >> RoadHeightToTrackY;
+    internal int FrontRightRoadY
+        => _frontRightRoadHeight >> RoadHeightToTrackY;
 
-    internal int RearRoadY => _rearRoadHeight >> RoadHeightToTrackY;
+    internal int RearRoadY
+        => _rearRoadHeight >> RoadHeightToTrackY;
 
     // Rear wheel x position across the road surface, reduced to 0-255.
     internal int RearWheelSurfaceX { get; private set; }
@@ -424,111 +439,10 @@ public sealed partial class CarPhysics
     // Reset all car behaviour variables to their initial state (original ResetPlayer).
     public void Reset()
     {
-        PlayerX = 0;
-        PlayerY = 0;
-        PlayerZ = 0;
-        PlayerXAngle = 0;
-        PlayerYAngle = 0;
-        PlayerZAngle = 0;
-
-        _playerWorldXSpeed = 0;
-        _playerWorldYSpeed = 0;
-        _playerWorldZSpeed = 0;
-        _playerXSpeed = 0;
-        _playerYSpeed = 0;
-        PlayerZSpeed = 0;
-
-        _accelerating = false;
-        _enginePower = 240;
-        _boostUnitValue = 16;
-        _leftRightValue = 0;
-        _engineZAcceleration = 0;
-        BoostActivated = 0;
-
-        _rearWheelXOffset = 0;
-        _rearWheelZOffset = 0;
-        _frontLeftWheelXOffset = 0;
-        _frontLeftWheelZOffset = 0;
-        _frontRightWheelXOffset = 0;
-        _frontRightWheelZOffset = 0;
-
-        _frontLeftRoadHeight = OffRoadHeight;
-        _frontRightRoadHeight = OffRoadHeight;
-        _rearRoadHeight = OffRoadHeight;
-        _frontLeftActualHeight = 0;
-        _frontRightActualHeight = 0;
-        _rearActualHeight = 0;
-
-        _offLeft = false;
-        _offRight = false;
-        _wheelOffRoad = false;
-        _distanceOffRoad = 0;
-        _atSideByte = 0;
-        WhichSideByte = 0;
-        _smallerLimitRequired = false;
-
-        _wreckWheelHeightReduction = 0;
-
-        DropStartDone = true;
-        TouchingRoad = false;
-
-        _chainCountdown = 0;
-        _chainSwingMagnitude = 0;
-        WaitingToReleaseChains = false;
-
-        _playerDistanceOffRoad = 0;
-        _offMapStatus = 0;
-
-        _gravityXAcceleration = 0;
-        _gravityYAcceleration = 0;
-        _gravityZAcceleration = 0;
-
-        _groundedDelay = 0;
-        _groundedCount = 0;
-        _damageValue = 0;
-        _damagedCount = 0;
-        Damaged = false;
-
-        _frontLeftAmountBelowRoad = 0;
-        _frontRightAmountBelowRoad = 0;
-        _rearAmountBelowRoad = 0;
-        _oldFrontLeftDifference = 0;
-        _oldFrontRightDifference = 0;
-        _oldRearDifference = 0;
-
-        FrontLeftDamage = 0;
-        FrontRightDamage = 0;
-        RearDamage = 0;
-        NewDamage = 0;
-        _smashedCountdown = 0;
-        SmashHoles = 0;
-        _frontLeftWheelSpeed = 0;
-        _frontRightWheelSpeed = 0;
-        LeftWheelAngle = 0;
-        RightWheelAngle = 0;
-
-        _carCollisionXAcceleration = 0;
-        _carCollisionYAcceleration = 0;
-        _carCollisionZAcceleration = 0;
-        _carToRoadCollisionZAcceleration = 0;
-
-        _playerXAcceleration = 0;
-        _playerYAcceleration = 0;
-        _playerZAcceleration = 0;
-
-        _totalWorldXAcceleration = 0;
-        _totalWorldYAcceleration = 0;
-        _totalWorldZAcceleration = 0;
-
-        _playerXRotationSpeed = 0;
-        _playerYRotationSpeed = 0;
-        _playerZRotationSpeed = 0;
-        _playerFinalXRotationSpeed = 0;
-        _playerFinalYRotationSpeed = 0;
-        _playerFinalZRotationSpeed = 0;
-        _playerXRotationAcceleration = 0;
-        _playerYRotationAcceleration = 0;
-        _playerZRotationAcceleration = 0;
+        ResetMotion();
+        ResetRoadContact();
+        ResetDamage();
+        ResetForces();
     }
 
     // Start a new race: reset the player onto the track's start piece.
@@ -714,7 +628,7 @@ public sealed partial class CarPhysics
         sin = inclination < 256 ? inclination : 255;
 
         // note only 128 values in table
-        cos = s_cosineConversion[sin / 2];
+        cos = CosineConversion[sin / 2];
     }
 
     private static int CalcDistanceOffRoad(int x, int z, int ox, int oz, int ux, int uz, int vx, int vz, out int ex, out int ez)
@@ -914,5 +828,123 @@ public sealed partial class CarPhysics
             _offTrackCount++;
             _smallerLimitRequired = true;
         }
+    }
+
+    private void ResetMotion()
+    {
+        PlayerX = 0;
+        PlayerY = 0;
+        PlayerZ = 0;
+        PlayerXAngle = 0;
+        PlayerYAngle = 0;
+        PlayerZAngle = 0;
+
+        _playerWorldXSpeed = 0;
+        _playerWorldYSpeed = 0;
+        _playerWorldZSpeed = 0;
+        _playerXSpeed = 0;
+        _playerYSpeed = 0;
+        PlayerZSpeed = 0;
+
+        _accelerating = false;
+        _enginePower = 240;
+        _boostUnitValue = 16;
+        _leftRightValue = 0;
+        _engineZAcceleration = 0;
+        BoostActivated = 0;
+
+        _rearWheelXOffset = 0;
+        _rearWheelZOffset = 0;
+        _frontLeftWheelXOffset = 0;
+        _frontLeftWheelZOffset = 0;
+        _frontRightWheelXOffset = 0;
+        _frontRightWheelZOffset = 0;
+    }
+
+    private void ResetRoadContact()
+    {
+        _frontLeftRoadHeight = OffRoadHeight;
+        _frontRightRoadHeight = OffRoadHeight;
+        _rearRoadHeight = OffRoadHeight;
+        _frontLeftActualHeight = 0;
+        _frontRightActualHeight = 0;
+        _rearActualHeight = 0;
+
+        _offLeft = false;
+        _offRight = false;
+        _wheelOffRoad = false;
+        _distanceOffRoad = 0;
+        _atSideByte = 0;
+        WhichSideByte = 0;
+        _smallerLimitRequired = false;
+
+        _wreckWheelHeightReduction = 0;
+
+        DropStartDone = true;
+        TouchingRoad = false;
+
+        _chainCountdown = 0;
+        _chainSwingMagnitude = 0;
+        WaitingToReleaseChains = false;
+
+        _playerDistanceOffRoad = 0;
+        _offMapStatus = 0;
+
+        _gravityXAcceleration = 0;
+        _gravityYAcceleration = 0;
+        _gravityZAcceleration = 0;
+    }
+
+    private void ResetDamage()
+    {
+        _groundedDelay = 0;
+        _groundedCount = 0;
+        _damageValue = 0;
+        _damagedCount = 0;
+        Damaged = false;
+
+        _frontLeftAmountBelowRoad = 0;
+        _frontRightAmountBelowRoad = 0;
+        _rearAmountBelowRoad = 0;
+        _oldFrontLeftDifference = 0;
+        _oldFrontRightDifference = 0;
+        _oldRearDifference = 0;
+
+        FrontLeftDamage = 0;
+        FrontRightDamage = 0;
+        RearDamage = 0;
+        NewDamage = 0;
+        _smashedCountdown = 0;
+        SmashHoles = 0;
+        _frontLeftWheelSpeed = 0;
+        _frontRightWheelSpeed = 0;
+        LeftWheelAngle = 0;
+        RightWheelAngle = 0;
+    }
+
+    private void ResetForces()
+    {
+        _carCollisionXAcceleration = 0;
+        _carCollisionYAcceleration = 0;
+        _carCollisionZAcceleration = 0;
+        _carToRoadCollisionZAcceleration = 0;
+
+        _playerXAcceleration = 0;
+        _playerYAcceleration = 0;
+        _playerZAcceleration = 0;
+
+        _totalWorldXAcceleration = 0;
+        _totalWorldYAcceleration = 0;
+        _totalWorldZAcceleration = 0;
+
+        _playerXRotationSpeed = 0;
+        _playerYRotationSpeed = 0;
+        _playerZRotationSpeed = 0;
+        _playerFinalXRotationSpeed = 0;
+        _playerFinalYRotationSpeed = 0;
+        _playerFinalZRotationSpeed = 0;
+        _playerXRotationAcceleration = 0;
+        _playerYRotationAcceleration = 0;
+        _playerZRotationAcceleration = 0;
     }
 }

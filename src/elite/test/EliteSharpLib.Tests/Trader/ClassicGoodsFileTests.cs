@@ -15,7 +15,7 @@ namespace EliteSharpLib.Tests.Trader;
 public sealed class ClassicGoodsFileTests : IDisposable
 {
     // Real files on disk: the subject under test is a file, not a JSON string literal.
-    private static readonly string s_oneGood = Fixture("one-good.json");
+    private static readonly string OneGood = Fixture("one-good.json");
 
     private readonly string _directory;
     private bool _isDisposed;
@@ -29,7 +29,7 @@ public sealed class ClassicGoodsFileTests : IDisposable
     [Fact]
     public void ReadsTheSetAndItsGoods()
     {
-        ClassicGoodsSet set = new(Given(s_oneGood));
+        ClassicGoodsSet set = new(Given(OneGood));
 
         Assert.Equal("Test", set.Name);
         EliteSharp.Abstractions.Trading.Good good = Assert.Single(set.Goods);
@@ -59,7 +59,7 @@ public sealed class ClassicGoodsFileTests : IDisposable
         InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() => new ClassicGoodsSet(path));
 
         Assert.Contains(path, ex.Message, StringComparison.Ordinal);
-        Assert.IsType<System.Text.Json.JsonException>(ex.InnerException);
+        _ = Assert.IsType<System.Text.Json.JsonException>(ex.InnerException);
     }
 
     [Fact]
@@ -77,13 +77,13 @@ public sealed class ClassicGoodsFileTests : IDisposable
     {
         string path = Given(Fixture("no-goods.json"));
 
-        Assert.Throws<InvalidOperationException>(() => new ClassicGoodsSet(path));
+        _ = Assert.Throws<InvalidOperationException>(() => new ClassicGoodsSet(path));
     }
 
     [Fact]
     public void RejectsAFileThatDoesNotNameItsSet()
     {
-        string path = Given(s_oneGood.Replace("\"name\": \"Test\"", "\"name\": \" \"", StringComparison.Ordinal));
+        string path = Given(OneGood.Replace("\"name\": \"Test\"", "\"name\": \" \"", StringComparison.Ordinal));
 
         InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() => new ClassicGoodsSet(path));
 
@@ -93,7 +93,7 @@ public sealed class ClassicGoodsFileTests : IDisposable
     [Fact]
     public void RejectsAGoodWithNoId()
     {
-        string path = Given(s_oneGood.Replace("\"id\": \"Food\"", "\"id\": \"\"", StringComparison.Ordinal));
+        string path = Given(OneGood.Replace("\"id\": \"Food\"", "\"id\": \"\"", StringComparison.Ordinal));
 
         InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() => new ClassicGoodsSet(path));
 
@@ -103,7 +103,7 @@ public sealed class ClassicGoodsFileTests : IDisposable
     [Fact]
     public void RejectsAGoodWithNoUnits()
     {
-        string path = Given(s_oneGood.Replace("\"units\": \"t\"", "\"units\": \"\"", StringComparison.Ordinal));
+        string path = Given(OneGood.Replace("\"units\": \"t\"", "\"units\": \"\"", StringComparison.Ordinal));
 
         InvalidOperationException ex = Assert.Throws<InvalidOperationException>(() => new ClassicGoodsSet(path));
 

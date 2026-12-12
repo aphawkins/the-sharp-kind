@@ -1,7 +1,8 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
+using System.Globalization;
 using System.Numerics;
 using EliteSharp.Abstractions.Views;
 using EliteSharpLib.Controls;
@@ -237,7 +238,7 @@ public class ShortRangeChartControllerTests
         }
 
         controller.Update();
-        Assert.NotEqual("STALE", controller.BuildModel().Caption);
+        Assert.NotEqual("STALE", controller.BuildModel().Caption, StringComparer.Ordinal);
     }
 
     [Fact]
@@ -277,7 +278,7 @@ public class ShortRangeChartControllerTests
 
         Assert.True(gameState.DistanceToPlanet > 0);
         Assert.Equal(
-            $"Distance: {gameState.DistanceToPlanet:N1} Light Years",
+            string.Create(CultureInfo.InvariantCulture, $"Distance: {gameState.DistanceToPlanet:N1} Light Years"),
             controller.BuildModel().Detail);
     }
 
@@ -388,6 +389,7 @@ public class ShortRangeChartControllerTests
     {
         public ShortRangeChartModel? Drawn { get; private set; }
 
-        public void Draw(ShortRangeChartModel model) => Drawn = model;
+        public void Draw(ShortRangeChartModel model)
+            => Drawn = model;
     }
 }

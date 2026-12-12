@@ -33,7 +33,7 @@ public sealed class LevelItemsGoldenTests
     private const int Milestone = 17;
     private const int Undying = 18;
 
-    private static readonly LevelStore s_store = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Store = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -73,7 +73,7 @@ public sealed class LevelItemsGoldenTests
             Undying = before[Undying],
         };
 
-        items.Setup(s_store.Level(before[Number] + 1), before[Number]);
+        items.Setup(Store.Level(before[Number] + 1), before[Number]);
 
         byte[] expected =
         [
@@ -121,15 +121,20 @@ public sealed class LevelItemsGoldenTests
     {
         private readonly Queue<int> _bytes = new(draws.Select(Timer));
 
-        public int NextInt() => throw new NotSupportedException();
+        public int NextInt()
+            => throw new NotSupportedException();
 
-        public int Random(int toExclusive) => _bytes.Dequeue();
+        public int Random(int toExclusive)
+            => _bytes.Dequeue();
 
-        public int Random(int fromInclusive, int toExclusive) => throw new NotSupportedException();
+        public int Random(int fromInclusive, int toExclusive)
+            => throw new NotSupportedException();
 
-        public bool TrueOrFalse() => throw new NotSupportedException();
+        public bool TrueOrFalse()
+            => throw new NotSupportedException();
 
-        public int GaussianRandom(int min, int max) => throw new NotSupportedException();
+        public int GaussianRandom(int min, int max)
+            => throw new NotSupportedException();
 
         private static int Timer(byte[] draw)
         {

@@ -15,7 +15,8 @@ public sealed class CaesarSymmetric : ClassicalSymmetricAlgorithm
     /// <inheritdoc />
     public override byte[] Key
     {
-        get => Encoding.Unicode.GetBytes($"{_algorithm.Settings.RightShift}");
+        get
+            => Encoding.Unicode.GetBytes(string.Create(CultureInfo.InvariantCulture, $"{_algorithm.Settings.RightShift}"));
 
         set
         {
@@ -25,7 +26,8 @@ public sealed class CaesarSymmetric : ClassicalSymmetricAlgorithm
     }
 
     /// <inheritdoc />
-    private protected override ICipher Cipher => _algorithm;
+    private protected override ICipher Cipher
+        => _algorithm;
 
     /// <inheritdoc />
     public override void GenerateKey()
@@ -34,15 +36,23 @@ public sealed class CaesarSymmetric : ClassicalSymmetricAlgorithm
         KeyValue = Key;
     }
 
-    private static CaesarSettings GetSettings(byte[] key) => key == null
-            ? throw new ArgumentNullException(nameof(key))
-            : !int.TryParse(
-                Encoding.Unicode.GetString(key),
-                NumberStyles.AllowLeadingSign,
-                CultureInfo.InvariantCulture,
-                out int rightShift)
-            ? throw new ArgumentException("Value must be a number.", nameof(key))
-            : rightShift is < 0 or > 25
-            ? throw new ArgumentOutOfRangeException(nameof(key), "Value must be between 0 and 25.")
-            : new CaesarSettings() { RightShift = rightShift };
+    private static CaesarSettings GetSettings(byte[] key)
+    {
+        ArgumentNullException.ThrowIfNull(key);
+
+        if (!int.TryParse(
+            Encoding.Unicode.GetString(key),
+            NumberStyles.AllowLeadingSign,
+            CultureInfo.InvariantCulture,
+            out int rightShift))
+        {
+            throw new ArgumentException("Value must be a number.", nameof(key));
+        }
+
+        bool isInRange = rightShift is >= 0 and <= 25;
+
+        return isInRange
+            ? new CaesarSettings { RightShift = rightShift }
+            : throw new ArgumentOutOfRangeException(nameof(key), "Value must be between 0 and 25.");
+    }
 }

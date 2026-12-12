@@ -26,10 +26,11 @@ internal sealed class LaserDraw8Bit : LaserDrawBase
 
     // Beam and mining match their crosshair sprite's shade - laser-mining.bmp
     // is painted Purple - and pulse and military share the default.
-    protected override FastColor BeamColor(LaserType laserType) => laserType switch
-    {
-        LaserType.Beam => _colorYellow,
-        LaserType.Mining => _colorPurple,
-        _ => _colorRed,
-    };
+    protected override FastColor BeamColor(LaserType laserType)
+        => laserType switch
+        {
+            LaserType.Beam => _colorYellow,
+            LaserType.Mining => _colorPurple,
+            _ => _colorRed,
+        };
 }

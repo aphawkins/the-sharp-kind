@@ -113,9 +113,12 @@ public class SoftwareKeyboard : IKeyboard, IKeyboardSink
         return keys;
     }
 
-    public void Poll() => _input.Poll();
+    public void Poll()
+        => _input.Poll();
 
-    private void ClearPressed(ConsoleKey key) => _pressedKeys[key] = false;
+    private void ClearPressed(ConsoleKey key)
+        => _pressedKeys[key] = false;
 
-    private void ClearPressed(ConsoleModifiers modifiers) => _pressedModifiers &= ~modifiers;
+    private void ClearPressed(ConsoleModifiers modifiers)
+        => _pressedModifiers &= ~modifiers;
 }

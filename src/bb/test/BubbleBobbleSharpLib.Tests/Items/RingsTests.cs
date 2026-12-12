@@ -119,13 +119,17 @@ public sealed class RingsTests
     }
 
     // An open level, or one with a single solid cell at map row and column.
-    private static SolidMap Map(int? row = null, int? column = null) => SolidMap.Build(
-        new Level
-        {
-            Number = 1,
-            Bitmap = [.. Enumerable.Range(0, 23).Select(r => r + 1 == row
-                ? new string('.', column!.Value) + "#" + new string('.', 31 - column.Value)
-                : new string('.', 32))],
-        },
-        []);
+    private static SolidMap Map(int? row = null, int? column = null)
+        => SolidMap.Build(
+            new Level
+            {
+                Number = 1,
+                Bitmap =
+                [
+                    .. Enumerable.Range(0, 23).Select(r => r + 1 == row
+                        ? new string('.', column!.Value) + "#" + new string('.', 31 - column.Value)
+                        : new string('.', 32)),
+                ],
+            },
+            []);
 }

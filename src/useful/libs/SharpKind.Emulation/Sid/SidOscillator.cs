@@ -24,7 +24,7 @@ internal sealed class SidOscillator
     private const int NoiseClockShift = 19;
 
     // The LFSR bits that make up the 8-bit noise output, most significant first.
-    private static readonly int[] s_noiseTaps = [22, 20, 16, 13, 11, 7, 4, 2];
+    private static readonly int[] NoiseTaps = [22, 20, 16, 13, 11, 7, 4, 2];
 
     private int _accumulator;
     private int _noise = NoiseSeed;
@@ -38,7 +38,8 @@ internal sealed class SidOscillator
     internal byte Control { get; set; }
 
     /// <summary>Gets a value indicating whether the accumulator's top bit is set.</summary>
-    internal bool Msb => (_accumulator & TopBit) != 0;
+    internal bool Msb
+        => (_accumulator & TopBit) != 0;
 
     /// <summary>Gets a value indicating whether the top bit went from clear to set in the last <see cref="Clock"/>.</summary>
     internal bool MsbRose { get; private set; }
@@ -160,7 +161,7 @@ internal sealed class SidOscillator
     {
         int output = 0;
 
-        foreach (int bit in s_noiseTaps)
+        foreach (int bit in NoiseTaps)
         {
             output = (output << 1) | ((noise >> bit) & 1);
         }

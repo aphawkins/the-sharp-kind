@@ -37,7 +37,7 @@ public partial class EnigmaSymmetricTests
     public void RotorsOrRingsInvalid(string key)
     {
         using SymmetricAlgorithm cipher = new EnigmaSymmetric();
-        Assert.Throws<ArgumentException>(nameof(cipher.Key), () => cipher.Key = Encoding.Unicode.GetBytes(key));
+        _ = Assert.Throws<ArgumentException>(nameof(cipher.Key), () => cipher.Key = Encoding.Unicode.GetBytes(key));
     }
 
     [Theory]
@@ -47,7 +47,7 @@ public partial class EnigmaSymmetricTests
     [InlineData("B|III II I|26 13 01|")]
     public void RotorsOrRingsValid(string key)
     {
-        using SymmetricAlgorithm cipher = new EnigmaSymmetric()
+        using SymmetricAlgorithm cipher = new EnigmaSymmetric
         {
             Key = Encoding.Unicode.GetBytes(key),
         };
@@ -63,6 +63,6 @@ public partial class EnigmaSymmetricTests
     public void SettingInvalid(string iv)
     {
         using SymmetricAlgorithm cipher = new EnigmaSymmetric();
-        Assert.Throws<ArgumentException>(nameof(cipher.IV), () => cipher.IV = Encoding.Unicode.GetBytes(iv));
+        _ = Assert.Throws<ArgumentException>(nameof(cipher.IV), () => cipher.IV = Encoding.Unicode.GetBytes(iv));
     }
 }

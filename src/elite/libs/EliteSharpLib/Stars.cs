@@ -1,4 +1,4 @@
-﻿// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
+// 'Elite - The Sharp Kind' - Andy Hawkins 2023-2026.
 // 'Elite - The New Kind' - C.J.Pinder 1999-2001.
 // Elite (C) I.Bell & D.Braben 1984.
 
@@ -49,15 +49,19 @@ internal sealed class Stars
 
     // How many stars are currently simulated and drawn. Tracks _stars' own
     // length rather than a separate field, so the two can never desync.
-    private int Count => _stars.Length;
+    private int Count
+        => _stars.Length;
 
     // Star coordinates are in the original's 256-wide space, mapping to the screen by the same
     // factor as projected planet/sun radii, so the starfield exactly fills the view at any tier.
-    private float StarScale => _draw.Focus / 256;
+    private float StarScale
+        => _draw.Focus / 256;
 
-    private float StarHalfWidth => _draw.Layout.ViewportCentre.X / StarScale;
+    private float StarHalfWidth
+        => _draw.Layout.ViewportCentre.X / StarScale;
 
-    private float StarHalfHeight => _draw.Layout.ViewportCentre.Y / StarScale;
+    private float StarHalfHeight
+        => _draw.Layout.ViewportCentre.Y / StarScale;
 
     /// <summary>
     /// Hands this tick's starfield to the rendition, then empties it.
@@ -82,14 +86,16 @@ internal sealed class Stars
     /// Refills normal space with the rendition's own <see
     /// cref="IStarfieldRenderer.NormalSpaceStarCount"/>.
     /// </summary>
-    internal void CreateNewStars() => CreateNewStars(_renderer.NormalSpaceStarCount);
+    internal void CreateNewStars()
+        => CreateNewStars(_renderer.NormalSpaceStarCount);
 
     /// <summary>
     /// Refills witchspace with the rendition's own <see
     /// cref="IStarfieldRenderer.WitchspaceStarCount"/>, visibly emptier than
     /// normal space.
     /// </summary>
-    internal void CreateNewWitchspaceStars() => CreateNewStars(_renderer.WitchspaceStarCount);
+    internal void CreateNewWitchspaceStars()
+        => CreateNewStars(_renderer.WitchspaceStarCount);
 
     /// <summary>
     /// When we change view, flip the stars over so they look like other stars.
@@ -143,17 +149,17 @@ internal sealed class Stars
             if (WarpStars)
             {
                 // Not checked against the view: the renderer clips whatever streak falls outside.
-                _marks.Add(new(star, ToScreen(xx, yy), true, zz));
+                _marks.Add(new(star, ToScreen(xx, yy), IsStreaking: true, zz));
             }
 
             star.X = xx;
             star.Y = yy;
 
             if ((star.X > StarHalfWidth)
-                || (star.X < -StarHalfWidth) ||
-                (star.Y > (_draw.Layout.ViewportBottom - _draw.Layout.ViewportCentre.Y) / StarScale)
-                || (star.Y < -StarHalfHeight) ||
-                (zz < 16))
+                || (star.X < -StarHalfWidth)
+                || (star.Y > (_draw.Layout.ViewportBottom - _draw.Layout.ViewportCentre.Y) / StarScale)
+                || (star.Y < -StarHalfHeight)
+                || (zz < 16))
             {
                 _stars[i] = CreateNewStar();
             }
@@ -241,15 +247,15 @@ internal sealed class Stars
         float ey = end.Y;
 
         if ((star.X >= _draw.Layout.ViewportLeft)
-            && (star.X <= _draw.Layout.ViewportRight) &&
-            (star.Y >= _draw.Layout.ViewportTop)
-            && (star.Y <= _draw.Layout.ViewportBottom) &&
-            (ex >= _draw.Layout.ViewportLeft)
-            && (ex <= _draw.Layout.ViewportRight) &&
-            (ey >= _draw.Layout.ViewportTop)
+            && (star.X <= _draw.Layout.ViewportRight)
+            && (star.Y >= _draw.Layout.ViewportTop)
+            && (star.Y <= _draw.Layout.ViewportBottom)
+            && (ex >= _draw.Layout.ViewportLeft)
+            && (ex <= _draw.Layout.ViewportRight)
+            && (ey >= _draw.Layout.ViewportTop)
             && (ey <= _draw.Layout.ViewportBottom))
         {
-            _marks.Add(new(star, new(ex, ey), true, 0));
+            _marks.Add(new(star, new(ex, ey), IsStreaking: true, 0));
         }
     }
 
@@ -271,12 +277,13 @@ internal sealed class Stars
         }
     }
 
-    private Vector4 CreateNewStar() => new()
-    {
-        X = _rng.Random(-(int)StarHalfWidth, (int)StarHalfWidth) | 8,
-        Y = _rng.Random(-(int)StarHalfHeight, (int)StarHalfHeight) | 4,
-        Z = _rng.Random(256) | 144,
-    };
+    private Vector4 CreateNewStar()
+        => new()
+        {
+            X = _rng.Random(-(int)StarHalfWidth, (int)StarHalfWidth) | 8,
+            Y = _rng.Random(-(int)StarHalfHeight, (int)StarHalfHeight) | 4,
+            Z = _rng.Random(256) | 144,
+        };
 
     private void CreateNewStars(int count)
     {
@@ -301,13 +308,13 @@ internal sealed class Stars
 
         star = ToScreen(star.X, star.Y);
 
-        if ((!WarpStars) &&
-            (star.X >= _draw.Layout.ViewportLeft)
-            && (star.X <= _draw.Layout.ViewportRight) &&
-            (star.Y >= _draw.Layout.ViewportTop)
+        if ((!WarpStars)
+            && (star.X >= _draw.Layout.ViewportLeft)
+            && (star.X <= _draw.Layout.ViewportRight)
+            && (star.Y >= _draw.Layout.ViewportTop)
             && (star.Y <= _draw.Layout.ViewportBottom))
         {
-            _marks.Add(new(star, star, false, zz));
+            _marks.Add(new(star, star, IsStreaking: false, zz));
         }
 
         return star;
@@ -344,19 +351,19 @@ internal sealed class Stars
 
             if (WarpStars)
             {
-                _marks.Add(new(star, ToScreen(xx, yy), true, zz));
+                _marks.Add(new(star, ToScreen(xx, yy), IsStreaking: true, zz));
             }
 
             if (MathF.Abs(_stars[i].X) >= StarHalfWidth)
             {
-                _stars[i].X = (_gameState.CurrentScreen == Screen.LeftView) ? StarHalfWidth : -StarHalfWidth;
+                _stars[i].X = _gameState.CurrentScreen == Screen.LeftView ? StarHalfWidth : -StarHalfWidth;
                 _stars[i].Y = _rng.Random(-(int)StarHalfHeight, (int)StarHalfHeight);
                 _stars[i].Z = _rng.Random(256) | 8;
             }
             else if (MathF.Abs(_stars[i].Y) >= (StarHalfHeight * SideRecycleMargin))
             {
                 _stars[i].X = _rng.Random(-(int)StarHalfWidth, (int)StarHalfWidth);
-                _stars[i].Y = (alpha > 0) ? -StarHalfHeight : StarHalfHeight;
+                _stars[i].Y = alpha > 0 ? -StarHalfHeight : StarHalfHeight;
                 _stars[i].Z = _rng.Random(256) | 8;
             }
         }

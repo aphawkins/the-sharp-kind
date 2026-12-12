@@ -35,7 +35,7 @@ public class ColumnarSymmetricTests
     {
         byte[] key = Encoding.Unicode.GetBytes(keyString);
         using SymmetricAlgorithm cipher = new ColumnarSymmetric();
-        Assert.Throws<ArgumentException>("value", () => cipher.Key = key);
+        _ = Assert.Throws<ArgumentException>("value", () => cipher.Key = key);
     }
 
     [Fact]

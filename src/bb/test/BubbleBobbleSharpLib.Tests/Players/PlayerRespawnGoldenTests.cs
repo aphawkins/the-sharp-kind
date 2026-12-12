@@ -36,7 +36,7 @@ public sealed class PlayerRespawnGoldenTests
     private const int Undying = EnemyCount + 1;
     private const int Length = Undying + 1;
 
-    private static readonly LevelStore s_levels = LevelStore.Read(Path.Combine(
+    private static readonly LevelStore Levels = LevelStore.Read(Path.Combine(
         AppContext.BaseDirectory,
         "Renditions",
         "BubbleBobbleSharp.Renditions.EightBit",
@@ -44,13 +44,15 @@ public sealed class PlayerRespawnGoldenTests
         "Levels",
         "levels.json"));
 
-    private static readonly SolidMap s_map = SolidMap.Build(s_levels.Level(1), []);
+    private static readonly SolidMap Map = SolidMap.Build(Levels.Level(1), []);
 
     private delegate Span<byte> SpanGetter();
 
-    public static TheoryData<int> Respawns() => Indices('R');
+    public static TheoryData<int> Respawns()
+        => Indices('R');
 
-    public static TheoryData<int> Flashes() => Indices('S');
+    public static TheoryData<int> Flashes()
+        => Indices('S');
 
     [Theory]
     [MemberData(nameof(Respawns))]
@@ -75,7 +77,7 @@ public sealed class PlayerRespawnGoldenTests
 
         Rig rig = new(before);
 
-        Frame(rig.Entities).Slot(before[Slot], Input.Idle, before[Counter], s_map);
+        Frame(rig.Entities).Slot(before[Slot], Input.Idle, before[Counter], Map);
 
         Assert.Equal(Convert.ToHexString(after[States..Lives]), Convert.ToHexString(rig.Save()[States..Lives]));
     }
@@ -119,13 +121,15 @@ public sealed class PlayerRespawnGoldenTests
     {
         string path = Path.Combine(AppContext.BaseDirectory, "Players", "Captures", "respawn-level-1.txt");
 
-        return [.. File.ReadAllLines(path)
-            .Where(line => line[0] == kind)
-            .Select(line =>
-            {
-                string[] parts = line.Split(' ');
-                return (Convert.FromHexString(parts[1]), Convert.FromHexString(parts[2]));
-            })];
+        return [
+            .. File.ReadAllLines(path)
+                .Where(line => line[0] == kind)
+                .Select(line =>
+                {
+                    string[] parts = line.Split(' ');
+                    return (Convert.FromHexString(parts[1]), Convert.FromHexString(parts[2]));
+                }),
+        ];
     }
 
     private sealed class Rig
@@ -170,19 +174,21 @@ public sealed class PlayerRespawnGoldenTests
         internal PlayerRespawn Respawn { get; }
 
         // $8520, $8548, $8610, $8688, $86D8, $8728, $87A0, $87C8, $87F0.
-        private static SlotField<EntitySlot>[] EntityArrays => [
+        private static SlotField<EntitySlot>[] EntityArrays
+            => [
             static slot => ref slot.Frame, static slot => ref slot.Colour, static slot => ref slot.AnimationTimer,
             static slot => ref slot.TurnInterval,
             static slot => ref slot.LeapFlag, static slot => ref slot.FlashTimer, static slot => ref slot.RiseCounter,
             static slot => ref slot.FallCounter,
             static slot => ref slot.GroundState,
-        ];
+            ];
 
         // $045A, $A77B, $A77D, $A77F, $A781, $61, $63, $65: two bytes each, one a player.
-        private SpanGetter[] PlayerArrays => [
+        private SpanGetter[] PlayerArrays
+            => [
             () => Players.Lives, () => Players.BlowReload, () => Players.BlowState, () => Players.BlowVariant,
             () => Players.BlowType, () => Players.DriftRing, () => Players.WalkRing, () => Players.BlowRing,
-        ];
+            ];
 
         internal byte[] Save()
         {
