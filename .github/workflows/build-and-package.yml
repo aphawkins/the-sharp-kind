@@ -33,7 +33,10 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '11.0.x'
+          # The library tests also run on .NET 10, so they need its runtime.
+          dotnet-version: |
+            10.0.x
+            11.0.x
 
       - name: Install minver-cli and ReportGenerator
         run: |

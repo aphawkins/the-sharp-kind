@@ -19,7 +19,7 @@ $ErrorActionPreference = 'Stop'
 $project = Join-Path $PSScriptRoot '../../libs/SharpKind.Security.Cryptography.Cryptanalysis/SharpKind.Security.Cryptography.Cryptanalysis.csproj'
 $buildPath = Join-Path ([System.IO.Path]::GetTempPath()) "SharpKind.Cryptography.$PID"
 
-dotnet build $project --configuration Release --output $buildPath --verbosity quiet
+dotnet build $project --configuration Release --framework net11.0 --output $buildPath --verbosity quiet
 
 if ($LASTEXITCODE -ne 0) {
     throw "dotnet build failed with exit code $LASTEXITCODE."

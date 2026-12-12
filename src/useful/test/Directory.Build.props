@@ -1,0 +1,11 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- The libraries ship for both frameworks, so their tests and test helpers build for both.
+       TargetFramework is cleared, or the repo-wide value would win. The analyser is one
+       netstandard2.0 build that runs in the compiler, so its tests stay on one framework. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'SharpKind.Analyzers.Tests'">
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+  </PropertyGroup>
+</Project>

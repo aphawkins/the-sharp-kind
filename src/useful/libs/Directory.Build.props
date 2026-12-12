@@ -9,6 +9,14 @@
     <IsPackable>true</IsPackable>
   </PropertyGroup>
 
+  <!-- .NET 10 is the long-term support release, so the packages keep it alongside .NET 11.
+       TargetFramework is cleared, or the repo-wide value would win. The analyser sets
+       netstandard2.0 itself. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'SharpKind.Analyzers'">
+    <TargetFramework></TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+  </PropertyGroup>
+
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)../../../docs/images/nuget-icon.png" Pack="true" PackagePath="packageicon.png" Visible="false" />
   </ItemGroup>

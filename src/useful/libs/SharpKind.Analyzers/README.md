@@ -1,7 +1,7 @@
 # SharpKind.Analyzers
 
 Roslyn analysers for Holzmann's "Power of 10" rules, as far as they apply to C#, and for file paths.
-Every rule is an error by default.
+Every rule is an error by default. Needs the .NET 10 SDK or later.
 
 ```xml
 <PackageReference Include="SharpKind.Analyzers" PrivateAssets="all" />

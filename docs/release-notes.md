@@ -2,9 +2,17 @@
 
 ## Unreleased
 
+### Breaking changes
+
+- The `SharpKind.Cryptography` PowerShell module needs PowerShell 7.7
+- `SharpKind.Abstraction`: the control binding collections are now `IDictionary` and `IList`, not `Dictionary` and `Collection`
+- `SharpKind.Assets`: the asset and font manifest dictionaries are now `IDictionary`, and a model point's `FaceNormals` is now `IList`
+- `SharpKind.Graphics`: the `AssetSet` dictionaries, and those the `BitmapFontRasteriser`, `FonFontRasteriser` and `FontRasteriserSet` constructors take, are now `IDictionary`
+
 ### Libraries
 
-- New `SharpKind.Analyzers` package - Roslyn analysers SK0001-SK0011 for the Power of 10 rules and for building file paths with `Path.Combine`
+- The `SharpKind.*` libraries support .NET 10 and .NET 11
+- New `SharpKind.Analyzers` package - Roslyn analysers SK0001-SK0011 for the Power of 10 rules and for building file paths with `Path.Combine`. Needs the .NET 10 SDK or later
 
 ## v2.0.0 (2026-10-18)
 
