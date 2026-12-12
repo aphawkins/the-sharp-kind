@@ -2,7 +2,6 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <PublishAot>true</PublishAot>
     <ApplicationIcon>bubble-bobble.ico</ApplicationIcon>
     <PackageIcon>bubble-bobble.ico</PackageIcon>
   </PropertyGroup>
