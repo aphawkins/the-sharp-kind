@@ -34,9 +34,13 @@ jobs:
       - name: Add dotnet tools to PATH
         run: echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
 
+      - name: Build the analyser
+        # The libraries are built with it, and docfx does not build it.
+        run: dotnet build src/useful/libs/SharpKind.Analyzers --configuration Release
+
       - name: Build site
         # docfx extracts the API metadata from the projects itself, so the
-        # solution does not need a separate build step first.
+        # rest of the solution does not need a separate build step first.
         run: docfx docs/docfx.json --warningsAsErrors
 
       - name: Check out the benchmark dashboard
