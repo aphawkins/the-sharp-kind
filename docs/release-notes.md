@@ -4,7 +4,6 @@
 
 ### Breaking changes
 
-- The `SharpKind.Cryptography` PowerShell module needs PowerShell 7.7
 - `SharpKind.Abstraction`: the control binding collections are now `IDictionary` and `IList`, not `Dictionary` and `Collection`
 - `SharpKind.Assets`: the asset and font manifest dictionaries are now `IDictionary`, and a model point's `FaceNormals` is now `IList`
 - `SharpKind.Graphics`: the `AssetSet` dictionaries, and those the `BitmapFontRasteriser`, `FonFontRasteriser` and `FontRasteriserSet` constructors take, are now `IDictionary`

@@ -10,8 +10,8 @@
     Copyright            = '(c) Andy Hawkins 2023-2026. All rights reserved.'
     Description          = 'Encrypt, decrypt and crack classical ciphers: ADFGVX, Affine, Atbash, Autokey, Beaufort, Book, Caesar, Columnar, Enigma, Homophonic, MonoAlphabetic, Playfair, Rail Fence, Reflector, ROT13 and Vigenere.'
 
-    # The SharpKind libraries target .NET 11, which PowerShell 7.7 is the first to run on.
-    PowerShellVersion    = '7.7'
+    # The SharpKind libraries target .NET 10, which PowerShell 7.6 is the first to run on.
+    PowerShellVersion    = '7.6'
     CompatiblePSEditions = @('Core')
 
     RequiredAssemblies   = @(

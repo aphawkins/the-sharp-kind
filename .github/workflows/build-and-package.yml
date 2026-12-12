@@ -237,13 +237,6 @@ jobs:
         with:
           dotnet-version: '11.0.x'
 
-      - name: Install PowerShell 7.7
-        # The libraries target .NET 11, which PowerShell 7.7 is the first to run on. The runner's
-        # own pwsh may be older, so install the global tool and put it first on the PATH.
-        run: |
-          dotnet tool install --global PowerShell --version '7.7.*'
-          echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
-
       - name: Build SharpKind.Cryptography module
         id: module
         shell: pwsh
