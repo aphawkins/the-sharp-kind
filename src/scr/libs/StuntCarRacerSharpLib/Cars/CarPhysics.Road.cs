@@ -9,6 +9,9 @@ namespace StuntCarRacerSharpLib.Cars;
 // Road location, surface search and interpolation (from Car Behaviour.cpp).
 public sealed partial class CarPhysics
 {
+    // More surface segments than any track has.
+    private const int MaxSurfaceSteps = 10_000;
+
     // Use the track map to get the piece number that a world x/z point is within.
     // Surface position on a straight or diagonal straight.
     private static void CalcStraightSurfacePosition(
@@ -481,7 +484,7 @@ public sealed partial class CarPhysics
     {
         int numPieceChanges = 0;
         bool moving = true;
-        while (moving)
+        for (int step = 0; step < MaxSurfaceSteps && moving; step++)
         {
             CalcXZRelativeToPiece(x, z, _surfacePiece, out rx, out rz);
 
@@ -528,7 +531,7 @@ public sealed partial class CarPhysics
     {
         int numPieceChanges = 0;
         bool moving = true;
-        while (moving)
+        for (int step = 0; step < MaxSurfaceSteps && moving; step++)
         {
             CalcXZRelativeToPiece(x, z, _surfacePiece, out rx, out rz);
 
@@ -691,9 +694,10 @@ public sealed partial class CarPhysics
     // 'before piece' loop: steps forwards while the point lies before the piece.
     private void AdvanceToPiece(int x, int z, ref int piece)
     {
-        int numPieceChanges = 0;
         bool moving = true;
-        while (moving)
+
+        // Once round the track at most.
+        for (int changes = 0; changes < _track.NumPieces && moving; changes++)
         {
             CalcXZRelativeToPiece(x, z, piece, out int rx, out int rz);
 
@@ -713,13 +717,7 @@ public sealed partial class CarPhysics
                     piece = 0;
                 }
 
-                numPieceChanges++;
                 GetPieceCoords(piece);
-            }
-
-            if (numPieceChanges >= _track.NumPieces)
-            {
-                break; // prevent an infinite loop
             }
         }
     }
@@ -727,9 +725,10 @@ public sealed partial class CarPhysics
     // 'after piece' loop: steps backwards while the point lies after the piece.
     private void RetreatToPiece(int x, int z, ref int piece)
     {
-        int numPieceChanges = 0;
         bool moving = true;
-        while (moving)
+
+        // Once round the track at most.
+        for (int changes = 0; changes < _track.NumPieces && moving; changes++)
         {
             CalcXZRelativeToPiece(x, z, piece, out int rx, out int rz);
 
@@ -749,13 +748,7 @@ public sealed partial class CarPhysics
                     piece = _track.NumPieces - 1;
                 }
 
-                numPieceChanges++;
                 GetPieceCoords(piece);
-            }
-
-            if (numPieceChanges >= _track.NumPieces)
-            {
-                break; // prevent an infinite loop
             }
         }
     }
@@ -891,7 +884,7 @@ public sealed partial class CarPhysics
     private int FindLowerablePiece(int piece)
     {
         // find a section that the car can be lowered onto
-        while (true)
+        for (int tried = 0; tried < _track.NumPieces; tried++)
         {
             int template = _track.Pieces[piece].AngleAndTemplate & 0xf;
             if ((Track.SectionCarCanBePutOn(template) & 0x80) != 0)

@@ -13,6 +13,7 @@ namespace SharpKind.Security.Cryptography.Cryptanalysis;
 public static class MonoAlphabeticCryptanalysis
 {
     private const int Climbs = 20;
+    private const int MaxClimbPasses = 10_000;
 
     private const int Seed = 0;
 
@@ -83,7 +84,8 @@ public static class MonoAlphabeticCryptanalysis
         double score = Score(key, cipherLetters, plainLetters);
         bool improved = true;
 
-        while (improved)
+        // Every pass that goes round again has raised the score, so this is far more passes than a climb takes.
+        for (int pass = 0; pass < MaxClimbPasses && improved; pass++)
         {
             improved = false;
 

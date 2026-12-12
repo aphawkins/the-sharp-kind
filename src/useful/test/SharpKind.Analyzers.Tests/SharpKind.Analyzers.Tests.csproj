@@ -20,7 +20,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\libs\SharpKind.Analyzers\SharpKind.Analyzers.csproj" />
+    <!-- Already referenced as an analyser; the tests also call its types. -->
+    <ProjectReference Update="..\..\libs\SharpKind.Analyzers\SharpKind.Analyzers.csproj" ReferenceOutputAssembly="true" />
   </ItemGroup>
 
 </Project>

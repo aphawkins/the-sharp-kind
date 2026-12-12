@@ -229,7 +229,9 @@ public sealed class SoftwareSound : ISound, IDisposable
 
         // Keep rendering past the last message until every voice has
         // finished its release tail, not just until the last MIDI event.
-        while ((!sequencer.EndOfSequence || synthesizer.ActiveVoiceCount > 0) && samples.Count < maxSamples)
+        for (int rendered = 0;
+            rendered < maxSamples && (!sequencer.EndOfSequence || synthesizer.ActiveVoiceCount > 0);
+            rendered += chunk.Length)
         {
             sequencer.Render(chunk);
             samples.AddRange(chunk);
@@ -310,10 +312,7 @@ public sealed class SoftwareSound : ISound, IDisposable
             buffer[i + 1] += Lerp(_loopSamples[(frame0 * 2) + 1], _loopSamples[(frame1 * 2) + 1], fraction);
 
             _loopPosition += pitch;
-            while (_loopPosition >= frames)
-            {
-                _loopPosition -= frames;
-            }
+            _loopPosition %= frames;
         }
     }
 

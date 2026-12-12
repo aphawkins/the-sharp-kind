@@ -106,7 +106,7 @@ internal sealed class LevelClear
 
         int type = (subflg << 1) + BonusBase;
 
-        while (type >= BonusWrap + 1)
+        for (int step = 0; step < 512 && type >= BonusWrap + 1; step++)
         {
             type -= BonusWrap;
 

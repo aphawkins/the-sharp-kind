@@ -101,7 +101,7 @@ public sealed class SidChip
     /// <param name="stereo">Interleaved left and right samples to fill.</param>
     public void Render(Span<float> stereo)
     {
-        for (int frame = 0; frame + 1 < stereo.Length; frame += 2)
+        for (int frame = 0; frame < stereo.Length - 1; frame += 2)
         {
             _cycleCarry += ClockRate / SampleRate;
 

@@ -17,6 +17,8 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
     <!-- Fix for IDE0005 end -->
+    <!-- SK0005 wants two assertions a method on average, which would mostly add noise here. -->
+    <NoWarn>$(NoWarn);SK0005</NoWarn>
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
@@ -46,6 +48,17 @@
          VSTest data collector, so it collected nothing once the runner
          changed. -->
     <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+  </ItemGroup>
+
+  <!-- The repo builds with its own analysers, from source. A project reference
+       doesn't bring in the package's build props, so import them too. -->
+  <Import Project="$(MSBuildThisFileDirectory)src/useful/libs/SharpKind.Analyzers/build/SharpKind.Analyzers.props" />
+
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'SharpKind.Analyzers'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)src/useful/libs/SharpKind.Analyzers/SharpKind.Analyzers.csproj"
+                      OutputItemType="Analyzer"
+                      ReferenceOutputAssembly="false"
+                      PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

@@ -77,7 +77,7 @@ public sealed class SpriteShowOracleTests
         IGameHold hold = world.Hold ?? throw new InvalidOperationException("no hold");
         int waited = 0;
 
-        while (hold.Frame())
+        for (int turn = 0; turn < 100_000 && hold.Frame(); turn++)
         {
             waited++;
         }

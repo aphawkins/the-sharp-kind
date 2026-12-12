@@ -190,7 +190,7 @@ public sealed class GameSongTests
     {
         List<Song> songs = [];
 
-        while (loop.TakeSong() is Song song)
+        for (int turn = 0; turn < 100_000 && loop.TakeSong() is Song song; turn++)
         {
             songs.Add(song);
         }

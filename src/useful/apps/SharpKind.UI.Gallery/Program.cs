@@ -71,9 +71,9 @@ internal static class Program
         // to whatever fits.
         int scale = engine.WindowScale ?? GalleryConfig.DefaultWindowScale;
 
-        while (scale > 1 && height * scale > MaxWindowHeight)
+        for (int candidate = scale; candidate > 1 && height * candidate > MaxWindowHeight; candidate--)
         {
-            scale--;
+            scale = candidate - 1;
         }
 
         engine.WindowScale = scale;

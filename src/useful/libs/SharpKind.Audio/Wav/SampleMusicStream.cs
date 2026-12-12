@@ -10,7 +10,7 @@ internal sealed class SampleMusicStream(float[] samples, bool repeat) : IMusicSo
     public void Render(Span<float> buffer)
     {
         int filled = 0;
-        while (filled < buffer.Length)
+        for (int pass = 0; pass < buffer.Length && filled < buffer.Length; pass++)
         {
             if (_position >= samples.Length)
             {

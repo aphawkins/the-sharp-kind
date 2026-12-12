@@ -129,7 +129,7 @@ public sealed class ScreenWipeOracleTests
     {
         int frame = 0;
 
-        while (hold.Frame())
+        for (int turn = 0; turn < 100_000 && hold.Frame(); turn++)
         {
             if (++frame % 2 == 0)
             {

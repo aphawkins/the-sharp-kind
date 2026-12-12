@@ -25,7 +25,7 @@ internal static class WavDecoder
         ReadOnlySpan<byte> data = default;
 
         int offset = 12;
-        while (offset + 8 <= span.Length)
+        for (int chunk = 0; chunk < span.Length / 8 && offset + 8 <= span.Length; chunk++)
         {
             ReadOnlySpan<byte> chunkId = span.Slice(offset, 4);
             uint chunkSize = BinaryPrimitives.ReadUInt32LittleEndian(span.Slice(offset + 4, 4));

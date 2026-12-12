@@ -164,7 +164,7 @@ internal sealed class SpriteShow
         int down = 0x100;
         int source = GiantPictures.Length - 1;
 
-        while (source >= 0)
+        for (int row = 0; row < GiantPictures.Length && source >= 0; row++)
         {
             for (int offset = 2; offset >= 0; offset--)
             {

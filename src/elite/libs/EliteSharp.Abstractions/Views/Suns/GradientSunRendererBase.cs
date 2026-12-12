@@ -33,7 +33,7 @@ public abstract class GradientSunRendererBase : ISunRenderer
         float x = radius;
         float y = 0;
 
-        while (y <= x)
+        for (int row = 0; row < radius + 1 && y <= x; row++)
         {
             // Top of top half
             RenderSunLine(centre, y, -MathF.Floor(x), radius);
@@ -109,7 +109,7 @@ public abstract class GradientSunRendererBase : ISunRenderer
         float dy = y * y;
         float dx = s.X - centre.X;
 
-        for (; s.X <= ex; s.X++, dx++)
+        for (int pixel = 0; pixel < int.MaxValue && s.X <= ex; pixel++, s.X++, dx++)
         {
             float distance = (dx * dx) + dy;
 

@@ -71,7 +71,7 @@ public sealed class Homophonic(IHomophonicSettings settings) : ICipher
         StringBuilder result = new(ciphertext.Length);
         int i = 0;
 
-        while (i < ciphertext.Length)
+        for (int step = 0; step < ciphertext.Length && i < ciphertext.Length; step++)
         {
             if (i + length <= ciphertext.Length
                 && characters.TryGetValue(ciphertext.Substring(i, length).ToUpperInvariant(), out char decrypted))

@@ -222,7 +222,7 @@ public sealed class ItemRoomOracleTests
     private static void PlayResults(ItemRoom room, EntityTable entities, LevelTimer timer, bool takeAll)
     {
         // The port takes as many frames as the game did items' worth: one for each.
-        while (room.Phase == ItemRoom.Stage.Playing)
+        for (int turn = 0; turn < 100_000 && room.Phase == ItemRoom.Stage.Playing; turn++)
         {
             if (takeAll)
             {

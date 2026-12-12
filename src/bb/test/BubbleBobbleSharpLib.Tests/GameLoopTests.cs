@@ -343,9 +343,7 @@ public sealed class GameLoopTests
 
         loop.Pass([PushFire, Idle]);
 
-        int pass = 1;
-
-        while (loop.Objects.Slot(slot).Type == ObjectTable.FreeType && pass++ < 10)
+        for (int pass = 1; pass < 10 && loop.Objects.Slot(slot).Type == ObjectTable.FreeType; pass++)
         {
             loop.Pass([Idle, Idle]);
         }

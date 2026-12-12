@@ -177,7 +177,7 @@ public class SinghCipherChallengeTests
         (BigInteger previousRemainder, BigInteger remainder) = (value, modulus);
         (BigInteger previousCoefficient, BigInteger coefficient) = (BigInteger.One, BigInteger.Zero);
 
-        while (!remainder.IsZero)
+        for (int step = 0; step < 10_000 && !remainder.IsZero; step++)
         {
             BigInteger quotient = previousRemainder / remainder;
             (previousRemainder, remainder) = (remainder, previousRemainder - (quotient * remainder));

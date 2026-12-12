@@ -242,7 +242,7 @@ internal sealed class Race
         }
 
         // calculate the sound index that will give period < 256
-        while (period >= 256)
+        for (int halving = 0; halving < 32 && period >= 256; halving++)
         {
             period >>= 1;
             --index;

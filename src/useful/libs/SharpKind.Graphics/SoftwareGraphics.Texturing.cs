@@ -59,7 +59,7 @@ public sealed partial class SoftwareGraphics
     {
         List<FastBitmap> chain = [texture];
         FastBitmap current = texture;
-        while (current.Width > 1 || current.Height > 1)
+        for (int level = 0; level < 32 && (current.Width > 1 || current.Height > 1); level++)
         {
             current = DownsampleHalf(current);
             chain.Add(current);

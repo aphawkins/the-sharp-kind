@@ -212,7 +212,7 @@ internal sealed class PlayerFrame
         Playing(player, port, PlayerCell.Of(_entities.Slot(player).X, _entities.Slot(player).Y), map);
 
         _entities.Slot(player).State = PlayingState;
-        Step(player, port, map);
+        Playing(player, port, PlayerCell.Of(_entities.Slot(player).X, _entities.Slot(player).Y), map);
         _entities.Slot(player).State = BonusRound.PlayerState;
     }
 

@@ -90,12 +90,14 @@ public sealed class ExtendBonusOracleTests
     {
         int frames = 0;
 
-        for (extend.Update(); extend.Hold is ExtendBonus.ExtendHold hold; extend.Update())
+        extend.Update();
+
+        for (int held = 0; held < 100 && extend.Hold is ExtendBonus.ExtendHold hold; held++, extend.Update())
         {
             extend.Hold = null;
             byte lives = rig.Players.Lives[hold.Player];
 
-            while (hold.Frame())
+            for (int turn = 0; turn < 100_000 && hold.Frame(); turn++)
             {
                 frames++;
                 _ = rig.Timer.Advance();

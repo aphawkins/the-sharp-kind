@@ -15,6 +15,7 @@ namespace SharpKind.Security.Cryptography.Cryptanalysis;
 public static class HomophonicCryptanalysis
 {
     private const int Climbs = 20;
+    private const int MaxClimbPasses = 10_000;
 
     private const int Seed = 0;
 
@@ -116,7 +117,8 @@ public static class HomophonicCryptanalysis
         double score = Score(key, cipherSymbols, plainLetters, quadgrams);
         bool improved = true;
 
-        while (improved)
+        // Every pass that goes round again has raised the score, so this is far more passes than a climb takes.
+        for (int pass = 0; pass < MaxClimbPasses && improved; pass++)
         {
             double before = score;
             score = ChangeLetters(key, cipherSymbols, plainLetters, quadgrams, score);

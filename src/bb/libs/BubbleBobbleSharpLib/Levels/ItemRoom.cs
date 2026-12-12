@@ -120,7 +120,7 @@ internal sealed class ItemRoom
     {
         int rows = Skip ^ level;
 
-        while (rows >= RowsModulo + 1)
+        for (int step = 0; step < 256 && rows >= RowsModulo + 1; step++)
         {
             rows -= RowsModulo;
 
@@ -143,7 +143,7 @@ internal sealed class ItemRoom
         int rows = RowPairs(level);
         int row = FirstRow;
 
-        while (row + 1 < SolidMap.Rows)
+        for (int pass = 0; pass < SolidMap.Rows && row + 1 < SolidMap.Rows; pass++)
         {
             for (int column = LastColumn; column >= FirstColumn; column -= 2)
             {

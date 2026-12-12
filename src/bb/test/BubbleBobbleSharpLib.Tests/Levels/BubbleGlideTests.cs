@@ -26,7 +26,7 @@ public sealed class BubbleGlideTests
 
         List<byte> places = [];
 
-        while (!glide.Finished(entities))
+        for (int turn = 0; turn < 100_000 && !glide.Finished(entities); turn++)
         {
             SpriteModel sprites = glide.Sprites(entities);
 

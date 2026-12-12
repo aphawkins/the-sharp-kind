@@ -63,7 +63,7 @@ internal sealed class Quadgrams
         float[] scores = _tables.Value.Scores;
         double score = 0;
 
-        for (int i = 0; i + 3 < letters.Length; i++)
+        for (int i = 0; i < letters.Length - 3; i++)
         {
             int index = letters[i];
             index = (index * EnglishLetters.Count) + letters[i + 1];
@@ -86,7 +86,8 @@ internal sealed class Quadgrams
         using (GZipStream gzip = new(resource, CompressionMode.Decompress))
         using (StreamReader reader = new(gzip))
         {
-            while (reader.ReadLine() is string line)
+            // A line for each quadgram at most.
+            for (int entry = 0; entry < Size && reader.ReadLine() is string line; entry++)
             {
                 int space = line.IndexOf(' ', StringComparison.Ordinal);
                 int index = 0;

@@ -6,6 +6,9 @@ namespace SharpKind.Emulation.Tests.Sid;
 
 public class SidEnvelopeTests
 {
+    // Well over the slowest rise or fall of an envelope.
+    private const int MaxCycles = 100_000_000;
+
     [Fact]
     public void AttackZeroReachesTheTopInAboutTwoThousandThreeHundredCycles()
     {
@@ -15,7 +18,7 @@ public class SidEnvelopeTests
         int cycles = 0;
 
         // Act
-        while (envelope.Level < 255)
+        for (int cycle = 0; cycle < MaxCycles && envelope.Level < 255; cycle++)
         {
             envelope.Clock();
             cycles++;
@@ -147,13 +150,13 @@ public class SidEnvelopeTests
     {
         SidEnvelope envelope = new() { AttackRate = 0, DecayRate = 0, SustainLevel = 15, ReleaseRate = 15 };
         envelope.SetGate(gate: true);
-        while (envelope.Level < 255)
+        for (int cycle = 0; cycle < MaxCycles && envelope.Level < 255; cycle++)
         {
             envelope.Clock();
         }
 
         envelope.SetGate(gate: false);
-        while (envelope.Level > 0)
+        for (int cycle = 0; cycle < MaxCycles && envelope.Level > 0; cycle++)
         {
             envelope.Clock();
         }

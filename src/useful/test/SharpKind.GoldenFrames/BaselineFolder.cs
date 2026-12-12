@@ -51,7 +51,7 @@ public sealed record BaselineFolder(string RegenerateEnvVar, string ProjectFileN
     private string SourceFolder()
     {
         DirectoryInfo? folder = new(AppContext.BaseDirectory);
-        while (folder is not null && !File.Exists(Path.Combine(folder.FullName, ProjectFileName)))
+        for (int level = 0; level < 64 && folder is not null && !File.Exists(Path.Combine(folder.FullName, ProjectFileName)); level++)
         {
             folder = folder.Parent;
         }

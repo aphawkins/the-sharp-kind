@@ -54,13 +54,12 @@ internal sealed class EndRig
         {
             End.Hold = null;
 
-            bool waiting;
+            bool waiting = true;
 
-            do
+            for (int frame = 0; frame < 100_000 && waiting; frame++)
             {
                 waiting = hold.Frame();
             }
-            while (waiting);
 
             _ = hold.Finish(0);
         }

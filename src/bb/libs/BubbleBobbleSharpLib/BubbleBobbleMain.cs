@@ -402,7 +402,7 @@ public sealed class BubbleBobbleMain : IGame, IGameApp
     // The songs the game has asked for. The level's own tunes go round again; the others play once.
     private void PlaySongs()
     {
-        while (Loop.TakeSong() is Song song)
+        for (int songs = 0; songs < int.MaxValue && Loop.TakeSong() is Song song; songs++)
         {
             if (AudioOptions.MusicOn)
             {

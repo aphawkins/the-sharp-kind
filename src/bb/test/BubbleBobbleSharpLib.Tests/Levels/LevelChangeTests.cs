@@ -31,7 +31,7 @@ public sealed class LevelChangeTests
 
         List<bool> shows = [];
 
-        while (!change.Scrolling)
+        for (int turn = 0; turn < 100_000 && !change.Scrolling; turn++)
         {
             shows.Add(change.FlashShows);
             Assert.Null(change.Pass(Field, Sidebar, 1, new EntityTable()));
@@ -54,7 +54,7 @@ public sealed class LevelChangeTests
         int scrolls = 0;
         bool wasScrolling = false;
 
-        while (started is null)
+        for (int turn = 0; turn < 100_000 && started is null; turn++)
         {
             started = change.Pass(Field, Sidebar, 1, new EntityTable());
             scrolls += change.Scrolling && (!wasScrolling || change.Rows == 0) ? 1 : 0;

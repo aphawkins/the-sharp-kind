@@ -99,7 +99,7 @@ public sealed class SidMachine
         int total = stereo.Length / 2;
         int done = 0;
 
-        while (done < total)
+        for (int pass = 0; pass < total && done < total; pass++)
         {
             if (_samplesLeft <= 0)
             {

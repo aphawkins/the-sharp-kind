@@ -206,7 +206,8 @@ internal sealed class EliteDraw : IEliteDraw
     // One debris offset, uniform inside a disc of radius 128. Points outside are re-rolled rather than clamped, which would pile rejected corners onto the rim.
     internal static Vector2 ScatterOffset(IRandomSource rng)
     {
-        while (true)
+        // Over three in four points are inside, so running out of rolls can't happen with random numbers.
+        for (int roll = 0; roll < 100; roll++)
         {
             Vector2 offset = new(rng.Random(-128, 128), rng.Random(-128, 128));
 
@@ -215,6 +216,8 @@ internal sealed class EliteDraw : IEliteDraw
                 return offset;
             }
         }
+
+        return Vector2.Zero;
     }
 
     // Offset is a radius-128 disc and q a spread, both in the original's 256-wide space, so the result follows the focal length rather than being pixels.

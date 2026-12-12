@@ -62,7 +62,7 @@ public sealed class GameLoop
         long accumulator = 0;
         long nextRenderDue = previous;
 
-        while (_isRunning())
+        for (long frame = 0; frame < long.MaxValue && _isRunning(); frame++)
         {
             long now = _time.GetTimestamp();
             accumulator += now - previous;
@@ -73,7 +73,7 @@ public sealed class GameLoop
                 accumulator = _updateInterval * MaxPendingUpdates;
             }
 
-            while (accumulator >= _updateInterval)
+            for (int pending = 0; pending < MaxPendingUpdates && accumulator >= _updateInterval; pending++)
             {
                 _update();
                 accumulator -= _updateInterval;

@@ -207,7 +207,7 @@ public sealed class FoodDropTests
 
         int frames = 0;
 
-        while (entities.Slot(Slot).State == FoodDrop.FallingState)
+        for (int turn = 0; turn < 100_000 && entities.Slot(Slot).State == FoodDrop.FallingState; turn++)
         {
             frame.Step(0, Floor);
             frames++;

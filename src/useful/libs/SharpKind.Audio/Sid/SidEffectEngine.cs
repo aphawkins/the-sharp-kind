@@ -50,17 +50,18 @@ internal sealed class SidEffectEngine(Action<int, byte> writeRegister)
 
         _pulseWidth ^= 4;
 
-        int i = 0;
-        while (i < _delayed.Count)
+        int waiting = 0;
+        int count = _delayed.Count;
+        for (int visit = 0; visit < count; visit++)
         {
-            (SidEffectStep step, int frames) = _delayed[i];
+            (SidEffectStep step, int frames) = _delayed[waiting];
             if (frames > 1)
             {
-                _delayed[i++] = (step, frames - 1);
+                _delayed[waiting++] = (step, frames - 1);
             }
             else
             {
-                _delayed.RemoveAt(i);
+                _delayed.RemoveAt(waiting);
                 Start(step);
             }
         }

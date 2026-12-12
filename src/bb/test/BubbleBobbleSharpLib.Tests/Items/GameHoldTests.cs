@@ -31,7 +31,7 @@ public sealed class GameHoldTests
 
         List<int?> borders = [];
 
-        while (loop.Border is not null || borders.Count == 0)
+        for (int turn = 0; turn < 100_000 && (loop.Border is not null || borders.Count == 0); turn++)
         {
             loop.Pass([Idle, Idle]);
             borders.Add(loop.Border);
@@ -120,7 +120,7 @@ public sealed class GameHoldTests
 
         loop.Pass([Idle, Idle]);
 
-        while (loop.Objects.Slot(0).Type != 0x2E && passes < 100)
+        for (int turn = 0; turn < 100 && loop.Objects.Slot(0).Type != 0x2E && passes < 100; turn++)
         {
             Assert.Equal(1, loop.Timer.Hurry);
             Assert.Equal(Convert.ToHexString(before), Convert.ToHexString(loop.Entities.X.ToArray()));
@@ -145,7 +145,7 @@ public sealed class GameHoldTests
 
         loop.Pass([Idle, Idle]);
 
-        while (loop.Objects.Slot(0).Type != 0x2E && passes < 100)
+        for (int turn = 0; turn < 100 && loop.Objects.Slot(0).Type != 0x2E && passes < 100; turn++)
         {
             loop.Pass([Idle, Idle]);
             passes++;

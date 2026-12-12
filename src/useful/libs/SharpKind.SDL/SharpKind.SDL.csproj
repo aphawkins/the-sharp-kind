@@ -4,6 +4,8 @@
     <Description>SDL3-backed windowing, input, audio and hardware-accelerated rendering abstraction for SharpKind-based games.</Description>
     <!-- Required by ppy.SDL3-CS / ppy.SDL3_ttf-CS / ppy.SDL3_mixer-CS, which expose raw unmanaged pointers. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- So SK0009, no unsafe code, can't apply to this project. -->
+    <NoWarn>$(NoWarn);SK0009</NoWarn>
   </PropertyGroup>
   <ItemGroup>
 		<PackageReference Include="ppy.SDL3-CS" />

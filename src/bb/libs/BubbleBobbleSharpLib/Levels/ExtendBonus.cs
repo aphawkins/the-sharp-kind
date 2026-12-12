@@ -100,6 +100,7 @@ internal sealed class ExtendBonus
 
         // `$32F5` and `$338D`: the random numbers past these are drawn again.
         private const int LetterPictures = 5;
+        private const int MaxRolls = 1_000;
         private const int LetterMask = 0x07;
         private const int FoodMask = 0x1F;
         private const byte LastFruitArt = 0x27;
@@ -193,13 +194,12 @@ internal sealed class ExtendBonus
         {
             for (int place = 0; place < _roll.Length; place++)
             {
-                int picture;
+                int picture = bonus._random.Next() & LetterMask;
 
-                do
+                for (int roll = 0; roll < MaxRolls && picture >= LetterPictures; roll++)
                 {
                     picture = bonus._random.Next() & LetterMask;
                 }
-                while (picture >= LetterPictures);
 
                 _roll[place] = picture;
             }
@@ -214,13 +214,12 @@ internal sealed class ExtendBonus
         {
             for (int block = 0; block < _art.Length; block++)
             {
-                int food;
+                int food = bonus._random.Next() & FoodMask;
 
-                do
+                for (int roll = 0; roll < MaxRolls && LevelItems.FoodArt(food) > LastFruitArt; roll++)
                 {
                     food = bonus._random.Next() & FoodMask;
                 }
-                while (LevelItems.FoodArt(food) > LastFruitArt);
 
                 _art[block] = (byte)((((LevelItems.FoodArt(food) << 2) | FirstArtCharacter) - FirstArtCharacter) >> 2);
                 _colourRam[block] = LevelItems.FoodColour(food);

@@ -98,7 +98,7 @@ public sealed partial class Cpu6502(IBus bus)
 
         int used = 0;
 
-        while (PC != 0)
+        for (int instruction = 0; instruction < maxCycles + 2 && PC != 0; instruction++)
         {
             if (used > maxCycles)
             {

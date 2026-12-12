@@ -104,23 +104,23 @@ public sealed class BitmapFontRasteriser : IFontRasteriser
     private static int ProportionalGlyphWidth(BitmapFont font, char letter)
     {
         (int originX, int originY) = font.CellOrigin(letter);
-        int charX = 0;
-        int charY = 0;
         int maxCharWidth = 0;
 
-        do
+        // The first row is always read; a magenta pixel where a later row would start ends the glyph.
+        for (int charY = 0;
+            charY <= font.Image.Height && (charY == 0 || font.Image.GetPixel(originX, originY + charY) != BaseColors.Magenta);
+            charY++)
         {
-            do
+            int rowWidth = 1;
+            for (int charX = 1;
+                charX <= font.Image.Width && font.Image.GetPixel(originX + charX, originY + charY) != BaseColors.Magenta;
+                charX++)
             {
-                charX++;
+                rowWidth = charX + 1;
             }
-            while (font.Image.GetPixel(originX + charX, originY + charY) != BaseColors.Magenta);
 
-            maxCharWidth = Math.Max(maxCharWidth, charX);
-            charX = 0;
-            charY++;
+            maxCharWidth = Math.Max(maxCharWidth, rowWidth);
         }
-        while (font.Image.GetPixel(originX, originY + charY) != BaseColors.Magenta);
 
         return maxCharWidth;
     }
@@ -130,28 +130,26 @@ public sealed class BitmapFontRasteriser : IFontRasteriser
     private static int AppendProportionalGlyph(BitmapFont font, FastBitmap temp, int left, char letter, in FastColor color)
     {
         (int originX, int originY) = font.CellOrigin(letter);
-        int charX = 0;
-        int charY = 0;
         int maxCharWidth = 0;
         FastColor pixelColor = Recolour(font, originX, originY, color);
 
-        do
+        for (int charY = 0;
+            charY <= font.Image.Height && (charY == 0 || pixelColor != BaseColors.Magenta);
+            charY++)
         {
-            do
+            int rowWidth = 0;
+            for (int charX = 0;
+                charX <= font.Image.Width && (charX == 0 || pixelColor != BaseColors.Magenta);
+                charX++)
             {
                 temp.SetPixel(left + charX, charY, pixelColor);
-                charX++;
-                pixelColor = Recolour(font, originX + charX, originY + charY, color);
+                rowWidth = charX + 1;
+                pixelColor = Recolour(font, originX + rowWidth, originY + charY, color);
             }
-            while (pixelColor != BaseColors.Magenta);
 
-            maxCharWidth = Math.Max(maxCharWidth, charX);
-            charX = 0;
-            charY++;
-
-            pixelColor = Recolour(font, originX, originY + charY, color);
+            maxCharWidth = Math.Max(maxCharWidth, rowWidth);
+            pixelColor = Recolour(font, originX, originY + charY + 1, color);
         }
-        while (pixelColor != BaseColors.Magenta);
 
         return maxCharWidth;
     }

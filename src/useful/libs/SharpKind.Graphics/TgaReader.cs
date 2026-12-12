@@ -211,7 +211,7 @@ public static class TgaReader
         byte[] samples = new byte[expectedLength];
         int written = 0;
 
-        while (written < expectedLength)
+        for (int packetNumber = 0; packetNumber < expectedLength && written < expectedLength; packetNumber++)
         {
             if (offset >= bytes.Length)
             {

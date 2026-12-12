@@ -358,7 +358,7 @@ public sealed class BubbleBlowTests
     {
         blow.Blow(0);
 
-        while (entities.Slot(0).BubbleTimer >= BubbleBlow.SpawnTimer)
+        for (int turn = 0; turn < 100_000 && entities.Slot(0).BubbleTimer >= BubbleBlow.SpawnTimer; turn++)
         {
             Step(blow, entities, players);
         }

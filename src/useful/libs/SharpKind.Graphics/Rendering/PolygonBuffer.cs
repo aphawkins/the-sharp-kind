@@ -18,7 +18,7 @@ internal static class PolygonBuffer
 
         int capacity = polys.Length;
 
-        while (capacity < required)
+        for (int doubling = 0; doubling < 32 && capacity < required; doubling++)
         {
             capacity *= 2;
         }

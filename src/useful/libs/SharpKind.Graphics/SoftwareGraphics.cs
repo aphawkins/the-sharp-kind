@@ -173,7 +173,7 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         float ty = 1;
         float error = tx - diameter;
 
-        while (x >= y)
+        for (int step = 0; step < radius + 1 && x >= y; step++)
         {
             DrawPixel(new(centre.X + x, centre.Y + y), color);
             DrawPixel(new(centre.X + x, centre.Y - y), color);
@@ -209,7 +209,7 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         float ty = 1;
         float error = tx - diameter;
 
-        while (x >= y)
+        for (int step = 0; step < radius + 1 && x >= y; step++)
         {
             // Top of top half
             DrawLine(new(centre.X - y, centre.Y - x), new(centre.X + y, centre.Y - x), color);
@@ -996,7 +996,7 @@ public sealed partial class SoftwareGraphics : IGraphics, IDisposable
         int sy = y0 < y1 ? 1 : -1;
         int err = dx - dy;
 
-        while (true)
+        for (int step = 0; step < dx + dy + 1; step++)
         {
             // The walk runs over the whole line; only the write is gated, by the clip rectangle alone.
             if (x0 >= _clipLeft && x0 < _clipRight && y0 >= _clipTop && y0 < _clipBottom)

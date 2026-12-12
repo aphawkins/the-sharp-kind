@@ -75,6 +75,29 @@ public sealed class ScannerViewTests
         Assert.Equal(rollTop - 16, speedRows.Min());
     }
 
+    // A dial bar is ruled a row at a time: two top rows, the body, then the bottom rule on the last row.
+    [Fact]
+    public void DialBarRulesEveryRowOnceFromTopToBottom()
+    {
+        // Arrange
+        RecordingGraphics graphics = new(512, 512);
+        FakeEliteDraw surface = new() { Graphics = graphics };
+        ScannerView16Bit view = new(surface, surface.Ships);
+
+        // Act: a full front shield is the only bar.
+        view.Draw(Scanner(new(0, 0, 0, ShipClass.Default)) with { ShieldFront = 1 });
+
+        // Assert: a full bar is 64 wide, which the indicators' short rules are not.
+        List<int> rows = [
+            .. graphics.Lines
+                .Where(l => (int)l.Start.Y == (int)l.End.Y && (int)(l.End.X - l.Start.X) == 63)
+                .Select(l => (int)l.Start.Y),
+        ];
+
+        Assert.NotEmpty(rows);
+        Assert.Equal(Enumerable.Range(rows[0], 8), rows);
+    }
+
     // The same flooring the software rasteriser applies, so these are the
     // rows that actually get painted.
     private static (int Top, int Bottom) Rows(float y, float height)

@@ -33,7 +33,7 @@ public sealed class KeyListJsonConverter : JsonConverter<KeyList>
             return keys;
         }
 
-        while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
+        for (int token = 0; token < int.MaxValue && reader.Read() && reader.TokenType != JsonTokenType.EndArray; token++)
         {
             if (reader.TokenType == JsonTokenType.String)
             {

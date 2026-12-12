@@ -915,7 +915,7 @@ public sealed unsafe partial class SDLGraphics : IGraphics, IDisposable
         int width = (int)ScreenWidth;
         int height = (int)ScreenHeight;
 
-        while (true)
+        for (int step = 0; step < dx + dy + 1; step++)
         {
             if (x0 >= 0 && x0 < width && y0 >= 0 && y0 < height)
             {

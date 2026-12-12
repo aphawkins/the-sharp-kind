@@ -131,7 +131,7 @@ public sealed class WorldEffectsTests
         IGameHold hold = rig.World.Hold!;
         int frames = 0;
 
-        while (hold.Frame())
+        for (int turn = 0; turn < 100_000 && hold.Frame(); turn++)
         {
             frames++;
 

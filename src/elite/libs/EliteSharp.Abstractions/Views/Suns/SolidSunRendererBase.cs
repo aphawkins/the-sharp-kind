@@ -38,7 +38,7 @@ public abstract class SolidSunRendererBase : ISunRenderer
         float x = radius;
         float y = 0;
 
-        while (y <= x)
+        for (int row = 0; row < radius + 1 && y <= x; row++)
         {
             // Top of top half
             RenderSunLine(centre, y, -MathF.Floor(x), radius);

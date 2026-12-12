@@ -13,19 +13,13 @@ internal static class EnigmaRotorGenerator
     {
         int nextRandomNumber;
         Dictionary<EnigmaRotorPosition, IEnigmaRotor> rotors = [];
-        List<int> usedRotorNumbers = [];
+        List<int> unusedRotorNumbers = [.. Enumerable.Range(0, EnigmaRotors.RotorSet.Count)];
 
         foreach (EnigmaRotorPosition rotorPosition in EnigmaRotors.RotorPositions)
         {
-            while (true)
-            {
-                nextRandomNumber = RandomNumberGenerator.GetInt32(0, EnigmaRotors.RotorSet.Count);
-                if (!usedRotorNumbers.Contains(nextRandomNumber))
-                {
-                    usedRotorNumbers.Add(nextRandomNumber);
-                    break;
-                }
-            }
+            int index = RandomNumberGenerator.GetInt32(0, unusedRotorNumbers.Count);
+            nextRandomNumber = unusedRotorNumbers[index];
+            unusedRotorNumbers.RemoveAt(index);
 
             rotors[rotorPosition] = new EnigmaRotor
             {

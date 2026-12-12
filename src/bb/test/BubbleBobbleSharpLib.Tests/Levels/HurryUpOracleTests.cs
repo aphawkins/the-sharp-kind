@@ -64,7 +64,7 @@ public sealed class HurryUpOracleTests
 
         LevelEnd.HurryHold hold = rig.End.Hurrying!;
 
-        while (hold.Frame())
+        for (int turn = 0; turn < 100_000 && hold.Frame(); turn++)
         {
             shown.Add(Shown(hold));
             frame++;
@@ -96,7 +96,7 @@ public sealed class HurryUpOracleTests
         bool backed = false;
         int sampled = 0;
 
-        while (machine.Cpu.PC != Return)
+        for (int turn = 0; turn < int.MaxValue && machine.Cpu.PC != Return; turn++)
         {
             switch (machine.Cpu.PC)
             {
@@ -214,7 +214,7 @@ public sealed class HurryUpOracleTests
     {
         long limit = machine.Cycles + (985_248L * 60);
 
-        while (machine.Cpu.PC != pc)
+        for (int turn = 0; turn < int.MaxValue && machine.Cpu.PC != pc; turn++)
         {
             _ = machine.Step();
             Assert.True(machine.Cycles < limit, $"The game did not reach ${pc:X4}.");

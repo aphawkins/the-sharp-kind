@@ -51,7 +51,7 @@ public sealed class BaronCallOracleTests
 
         IGameHold hold = rig.End.Hold!;
 
-        while (hold.Frame())
+        for (int turn = 0; turn < 100_000 && hold.Frame(); turn++)
         {
             frame++;
         }
@@ -70,7 +70,7 @@ public sealed class BaronCallOracleTests
         long limit = machine.Cycles + (985_248L * 10);
         List<(int Frame, byte Tune)> asked = [];
 
-        while (machine.Cpu.PC != Return)
+        for (int turn = 0; turn < int.MaxValue && machine.Cpu.PC != Return; turn++)
         {
             if (machine.Cpu.PC == MusicStart)
             {
@@ -88,7 +88,7 @@ public sealed class BaronCallOracleTests
     {
         long limit = machine.Cycles + (985_248L * 60);
 
-        while (machine.Cpu.PC != pc)
+        for (int turn = 0; turn < int.MaxValue && machine.Cpu.PC != pc; turn++)
         {
             _ = machine.Step();
             Assert.True(machine.Cycles < limit, $"The game did not reach ${pc:X4}.");

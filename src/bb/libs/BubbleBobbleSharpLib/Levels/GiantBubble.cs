@@ -24,6 +24,9 @@ internal sealed class GiantBubble : IGameHold
     // The screen rows above the object's row that its picture starts: `$3F28` draws from the cell two rows up.
     internal const int TopRows = 2;
 
+    // Far longer than the sweeps take.
+    private const int MaxFrames = 100_000;
+
     private const byte FirstSweeps = 2;
     private const byte SweepMask = 0x03;
 
@@ -173,7 +176,7 @@ internal sealed class GiantBubble : IGameHold
 
         int frames = 0;
 
-        while (Frame())
+        for (int frame = 0; frame < MaxFrames && Frame(); frame++)
         {
             frames++;
         }

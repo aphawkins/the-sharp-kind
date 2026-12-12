@@ -28,3 +28,11 @@ SK0001, SK0004, SK0006 and SK0007 rely on rules from Meziantou.Analyzer, SonarAn
 ```ini
 dotnet_diagnostic.SK0005.severity = none
 ```
+
+SK0004, SK0005, SK0006, SK0007, SK0009 and SK0010 report on the project, not on a line of a file, so
+`.editorconfig` doesn't set their severity. The line above still works for SK0005, which stops its analyser
+running, but other severities don't. Turn these rules off in the project file or `Directory.Build.props`:
+
+```xml
+<NoWarn>$(NoWarn);SK0009</NoWarn>
+```

@@ -179,9 +179,9 @@ public sealed class EliteMain : IGame, IGameApp
         // keep only the presents from the last second, for the FPS display
         int stale = 0;
         long oneSecondAgo = Stopwatch.GetTimestamp() - Stopwatch.Frequency;
-        while (stale < _framesDrawn.Count && _framesDrawn[stale] <= oneSecondAgo)
+        for (int frame = 0; frame < _framesDrawn.Count && _framesDrawn[frame] <= oneSecondAgo; frame++)
         {
-            stale++;
+            stale = frame + 1;
         }
 
         _framesDrawn.RemoveRange(0, stale);

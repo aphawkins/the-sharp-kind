@@ -111,7 +111,7 @@ internal sealed class SoundFont
     private static ReadOnlySpan<byte> SubChunk(ReadOnlySpan<byte> data, ReadOnlySpan<byte> id, string path)
     {
         int offset = 0;
-        while (offset + 8 <= data.Length)
+        for (int chunk = 0; chunk < data.Length / 8 && offset + 8 <= data.Length; chunk++)
         {
             ReadOnlySpan<byte> content = Chunk(data, offset, path);
             if (data.Slice(offset, 4).SequenceEqual(id))
@@ -129,7 +129,7 @@ internal sealed class SoundFont
     private static ReadOnlySpan<byte> List(ReadOnlySpan<byte> data, ReadOnlySpan<byte> type, string path)
     {
         int offset = 0;
-        while (offset + 8 <= data.Length)
+        for (int chunk = 0; chunk < data.Length / 8 && offset + 8 <= data.Length; chunk++)
         {
             ReadOnlySpan<byte> content = Chunk(data, offset, path);
             if (data.Slice(offset, 4).SequenceEqual("LIST"u8) && content.Length >= 4 && content[..4].SequenceEqual(type))

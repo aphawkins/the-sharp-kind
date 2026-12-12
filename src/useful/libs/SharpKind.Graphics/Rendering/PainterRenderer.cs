@@ -31,8 +31,6 @@ public sealed class PainterRenderer(IGraphics graphics) : IPolygonRenderer
     {
         ArgumentNullException.ThrowIfNull(points);
 
-        int i;
-
         PolygonBuffer.EnsureCapacity(ref _polyChain, _totalPolys + 1);
 
         int x = _totalPolys;
@@ -44,9 +42,9 @@ public sealed class PainterRenderer(IGraphics graphics) : IPolygonRenderer
         _polyChain[x].Next = -1;
         _polyChain[x].PointList = new Vector2[points.Length];
 
-        for (i = 0; i < points.Length; i++)
+        for (int point = 0; point < points.Length; point++)
         {
-            _polyChain[x].PointList[i] = points[i];
+            _polyChain[x].PointList[point] = points[point];
         }
 
         if (x == 0)
@@ -61,7 +59,9 @@ public sealed class PainterRenderer(IGraphics graphics) : IPolygonRenderer
             return;
         }
 
-        for (i = _startPoly; _polyChain[i].Next != -1; i = _polyChain[i].Next)
+        // The chain holds the x polygons submitted before this one.
+        int i = _startPoly;
+        for (int visit = 0; visit < x && _polyChain[i].Next != -1; visit++)
         {
             int nx = _polyChain[i].Next;
 
@@ -71,6 +71,8 @@ public sealed class PainterRenderer(IGraphics graphics) : IPolygonRenderer
                 _polyChain[x].Next = nx;
                 return;
             }
+
+            i = nx;
         }
 
         _polyChain[i].Next = x;

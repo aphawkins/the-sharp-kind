@@ -21,12 +21,14 @@ internal sealed class MidiSequencer(MidiFile file, Synthesizer synthesizer, bool
         int frames = stereo.Length / 2;
         int frame = 0;
 
-        while (frame < frames)
+        // Each pass renders at least a frame, apart from a pass that only goes back to the start of the file.
+        for (int pass = 0; pass <= 2 * frames && frame < frames; pass++)
         {
-            while (_next < events.Count && events[_next].SampleTime <= _position)
+            for (int i = _next; i < events.Count && events[i].SampleTime <= _position; i++)
             {
-                MidiEvent e = events[_next++];
+                MidiEvent e = events[i];
                 Synthesizer.ProcessMessage(e.Channel, e.Command, e.Data1, e.Data2);
+                _next = i + 1;
             }
 
             if (repeat && _next >= events.Count && _position >= file.Length && file.Length > 0)

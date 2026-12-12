@@ -173,7 +173,8 @@ internal sealed class Rebb64Machine : IBus
     {
         long limit = Cycles + maxCycles;
 
-        do
+        // At least one instruction, so that an address the machine is already at is come round to again.
+        for (int step = 0; step < int.MaxValue && (step == 0 || Cpu.PC != pc); step++)
         {
             _ = Step();
 
@@ -183,7 +184,6 @@ internal sealed class Rebb64Machine : IBus
                     string.Create(CultureInfo.InvariantCulture, $"${pc:X4} was not reached in {maxCycles} cycles; at ${Cpu.PC:X4}."));
             }
         }
-        while (Cpu.PC != pc);
     }
 
     // Runs to `entry` with interrupts on, lets `setup` change the machine (an intervention, and the test must say so),
@@ -199,7 +199,7 @@ internal sealed class Rebb64Machine : IBus
         RunTo(entry, maxCycles);
 
         // An entry reached in a loop, for a slot other than the one wanted, is run past.
-        while (when is not null && !when(this))
+        for (int turn = 0; turn < int.MaxValue && when is not null && !when(this); turn++)
         {
             RunTo(entry, maxCycles);
         }
@@ -258,7 +258,7 @@ internal sealed class Rebb64Machine : IBus
     {
         int target = Frame + frames;
 
-        while (Frame < target)
+        for (int turn = 0; turn < int.MaxValue && Frame < target; turn++)
         {
             _ = Step();
         }
@@ -269,7 +269,7 @@ internal sealed class Rebb64Machine : IBus
     {
         long limit = Cycles + (985_248L * 60);
 
-        while (Cpu.PC != Pass)
+        for (int turn = 0; turn < int.MaxValue && Cpu.PC != Pass; turn++)
         {
             Joystick = (byte)(Frame is >= 100 and < 130 ? 0xEF : 0xFF);
 

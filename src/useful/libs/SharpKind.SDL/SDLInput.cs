@@ -9,6 +9,9 @@ namespace SharpKind.SDL;
 
 public sealed unsafe class SDLInput(ILogger? logger) : IInput, IDisposable
 {
+    // Far more events than arrive between two polls; any left over are handled by the next one.
+    private const int MaxEventsPerPoll = 10_000;
+
     // Kept apart because they're opened/closed by different SDL calls. A mapped device appears in both event streams, so it's only ever opened as a gamepad.
     private readonly Dictionary<SDL_JoystickID, nint> _gamepads = [];
     private readonly Dictionary<SDL_JoystickID, nint> _joysticks = [];
@@ -31,10 +34,13 @@ public sealed unsafe class SDLInput(ILogger? logger) : IInput, IDisposable
 
     public void Poll()
     {
-        while (PollEvent(out SDL_Event sdlEvent)
-            && sdlEvent.type != (uint)SDL_EventType.SDL_EVENT_POLL_SENTINEL
-            && _keyboard?.Close != true)
+        for (int handled = 0; handled < MaxEventsPerPoll && PollEvent(out SDL_Event sdlEvent); handled++)
         {
+            if (sdlEvent.type == (uint)SDL_EventType.SDL_EVENT_POLL_SENTINEL || _keyboard?.Close == true)
+            {
+                break;
+            }
+
             switch ((SDL_EventType)sdlEvent.type)
             {
                 case SDL_EventType.SDL_EVENT_KEY_DOWN:

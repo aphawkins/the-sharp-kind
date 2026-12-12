@@ -221,15 +221,14 @@ public abstract class ScannerViewBase : IView<ScannerModel>
         int last = DialBarHeight - 1;
 
         Surface.Graphics.DrawLine(new(x, y), new(x + len - 1, y), DialTopColor);
-        int i = 1;
-        Surface.Graphics.DrawLine(new(x, y + i), new(x + len - 1, y + i), DialTopColor);
+        Surface.Graphics.DrawLine(new(x, y + 1), new(x + len - 1, y + 1), DialTopColor);
 
-        for (i = 2; i < last; i++)
+        for (int row = 2; row < last; row++)
         {
-            Surface.Graphics.DrawLine(new(x, y + i), new(x + len - 1, y + i), DialBodyColor);
+            Surface.Graphics.DrawLine(new(x, y + row), new(x + len - 1, y + row), DialBodyColor);
         }
 
-        Surface.Graphics.DrawLine(new(x, y + i), new(x + len - 1, y + i), DialBottomColor);
+        Surface.Graphics.DrawLine(new(x, y + last), new(x + len - 1, y + last), DialBottomColor);
     }
 
     /// <summary>

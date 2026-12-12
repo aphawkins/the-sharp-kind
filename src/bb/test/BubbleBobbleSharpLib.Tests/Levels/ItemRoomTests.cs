@@ -78,7 +78,7 @@ public sealed class ItemRoomTests
         int items = loop.Room.Items.Count;
         byte[] before = [.. loop.Scores.Bytes];
 
-        while (loop.Room.Phase == ItemRoom.Stage.Playing)
+        for (int turn = 0; turn < 100_000 && loop.Room.Phase == ItemRoom.Stage.Playing; turn++)
         {
             RoomItem next = loop.Room.Items.First(item => item.X != 0 || item.Y != 0);
             loop.Entities.Slot(0).X = next.X;

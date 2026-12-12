@@ -21,7 +21,9 @@ internal static class ReflectorSettingsGenerator
         char from;
         char to;
 
-        while (allowedLettersCloneFrom.Count > 0)
+        // Each pass pairs off at least one of the letters.
+        int letters = allowedLettersCloneFrom.Count;
+        for (int pair = 0; pair < letters && allowedLettersCloneFrom.Count > 0; pair++)
         {
             indexFrom = RandomNumberGenerator.GetInt32(0, allowedLettersCloneFrom.Count);
             from = allowedLettersCloneFrom[indexFrom];

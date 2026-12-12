@@ -45,7 +45,7 @@ public sealed class PlanetSurface
         float s = -x;
         float y = 0;
 
-        while (y <= x)
+        for (int row = 0; row < radius + 1 && y <= x; row++)
         {
             // Top of top half
             RenderPlanetLine(centre, y, -x, radius, vx, vy);
@@ -96,7 +96,7 @@ public sealed class PlanetSurface
         // radius * 2 * LAND_X_MAX >> 16
         float div = radius * 1024;
 
-        for (; s.X <= ex; s.X++)
+        for (int pixel = 0; pixel < int.MaxValue && s.X <= ex; pixel++, s.X++)
         {
             if (s.X >= _draw.Layout.ViewportLeft && s.X < _draw.Layout.ViewportRight)
             {

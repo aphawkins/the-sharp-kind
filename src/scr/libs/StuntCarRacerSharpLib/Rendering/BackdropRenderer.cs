@@ -267,7 +267,7 @@ public sealed class BackdropRenderer
     private void DrawSceneryPolygons(int[] polygons, in ReadOnlySpan<Vector2> screen)
     {
         int p = 0;
-        while (p < polygons.Length)
+        for (int polygon = 0; polygon < polygons.Length && p < polygons.Length; polygon++)
         {
             int colour = polygons[p++];
             int sides = polygons[p++];

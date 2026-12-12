@@ -213,7 +213,7 @@ internal sealed class ObjectAi
 
         int pointer = origin;
 
-        do
+        for (int step = 0; step < 256 && (step == 0 || left >= 0); step++)
         {
             pointer--;
             count++;
@@ -226,13 +226,12 @@ internal sealed class ObjectAi
             start--;
             left--;
         }
-        while (left >= 0);
 
         if (right >= 0)
         {
             pointer += count + 1;
 
-            while (!SolidAt(map, pointer, 1) && SolidAt(map, pointer, BelowRow + 1))
+            for (int step = 0; step < 256 && !SolidAt(map, pointer, 1) && SolidAt(map, pointer, BelowRow + 1); step++)
             {
                 count++;
                 right--;

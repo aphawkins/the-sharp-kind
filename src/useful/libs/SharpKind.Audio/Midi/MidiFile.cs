@@ -61,7 +61,7 @@ internal sealed class MidiFile
         }
 
         List<RawEvent> raw = [];
-        while (!reader.AtEnd)
+        for (int chunk = 0; chunk < reader.Length / 8 && !reader.AtEnd; chunk++)
         {
             string id = reader.Ascii4();
             int end = reader.Int32() + reader.Position;
@@ -81,7 +81,7 @@ internal sealed class MidiFile
         long tick = 0;
         int runningStatus = 0;
 
-        while (reader.Position < end)
+        for (int message = 0; message < end && reader.Position < end; message++)
         {
             tick += reader.VariableLength();
             int status = reader.Byte();
@@ -180,6 +180,9 @@ internal sealed class MidiFile
         internal string Name { get; } = name;
 
         internal int Position { get; set; }
+
+        internal int Length
+            => data.Length;
 
         internal bool AtEnd
             => Position + 8 > data.Length;

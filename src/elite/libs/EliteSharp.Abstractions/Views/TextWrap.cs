@@ -26,7 +26,8 @@ public static class TextWrap
         List<string> lines = [];
         int start = 0;
 
-        while (start < text.Length)
+        // Every row takes at least a character.
+        for (int row = 0; row < text.Length && start < text.Length; row++)
         {
             // What is left already fits, so there is nothing to break.
             if (text.Length - start <= maxChars)
@@ -38,7 +39,7 @@ public static class TextWrap
             // Scanned backwards from the last character that fits - starting one further on can run a row past its width.
             int i = start + maxChars - 1;
 
-            while (i > start && text[i] is not ' ' and not ',' and not '.')
+            for (int scanned = 0; scanned < maxChars && i > start && text[i] is not ' ' and not ',' and not '.'; scanned++)
             {
                 i--;
             }

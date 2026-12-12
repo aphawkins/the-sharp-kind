@@ -73,7 +73,7 @@ public sealed class SuperBonusRoomTests
     {
         GameLoop loop = Take();
 
-        while (loop.SuperRoom.Phase == SuperBonusRoom.Stage.Building)
+        for (int turn = 0; turn < 100_000 && loop.SuperRoom.Phase == SuperBonusRoom.Stage.Building; turn++)
         {
             loop.Pass([Idle, Idle]);
         }
@@ -90,7 +90,7 @@ public sealed class SuperBonusRoomTests
             expected.Add(1, 0x12);
         }
 
-        while (loop.SuperRoom.Remaining > 1)
+        for (int turn = 0; turn < 100_000 && loop.SuperRoom.Remaining > 1; turn++)
         {
             RoomItem next = loop.SuperRoom.Items.First(item => item.X != 0 || item.Y != 0);
             loop.Entities.Slot(0).X = next.X;
@@ -145,7 +145,7 @@ public sealed class SuperBonusRoomTests
     {
         List<Song> songs = [];
 
-        while (loop.TakeSong() is Song song)
+        for (int turn = 0; turn < 100_000 && loop.TakeSong() is Song song; turn++)
         {
             songs.Add(song);
         }

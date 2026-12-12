@@ -396,7 +396,7 @@ public class Cpu6502Tests
         _ = cpu.Step();
         int steps = 0;
 
-        while (cpu.PC != Origin + 5)
+        for (int step = 0; step < 100 && cpu.PC != Origin + 5; step++)
         {
             _ = cpu.Step();
             steps++;

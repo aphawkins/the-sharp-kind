@@ -28,7 +28,7 @@ public sealed class ShippedSidTuneTests(ITestOutputHelper output)
             List<float> start = [];
             int blocks = 0;
 
-            while (!player.Finished && blocks < MaxSeconds * 10)
+            for (int rendered = 0; rendered < MaxSeconds * 10 && !player.Finished; rendered++)
             {
                 player.Render(block);
                 if (start.Count < 2 * SampleRate * WavSeconds)
@@ -57,7 +57,9 @@ public sealed class ShippedSidTuneTests(ITestOutputHelper output)
     private static string RepoRoot()
     {
         DirectoryInfo? directory = new(AppContext.BaseDirectory);
-        while (directory is not null && !File.Exists(Path.Combine(directory.FullName, "TheSharpKind.slnx")))
+        for (int level = 0;
+            level < 64 && directory is not null && !File.Exists(Path.Combine(directory.FullName, "TheSharpKind.slnx"));
+            level++)
         {
             directory = directory.Parent;
         }

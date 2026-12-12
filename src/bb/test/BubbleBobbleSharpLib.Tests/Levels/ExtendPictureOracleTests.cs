@@ -101,7 +101,7 @@ public sealed class ExtendPictureOracleTests
 
         randoms = [];
 
-        while (machine.Cpu.PC != Return)
+        for (int turn = 0; turn < int.MaxValue && machine.Cpu.PC != Return; turn++)
         {
             if (machine.Cpu.PC == RandomReturn)
             {

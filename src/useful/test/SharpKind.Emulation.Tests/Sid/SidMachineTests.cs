@@ -188,7 +188,7 @@ public class SidMachineTests
     {
         string? directory = AppContext.BaseDirectory;
 
-        while (directory is not null && !File.Exists(Path.Combine(directory, "TheSharpKind.slnx")))
+        for (int level = 0; level < 64 && directory is not null && !File.Exists(Path.Combine(directory, "TheSharpKind.slnx")); level++)
         {
             directory = Path.GetDirectoryName(directory);
         }

@@ -105,6 +105,33 @@ public abstract class FractalPlanetRendererBase(IViewSurface surface, IRandomSou
     /// </summary>
     private void MidpointSquare(int tx, int ty, int w)
     {
+        // Each square is split into quarters, depth first, down to a width of two: fewer than w * w squares in all.
+        Stack<(int X, int Y, int Width)> squares = new();
+        squares.Push((tx, ty, w));
+        for (int i = 0; i < w * w && squares.Count > 0; i++)
+        {
+            (int x, int y, int width) = squares.Pop();
+            int d = width / 2;
+            SetMidpoints(x, y, width);
+
+            if (d == 1)
+            {
+                continue;
+            }
+
+            // Last pushed is first split, so the random numbers are drawn in the same order.
+            squares.Push((x + d, y + d, d));
+            squares.Push((x, y + d, d));
+            squares.Push((x + d, y, d));
+            squares.Push((x, y, d));
+        }
+    }
+
+    /// <summary>
+    /// Set the heights halfway along each side of a square, and at its centre.
+    /// </summary>
+    private void SetMidpoints(int tx, int ty, int w)
+    {
         int d = w / 2;
         int mx = tx + d;
         int my = ty + d;
@@ -116,15 +143,5 @@ public abstract class FractalPlanetRendererBase(IViewSurface surface, IRandomSou
         _heights[tx, my] = CalcMidpointColour(tx, ty, tx, by);
         _heights[bx, my] = CalcMidpointColour(bx, ty, bx, by);
         _heights[mx, my] = CalcMidpointColour(tx, my, bx, my);
-
-        if (d == 1)
-        {
-            return;
-        }
-
-        MidpointSquare(tx, ty, d);
-        MidpointSquare(mx, ty, d);
-        MidpointSquare(tx, my, d);
-        MidpointSquare(mx, my, d);
     }
 }

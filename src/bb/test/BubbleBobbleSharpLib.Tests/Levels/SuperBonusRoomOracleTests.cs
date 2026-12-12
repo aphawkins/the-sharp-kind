@@ -247,7 +247,7 @@ public sealed class SuperBonusRoomOracleTests
 
         int portFrames = 1;
 
-        while (!room.Frame())
+        for (int turn = 0; turn < 100_000 && !room.Frame(); turn++)
         {
             portFrames++;
         }

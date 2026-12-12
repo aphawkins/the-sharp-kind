@@ -76,7 +76,7 @@ public static class PngReader
         PngChunks chunks = new();
 
         int position = SignatureLength;
-        while (position + ChunkHeaderLength <= bytes.Length)
+        for (int chunk = 0; chunk < bytes.Length / ChunkHeaderLength && position + ChunkHeaderLength <= bytes.Length; chunk++)
         {
             int length = BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(position));
             ReadOnlySpan<byte> chunkType = bytes.AsSpan(position + 4, 4);

@@ -52,12 +52,12 @@ internal sealed class BubblePush
 
         byte y = PlayerTable.Capacity - 1;
 
-        do
+        // y wraps round past zero to end it, so there can't be more passes than a byte has values.
+        for (int pass = 0; pass <= byte.MaxValue && y < 0x80; pass++)
         {
             y = Player(y, map);
             y--;
         }
-        while (y < 0x80);
     }
 
     private byte Player(byte y, SolidMap map)

@@ -84,7 +84,7 @@ internal sealed class GameClock
         _unspent += elapsedSeconds;
 
         int due = 0;
-        while (_unspent >= SecondsPerStep)
+        for (int step = 0; step < int.MaxValue && _unspent >= SecondsPerStep; step++)
         {
             _unspent -= SecondsPerStep;
             due++;

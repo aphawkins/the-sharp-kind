@@ -42,7 +42,7 @@ public sealed class VolumeEnvelopeTests
         int expected = VolumeEnvelope.TimecentsToSamples(-12000) + VolumeEnvelope.TimecentsToSamples(AttackTimecents);
 
         int steps = 0;
-        while (envelope.Gain < 1 && steps < 100_000)
+        for (int step = 0; step < 100_000 && envelope.Gain < 1; step++)
         {
             envelope.Step();
             steps++;

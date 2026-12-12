@@ -18,6 +18,9 @@ namespace EliteSharpLib.Views;
 /// </summary>
 internal sealed class PlanetDataController : IScreenController
 {
+    // Far more characters and phrase ends than the longest description expands through.
+    private const int MaxExpansionSteps = 10_000;
+
     private readonly string[][] _descriptionList =
     [
         ["fabled", "notable", "well known", "famous", "noted"],
@@ -162,52 +165,57 @@ internal sealed class PlanetDataController : IScreenController
 
         StringBuilder planet_description = new();
 
-        ExpandDescription("<14> is <22>.", ref planet_description);
+        ExpandDescription("<14> is <22>.", planet_description);
 
         return planet_description.ToString();
     }
 
-    private void ExpandDescription(string source, ref StringBuilder planetDescription)
+    private void ExpandDescription(string source, StringBuilder planetDescription)
     {
-        int k = 0;
-        for (int j = 0; (j + k) < source.Length; j++)
+        // The text still to be expanded, the innermost phrase on top, and where each has got to.
+        Stack<(string Source, int Position)> pending = new();
+        pending.Push((source, 0));
+        for (int i = 0; i < MaxExpansionSteps && pending.Count > 0; i++)
         {
-            if (source[j + k] == '<')
+            (string text, int position) = pending.Pop();
+            if (position >= text.Length)
             {
-                ExpandToken(source, j, ref k, ref planetDescription);
                 continue;
             }
 
-            if (source[j + k] == '%')
+            if (text[position] == '<')
             {
-                k++;
-                ExpandEscape(source[j + k], planetDescription);
+                int end = text.IndexOf('>', position, StringComparison.Ordinal);
+                pending.Push((text, end + 1));
+                pending.Push((PickPhrase(text.AsSpan(position + 1, end - position - 1)), 0));
                 continue;
             }
 
-            planetDescription.Append(source[j + k]);
+            if (text[position] == '%')
+            {
+                position++;
+                ExpandEscape(text[position], planetDescription);
+            }
+            else
+            {
+                planetDescription.Append(text[position]);
+            }
+
+            pending.Push((text, position + 1));
         }
+
+        Debug.Assert(pending.Count == 0, "A description should expand in fewer steps.");
     }
 
     /// <summary>
-    /// Expand a "&lt;n&gt;" token by picking one of description list n's phrases
-    /// and expanding that in turn. Advances k past the token.
+    /// Pick one of the phrases of the description list a "&lt;n&gt;" token names.
     /// </summary>
-    private void ExpandToken(string source, int j, ref int k, ref StringBuilder planetDescription)
+    private string PickPhrase(ReadOnlySpan<char> token)
     {
-        StringBuilder temp = new();
-        k++;
-
-        while (source[j + k] != '>')
-        {
-            temp.Append(source[j + k]);
-            k++;
-        }
-
-        int num = Convert.ToInt32(temp.ToString(), CultureInfo.InvariantCulture);
+        int num = int.Parse(token, CultureInfo.InvariantCulture);
         Debug.Assert(num < _descriptionList.Length, "Number should be within the description range.");
 
-        ExpandDescription(_descriptionList[num][SelectDescriptionOption()], ref planetDescription);
+        return _descriptionList[num][SelectDescriptionOption()];
     }
 
     /// <summary>

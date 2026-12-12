@@ -44,7 +44,7 @@ public static class CipherMethods
         byte[] bytes = new byte[Encoding.GetMaxByteCount(BufferLength)];
         int read;
 
-        while ((read = reader.Read(chars, 0, chars.Length)) > 0)
+        for (int block = 0; block < int.MaxValue && (read = reader.Read(chars, 0, chars.Length)) > 0; block++)
         {
             crypto.Write(bytes, 0, encoder.GetBytes(chars, 0, read, bytes, 0, flush: false));
         }

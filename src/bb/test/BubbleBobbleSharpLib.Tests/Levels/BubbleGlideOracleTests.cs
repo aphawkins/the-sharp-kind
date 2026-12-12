@@ -53,7 +53,7 @@ public sealed class BubbleGlideOracleTests
         long limit = machine.Cycles + (985_248L * 30);
 
         // Every call of $E4DF in the glide shows a point; the glide is over when it returns.
-        while (machine.Cpu.PC != GlideReturn && machine.Cycles < limit)
+        for (int turn = 0; turn < int.MaxValue && machine.Cpu.PC != GlideReturn && machine.Cycles < limit; turn++)
         {
             if (machine.Cpu.PC == ShowPlace)
             {
