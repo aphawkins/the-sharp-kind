@@ -1,0 +1,9 @@
+<Project>
+
+  <!-- SK0010 checks these build settings (Power of 10, rule 10). -->
+  <ItemGroup>
+    <CompilerVisibleProperty Include="AnalysisMode" />
+    <CompilerVisibleProperty Include="EnforceCodeStyleInBuild" />
+  </ItemGroup>
+
+</Project>

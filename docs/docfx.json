@@ -8,6 +8,9 @@
             "elite/libs/*/*.csproj",
             "scr/libs/*/*.csproj",
             "useful/libs/*/*.csproj"
+          ],
+          "exclude": [
+            "useful/libs/SharpKind.Analyzers/*.csproj"
           ]
         }
       ],

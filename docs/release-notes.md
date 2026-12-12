@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Libraries
+
+- New `SharpKind.Analyzers` package - Roslyn analysers SK0001-SK0011 for the Power of 10 rules and for building file paths with `Path.Combine`
+
 ## v2.0.0 (2026-10-18)
 
 ### Breaking changes

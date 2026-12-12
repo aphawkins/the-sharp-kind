@@ -181,6 +181,7 @@
   </Folder>
   <Folder Name="/src/useful/libs/">
     <Project Path="src/useful/libs/SharpKind.Abstraction/SharpKind.Abstraction.csproj" />
+    <Project Path="src/useful/libs/SharpKind.Analyzers/SharpKind.Analyzers.csproj" />
     <Project Path="src/useful/libs/SharpKind.App/SharpKind.App.csproj" />
     <Project Path="src/useful/libs/SharpKind.Assets/SharpKind.Assets.csproj" />
     <Project Path="src/useful/libs/SharpKind.Audio/SharpKind.Audio.csproj" Id="f905b754-5b15-4e1e-95a5-0ae5c0543175" />
@@ -199,6 +200,7 @@
     <Project Path="src/useful/perf/SharpKind.Input.Benchmarks/SharpKind.Input.Benchmarks.csproj" />
   </Folder>
   <Folder Name="/src/useful/test/">
+    <Project Path="src/useful/test/SharpKind.Analyzers.Tests/SharpKind.Analyzers.Tests.csproj" />
     <Project Path="src/useful/test/SharpKind.App.Tests/SharpKind.App.Tests.csproj" />
     <Project Path="src/useful/test/SharpKind.Assets.Tests/SharpKind.Assets.Tests.csproj" />
     <Project Path="src/useful/test/SharpKind.Audio.Tests/SharpKind.Audio.Tests.csproj" />

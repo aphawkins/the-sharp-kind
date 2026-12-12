@@ -1,0 +1,10 @@
+# editorconfig.org
+
+# inherits higher configs
+
+[*.cs]
+
+# RCS1046: Add suffix 'Async' to asynchronous method name
+# Disabled for this project only: every test is async, and a test name says
+# what is checked, not how it runs.
+dotnet_diagnostic.RCS1046.severity = none

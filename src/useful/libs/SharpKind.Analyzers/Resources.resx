@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Sk0011Title" xml:space="preserve">
+    <value>Build file paths with Path.Combine</value>
+  </data>
+  <data name="Sk0011MessageFormat" xml:space="preserve">
+    <value>Build this path with Path.Combine instead of joining strings</value>
+  </data>
+  <data name="Sk0011Description" xml:space="preserve">
+    <value>Joined strings hard-code a directory separator and break on Windows or Linux. Use Path.Combine.</value>
+  </data>
+  <data name="Sk0001Title" xml:space="preserve">
+    <value>Do not use recursion</value>
+  </data>
+  <data name="Sk0001MessageFormat" xml:space="preserve">
+    <value>This call to '{0}' is part of a recursive cycle</value>
+  </data>
+  <data name="Sk0001Description" xml:space="preserve">
+    <value>Recursion makes stack use and termination hard to prove (Power of 10, rule 1). Use a loop with an explicit stack.</value>
+  </data>
+  <data name="Sk0008Title" xml:space="preserve">
+    <value>Do not use conditional compilation</value>
+  </data>
+  <data name="Sk0008MessageFormat" xml:space="preserve">
+    <value>Remove this conditional compilation directive</value>
+  </data>
+  <data name="Sk0008Description" xml:space="preserve">
+    <value>Each conditional compilation symbol doubles the versions of the code to test (Power of 10, rule 8). Put deployment differences in configuration and adapters.</value>
+  </data>
+  <data name="Sk0002Title" xml:space="preserve">
+    <value>Give every loop a fixed upper bound</value>
+  </data>
+  <data name="Sk0002MessageFormat" xml:space="preserve">
+    <value>Give this loop a fixed upper bound: use foreach, or a for loop whose counter is compared with a limit</value>
+  </data>
+  <data name="Sk0002Description" xml:space="preserve">
+    <value>A loop without a fixed bound can run away (Power of 10, rule 2). Use foreach, or a for loop with a counter and a named limit, and throw when the loop reaches the limit.</value>
+  </data>
+  <data name="RequiredRuleMessageFormat" xml:space="preserve">
+    <value>{0} must be an error, but it isn't in {1}</value>
+  </data>
+  <data name="Sk0004Title" xml:space="preserve">
+    <value>Keep every function short</value>
+  </data>
+  <data name="Sk0004Description" xml:space="preserve">
+    <value>A function longer than about 60 lines is hard to understand and check as a unit (Power of 10, rule 4). MA0051 must report it as an error.</value>
+  </data>
+  <data name="Sk0004LimitMessageFormat" xml:space="preserve">
+    <value>MA0051.maximum_lines_per_method is {0} in {1}, but it must be 60 or less</value>
+  </data>
+  <data name="Sk0006Title" xml:space="preserve">
+    <value>Declare data at the smallest scope</value>
+  </data>
+  <data name="Sk0006Description" xml:space="preserve">
+    <value>Data at the smallest scope is easier to check and can't be changed from elsewhere (Power of 10, rule 6). IDE0059, IDE0044, CA1051 and S1450 must report errors.</value>
+  </data>
+  <data name="Sk0007Title" xml:space="preserve">
+    <value>Check return values and parameters</value>
+  </data>
+  <data name="Sk0007Description" xml:space="preserve">
+    <value>Callers check return values and functions check their parameters (Power of 10, rule 7). IDE0058, CA1806 and CA1062 must report errors.</value>
+  </data>
+  <data name="Sk0009Title" xml:space="preserve">
+    <value>Do not allow unsafe code</value>
+  </data>
+  <data name="Sk0009MessageFormat" xml:space="preserve">
+    <value>Remove AllowUnsafeBlocks, because pointers and function pointers aren't allowed</value>
+  </data>
+  <data name="Sk0009Description" xml:space="preserve">
+    <value>Pointers make data flow hard to follow and to check (Power of 10, rule 9). Unsafe code must not compile.</value>
+  </data>
+  <data name="Sk0010Title" xml:space="preserve">
+    <value>Build with no warnings</value>
+  </data>
+  <data name="Sk0010MessageFormat" xml:space="preserve">
+    <value>The build must have {0}</value>
+  </data>
+  <data name="Sk0010Description" xml:space="preserve">
+    <value>All code compiles with every warning on and none left, and the analysers run in every build (Power of 10, rule 10).</value>
+  </data>
+  <data name="Sk0005Title" xml:space="preserve">
+    <value>Use at least two assertions per method on average</value>
+  </data>
+  <data name="Sk0005MessageFormat" xml:space="preserve">
+    <value>The project has {0} assertions in {1} methods, {2} a method, but it needs at least 2 a method on average</value>
+  </data>
+  <data name="Sk0005Description" xml:space="preserve">
+    <value>Assertions find defects that tests miss (Power of 10, rule 5). Check preconditions, results and invariants with ThrowIf helpers or if statements that throw.</value>
+  </data>
+</root>
