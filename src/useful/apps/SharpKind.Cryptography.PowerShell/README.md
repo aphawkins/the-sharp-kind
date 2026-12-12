@@ -3,7 +3,7 @@
 A PowerShell module that encrypts, decrypts and cracks classical ciphers. It wraps the
 `SharpKind.Security.Cryptography` and `SharpKind.Security.Cryptography.Cryptanalysis` libraries.
 
-Requires PowerShell 7.6 or later: the libraries target .NET 10.
+Requires PowerShell 7.7 or later: the libraries target .NET 11.
 
 ## Install
 

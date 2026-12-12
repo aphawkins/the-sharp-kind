@@ -16,7 +16,7 @@ covers what's Elite-specific).
 dotnet build TheSharpKind.slnx -c Debug
 ```
 
-Exe path: `src/elite/apps/EliteSharp/bin/Debug/net10.0/EliteSharp.exe`.
+Exe path: `src/elite/apps/EliteSharp/bin/Debug/net11.0/EliteSharp.exe`.
 
 ## Run - the reliable way (scripted, preferred)
 
@@ -32,7 +32,7 @@ Reach for `-Steps` below only to poke at a window interactively.
 
 ```powershell
 & ".claude/skills/sdl-drive/drive.ps1" `
-  -ExePath "src\elite\apps\EliteSharp\bin\Debug\net10.0\EliteSharp.exe" `
+  -ExePath "src\elite\apps\EliteSharp\bin\Debug\net11.0\EliteSharp.exe" `
   -Name "market" `
   -KeyScript @'
 # intro -> market, cursor down 3 rows, capture
@@ -80,7 +80,7 @@ below - nested `pwsh.exe` breaks array binding):
 
 ```powershell
 & ".claude/skills/sdl-drive/drive.ps1" `
-  -ExePath "src\elite\apps\EliteSharp\bin\Debug\net10.0\EliteSharp.exe" `
+  -ExePath "src\elite\apps\EliteSharp\bin\Debug\net11.0\EliteSharp.exe" `
   -Steps @(
     "launch",
     "screenshot:01-intro1",

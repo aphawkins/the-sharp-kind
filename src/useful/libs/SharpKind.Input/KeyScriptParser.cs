@@ -20,7 +20,7 @@ public static class KeyScriptParser
         foreach (string rawLine in script.Split('\n'))
         {
             string line = rawLine.Trim();
-            if (line.Length == 0 || line.StartsWith('#'))
+            if (line.Length == 0 || line.StartsWith('#', StringComparison.Ordinal))
             {
                 continue;
             }

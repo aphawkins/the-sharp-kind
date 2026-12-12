@@ -41,7 +41,7 @@ internal sealed record ArcadeCapture(int Frame, ushort[] In, ushort[] Out, (int 
 
     internal static List<ArcadeCapture> Read(params string[] path)
         => [.. File.ReadAllLines(Path.Combine([AppContext.BaseDirectory, .. path]))
-            .Where(static line => !line.StartsWith('#'))
+            .Where(static line => !line.StartsWith('#', StringComparison.Ordinal))
             .Select(Parse)];
 
     private static ArcadeCapture Parse(string line)

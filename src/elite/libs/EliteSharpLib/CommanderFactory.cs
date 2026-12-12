@@ -102,7 +102,7 @@ internal static class CommanderFactory
     /// saved before a mission was installed load afterwards.
     /// </summary>
     private static Dictionary<string, MissionState> NoMissionsStarted()
-        => new(StringComparer.Ordinal);
+        => [with(StringComparer.Ordinal)];
 
     /// <summary>
     /// The station's opening stock, which both commanders start docked at. It

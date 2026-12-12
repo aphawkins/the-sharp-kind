@@ -23,7 +23,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '11.0.x'
 
       - name: Pack SharpKind libraries
         # Pack only the publishable SharpKind.* libraries under src/useful/libs
@@ -85,11 +85,11 @@ jobs:
             done
           done
 
-      - name: Install PowerShell 7.6
-        # The libraries target .NET 10, which PowerShell 7.6 is the first to run on. The runner's
+      - name: Install PowerShell 7.7
+        # The libraries target .NET 11, which PowerShell 7.7 is the first to run on. The runner's
         # own pwsh may be older, so install the global tool and put it first on the PATH.
         run: |
-          dotnet tool install --global PowerShell --version '7.6.*'
+          dotnet tool install --global PowerShell --version '7.7.*'
           echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
 
       - name: Build SharpKind.Cryptography module

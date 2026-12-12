@@ -169,7 +169,7 @@ public class HudRendererTests
         hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 130, null));
 
         Assert.Contains(graphics.RightTexts, t => t.Text == "T0:02.60");
-        Assert.DoesNotContain(graphics.RightTexts, t => t.Text.StartsWith('B'));
+        Assert.DoesNotContain(graphics.RightTexts, t => t.Text.StartsWith('B', StringComparison.Ordinal));
 
         graphics.RightTexts.Clear();
         hud.Draw(new CockpitState(0, 0, 0, 0, false, 0, 0, 0, 0, 0, 0, false, false, 0, 0, 75));

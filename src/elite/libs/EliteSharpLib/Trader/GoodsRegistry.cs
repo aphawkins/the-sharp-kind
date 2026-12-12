@@ -32,7 +32,7 @@ internal sealed class GoodsRegistry
         Name = set.Name;
         Goods = [.. set.Goods];
 
-        HashSet<string> ids = new(StringComparer.Ordinal);
+        HashSet<string> ids = [with(StringComparer.Ordinal)];
         foreach (Good good in Goods)
         {
             if (string.IsNullOrWhiteSpace(good.Id) || !ids.Add(good.Id))

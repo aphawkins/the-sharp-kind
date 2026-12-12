@@ -21,7 +21,7 @@ namespace EliteSharpLib.Missions;
 /// </summary>
 internal sealed class MissionProgress(MissionRegistry registry)
 {
-    private readonly Dictionary<string, string> _stages = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> _stages = [with(StringComparer.Ordinal)];
 
     /// <summary>
     /// Gets the stages that have actually been moved to, for the save file to

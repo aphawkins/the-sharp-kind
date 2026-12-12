@@ -44,7 +44,7 @@ public sealed class SpriteAtlas
                 $"A {columns}x{rows} grid of {cellWidth}x{cellHeight} cells describes no sprites.");
         }
 
-        Dictionary<string, SpriteRect> sprites = new(StringComparer.Ordinal);
+        Dictionary<string, SpriteRect> sprites = [with(StringComparer.Ordinal)];
 
         for (int index = 0; index < columns * rows; index++)
         {

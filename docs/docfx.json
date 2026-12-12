@@ -13,7 +13,7 @@
       ],
       "dest": "api",
       "properties": {
-        "TargetFramework": "net10.0",
+        "TargetFramework": "net11.0",
         "Configuration": "Release"
       }
     }

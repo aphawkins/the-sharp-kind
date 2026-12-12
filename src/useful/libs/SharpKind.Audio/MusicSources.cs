@@ -10,7 +10,7 @@ namespace SharpKind.Audio;
 public static class MusicSources
 {
     private static readonly Lock s_gate = new();
-    private static readonly Dictionary<string, SoundFont> s_soundFonts = new(StringComparer.Ordinal);
+    private static readonly Dictionary<string, SoundFont> s_soundFonts = [with(StringComparer.Ordinal)];
 
     /// <summary>Opens a track: a <c>.wav</c>, or a <c>.mid</c> played through a SoundFont. SID songs are <see cref="SidSound"/>'s.</summary>
     /// <param name="path">The track.</param>

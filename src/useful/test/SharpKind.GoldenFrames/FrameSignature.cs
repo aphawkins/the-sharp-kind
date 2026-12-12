@@ -1,4 +1,4 @@
-﻿// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
+// 'SharpKind Libraries' - Andy Hawkins 2023-2026.
 
 using System.Globalization;
 using System.Security.Cryptography;
@@ -85,7 +85,7 @@ public sealed record FrameSignature(int Tick, string Hash, IReadOnlyList<string>
 
     private static List<string> ThumbnailOf(FastBitmap frame)
     {
-        List<string> rows = new(Cells);
+        List<string> rows = [with(Cells)];
         StringBuilder line = new(Cells);
 
         for (int cellY = 0; cellY < Cells; cellY++)

@@ -22,7 +22,7 @@ public static class CaesarCryptanalysis
     {
         ArgumentNullException.ThrowIfNull(ciphertext);
 
-        Dictionary<int, string> shifts = new(EnglishLetters.Count);
+        Dictionary<int, string> shifts = [with(EnglishLetters.Count)];
         CaesarSettings settings = new();
         Caesar cipher = new(settings);
 

@@ -17,7 +17,7 @@ dotnet build TheSharpKind.slnx -c Debug
 ```
 
 Exe path:
-`src/scr/apps/StuntCarRacerSharp/bin/Debug/net10.0/StuntCarRacerSharp.exe`.
+`src/scr/apps/StuntCarRacerSharp/bin/Debug/net11.0/StuntCarRacerSharp.exe`.
 
 ## Run - the reliable way (scripted, preferred)
 
@@ -33,7 +33,7 @@ Reach for `-Steps` below only to poke at a window interactively.
 
 ```powershell
 & ".claude/skills/sdl-drive/drive.ps1" `
-  -ExePath "src\scr\apps\StuntCarRacerSharp\bin\Debug\net10.0\StuntCarRacerSharp.exe" `
+  -ExePath "src\scr\apps\StuntCarRacerSharp\bin\Debug\net11.0\StuntCarRacerSharp.exe" `
   -Name "race" `
   -KeyScript @'
 # track menu -> preview -> race, accelerating
@@ -78,7 +78,7 @@ binding):
 
 ```powershell
 & ".claude/skills/sdl-drive/drive.ps1" `
-  -ExePath "src\scr\apps\StuntCarRacerSharp\bin\Debug\net10.0\StuntCarRacerSharp.exe" `
+  -ExePath "src\scr\apps\StuntCarRacerSharp\bin\Debug\net11.0\StuntCarRacerSharp.exe" `
   -Steps @(
     "launch",
     "screenshot:01-trackmenu",

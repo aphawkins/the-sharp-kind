@@ -31,7 +31,7 @@ internal sealed class MissionRegistry
     public MissionRegistry(IEnumerable<IMission> missions, ILogger<MissionRegistry> logger)
     {
         // Ordinal: a mission name is a save-file key, compared that way throughout the contract.
-        _missions = new(StringComparer.Ordinal);
+        _missions = [with(StringComparer.Ordinal)];
 
         foreach (IMission mission in missions)
         {

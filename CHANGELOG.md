@@ -7,6 +7,11 @@ Completed items from the [backlog](docs/backlog-roadmap.md) move here.
 
 ## [Unreleased]
 
+### Changed (.NET 11, 2026-12-12)
+
+- **Everything targets .NET 11.** The `SharpKind.Cryptography` PowerShell module now needs PowerShell 7.7 or
+  later.
+
 ### Added (SharpKind.Cryptography PowerShell module, 2026-10-18)
 
 - **`SharpKind.Cryptography`, a PowerShell 7.6+ module over the cryptography libraries.** `Protect-CipherText` and

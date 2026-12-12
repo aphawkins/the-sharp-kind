@@ -14,7 +14,7 @@ public static class MusicPath
     {
         ArgumentNullException.ThrowIfNull(path);
 
-        int mark = path.LastIndexOf('#');
+        int mark = path.LastIndexOf('#', StringComparison.Ordinal);
 
         return mark > 0 && int.TryParse(path.AsSpan(mark + 1), NumberStyles.None, CultureInfo.InvariantCulture, out int song)
             ? (path[..mark], song)

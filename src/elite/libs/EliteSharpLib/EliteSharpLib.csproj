@@ -1,8 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     <!-- MEF2, for finding mission plugins only. Parts are handed straight to
          the M.E.DI container, so the composition host owns no lifetimes. The
          convention builder is what lets a plugin export a mission without
