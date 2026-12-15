@@ -17,8 +17,6 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
     <!-- Fix for IDE0005 end -->
-    <!-- SK0005 wants two assertions a method on average, which would mostly add noise here. -->
-    <NoWarn>$(NoWarn);SK0005</NoWarn>
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>

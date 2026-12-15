@@ -2771,6 +2771,21 @@ dotnet_diagnostic.MA0217.severity = none # Use a static lambda: style churn
 # Microsoft.CodeAnalysis.BannedApiAnalyzers, with the list in BannedSymbols.txt
 dotnet_diagnostic.RS0030.severity = error # Do not use banned APIs
 
+###################################################################################################
+# Sharp Kind #
+##############
+
+dotnet_diagnostic.SK0001.severity = error # Do not use recursion
+dotnet_diagnostic.SK0002.severity = error # Give every loop a fixed upper bound
+dotnet_diagnostic.SK0004.severity = error # Keep every function short
+dotnet_diagnostic.SK0005.severity = none # Use at least two assertions per method on average (mostly noise here)
+dotnet_diagnostic.SK0006.severity = error # Declare data at the smallest scope
+dotnet_diagnostic.SK0007.severity = error # Check return values and parameters
+dotnet_diagnostic.SK0008.severity = error # Do not use conditional compilation
+dotnet_diagnostic.SK0009.severity = error # Do not allow unsafe code
+dotnet_diagnostic.SK0010.severity = error # Build with no warnings
+dotnet_diagnostic.SK0011.severity = error # Build file paths with Path.Combine
+
 # Test projects pass null on purpose, to check argument guards.
 [src/**/test/**.cs]
 dotnet_diagnostic.MA0191.severity = none
