@@ -9,8 +9,8 @@ Completed items from the [backlog](docs/backlog-roadmap.md) move here.
 
 ### Changed (.NET 11, 2026-12-12)
 
-- **Everything targets .NET 11.** The `SharpKind.Cryptography` PowerShell module now needs PowerShell 7.7 or
-  later.
+- **The games target .NET 11.** The `SharpKind.*` libraries target .NET 10 and .NET 11, so the `SharpKind.Cryptography`
+  PowerShell module still needs only PowerShell 7.6.
 
 ### Added (SharpKind.Cryptography PowerShell module, 2026-10-18)
 
